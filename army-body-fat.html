@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="google-site-verification" content="0IEZPyTwWA5T34zV_F9iwPc5RxK8fH8wZ91Cx7zzyQo" />
 <meta name="theme-color" content="#4d7c0f">
 
-<!-- ========== SEO META TAGS ========== -->
 <title>Army Body Fat Calculator 2026: Indian Army, Navy, IAF, US Army, Navy, Marines & Air Force Standards | HealthCalc</title>
 <meta name="description" content="Free Army Body Fat Calculator (US Navy formula) with Indian Army, Indian Navy, IAF, BSF, CRPF, CAPF, US Army, Navy, Marines, and Air Force standards. Asian BMI cutoffs, bilingual English/Hindi hints, AI fitness coach, and progress tracking.">
 <meta name="keywords" content="army body fat calculator, indian army body fat, indian navy body fat, iaf body fat, bsf body fat, crpf body fat, capf body fat, us navy method, army standards, marine corps, air force body fat, asian bmi, body fat percentage india">
@@ -34,7 +34,6 @@
 <meta name="twitter:description" content="Indian Army, Navy, IAF, BSF, CRPF, CAPF + US Army, Navy, Marines, Air Force body fat standards. AI coach.">
 <meta name="twitter:image" content="https://healthcalc.in/assets/army-body-fat-og.jpg">
 
-<!-- ========== JSON-LD SCHEMA ========== -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -106,6 +105,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="global.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
 :root {
@@ -141,18 +141,22 @@ body.dark {
 body { background: var(--bg); color: var(--text); padding: 20px; transition: all 0.3s ease; min-height: 100vh; }
 .container { max-width: 1200px; margin: 0 auto; }
 
+/* Inline top controls (was fixed at top-right, overlapped widget) */
+.top-controls-inline { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-bottom: 12px; padding-right: 240px; flex-wrap: wrap; }
+@media (max-width: 768px) { .top-controls-inline { padding-right: 140px; } }
+@media (max-width: 480px) { .top-controls-inline { padding-right: 120px; } }
+
+.unit-toggle-bar { background: var(--card); border: 2px solid var(--border); border-radius: 50px; padding: 4px; display: flex; gap: 4px; box-shadow: var(--shadow-md); }
+.unit-btn, .lang-btn { background: transparent; border: none; padding: 8px 14px; border-radius: 50px; font-weight: 700; font-size: 12px; color: var(--text-secondary); cursor: pointer; transition: all 0.3s; font-family: inherit; }
+.unit-btn.active, .lang-btn.active { background: var(--gradient-1); color: white; }
+.theme-toggle { background: var(--card); border: 2px solid var(--border); padding: 12px; border-radius: 50%; cursor: pointer; font-size: 18px; box-shadow: var(--shadow-md); transition: all 0.3s; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; color: var(--text); }
+.theme-toggle:hover { transform: scale(1.1); }
+
 .header { text-align: center; margin-bottom: 30px; position: relative; }
 .header h1 { font-size: 40px; font-weight: 900; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 10px; }
 .header p { color: var(--text-secondary); font-size: 18px; max-width: 760px; margin: 0 auto; }
 .badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 15px; }
 .badge { padding: 8px 16px; border-radius: 25px; font-size: 13px; font-weight: 600; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; gap: 6px; }
-
-.top-controls { position: fixed; top: 20px; right: 20px; z-index: 1000; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-.unit-toggle-bar { background: var(--card); border: 2px solid var(--border); border-radius: 50px; padding: 4px; display: flex; gap: 4px; box-shadow: var(--shadow-md); }
-.unit-btn, .lang-btn { background: transparent; border: none; padding: 8px 14px; border-radius: 50px; font-weight: 700; font-size: 12px; color: var(--text-secondary); cursor: pointer; transition: all 0.3s; }
-.unit-btn.active, .lang-btn.active { background: var(--gradient-1); color: white; }
-.theme-toggle { background: var(--card); border: 2px solid var(--border); padding: 12px; border-radius: 50%; cursor: pointer; font-size: 18px; box-shadow: var(--shadow-md); transition: all 0.3s; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; }
-.theme-toggle:hover { transform: scale(1.1); }
 
 .card { background: var(--card); border-radius: 24px; padding: 30px; box-shadow: var(--shadow-md); border: 1px solid var(--border); margin-bottom: 20px; transition: all 0.3s ease; }
 .card:hover { box-shadow: var(--shadow-lg); }
@@ -164,13 +168,13 @@ body { background: var(--bg); color: var(--text); padding: 20px; transition: all
 .input-group { margin-bottom: 18px; }
 .input-group label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 8px; color: var(--text); }
 .input-group label i { color: var(--primary); width: 20px; margin-right: 6px; }
-input, select { width: 100%; padding: 14px 16px; border: 2px solid var(--border); border-radius: 14px; background: var(--bg); color: var(--text); font-size: 16px; outline: none; transition: all 0.3s ease; font-weight: 500; }
+input, select { width: 100%; padding: 14px 16px; border: 2px solid var(--border); border-radius: 14px; background: var(--bg); color: var(--text); font-size: 16px; outline: none; transition: all 0.3s ease; font-weight: 500; font-family: inherit; }
 input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(77,124,15,0.15); }
 .input-hint { font-size: 12px; color: var(--text-secondary); margin-top: 5px; }
 .hint-hi { display: none; font-size: 12px; color: var(--info); margin-top: 4px; font-style: italic; }
 body.lang-hi .hint-hi { display: block; }
 
-.btn { background: var(--gradient-1); color: white; border: none; padding: 16px 24px; width: 100%; border-radius: 14px; font-weight: 700; font-size: 16px; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.btn { background: var(--gradient-1); color: white; border: none; padding: 16px 24px; width: 100%; border-radius: 14px; font-weight: 700; font-size: 16px; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: inherit; }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(77,124,15,0.3); }
 .btn:active { transform: translateY(0); }
 .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
@@ -198,7 +202,7 @@ body.lang-hi .hint-hi { display: block; }
 .standard-value { font-size: 18px; font-weight: 700; margin-top: 5px; }
 
 .tabs { display: flex; gap: 5px; margin-bottom: 20px; background: var(--bg); padding: 5px; border-radius: 14px; flex-wrap: wrap; }
-.tab { flex: 1; min-width: 80px; padding: 10px 12px; border: none; background: transparent; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 13px; color: var(--text-secondary); transition: all 0.3s; }
+.tab { flex: 1; min-width: 80px; padding: 10px 12px; border: none; background: transparent; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 13px; color: var(--text-secondary); transition: all 0.3s; font-family: inherit; }
 .tab.active { background: var(--gradient-1); color: white; }
 
 .force-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
@@ -221,7 +225,7 @@ body.lang-hi .hint-hi { display: block; }
 .msg-user { background: var(--gradient-1); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
 .ai-input-container { display: flex; padding: 15px; border-top: 1px solid var(--border); background: var(--card); gap: 10px; }
 .ai-input-container input { flex: 1; border: 2px solid var(--border); border-radius: 12px; padding: 12px 16px; background: var(--bg); }
-.ai-input-container button { background: var(--gradient-1); color: white; border: none; padding: 12px 24px; border-radius: 12px; cursor: pointer; font-weight: 600; }
+.ai-input-container button { background: var(--gradient-1); color: white; border: none; padding: 12px 24px; border-radius: 12px; cursor: pointer; font-weight: 600; font-family: inherit; }
 .ai-suggestions { display: flex; gap: 8px; padding: 10px 15px; background: var(--bg); border-top: 1px solid var(--border); overflow-x: auto; }
 .ai-suggestions::-webkit-scrollbar { display: none; }
 .ai-chip { background: var(--card); border: 1px solid var(--border); padding: 8px 14px; border-radius: 50px; font-size: 12px; cursor: pointer; white-space: nowrap; font-weight: 600; color: var(--text); }
@@ -246,13 +250,15 @@ body.lang-hi .hint-hi { display: block; }
 
 .privacy-badge { background: var(--primary-light); border: 1px solid var(--primary); color: var(--primary-dark); padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
 
+footer { text-align: center; padding: 24px 16px; color: var(--text-secondary); font-size: 12px; border-top: 1px solid var(--border); margin-top: 30px; }
+footer a { color: var(--primary); text-decoration: none; }
+
 @media(max-width: 768px) {
     .header h1 { font-size: 26px; }
     .fat-value { font-size: 48px; }
     .grid { grid-template-columns: 1fr; }
     .standards-grid, .force-selector { grid-template-columns: 1fr; }
-    .top-controls { flex-direction: column; align-items: flex-end; }
-    body { padding: 15px; padding-top: 90px; }
+    body { padding: 15px; }
 }
 </style>
 
@@ -278,21 +284,21 @@ body.lang-hi .hint-hi { display: block; }
 </head>
 <body>
 
-<div class="top-controls">
-    <div class="unit-toggle-bar">
-        <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
-        <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिं</button>
-    </div>
-    <div class="unit-toggle-bar">
-        <button class="unit-btn active" data-unit="metric" onclick="setUnit('metric')">📏 Metric</button>
-        <button class="unit-btn" data-unit="imperial" onclick="setUnit('imperial')">🇺🇸 Imperial</button>
-    </div>
-    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode" aria-label="Toggle dark mode">
-        <i class="fas fa-moon" id="themeIcon"></i>
-    </button>
-</div>
-
 <div class="container">
+    <div class="top-controls-inline">
+        <div class="unit-toggle-bar">
+            <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+            <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिं</button>
+        </div>
+        <div class="unit-toggle-bar">
+            <button class="unit-btn active" data-unit="metric" onclick="setUnit('metric')">📏 Metric</button>
+            <button class="unit-btn" data-unit="imperial" onclick="setUnit('imperial')">🇺🇸 Imperial</button>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode" aria-label="Toggle dark mode">
+            <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+    </div>
+
     <div class="header">
         <h1>🎖️ Army Body Fat Calculator Pro</h1>
         <p>Military-grade body composition analysis for <strong>Indian Army, Navy, IAF, BSF, CRPF, CAPF, State Police</strong> and <strong>US Army, Navy, Marines, Air Force</strong> — with Asian BMI cutoffs, AI fitness coach, and bilingual hints.</p>
@@ -317,8 +323,8 @@ body.lang-hi .hint-hi { display: block; }
                 <div class="input-group">
                     <label><i class="fas fa-globe-asia"></i> Country / Region</label>
                     <select id="country" onchange="onCountryChange()">
-                        <option value="india" selected>🇮🇳 India (Indian standards + Asian BMI)</option>
-                        <option value="us">🇺🇸 United States (US standards + International BMI)</option>
+                        <option value="us" selected>🇺🇸 United States (US standards + International BMI)</option>
+                        <option value="india">🇮🇳 India (Indian standards + Asian BMI)</option>
                         <option value="global">🌍 Global / Other (International BMI)</option>
                     </select>
                 </div>
@@ -499,6 +505,14 @@ body.lang-hi .hint-hi { display: block; }
             <strong>Note:</strong> Indian force limits are approximate and derived from publicly available medical and recruitment guidelines. Always confirm with your unit medical officer for official compliance.
         </p>
     </div>
+
+    <nav class="interlinks" aria-label="Related calculators" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px;padding-top:20px;border-top:1px solid var(--border);">
+        <a href="body-fat-calculator.html" style="background:var(--card);padding:8px 18px;border-radius:40px;text-decoration:none;font-size:12px;color:var(--text-secondary);border:1px solid var(--border);">🧬 Body Fat</a>
+        <a href="ffmi-calculator.html" style="background:var(--card);padding:8px 18px;border-radius:40px;text-decoration:none;font-size:12px;color:var(--text-secondary);border:1px solid var(--border);">💪 FFMI</a>
+        <a href="bmi-calculator.html" style="background:var(--card);padding:8px 18px;border-radius:40px;text-decoration:none;font-size:12px;color:var(--text-secondary);border:1px solid var(--border);">⚖️ BMI</a>
+        <a href="calorie-calculator.html" style="background:var(--card);padding:8px 18px;border-radius:40px;text-decoration:none;font-size:12px;color:var(--text-secondary);border:1px solid var(--border);">🔥 TDEE</a>
+        <a href="calorie-deficit.html" style="background:var(--card);padding:8px 18px;border-radius:40px;text-decoration:none;font-size:12px;color:var(--text-secondary);border:1px solid var(--border);">📉 Deficit</a>
+    </nav>
 </div>
 
 <section style="max-width:1200px; margin:40px auto; padding:0 20px;">
@@ -548,18 +562,35 @@ body.lang-hi .hint-hi { display: block; }
     </p>
 </section>
 
+<footer role="contentinfo">
+    <p>© 2026 HealthCalc.in — <a href="privacy-policy.html">Privacy</a> · <a href="terms-of-service.html">Terms</a> · <a href="report-problem.html">Report Issue</a></p>
+    <p style="margin-top:6px;font-size:11px;">Educational only · US Navy tape method · Confirm with unit medical officer for official testing</p>
+</footer>
+
+<script src="global.js"></script>
 <script>
 /* ==============================================
    GLOBAL STATE
    ============================================== */
-let currentCountry = 'india';
-let currentForce = 'indian_army';
+let currentCountry = 'us';
+let currentForce = 'us_army';
 let currentUnit = 'metric';
 let currentLang = 'en';
 let bodyFatChart = null;
 let measurementHistory = JSON.parse(localStorage.getItem('bodyFatHistory') || '[]');
 let currentFatPercentage = 0;
 let isAIProcessing = false;
+
+/* ==============================================
+   REGION MAPPING (page ↔ HealthCalc)
+   For Army Body Fat, country is *military standards* choice — not locale.
+   So we only derive it once on init (from locale), never sync it back to widget.
+   ============================================== */
+function healthCalcToCountry(region) {
+    if (region === 'IN') return 'india';
+    if (region === 'US' || region === 'CA' || region === 'AU') return 'us';
+    return 'global';
+}
 
 /* ==============================================
    COUNTRY / FORCE CONFIG
@@ -602,7 +633,7 @@ const STANDARDS = {
 };
 
 /* ==============================================
-   INIT
+   INIT FORCE SELECT
    ============================================== */
 function initForceSelect() {
     const sel = document.getElementById('force');
@@ -612,8 +643,12 @@ function initForceSelect() {
     currentForce = FORCE_CONFIG[currentCountry][0].key;
 }
 
+/* ==============================================
+   COUNTRY CHANGE (saves to localStorage, no widget sync)
+   ============================================== */
 function onCountryChange() {
     currentCountry = document.getElementById('country').value;
+    localStorage.setItem('bodyFatCountry', currentCountry);
     initForceSelect();
     if (currentFatPercentage > 0) displayResults(currentFatPercentage);
 }
@@ -623,24 +658,28 @@ document.getElementById('force').addEventListener('change', function () {
     if (currentFatPercentage > 0) displayResults(currentFatPercentage);
 });
 
-initForceSelect();
-
 /* ==============================================
-   THEME + LANGUAGE
+   THEME (uses hc_theme for consistency with widget)
    ============================================== */
+// Migrate old 'theme' key if present
+if (!localStorage.getItem('hc_theme') && localStorage.getItem('theme')) {
+    localStorage.setItem('hc_theme', localStorage.getItem('theme'));
+    localStorage.removeItem('theme');
+}
+
 function toggleTheme() {
     document.body.classList.toggle('dark');
     const icon = document.getElementById('themeIcon');
     if (document.body.classList.contains('dark')) {
         icon.className = 'fas fa-sun';
-        localStorage.setItem('theme', 'dark');
+        localStorage.setItem('hc_theme', 'dark');
     } else {
         icon.className = 'fas fa-moon';
-        localStorage.setItem('theme', 'light');
+        localStorage.setItem('hc_theme', 'light');
     }
     if (currentFatPercentage > 0) displayResults(currentFatPercentage);
 }
-if (localStorage.getItem('theme') === 'dark') {
+if (localStorage.getItem('hc_theme') === 'dark') {
     document.body.classList.add('dark');
     document.getElementById('themeIcon').className = 'fas fa-sun';
 }
@@ -649,14 +688,14 @@ function setLanguage(lang) {
     currentLang = lang;
     document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
     document.body.classList.toggle('lang-hi', lang === 'hi');
-    localStorage.setItem('lang', lang);
+    localStorage.setItem('bodyFatLang', lang);
 }
-if (localStorage.getItem('lang') === 'hi') setLanguage('hi');
+if (localStorage.getItem('bodyFatLang') === 'hi') setLanguage('hi');
 
 /* ==============================================
-   UNIT TOGGLE
+   UNIT TOGGLE (synced with HealthCalc)
    ============================================== */
-function setUnit(unit) {
+function setUnit(unit, skipSync) {
     currentUnit = unit;
     document.querySelectorAll('.unit-btn').forEach(b => b.classList.toggle('active', b.dataset.unit === unit));
     const labels = document.querySelectorAll('.unit-label');
@@ -676,10 +715,14 @@ function setUnit(unit) {
         document.getElementById('hip').value = 37.5;
     }
     localStorage.setItem('bodyFatUnit', unit);
+
+    // Sync with global widget
+    if (!skipSync && window.HealthCalc) {
+        HealthCalc.setUnits(unit);
+    }
+
     if (currentFatPercentage > 0) calculateBodyFat();
 }
-const savedUnit = localStorage.getItem('bodyFatUnit') || 'metric';
-if (savedUnit === 'imperial') setUnit('imperial');
 
 /* ==============================================
    HELPERS
@@ -921,8 +964,9 @@ function clearHistory() {
    RESET / EXPORT
    ============================================== */
 function resetForm() {
-    document.getElementById('country').value = 'india';
-    currentCountry = 'india'; initForceSelect();
+    document.getElementById('country').value = 'us';
+    currentCountry = 'us'; initForceSelect();
+    localStorage.setItem('bodyFatCountry', 'us');
     document.getElementById('gender').value = 'male';
     document.getElementById('ageGroup').value = '21-27';
     document.getElementById('hipGroup').style.display = 'none';
@@ -1031,12 +1075,57 @@ ${message}`;
 }
 
 /* ==============================================
-   INIT
+   INIT — synced with HealthCalc
    ============================================== */
-displayHistory();
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
-}
+(function init() {
+    // 1. Migrate old theme key + read preference
+    if (localStorage.getItem('hc_theme') === 'dark') {
+        document.body.classList.add('dark');
+        document.getElementById('themeIcon').className = 'fas fa-sun';
+    }
+
+    // 2. Units: saved preference → HealthCalc locale → 'metric'
+    var savedUnit = localStorage.getItem('bodyFatUnit');
+    if (savedUnit) {
+        setUnit(savedUnit, true);
+    } else if (window.HealthCalc && HealthCalc.isImperial()) {
+        setUnit('imperial', true);
+    } else {
+        setUnit('metric', true);
+    }
+
+    // 3. Country: saved preference → HealthCalc locale → 'us' (international fallback)
+    var savedCountry = localStorage.getItem('bodyFatCountry');
+    if (savedCountry && FORCE_CONFIG[savedCountry]) {
+        currentCountry = savedCountry;
+        document.getElementById('country').value = savedCountry;
+        initForceSelect();
+    } else if (window.HealthCalc) {
+        var derived = healthCalcToCountry(HealthCalc.getRegion());
+        currentCountry = derived;
+        document.getElementById('country').value = derived;
+        initForceSelect();
+    } else {
+        initForceSelect(); // defaults to us
+    }
+
+    // 4. Sync unit changes from widget (country is user-specific, not synced from widget)
+    window.addEventListener('healthcalc:prefsChanged', function(e) {
+        if (e.detail.units) {
+            var targetUnit = e.detail.units === 'imperial' ? 'imperial' : 'metric';
+            if (targetUnit !== currentUnit) setUnit(targetUnit, true);
+        }
+        // Country intentionally NOT synced from widget — user's military branch choice is specific
+    });
+
+    // 5. Render history
+    displayHistory();
+
+    // 6. Service worker registration
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    }
+})();
 </script>
 </body>
 </html>
