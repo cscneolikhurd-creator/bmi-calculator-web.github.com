@@ -108,41 +108,23 @@
 
 <style>
 :root {
-  --primary: #667eea;
-  --primary-hover: #5a67d8;
-  --primary-light: #e0e7ff;
-  --secondary: #764ba2;
-  --danger: #ef4444;
-  --warning: #f59e0b;
-  --success: #10b981;
-  --dark: #0f172a;
-  --card-bg: #ffffff;
-  --text: #1e293b;
-  --text-muted: #64748b;
-  --border: #e2e8f0;
+  --primary: #667eea; --primary-hover: #5a67d8; --primary-light: #e0e7ff; --secondary: #764ba2;
+  --danger: #ef4444; --warning: #f59e0b; --success: #10b981; --dark: #0f172a;
+  --card-bg: #ffffff; --text: #1e293b; --text-muted: #64748b; --border: #e2e8f0;
   --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
-  --shadow-sm: 0 2px 4px rgba(0,0,0,0.02);
-  --shadow-md: 0 8px 16px rgba(0,0,0,0.06);
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.02); --shadow-md: 0 8px 16px rgba(0,0,0,0.06);
   --shadow-hover: 0 20px 40px rgba(102, 126, 234, 0.15);
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+  --radius-md: 12px; --radius-lg: 20px; --radius-xl: 28px;
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 body.dark {
-  --primary-light: #1e1b4b;
-  --card-bg: #1e293b;
-  --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --border: #334155;
-  --bg-gradient: linear-gradient(135deg, #020617 0%, #0f172a 100%);
-  --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.4);
+  --primary-light: #1e1b4b; --card-bg: #1e293b; --text: #f8fafc; --text-muted: #94a3b8; --border: #334155;
+  --bg-gradient: linear-gradient(135deg, #020617 0%, #0f172a 100%); --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.4);
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: 'Inter', sans-serif; background: var(--bg-gradient); color: var(--text); line-height: 1.6; min-height: 100vh; transition: var(--transition); }
 .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
 
-/* Top-nav: fixed bg (was rgba(var(--card-bg),0.8) which was invalid) + right padding to prevent widget overlap */
 .top-nav { background: var(--card-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 16px 240px 16px 24px; border-radius: 100px; margin-bottom: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 16px; z-index: 1000; flex-wrap: wrap; gap: 10px; }
 .nav-links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 14px; padding: 8px 20px; border-radius: 50px; transition: var(--transition); }
@@ -154,7 +136,6 @@ body { font-family: 'Inter', sans-serif; background: var(--bg-gradient); color: 
 .lang-btn { padding: 6px 12px; border: 1px solid var(--border); border-radius: 50px; font-size: 12px; font-weight: 700; cursor: pointer; background: var(--card-bg); color: var(--text-muted); transition: var(--transition); font-family: inherit; }
 .lang-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
-/* Override global sticky for this tool */
 .international-bar { position: static; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; background: var(--card-bg); padding: 16px 24px; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
 .region-selector select { padding: 10px 20px; border: 2px solid var(--border); border-radius: 50px; font-size: 14px; font-weight: 600; background: var(--card-bg); color: var(--text); cursor: pointer; outline: none; transition: var(--transition); font-family: inherit; }
 .region-selector select:focus { border-color: var(--primary); }
@@ -163,7 +144,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg-gradient); color: 
 .unit-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
 .hero { text-align: center; padding: 30px 20px 40px; }
-.hero h1 { font-size: clamp(26px, 5vw, 42px); font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; color: transparent; margin-bottom: 12px; letter-spacing: -1px; }
+.hero h1 { font-size: clamp(26px, 5vw, 42px); font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 12px; letter-spacing: -1px; }
 .hero p { font-size: 16px; color: var(--text-muted); max-width: 760px; margin: 0 auto; }
 .health-authority-note { background: var(--primary-light); color: var(--primary-hover); padding: 10px 20px; border-radius: 50px; font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; }
 
@@ -203,7 +184,7 @@ body.dark .standard-drinks-display { background: #422006; color: #fcd34d; border
 .calc-btn.green { background: linear-gradient(135deg,#10b981,#059669); box-shadow: 0 8px 20px rgba(16,185,129,0.3); }
 
 .result-box { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-radius: var(--radius-xl); padding: 32px; color: white; text-align: center; border: 2px solid transparent; transition: all 0.4s; }
-.bac-value { font-size: 64px; font-weight: 900; background: linear-gradient(135deg, #fbbf24, #f59e0b); -webkit-background-clip: text; color: transparent; margin: 10px 0; line-height: 1; }
+.bac-value { font-size: 64px; font-weight: 900; background: linear-gradient(135deg, #fbbf24, #f59e0b); -webkit-background-clip: text; background-clip: text; color: transparent; margin: 10px 0; line-height: 1; }
 .bac-label { font-size: 15px; opacity: 0.8; font-weight: 500; }
 .bac-badge { display: inline-block; margin-top: 8px; padding: 6px 16px; border-radius: 30px; font-size: 12px; font-weight: 800; letter-spacing: 1px; }
 .bac-badge.legal { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3); }
@@ -236,7 +217,7 @@ body.dark .standard-drinks-display { background: #422006; color: #fcd34d; border
 .ai-chat-panel { margin-top: 20px; border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-lg); overflow: hidden; background: rgba(15,23,42,0.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
 .ai-chat-header { background: linear-gradient(135deg, rgba(102,126,234,0.2), rgba(118,75,162,0.2)); color: white; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
 .ai-chat-messages { height: 280px; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; font-size: 14px; }
-.ai-message { max-width: 85%; padding: 14px 18px; line-height: 1.5; animation: slideIn 0.3s ease; }
+.ai-message { max-width: 85%; padding: 14px 18px; line-height: 1.5; animation: slideIn 0.3s ease; word-wrap: break-word; }
 .ai-message-bot { background: rgba(255,255,255,0.1); color: #f8fafc; border-radius: 16px; border-top-left-radius: 4px; align-self: flex-start; border: 1px solid rgba(255,255,255,0.05); }
 .ai-message-user { background: var(--primary); color: white; font-weight: 500; border-radius: 16px; border-top-right-radius: 4px; align-self: flex-end; }
 .ai-chat-suggestions { display: flex; overflow-x: auto; gap: 8px; padding: 12px 16px; background: rgba(0,0,0,0.2); border-top: 1px solid rgba(255,255,255,0.05); }
@@ -281,9 +262,18 @@ footer a { color: var(--primary); text-decoration: none; }
 @media(max-width: 480px) {
   .top-nav { padding: 10px 120px 10px 14px; }
 }
+
+@media print {
+  .top-nav, .ai-chat-panel, .btn-group, .international-bar, .privacy-badge, footer, button, .add-drink-btn, .remove-drink, .interlinks, .hero .health-authority-note { display: none !important; }
+  body { background: white; color: black; padding: 0; }
+  .card { box-shadow: none; border: 1px solid #ccc; }
+  .result-box { background: white !important; color: black !important; border: 2px solid #333; }
+  .bac-value { color: #f59e0b !important; -webkit-text-fill-color: #f59e0b !important; }
+  .legal-card { background: #f5f5f5 !important; color: black !important; border: 1px solid #999 !important; }
+  .sober-time, .bac-scale { background: #f5f5f5 !important; color: black !important; }
+}
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -291,22 +281,17 @@ footer a { color: var(--primary); text-decoration: none; }
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0d6efd">
 
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HealthCalc">
 <meta property="og:image" content="https://healthcalc.in/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-
-<!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 
 <div class="container">
-
   <nav class="top-nav">
     <div class="nav-links">
       <a href="index.html"><i class="fas fa-home"></i> Home</a>
@@ -570,7 +555,7 @@ footer a { color: var(--primary); text-decoration: none; }
             <i class="fas fa-robot" style="color:var(--primary-light);"></i>
             <span>BAC Safety Assistant</span>
           </div>
-          <span style="font-size:10px; background:rgba(16,185,129,0.2); color:#6ee7b7; padding:4px 10px; border-radius:20px;">Secured</span>
+          <span style="font-size:10px; background:rgba(16,185,129,0.2); color:#6ee7b7; padding:4px 10px; border-radius:20px;">🟢 Online</span>
         </div>
         <div class="ai-chat-messages" id="aiChatMessages">
           <div class="ai-message ai-message-bot">
@@ -583,6 +568,8 @@ footer a { color: var(--primary); text-decoration: none; }
           <div class="ai-suggestion-chip" onclick="sendAIMessage('What are the exact Section 185 MV Act penalties in India?')">⚖️ India legal</div>
           <div class="ai-suggestion-chip" onclick="sendAIMessage('What actually works to reduce BAC faster — myths vs facts?')">⚡ Reduce BAC fast?</div>
           <div class="ai-suggestion-chip" onclick="sendAIMessage('What are the symptoms of alcohol poisoning and when should I call an ambulance?')">🚨 Alcohol poisoning</div>
+          <div class="ai-suggestion-chip" onclick="sendAIMessage('How can I safely get home after drinking?')">🚕 Safe ride home</div>
+          <div class="ai-suggestion-chip" onclick="sendAIMessage('How is BAC calculated using the Widmark formula?')">🧮 How BAC works</div>
         </div>
         <div class="ai-chat-input-row">
           <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Ask about alcohol safety..." onkeypress="if(event.key==='Enter')sendAIMessage()">
@@ -681,32 +668,20 @@ var measurementHistory = JSON.parse(localStorage.getItem('bacHistory') || '[]');
 var chartData = null;
 
 /* ============================================
-   REGION MAPPING (page ↔ HealthCalc)
-   BAC has 30+ countries; HealthCalc has 6 regions.
-   Only the 5 well-mapped regions sync back. Others derive from locale but don't push.
+   REGION MAPPING
    ============================================ */
 function healthCalcToRegion(region) {
-  var map = {
-    'IN': 'in',
-    'US': 'us',
-    'UK': 'uk-eng',
-    'CA': 'ca',
-    'AU': 'au',
-    'EU': 'de'
-  };
+  var map = { 'IN':'in', 'US':'us', 'UK':'uk-eng', 'CA':'ca', 'AU':'au', 'EU':'de' };
   return map[region] || 'us';
 }
 function regionToHealthCalc(bacCode) {
   var map = {
-    'in': 'IN',
-    'us': 'US', 'ca': 'CA', 'mx': 'US', 'br': 'US', 'ar': 'US',
-    'uk-eng': 'UK', 'uk-scot': 'UK', 'ie': 'UK',
-    'au': 'AU', 'nz': 'AU',
-    'de': 'EU', 'fr': 'EU', 'nl': 'EU', 'es': 'EU', 'it': 'EU', 'se': 'EU', 'no': 'EU',
-    'jp': 'EU', 'kr': 'EU', 'cn': 'EU', 'sg': 'EU', 'th': 'EU',
-    'pk': 'IN', 'bd': 'IN', 'lk': 'IN', 'np': 'IN',
-    'ae': 'EU', 'sa': 'EU',
-    'za': 'UK', 'ng': 'UK', 'ke': 'UK'
+    'in':'IN', 'us':'US', 'ca':'CA', 'mx':'US', 'br':'US', 'ar':'US',
+    'uk-eng':'UK', 'uk-scot':'UK', 'ie':'UK', 'au':'AU', 'nz':'AU',
+    'de':'EU', 'fr':'EU', 'nl':'EU', 'es':'EU', 'it':'EU', 'se':'EU', 'no':'EU',
+    'jp':'EU', 'kr':'EU', 'cn':'EU', 'sg':'EU', 'th':'EU',
+    'pk':'IN', 'bd':'IN', 'lk':'IN', 'np':'IN',
+    'ae':'EU', 'sa':'EU', 'za':'UK', 'ng':'UK', 'ke':'UK'
   };
   return map[bacCode] || 'US';
 }
@@ -715,38 +690,38 @@ function regionToHealthCalc(bacCode) {
    COUNTRY DATA
    ============================================ */
 var countryData = {
-  'in': {limit:0.03, name:'India', flag:'🇮🇳', stdDrink:'10g (30ml @ 42.8%)', penalty:'Section 185 MV Act 1988: First offence — imprisonment up to 6 months and/or fine up to ₹2,000. Second offence — imprisonment up to 2 years and/or fine up to ₹3,000. Licence suspension and vehicle seizure also apply.', isIndia:true},
-  'us': {limit:0.08, name:'United States', flag:'🇺🇸', stdDrink:'14g pure alcohol', penalty:'DUI penalties vary by state. Fines up to $2,000, license suspension 6-12 months, possible jail time.'},
-  'ca': {limit:0.08, name:'Canada', flag:'🇨🇦', stdDrink:'13.6g pure alcohol', penalty:'Criminal Code DUI: fines $1,000+, license suspension 1-3 years.'},
-  'mx': {limit:0.08, name:'Mexico', flag:'🇲🇽', stdDrink:'14g pure alcohol', penalty:'DUI penalties include fines, license suspension, and possible jail time.'},
-  'br': {limit:0.00, name:'Brazil', flag:'🇧🇷', stdDrink:'14g pure alcohol', penalty:'Zero tolerance. Any BAC results in fine, license suspension, vehicle impoundment.'},
-  'ar': {limit:0.05, name:'Argentina', flag:'🇦🇷', stdDrink:'14g pure alcohol', penalty:'Fines, license suspension, and mandatory education.'},
-  'uk-eng': {limit:0.08, name:'UK - England', flag:'🇬🇧', stdDrink:'8g (1 UK unit)', penalty:'Unlimited fine, driving ban 12+ months, possible 6 months prison.'},
-  'uk-scot': {limit:0.05, name:'UK - Scotland', flag:'🏴', stdDrink:'8g (1 UK unit)', penalty:'Lower limit than England (0.05%). Unlimited fine, driving ban 12+ months.'},
-  'ie': {limit:0.05, name:'Ireland', flag:'🇮🇪', stdDrink:'10g pure alcohol', penalty:'Fine up to €5,000, driving ban 3-6 years.'},
-  'de': {limit:0.05, name:'Germany', flag:'🇩🇪', stdDrink:'10g pure alcohol', penalty:'Fines start at €500, driving ban 1-3 months. Zero tolerance for novice drivers.'},
-  'fr': {limit:0.05, name:'France', flag:'🇫🇷', stdDrink:'10g pure alcohol', penalty:'Fine up to €4,500, license suspension up to 3 years.'},
-  'nl': {limit:0.05, name:'Netherlands', flag:'🇳🇱', stdDrink:'10g pure alcohol', penalty:'Fine, license suspension, possible jail time.'},
-  'es': {limit:0.05, name:'Spain', flag:'🇪🇸', stdDrink:'10g pure alcohol', penalty:'Fine, license suspension, prison for repeat offenses.'},
-  'it': {limit:0.05, name:'Italy', flag:'🇮🇹', stdDrink:'10g pure alcohol', penalty:'Fines €500-€6,000, license suspension, prison for serious cases.'},
-  'se': {limit:0.02, name:'Sweden', flag:'🇸🇪', stdDrink:'12g pure alcohol', penalty:'Very strict. Fines and license suspension. 0.10%+ = aggravated DUI with prison.'},
-  'no': {limit:0.02, name:'Norway', flag:'🇳🇴', stdDrink:'12g pure alcohol', penalty:'Very strict. Fines based on income, license suspension, possible prison.'},
-  'au': {limit:0.05, name:'Australia', flag:'🇦🇺', stdDrink:'10g pure alcohol', penalty:'Fines A$600-A$3,000+, license suspension 6-12 months. Zero tolerance for novice drivers.'},
-  'nz': {limit:0.05, name:'New Zealand', flag:'🇳🇿', stdDrink:'10g pure alcohol', penalty:'Fines NZ$200-NZ$6,000, license suspension 6+ months. Zero tolerance under 20.'},
-  'jp': {limit:0.03, name:'Japan', flag:'🇯🇵', stdDrink:'10g pure alcohol', penalty:'Very strict. Fine up to ¥1,000,000, prison up to 5 years. Passengers can also be penalized.'},
-  'sg': {limit:0.08, name:'Singapore', flag:'🇸🇬', stdDrink:'10g pure alcohol', penalty:'Fine S$2,000-S$10,000, prison up to 12 months.'},
-  'cn': {limit:0.02, name:'China', flag:'🇨🇳', stdDrink:'10g pure alcohol', penalty:'Strict. Fine, license suspension, possible prison. Drunk driving (0.08%+) = criminal offense.'},
-  'kr': {limit:0.03, name:'South Korea', flag:'🇰🇷', stdDrink:'10g pure alcohol', penalty:'Fine, license suspension, prison for repeat offenses.'},
-  'th': {limit:0.05, name:'Thailand', flag:'🇹🇭', stdDrink:'10g pure alcohol', penalty:'Fine, license suspension, prison up to 1 year.'},
-  'pk': {limit:0.00, name:'Pakistan', flag:'🇵🇰', stdDrink:'Prohibited for Muslims', penalty:'Zero tolerance. Alcohol prohibited for Muslims. Severe penalties.'},
-  'bd': {limit:0.00, name:'Bangladesh', flag:'🇧🇩', stdDrink:'Prohibited for Muslims', penalty:'Zero tolerance. Strict penalties.'},
-  'lk': {limit:0.08, name:'Sri Lanka', flag:'🇱🇰', stdDrink:'10g pure alcohol', penalty:'Fine, license suspension, possible prison.'},
-  'np': {limit:0.00, name:'Nepal', flag:'🇳🇵', stdDrink:'Prohibited on roads', penalty:'Zero tolerance. Fine and license suspension.'},
-  'ae': {limit:0.00, name:'UAE', flag:'🇦🇪', stdDrink:'Zero Tolerance', penalty:'Zero tolerance. Prison, heavy fines, deportation for expatriates. Alcohol only in licensed venues.'},
-  'sa': {limit:0.00, name:'Saudi Arabia', flag:'🇸🇦', stdDrink:'Prohibited', penalty:'Alcohol completely prohibited. Severe penalties including imprisonment and deportation.'},
-  'za': {limit:0.05, name:'South Africa', flag:'🇿🇦', stdDrink:'12g pure alcohol', penalty:'Fine R2,000-R120,000, prison 2-6 years.'},
-  'ng': {limit:0.05, name:'Nigeria', flag:'🇳🇬', stdDrink:'12g pure alcohol', penalty:'Fine, license suspension, possible prison.'},
-  'ke': {limit:0.08, name:'Kenya', flag:'🇰🇪', stdDrink:'10g pure alcohol', penalty:'Fine, license suspension, possible jail time.'}
+  'in': {limit:0.03, name:'India', flag:'🇮🇳', stdDrink:'10g (30ml @ 42.8%)', emergency:'112', penalty:'Section 185 MV Act 1988: First offence — imprisonment up to 6 months and/or fine up to ₹2,000. Second offence — imprisonment up to 2 years and/or fine up to ₹3,000. Licence suspension and vehicle seizure also apply.', isIndia:true},
+  'us': {limit:0.08, name:'United States', flag:'🇺🇸', stdDrink:'14g pure alcohol', emergency:'911', penalty:'DUI penalties vary by state. Fines up to $2,000, license suspension 6-12 months, possible jail time.'},
+  'ca': {limit:0.08, name:'Canada', flag:'🇨🇦', stdDrink:'13.6g pure alcohol', emergency:'911', penalty:'Criminal Code DUI: fines $1,000+, license suspension 1-3 years.'},
+  'mx': {limit:0.08, name:'Mexico', flag:'🇲🇽', stdDrink:'14g pure alcohol', emergency:'911', penalty:'DUI penalties include fines, license suspension, and possible jail time.'},
+  'br': {limit:0.00, name:'Brazil', flag:'🇧🇷', stdDrink:'14g pure alcohol', emergency:'192', penalty:'Zero tolerance. Any BAC results in fine, license suspension, vehicle impoundment.'},
+  'ar': {limit:0.05, name:'Argentina', flag:'🇦🇷', stdDrink:'14g pure alcohol', emergency:'107', penalty:'Fines, license suspension, and mandatory education.'},
+  'uk-eng': {limit:0.08, name:'UK - England', flag:'🇬🇧', stdDrink:'8g (1 UK unit)', emergency:'999', penalty:'Unlimited fine, driving ban 12+ months, possible 6 months prison.'},
+  'uk-scot': {limit:0.05, name:'UK - Scotland', flag:'🏴', stdDrink:'8g (1 UK unit)', emergency:'999', penalty:'Lower limit than England (0.05%). Unlimited fine, driving ban 12+ months.'},
+  'ie': {limit:0.05, name:'Ireland', flag:'🇮🇪', stdDrink:'10g pure alcohol', emergency:'999', penalty:'Fine up to €5,000, driving ban 3-6 years.'},
+  'de': {limit:0.05, name:'Germany', flag:'🇩🇪', stdDrink:'10g pure alcohol', emergency:'112', penalty:'Fines start at €500, driving ban 1-3 months. Zero tolerance for novice drivers.'},
+  'fr': {limit:0.05, name:'France', flag:'🇫🇷', stdDrink:'10g pure alcohol', emergency:'112', penalty:'Fine up to €4,500, license suspension up to 3 years.'},
+  'nl': {limit:0.05, name:'Netherlands', flag:'🇳🇱', stdDrink:'10g pure alcohol', emergency:'112', penalty:'Fine, license suspension, possible jail time.'},
+  'es': {limit:0.05, name:'Spain', flag:'🇪🇸', stdDrink:'10g pure alcohol', emergency:'112', penalty:'Fine, license suspension, prison for repeat offenses.'},
+  'it': {limit:0.05, name:'Italy', flag:'🇮🇹', stdDrink:'10g pure alcohol', emergency:'112', penalty:'Fines €500-€6,000, license suspension, prison for serious cases.'},
+  'se': {limit:0.02, name:'Sweden', flag:'🇸🇪', stdDrink:'12g pure alcohol', emergency:'112', penalty:'Very strict. Fines and license suspension. 0.10%+ = aggravated DUI with prison.'},
+  'no': {limit:0.02, name:'Norway', flag:'🇳🇴', stdDrink:'12g pure alcohol', emergency:'112', penalty:'Very strict. Fines based on income, license suspension, possible prison.'},
+  'au': {limit:0.05, name:'Australia', flag:'🇦🇺', stdDrink:'10g pure alcohol', emergency:'000', penalty:'Fines A$600-A$3,000+, license suspension 6-12 months. Zero tolerance for novice drivers.'},
+  'nz': {limit:0.05, name:'New Zealand', flag:'🇳🇿', stdDrink:'10g pure alcohol', emergency:'111', penalty:'Fines NZ$200-NZ$6,000, license suspension 6+ months. Zero tolerance under 20.'},
+  'jp': {limit:0.03, name:'Japan', flag:'🇯🇵', stdDrink:'10g pure alcohol', emergency:'110', penalty:'Very strict. Fine up to ¥1,000,000, prison up to 5 years. Passengers can also be penalized.'},
+  'sg': {limit:0.08, name:'Singapore', flag:'🇸🇬', stdDrink:'10g pure alcohol', emergency:'999', penalty:'Fine S$2,000-S$10,000, prison up to 12 months.'},
+  'cn': {limit:0.02, name:'China', flag:'🇨🇳', stdDrink:'10g pure alcohol', emergency:'110', penalty:'Strict. Fine, license suspension, possible prison. Drunk driving (0.08%+) = criminal offense.'},
+  'kr': {limit:0.03, name:'South Korea', flag:'🇰🇷', stdDrink:'10g pure alcohol', emergency:'119', penalty:'Fine, license suspension, prison for repeat offenses.'},
+  'th': {limit:0.05, name:'Thailand', flag:'🇹🇭', stdDrink:'10g pure alcohol', emergency:'191', penalty:'Fine, license suspension, prison up to 1 year.'},
+  'pk': {limit:0.00, name:'Pakistan', flag:'🇵🇰', stdDrink:'Prohibited for Muslims', emergency:'1122', penalty:'Zero tolerance. Alcohol prohibited for Muslims. Severe penalties.'},
+  'bd': {limit:0.00, name:'Bangladesh', flag:'🇧🇩', stdDrink:'Prohibited for Muslims', emergency:'999', penalty:'Zero tolerance. Strict penalties.'},
+  'lk': {limit:0.08, name:'Sri Lanka', flag:'🇱🇰', stdDrink:'10g pure alcohol', emergency:'119', penalty:'Fine, license suspension, possible prison.'},
+  'np': {limit:0.00, name:'Nepal', flag:'🇳🇵', stdDrink:'Prohibited on roads', emergency:'100', penalty:'Zero tolerance. Fine and license suspension.'},
+  'ae': {limit:0.00, name:'UAE', flag:'🇦🇪', stdDrink:'Zero Tolerance', emergency:'999', penalty:'Zero tolerance. Prison, heavy fines, deportation for expatriates. Alcohol only in licensed venues.'},
+  'sa': {limit:0.00, name:'Saudi Arabia', flag:'🇸🇦', stdDrink:'Prohibited', emergency:'997', penalty:'Alcohol completely prohibited. Severe penalties including imprisonment and deportation.'},
+  'za': {limit:0.05, name:'South Africa', flag:'🇿🇦', stdDrink:'12g pure alcohol', emergency:'10111', penalty:'Fine R2,000-R120,000, prison 2-6 years.'},
+  'ng': {limit:0.05, name:'Nigeria', flag:'🇳🇬', stdDrink:'12g pure alcohol', emergency:'112', penalty:'Fine, license suspension, possible prison.'},
+  'ke': {limit:0.08, name:'Kenya', flag:'🇰🇪', stdDrink:'10g pure alcohol', emergency:'999', penalty:'Fine, license suspension, possible jail time.'}
 };
 
 var DRINK_DB = {
@@ -1063,8 +1038,8 @@ function addDrink() {
       </optgroup>
       <optgroup label="🇮🇳 Indian Spirits">
         <option value="old-monk">🥃 Old Monk Rum (60ml peg, 42.8%)</option>
-        <option value="blenders-pride">🥃 Blenders Pride (60ml, 42.8%)</option>
-        <option value="royal-stag">🥃 Royal Stag (60ml, 42.8%)</option>
+        <option value="blenders-pride">🥃 Blenders Pride (60ml peg, 42.8%)</option>
+        <option value="royal-stag">🥃 Royal Stag (60ml peg, 42.8%)</option>
         <option value="mcdowells">🥃 McDowell's No.1 (60ml, 42.8%)</option>
         <option value="imperial-blue">🥃 Imperial Blue (60ml, 42.8%)</option>
         <option value="directors-special">🥃 Director's Special (60ml, 42.8%)</option>
@@ -1108,30 +1083,22 @@ function removeDrink(btn) {
   calculateBAC();
 }
 
-/* ============================================
-   setCountry (skipSync prevents widget loop)
-   ============================================ */
 function setCountry(code, skipSync) {
   currentCountry = code;
   document.getElementById('countrySelect').value = code;
   localStorage.setItem('healthcalc_country', code);
-  // Sync with global widget (only when user manually changes)
   if (!skipSync && window.HealthCalc) {
     HealthCalc.setRegion(regionToHealthCalc(code));
   }
   calculateBAC();
 }
 
-/* ============================================
-   setUnit (skipSync prevents widget loop)
-   ============================================ */
 function setUnit(unit, skipSync) {
   currentUnitBAC = unit;
   document.querySelectorAll('.unit-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.unitbac === unit); });
   document.getElementById('metricFieldsBAC').style.display = (unit === 'metric') ? 'block' : 'none';
   document.getElementById('imperialFieldsBAC').style.display = (unit === 'imperial') ? 'block' : 'none';
   localStorage.setItem('healthcalc_unitbac', unit);
-  // Sync with global widget
   if (!skipSync && window.HealthCalc) {
     HealthCalc.setUnits(unit);
   }
@@ -1241,21 +1208,20 @@ function clearHistory() {
   }
 }
 
-/* Unit buttons — user clicks → sync to widget */
 document.querySelectorAll('.unit-btn').forEach(function(btn) {
   btn.addEventListener('click', function() { setUnit(btn.dataset.unitbac); });
 });
-
-/* Country dropdown — user clicks → sync to widget */
 document.getElementById('countrySelect').addEventListener('change', function(e) { setCountry(e.target.value); });
 
-/* Widget changes → sync to page (only units; country is BAC-specific) */
 window.addEventListener('healthcalc:prefsChanged', function(e) {
   if (e.detail.units && e.detail.units !== currentUnitBAC) {
     setUnit(e.detail.units, true);
   }
 });
 
+/* ============================================
+   CLIENT-SIDE AI ENGINE (NO BACKEND REQUIRED)
+   ============================================ */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
   var msgDiv = document.createElement('div');
@@ -1281,6 +1247,165 @@ function removeTypingIndicator() {
   if (t) t.remove();
 }
 
+function generateBACReply(userMessage) {
+  var msg = userMessage.toLowerCase();
+  var lines = [];
+  function add(s){ lines.push(s); }
+
+  var cd = countryData[currentCountry];
+  var bacText = document.getElementById('bacResult').innerText;
+  var bac = parseFloat(bacText) || 0;
+  var metabolism = parseFloat(document.getElementById('metabolism').value) || 0.015;
+  var data = getDrinkBreakdown();
+  var drinkSummary = data.breakdown.map(function(d){ return d.qty + 'x ' + d.name; }).join(', ') || 'None';
+  var food = document.getElementById('food').value;
+  var hours = parseFloat(document.getElementById('hours').value) || 0;
+
+  /* -------- SOBER TIME -------- */
+  if (msg.match(/sober|how long|time|when.*safe|drive/)) {
+    add('⏱️ <strong>Your Sobriety Time</strong>');
+    add('');
+    add('• Current BAC: <strong>' + bacText + '</strong>');
+    if (bac > 0) {
+      var htz = bac / metabolism;
+      var hrs = Math.floor(htz), mins = Math.round((htz - hrs) * 60);
+      add('• Time to zero: <strong>' + (hrs > 0 ? hrs + 'h ' : '') + mins + 'm</strong>');
+      if (cd.limit > 0) {
+        var legalHrs = Math.max(0, (bac - cd.limit) / metabolism);
+        add('• Legal to drive in ' + cd.name + ' (below ' + cd.limit.toFixed(2) + '%): <strong>' + legalHrs.toFixed(1) + 'h</strong>');
+      } else {
+        add('• ' + cd.name + ' has ZERO TOLERANCE — only safe when BAC = 0.000%.');
+      }
+      var now = new Date();
+      var soberAt = new Date(now.getTime() + htz * 3600000);
+      add('• Sober by: <strong>' + soberAt.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}) + '</strong>');
+    } else {
+      add('• You are at <strong>0.000%</strong> — safe to drive.');
+    }
+    add('');
+    add('• <strong>Rate:</strong> ~' + metabolism + '% per hour.');
+    add('• Coffee, cold showers, food, exercise — <strong>do NOT reduce BAC</strong>.');
+    add('• Only <strong>time</strong> lowers BAC.');
+    add('');
+    add('⚠️ Never drink and drive. Use a designated driver or call a cab.');
+    return lines.join('\n');
+  }
+
+  /* -------- INDIA LEGAL -------- */
+  if (msg.match(/india|section 185|mv act|indian|penalty/)) {
+    add('🇮🇳 <strong>Section 185 MV Act — India</strong>');
+    add('');
+    add('• <strong>Legal limit:</strong> 0.03% (30 mg / 100 mL blood)');
+    add('• <strong>Your BAC:</strong> ' + bacText + ' → ' + (bac >= 0.03 ? '🚫 OVER LIMIT' : '✅ Below limit'));
+    add('');
+    add('• <strong>First offence:</strong> Up to 6 months jail + fine up to ₹2,000');
+    add('• <strong>Second offence:</strong> Up to 2 years jail + fine up to ₹3,000');
+    add('• <strong>Also:</strong> Licence suspension + vehicle seizure');
+    add('');
+    add('• <strong>Indian peg:</strong> 60ml @ 42.8% = ~20.3g alcohol (more than US shot 14g)');
+    add('• <strong>Emergency:</strong> 112');
+    add('');
+    add('⚠️ Never drink and drive. Use a designated driver or call a cab.');
+    return lines.join('\n');
+  }
+
+  /* -------- REDUCE BAC FAST -------- */
+  if (msg.match(/reduce|faster|speed|sober up|coffee|cold shower|myth/)) {
+    add('⚡ <strong>What Actually Works to Reduce BAC</strong>');
+    add('');
+    add('• <strong>Only TIME</strong> reduces BAC — ~' + metabolism + '% per hour.');
+    add('');
+    add('• <strong>Myths that do NOT work:</strong>');
+    add('  – ☕ Coffee — only masks drowsiness, BAC unchanged');
+    add('  – 🚿 Cold shower — wakes you up, BAC unchanged');
+    add('  – 🍔 Food — slows absorption BEFORE drinking, but does NOT lower existing BAC');
+    add('  – 🏃 Exercise — BAC unchanged');
+    add('  – 💊 "Sober-up" pills — no proven benefit');
+    add('');
+    add('• <strong>What helps:</strong> Water (hydration), rest, time, and a safe ride home.');
+    if (bac >= 0.25) add('• ⚠️ BAC ≥ 0.25% — call ' + cd.emergency + ' — risk of alcohol poisoning.');
+    add('');
+    add('⚠️ Never drink and drive. Use a designated driver or call a cab.');
+    return lines.join('\n');
+  }
+
+  /* -------- ALCOHOL POISONING -------- */
+  if (msg.match(/poison|emergency|hospital|overdose|severe/)) {
+    add('🚨 <strong>Alcohol Poisoning — Emergency Signs</strong>');
+    add('');
+    add('Call <strong>' + cd.emergency + '</strong> immediately if someone has:');
+    add('• Confusion, slurred speech, unconsciousness');
+    add('• Vomiting repeatedly');
+    add('• Seizures');
+    add('• Slow breathing (<8 breaths/min)');
+    add('• Pale/blue skin, low body temperature');
+    add('');
+    add('• <strong>Do NOT</strong> leave them alone.');
+    add('• <strong>Do NOT</strong> induce vomiting.');
+    add('• Place them on their side (recovery position).');
+    add('• Stay with them until help arrives.');
+    add('');
+    add('• <strong>India:</strong> 112 | <strong>US:</strong> 911 | <strong>UK:</strong> 999');
+    add('');
+    add('⚠️ Never drink and drive. Use a designated driver or call a cab.');
+    return lines.join('\n');
+  }
+
+  /* -------- SAFE RIDE -------- */
+  if (msg.match(/ride|home|taxi|cab|uber|ola|driver|transport/)) {
+    add('🚕 <strong>Safe Ride Home Options</strong>');
+    add('');
+    add('• <strong>Designated driver:</strong> Plan before drinking.');
+    add('• <strong>India:</strong> Uber, Ola, Rapido, local taxis');
+    add('• <strong>International:</strong> Uber, Lyft, local taxis');
+    add('• <strong>Public transport:</strong> Metro, bus — safe if not too late.');
+    add('• <strong>Friends/family:</strong> Call someone sober.');
+    add('• <strong>Stay over:</strong> Sleep at the venue if possible.');
+    add('• <strong>Emergency:</strong> Call ' + cd.emergency + ' if unsafe.');
+    add('');
+    add('• Your BAC: <strong>' + bacText + '</strong> — ' + (bac > 0 ? 'do NOT drive.' : 'you are sober.'));
+    add('');
+    add('⚠️ Never drink and drive. Use a designated driver or call a cab.');
+    return lines.join('\n');
+  }
+
+  /* -------- FORMULA -------- */
+  if (msg.match(/formula|widmark|how.*work|calculate|accurate/)) {
+    add('🧮 <strong>How BAC Is Calculated (Widmark Formula)</strong>');
+    add('');
+    add('• Formula: <strong>BAC = (Alcohol in grams) / (Weight in kg × r × 10) − (Hours × metabolism rate)</strong>');
+    add('• <strong>r factor:</strong> Male ~0.68, Female ~0.55 (body water %).');
+    add('• <strong>Elimination:</strong> ~' + metabolism + '% per hour.');
+    add('• <strong>Food:</strong> Empty stomach absorbs faster (peak 15–30 min); full meal slows absorption.');
+    add('• <strong>Accuracy:</strong> ±20% — varies by liver health, genetics, medications, hydration.');
+    add('');
+    add('• Your drinks: ' + drinkSummary);
+    add('• Your BAC: <strong>' + bacText + '</strong>');
+    add('• Food: ' + food + ' · Hours: ' + hours);
+    add('');
+    add('⚠️ Never drink and drive. Use a designated driver or call a cab.');
+    return lines.join('\n');
+  }
+
+  /* -------- DEFAULT -------- */
+  add('🍷 <strong>BAC Safety Assistant</strong>');
+  add('');
+  add('• Current BAC: <strong>' + bacText + '</strong>');
+  add('• Country: ' + cd.flag + ' ' + cd.name + ' (limit ' + (cd.limit === 0 ? '0.00%' : cd.limit.toFixed(2) + '%') + ')');
+  add('• Drinks: ' + drinkSummary);
+  add('');
+  add('I can help with:');
+  add('• ⏱️ Sober time — ask "sober time"');
+  add('• ⚖️ India legal — ask "Section 185"');
+  add('• ⚡ Reduce BAC fast — ask "reduce BAC"');
+  add('• 🚨 Alcohol poisoning — ask "poisoning"');
+  add('• 🚕 Safe ride home — ask "safe ride"');
+  add('• 🧮 How BAC works — ask "formula"');
+  add('');
+  add('⚠️ Never drink and drive. Use a designated driver or call a cab.');
+  return lines.join('\n');
+}
+
 async function sendAIMessage(prefilledText) {
   if (isAIProcessing) return;
   var input = document.getElementById('aiChatInput');
@@ -1292,80 +1417,18 @@ async function sendAIMessage(prefilledText) {
   if (!prefilledText) input.value = '';
   showTypingIndicator();
 
-  var bac = document.getElementById('bacResult').innerText;
-  var cd = countryData[currentCountry];
-  var gender = currentUnitBAC === 'metric' ? document.getElementById('gender').value : document.getElementById('genderImp').value;
-  var weight = currentUnitBAC === 'metric' ? document.getElementById('weightMetricBAC').value + ' kg' : document.getElementById('weightImpBAC').value + ' lbs';
-  var hours = document.getElementById('hours').value;
-  var lastHours = document.getElementById('lastDrinkHours').value;
-  var food = document.getElementById('food').value;
-  var metabolism = document.getElementById('metabolism').value;
-  var soberTime = document.getElementById('soberTime').innerText;
-  var soberClock = document.getElementById('soberTimeClock').innerText;
-  var stdDrinks = document.getElementById('stdDrinkText').textContent;
-  var data = getDrinkBreakdown();
-  var drinkBreakdown = data.breakdown.map(function(d) { return d.qty + ' × ' + d.name + ' (' + d.grams.toFixed(1) + 'g)'; }).join(', ');
-
-  var context = '[USER PROFILE - BAC ASSESSMENT]\n';
-  context += '- Current BAC: ' + bac + '\n';
-  context += '- Country: ' + cd.name + ' (Legal limit: ' + cd.limit.toFixed(2) + '%)\n';
-  context += '- Gender: ' + gender + '\n';
-  context += '- Weight: ' + weight + '\n';
-  context += '- Hours since first drink: ' + hours + '\n';
-  context += '- Hours since last drink: ' + lastHours + '\n';
-  context += '- Food consumed: ' + food + '\n';
-  context += '- Metabolism rate: ' + metabolism + '%/hr\n';
-  context += '- Drinks consumed: ' + (drinkBreakdown || 'none') + '\n';
-  context += '- Standard drinks: ' + stdDrinks + '\n';
-  context += '- Sober time estimate: ' + soberTime + ' ' + soberClock + '\n';
-
-  if (currentCountry === 'in') {
-    context += '- IMPORTANT: User is in India. Reference Section 185 Motor Vehicles Act 1988. Legal limit is 0.03%.\n';
-  }
-
-  context += '\n[INSTRUCTIONS]\n';
-  context += 'You are an expert BAC Safety Assistant serving Indian and international users.\n';
-  context += '- Use the user\'s actual numbers.\n';
-  context += '- For Indian users, reference Section 185 MV Act, Indian standard drinks, and Indian emergency numbers (112).\n';
-  context += '- Explain metabolism honestly: only TIME reduces BAC; coffee, cold showers, and food do NOT.\n';
-  context += '- Mention alcohol poisoning symptoms if BAC is high.\n';
-  context += '- Keep responses under 180 words, structured in bullet points.\n';
-  context += '- Use **bold** for key numbers.\n';
-  context += '- Always end with: "⚠️ Never drink and drive. Use a designated driver or call a cab."\n';
-  context += '- Never give medical diagnoses.\n\n[USER QUESTION]\n' + message;
-
-  try {
-    var response = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: context })
-    });
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    var data = await response.json();
+  setTimeout(function(){
     removeTypingIndicator();
-    if (data.reply) addChatMessage(data.reply, 'bot');
-    else if (data.message) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
-  } catch (e) {
-    removeTypingIndicator();
-    console.error('AI Chat Error:', e);
-    addChatMessage(
-      '❌ <strong>Connection Error</strong><br>' +
-      'AI assistant se connect nahi ho pa raha. Please try again.<br><br>' +
-      '💡 Meanwhile: <strong>Only time reduces BAC</strong>. Coffee, cold showers, and food do NOT work. If BAC ≥ 0.30%, call emergency services immediately.<br><br>' +
-      '⚠️ Never drink and drive.',
-      'bot'
-    );
-  } finally {
+    var reply = generateBACReply(message);
+    addChatMessage(reply, 'bot');
     isAIProcessing = false;
-  }
+  }, 550 + Math.random() * 400);
 }
 
 /* ============================================
-   INIT — synced with HealthCalc
+   INIT
    ============================================ */
 window.addEventListener('load', function() {
-  // 1. Units: saved preference → HealthCalc locale → 'metric'
   var savedUnit = localStorage.getItem('healthcalc_unitbac');
   if (savedUnit) {
     setUnit(savedUnit, true);
@@ -1375,7 +1438,6 @@ window.addEventListener('load', function() {
     setUnit('metric', true);
   }
 
-  // 2. Country: saved preference → HealthCalc locale → 'us' (international default)
   var savedCountry = localStorage.getItem('healthcalc_country');
   if (savedCountry && countryData[savedCountry]) {
     setCountry(savedCountry, true);
