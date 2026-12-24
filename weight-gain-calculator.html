@@ -303,9 +303,18 @@ body.dark .warn-box strong { color: #fecaca; }
   .metrics-grid { grid-template-columns: 1fr 1fr; }
   .top-nav { padding: 12px 16px; }
 }
+
+@media print {
+  .top-nav, .ai-panel, .btn-group, .international-bar, .privacy-badge, footer, button, .tabs, #historyList, .shake-grid, .protocol-grid, .unit-toggle, .header .badges, .interlinks, .warn-box { display: none !important; }
+  body { background: white; color: black; padding: 0; }
+  .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+  .result-box { background: white !important; border: 2px solid #333; }
+  .cal-value, .macro-val, .metric-value { color: #059669 !important; -webkit-text-fill-color: #059669 !important; }
+  .tab-content { display: block !important; }
+  .macro-card { border: 1px solid #999; }
+}
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -313,17 +322,13 @@ body.dark .warn-box strong { color: #fecaca; }
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0d6efd">
 
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HealthCalc">
 <meta property="og:image" content="https://healthcalc.in/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-
-<!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 <div class="container">
@@ -640,6 +645,7 @@ body.dark .warn-box strong { color: #fecaca; }
           <span class="ai-chip" data-msg="Best workout split for muscle gain?">🏋️ Workout split</span>
           <span class="ai-chip" data-msg="How to break a bulking plateau?">📈 Plateau help</span>
           <span class="ai-chip" data-msg="Best Indian mass shake recipes?">🥤 Shake recipes</span>
+          <span class="ai-chip" data-msg="How to gain weight fast at home in India?">🏠 Home bulking</span>
         </div>
         <div class="ai-input-container">
           <input type="text" id="chatInput" placeholder="Ask about bulking..." aria-label="Ask a question" onkeypress="if(event.key==='Enter')sendAI()">
@@ -747,7 +753,6 @@ var isAIProcessing = false;
 function escapeHTML(str) {
   return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
-
 function formatDate(date) {
   return new Date(date).toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : 'en-IN', {month:'short', day:'numeric', year:'numeric'});
 }
@@ -972,20 +977,15 @@ function calculateWeightGain(fromButton) {
 
   var highBodyFat = (gender === 'male' && bodyFat >= 20) || (gender === 'female' && bodyFat >= 30);
 
-  // Mifflin-St Jeor BMR
   var bmr = (10 * weight) + (6.25 * height) - (5 * age) + (gender === 'male' ? 5 : -161);
   var tdee = Math.round(bmr * activity);
 
-  // Surplus by protocol
   var protocols = { lean: 250, moderate: 400, aggressive: 600, dirty: 800 };
   var surplus = protocols[currentProtocol];
   var targetCal = Math.round(tdee + surplus);
 
-  // Base protein by experience
   var proteinMultiplier = { beginner: 1.8, intermediate: 2.0, advanced: 2.2 };
   var proteinPerKg = proteinMultiplier[experience];
-
-  // Veg/vegan adjustment (+15% for lower digestibility)
   if (diet === 'veg' || diet === 'vegan') proteinPerKg *= 1.15;
 
   var protein = Math.round(weight * proteinPerKg);
@@ -1069,8 +1069,6 @@ function displayResults(data) {
   document.getElementById('weeksToGoal').textContent = Math.round(data.weeksToGoal) + ' wks';
   document.getElementById('proteinPerKg').textContent = data.proteinPerKg.toFixed(1) + ' g/kg';
   document.getElementById('calorieDensity').textContent = data.calorieDensity;
-
-  // FIXED: Timeline shows 0% (start of journey)
   document.getElementById('timelineFill').style.width = '0%';
 }
 
@@ -1147,7 +1145,6 @@ function generateMealPlan(data) {
       ];
     }
   } else {
-    // International
     if (diet === 'veg') {
       meals = [
         { time: '🌅 Breakfast (' + mealCals[0] + ' kcal)', items: ['Oatmeal + whey + banana', '3 eggs or paneer scramble', 'Whole grain toast'] },
@@ -1463,7 +1460,7 @@ async function shareResult() {
 });
 
 /* ==============================================
-   AI CHAT
+   CLIENT-SIDE AI ENGINE (NO BACKEND REQUIRED)
    ============================================== */
 function addChatMessage(text, sender) {
   var md = document.getElementById('chatMessages');
@@ -1484,29 +1481,143 @@ function showTyping() {
 }
 function hideTyping() { var t = document.getElementById('aiTyping'); if (t) t.remove(); }
 
-function getBulkingContext() {
-  var ctx = '[BULKING PROFILE — ' + (currentRegion === 'india' ? 'Indian' : 'International') + ' + ' + document.getElementById('diet').value + ' diet]\n';
-  if (bulkingData) {
-    ctx += '- Target: ' + bulkingData.targetCal + ' kcal (TDEE ' + bulkingData.tdee + ' + ' + bulkingData.surplus + ' surplus)\n';
-    ctx += '- Protein: ' + bulkingData.protein + 'g (' + bulkingData.proteinPerKg.toFixed(1) + ' g/kg)\n';
-    ctx += '- Carbs: ' + bulkingData.carbs + 'g\n';
-    ctx += '- Fats: ' + bulkingData.fats + 'g\n';
-    ctx += '- Protocol: ' + bulkingData.protocol + ' bulk\n';
-    ctx += '- Diet: ' + bulkingData.diet + '\n';
-    ctx += '- Experience: ' + bulkingData.experience + '\n';
-    ctx += '- Weekly gain: ' + bulkingData.weeklyGain.toFixed(2) + ' kg\n';
-    ctx += '- Current: ' + bulkingData.weight.toFixed(1) + ' kg → Target: ' + bulkingData.targetWeight.toFixed(1) + ' kg\n';
+function generateBulkingReply(userMessage) {
+  var msg = userMessage.toLowerCase();
+  var lines = [];
+  function add(s){ lines.push(s); }
+
+  var d = bulkingData;
+  var isIndia = currentRegion === 'india';
+  var diet = document.getElementById('diet').value;
+
+  /* -------- VEG BULKING -------- */
+  if (msg.match(/veg|vegetarian|paneer|soya|shakahari/)) {
+    add('🌱 <strong>Vegetarian Indian Bulking Plan</strong>');
+    add('');
+    if (d) add('• Your target: <strong>' + d.targetCal + ' kcal</strong>, protein <strong>' + d.protein + 'g</strong> (' + d.proteinPerKg.toFixed(1) + ' g/kg).');
+    else add('• Target: 1.8–2.4 g/kg protein (veg needs +15% more than meat-eaters).');
+    add('• <strong>Top sources:</strong> Paneer (18g/100g), soya chunks (52g/100g dry), dal (9g/cup), rajma/chole (13g/cup), curd (11g/100g), besan (22g/100g), sprouts (24g/100g).');
+    add('• <strong>Combine:</strong> dal + rice, roti + paneer, soya + curd for complete amino acids.');
+    add('• <strong>Budget:</strong> Soya chunks ~₹120/kg (52g protein) — cheapest veg protein in India.');
+    add('• <strong>Shake:</strong> Sattu + milk + banana + ghee = ~700 kcal, 30g protein for ₹40.');
+    add('• <strong>Sample day:</strong> Paneer paratha + sattu shake + dal-rice + soya keema + milk.');
+    add('');
+    add('⚠️ Consult a registered dietitian for personalized nutrition.');
+    return lines.join('\n');
   }
-  if (currentRegion === 'india') {
-    ctx += '\n- IMPORTANT: User is in India. Prefer Indian foods: paneer (18g/100g), soya chunks (52g/100g dry), dal (9g/cup), rajma, chole, curd, besan, sprouts. Budget options: soya chunks ~₹120/kg, eggs ~₹7 each, dal ~₹120/kg. Traditional shakes: sattu (~₹15 for 250 kcal), paneer-date, banana-PB, dry fruit lassi. For vegetarians, protein target is 10-20% higher (plant bioavailability). Avoid excessive oil/fried foods.';
-    if (document.getElementById('diet').value === 'veg') {
-      ctx += ' User is VEGETARIAN — emphasize dal+rice, roti+paneer, soya+curd combos.';
-    } else if (document.getElementById('diet').value === 'vegan') {
-      ctx += ' User is VEGAN — emphasize soya, tofu, dal, B12 supplementation.';
-    }
-    ctx += '\n';
+
+  /* -------- BUDGET PROTEIN -------- */
+  if (msg.match(/budget|cheap|cost|afford|paisa|rupee|₹/)) {
+    add('💰 <strong>Cheapest Protein for Indian Bulking</strong>');
+    add('');
+    add('• <strong>Soya chunks:</strong> ~₹120/kg → 52g protein/100g → ~₹2.3 per 10g protein. #1 budget pick.');
+    add('• <strong>Eggs:</strong> ~₹7/egg → 6g protein → ~₹1.2 per g protein (if eggetarian).');
+    add('• <strong>Dal:</strong> ~₹120/kg → 24g protein → ~₹5 per 10g protein.');
+    add('• <strong>Peanuts:</strong> ~₹150/kg → 26g protein → ~₹5.8 per 10g protein.');
+    add('• <strong>Besan:</strong> ~₹100/kg → 22g protein → ~₹4.5 per 10g protein.');
+    add('• <strong>Curd:</strong> ~₹70/kg → 11g protein → ~₹6.4 per 10g protein.');
+    add('');
+    add('💡 <strong>Combo:</strong> Soya + dal + eggs = 100g protein for ~₹60/day.');
+    add('');
+    add('⚠️ Consult a registered dietitian for personalized nutrition.');
+    return lines.join('\n');
   }
-  return ctx;
+
+  /* -------- WORKOUT SPLIT -------- */
+  if (msg.match(/workout|split|routine|training|exercise|gym/)) {
+    add('🏋️ <strong>Best Workout Split for Bulking</strong>');
+    add('');
+    add('• <strong>Beginner (0–1 yr):</strong> Full-body 3×/week — squat, bench, row, overhead press, deadlift.');
+    add('• <strong>Intermediate (1–3 yr):</strong> Upper/Lower 4×/week or Push-Pull-Legs 3–6×/week.');
+    add('• <strong>Advanced (3+ yr):</strong> PPL 6×/week with periodization.');
+    add('• <strong>Key lifts:</strong> Squat, deadlift, bench, row, overhead press, pull-up.');
+    add('• <strong>Progressive overload:</strong> Add weight/reps weekly. Track everything.');
+    add('• <strong>Volume:</strong> 10–20 hard sets/muscle/week.');
+    add('• <strong>Rest:</strong> 48–72 hrs per muscle; 7–9 hrs sleep.');
+    if (d) add('• <strong>Your surplus:</strong> +' + d.surplus + ' kcal → ' + d.weeklyGain.toFixed(2) + ' kg/week gain.');
+    add('');
+    add('⚠️ Consult a registered dietitian for personalized nutrition.');
+    return lines.join('\n');
+  }
+
+  /* -------- PLATEAU -------- */
+  if (msg.match(/plateau|stuck|not gaining|stall|slow/)) {
+    add('📈 <strong>Breaking a Bulking Plateau</strong>');
+    add('');
+    add('• <strong>Check calories:</strong> Weigh food for 3 days — most people under-eat by 200–400 kcal.');
+    add('• <strong>Add 100–200 kcal:</strong> Small bump, not a jump. Reassess in 2 weeks.');
+    add('• <strong>Protein:</strong> Hit 1.8–2.2g/kg (veg +15%).');
+    add('• <strong>Training:</strong> Progressive overload — add weight or reps every week.');
+    add('• <strong>Sleep:</strong> 7–9 hrs — underrated for gains.');
+    add('• <strong>Refeed:</strong> 1–2 days at maintenance every 6–8 weeks.');
+    add('• <strong>Check stress:</strong> High cortisol = poor gains.');
+    if (d) add('• <strong>Your current:</strong> ' + d.targetCal + ' kcal, ' + d.protein + 'g protein, +' + d.surplus + ' surplus.');
+    add('');
+    add('⚠️ Consult a registered dietitian for personalized nutrition.');
+    return lines.join('\n');
+  }
+
+  /* -------- SHAKE RECIPES -------- */
+  if (msg.match(/shake|recipe|smoothie|drink/)) {
+    add('🥤 <strong>Indian Mass Shake Recipes</strong>');
+    add('');
+    add('• <strong>Sattu Power:</strong> 100g sattu + banana + 300ml milk + 1 tbsp ghee + honey → ~700 kcal, 30g protein, ₹40.');
+    add('• <strong>Paneer-Date:</strong> 150g paneer + 5 dates + 300ml milk + honey → ~800 kcal, 45g protein, ₹80.');
+    add('• <strong>Banana-PB-Milk:</strong> 2 bananas + 3 tbsp PB + 400ml milk + ghee → ~850 kcal, 25g protein, ₹60.');
+    add('• <strong>Soya-Mango:</strong> 50g boiled soya + mango + 300ml milk + honey → ~550 kcal, 30g protein, ₹50.');
+    add('• <strong>Dry Fruit Lassi:</strong> 300g curd + almonds + cashews + dates + honey → ~600 kcal, 20g protein, ₹70.');
+    add('');
+    add('💡 <strong>Tip:</strong> Drink 1–2 shakes/day between meals — easiest way to hit surplus.');
+    add('');
+    add('⚠️ Consult a registered dietitian for personalized nutrition.');
+    return lines.join('\n');
+  }
+
+  /* -------- HOME BULKING -------- */
+  if (msg.match(/home|without gym|no equipment|ghar/)) {
+    add('🏠 <strong>Home Bulking (No Gym Needed)</strong>');
+    add('');
+    add('• <strong>Bodyweight:</strong> Push-ups, squats, lunges, pull-ups (door bar), dips (chairs), planks.');
+    add('• <strong>Progressive overload:</strong> Add reps, slow tempo, or use backpack with books/water bottles.');
+    add('• <strong>Frequency:</strong> 3–4×/week full-body.');
+    add('• <strong>Protein:</strong> Soya chunks, paneer, dal, curd, eggs, besan — same as gym.');
+    add('• <strong>Shake:</strong> Sattu + milk + banana + ghee (₹40, ~700 kcal).');
+    add('• <strong>Sleep:</strong> 7–9 hrs — muscle grows at night.');
+    if (d) add('• <strong>Your target:</strong> ' + d.targetCal + ' kcal, ' + d.protein + 'g protein.');
+    add('');
+    add('⚠️ Consult a registered dietitian for personalized nutrition.');
+    return lines.join('\n');
+  }
+
+  /* -------- DIRTY BULK WARNING -------- */
+  if (msg.match(/dirty|fast gain|weight fast|jaldi/)) {
+    add('⚠️ <strong>Dirty Bulking Warning</strong>');
+    add('');
+    add('• <strong>Dirty bulk</strong> (+800 kcal) → 0.8 kg/week gain, but <strong>50–70% is fat</strong>.');
+    add('• Health risks: insulin resistance, high blood lipids, BP, fatty liver.');
+    add('• <strong>Better:</strong> Lean bulk (+250 kcal) → 0.25 kg/week, mostly muscle.');
+    add('• <strong>Reality:</strong> Losing dirty-bulk fat takes 4–6 months of cutting.');
+    add('• <strong>Recommendation:</strong> Use Lean or Moderate protocol. Patience = better physique.');
+    add('');
+    add('⚠️ Consult a registered dietitian for personalized nutrition.');
+    return lines.join('\n');
+  }
+
+  /* -------- DEFAULT -------- */
+  add('💪 <strong>Bulking AI Coach</strong>');
+  add('');
+  if (d) add('• Your plan: <strong>' + d.targetCal + ' kcal</strong> | P ' + d.protein + 'g · C ' + d.carbs + 'g · F ' + d.fats + 'g | ' + d.protocol + ' bulk.');
+  add('');
+  add('I can help with:');
+  add('• 🌱 Veg bulking — ask "veg bulking"');
+  add('• 💰 Budget protein — ask "budget protein"');
+  add('• 🏋️ Workout split — ask "workout split"');
+  add('• 📈 Plateau — ask "plateau help"');
+  add('• 🥤 Shakes — ask "shake recipes"');
+  add('• 🏠 Home bulking — ask "home bulking"');
+  add('');
+  add('⚠️ Consult a registered dietitian for personalized nutrition.');
+  return lines.join('\n');
 }
 
 async function sendAI(prefilled) {
@@ -1520,37 +1631,12 @@ async function sendAI(prefilled) {
   if (input && !prefilled) input.value = '';
   showTyping();
 
-  var context = getBulkingContext();
-  var fullPrompt = "You are an expert Weight Gain & Muscle Building AI for HealthCalc.in.\n\n" +
-    "Follow ISSN/Helms 2014 and ICMR-NIN 2024 guidelines.\n" +
-    "Provide evidence-based, structured bulking advice in bullet points.\n" +
-    "Reference the user's macros and diet type.\n" +
-    (currentRegion === 'india' ? "Use Indian context: paneer, soya chunks, dal, sattu shake, budget bulking (~₹50/day for 100g protein from soya+dal+eggs).\n" : "") +
-    (document.getElementById('diet').value === 'veg' ? "User is vegetarian — suggest Indian veg protein sources, mention +15% protein adjustment.\n" : "") +
-    "Keep responses under 200 words. Use **bold** for key numbers.\n" +
-    "Never diagnose. Dirty bulking is NOT recommended — warn if user selects it.\n" +
-    "Always end with: '⚠️ Consult a registered dietitian for personalized nutrition.'\n\n" +
-    context + "\n\n[USER QUESTION]\n" + message;
-
-  try {
-    var res = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    var data = await res.json();
+  setTimeout(function(){
     hideTyping();
-    if (data && data.reply && data.reply.trim()) addChatMessage(data.reply, 'bot');
-    else if (data && data.message && data.message.trim()) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
-  } catch(e) {
-    hideTyping();
-    console.error('AI Error:', e);
-    addChatMessage('💪 <strong>Connection Error</strong><br>AI coach se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: 1.8-2.2g protein/kg (veg +15%), +250-500 kcal surplus, dal+rice combos, soya chunks (₹120/kg), sattu shake.<br><br>⚠️ Consult a registered dietitian.', 'bot');
-  } finally {
+    var reply = generateBulkingReply(message);
+    addChatMessage(reply, 'bot');
     isAIProcessing = false;
-  }
+  }, 550 + Math.random() * 400);
 }
 
 document.querySelectorAll('.ai-chip').forEach(function(chip) {
