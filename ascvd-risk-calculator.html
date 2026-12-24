@@ -137,7 +137,6 @@ body.dark {
 body { font-family: 'Inter', sans-serif; background: var(--bg-gradient); color: var(--text); line-height: 1.6; min-height: 100vh; transition: var(--transition); }
 .container { max-width: 1300px; margin: 0 auto; padding: 20px; }
 
-/* Right padding to prevent overlap with global prefs widget */
 .top-nav { background: var(--card-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 16px 240px 16px 24px; border-radius: 100px; margin-bottom: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); position: sticky; top: 16px; z-index: 1000; }
 .nav-inner { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; }
 .nav-inner a { text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 14px; padding: 8px 20px; border-radius: 50px; transition: var(--transition); }
@@ -153,7 +152,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg-gradient); color: 
 .hero { text-align: center; padding: 40px 20px; }
 .heart-icon { font-size: 64px; display: inline-block; animation: heartbeat 1.2s ease-in-out infinite; filter: drop-shadow(0 10px 15px rgba(220, 38, 38, 0.3)); }
 @keyframes heartbeat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.15); } 30% { transform: scale(1); } 45% { transform: scale(1.1); } 60% { transform: scale(1); } }
-.hero h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; background: linear-gradient(135deg, var(--primary), #991b1b); -webkit-background-clip: text; color: transparent; margin: 16px 0 12px; letter-spacing: -1px; }
+.hero h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; background: linear-gradient(135deg, var(--primary), #991b1b); -webkit-background-clip: text; background-clip: text; color: transparent; margin: 16px 0 12px; letter-spacing: -1px; }
 .hero p { font-size: 16px; color: var(--text-muted); max-width: 760px; margin: 0 auto; }
 .health-authority-note { background: var(--primary-light); color: var(--primary); padding: 12px 24px; border-radius: 50px; font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; border: 1px solid rgba(220, 38, 38, 0.2); }
 
@@ -184,7 +183,7 @@ select:focus { border-color: var(--primary); }
 .radio-group { display: flex; gap: 12px; }
 .radio-option { flex: 1; }
 .radio-option input { display: none; }
-.radio-option label { display: block; text-align: center; padding: 12px; border: 2px solid var(--border); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: var(--transition); background: var(--card-bg); }
+.radio-option label { display: block; text-align: center; padding: 12px; border: 2px solid var(--border); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: var(--transition); background: var(--card-bg); margin-bottom: 0; }
 .radio-option input:checked + label { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
 
 .btn-group { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
@@ -215,7 +214,7 @@ body.dark .heart-age-card { background: linear-gradient(135deg, #450a0a, #7f1d1d
 .heart-age-value { font-size: 42px; font-weight: 900; color: var(--primary); line-height: 1.1; margin: 6px 0; }
 .heart-age-delta { font-size: 14px; font-weight: 600; color: var(--text-muted); }
 
-.statin-card { border-radius: var(--radius-md); padding: 20px; margin: 16px 0; border-left: 5px solid; }
+.statin-card { border-radius: var(--radius-md); padding: 20px; margin: 16px 0; border-left: 5px solid; text-align: left; }
 .statin-card.high { background: #fee2e2; border-color: #dc2626; }
 .statin-card.intermediate { background: #ffedd5; border-color: #ea580c; }
 .statin-card.borderline { background: #fef3c7; border-color: #f59e0b; }
@@ -237,7 +236,7 @@ body.dark .statin-card.low { background: #052e16; }
 .hint-hi { display: none; font-size: 12px; color: var(--secondary); margin-top: 4px; font-style: italic; }
 body.lang-hi .hint-hi { display: block; }
 
-.risk-factor-breakdown { margin-top: 20px; }
+.risk-factor-breakdown { margin-top: 20px; text-align: left; }
 .risk-factor-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
 .risk-factor-item:last-child { border-bottom: none; }
 .risk-factor-label { font-weight: 600; display: flex; align-items: center; gap: 8px; }
@@ -288,18 +287,24 @@ body.lang-hi .hint-hi { display: block; }
 .comparison-table td { padding: 12px; border-bottom: 1px solid var(--border); }
 .comparison-table tr:hover { background: var(--primary-light); }
 
+.lifestyle-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px; margin-top: 16px; text-align: left; }
+.lifestyle-card h4 { font-size: 14px; font-weight: 800; margin-bottom: 10px; color: var(--primary); }
+.lifestyle-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.lifestyle-card li { font-size: 13px; display: flex; gap: 8px; align-items: flex-start; }
+.lifestyle-card li i { color: var(--accent-green); margin-top: 3px; }
+
 footer { text-align: center; padding: 24px 16px; color: var(--text-muted); font-size: 12px; border-top: 1px solid var(--border); margin-top: 30px; }
 footer a { color: var(--primary); text-decoration: none; }
 
-@media(max-width: 768px) {
-  .top-nav { padding: 10px 140px 10px 14px; }
-}
-@media(max-width: 480px) {
-  .top-nav { padding: 10px 120px 10px 14px; }
+@media(max-width: 768px) { .top-nav { padding: 10px 140px 10px 14px; } }
+@media(max-width: 480px) { .top-nav { padding: 10px 120px 10px 14px; } }
+@media print {
+  .top-nav, .ai-chat-panel, .btn-group, .international-bar, .heart-icon, footer, .privacy-badge, #historyList, button { display: none !important; }
+  body { background: white; color: black; }
+  .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
 }
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -307,17 +312,13 @@ footer a { color: var(--primary); text-decoration: none; }
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0d6efd">
 
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HealthCalc">
 <meta property="og:image" content="https://healthcalc.in/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-
-<!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 
@@ -371,7 +372,6 @@ footer a { color: var(--primary); text-decoration: none; }
   </header>
 
   <main class="main-grid">
-    <!-- LEFT: INPUTS -->
     <div class="card">
       <div class="card-header"><i class="fas fa-clipboard-user"></i><h2>Clinical Details</h2></div>
 
@@ -473,7 +473,6 @@ footer a { color: var(--primary); text-decoration: none; }
           </div>
         </div>
 
-        <!-- RISK ENHANCERS (ACC/AHA 2018) -->
         <div class="enhancer-section">
           <div class="enhancer-header" onclick="toggleEnhancers()">
             <span><i class="fas fa-plus-circle"></i> Advanced Risk Enhancers (ACC/AHA 2018)</span>
@@ -510,7 +509,6 @@ footer a { color: var(--primary); text-decoration: none; }
       </form>
     </div>
 
-    <!-- RIGHT: OUTPUT & AI -->
     <div class="card">
       <div class="card-header"><i class="fas fa-chart-line"></i><h2>Risk Output & AI Guide</h2></div>
 
@@ -561,7 +559,6 @@ footer a { color: var(--primary); text-decoration: none; }
         <i class="fas fa-exclamation-triangle"></i> This tool provides automated risk assessments. Individual medical risk varies. Always consult your physician — especially before starting or stopping any medication.
       </div>
 
-      <!-- HISTORY -->
       <div class="card" style="margin-top:20px; padding:20px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <h3 style="font-size:16px; font-weight:800;"><i class="fas fa-history" style="color:var(--primary);"></i> Risk History</h3>
@@ -572,7 +569,6 @@ footer a { color: var(--primary); text-decoration: none; }
     </div>
   </main>
 
-  <!-- REGIONAL COMPARISON TABLE -->
   <div class="card" style="margin-top:30px;">
     <div class="card-header"><i class="fas fa-table"></i><h2>Regional Risk Thresholds Comparison</h2></div>
     <div style="overflow-x:auto;">
@@ -596,7 +592,6 @@ footer a { color: var(--primary); text-decoration: none; }
   </div>
 </div>
 
-<!-- FAQ -->
 <section style="max-width:1300px; margin:40px auto; padding:0 20px;">
   <h2 style="font-size:28px; font-weight:800; margin-bottom:20px; color:var(--text);">Frequently Asked Questions</h2>
 
@@ -636,7 +631,6 @@ footer a { color: var(--primary); text-decoration: none; }
   </details>
 </section>
 
-<!-- MEDICAL DISCLAIMER -->
 <section style="max-width:1300px; margin:20px auto 40px; padding:20px; background:var(--card-bg); border-radius:16px; border-left:4px solid var(--primary);">
   <h3 style="font-weight:700; margin-bottom:10px; color:var(--text);"><i class="fas fa-triangle-exclamation" style="color:var(--primary);"></i> Medical Disclaimer</h3>
   <p style="color:var(--text-muted); font-size:14px; line-height:1.7;">
@@ -786,7 +780,6 @@ function calculatePCE(age, gender, ethnicity, sbp, bpMeds, totalChol, hdl, diabe
       meanSum = 86.61;
       baselineSurvival = 0.9533;
     } else {
-      // White/Other female. NOTE: smoker coefficient is -0.312 in published PCE.
       sum = -29.799 * lnAge + 4.884 * lnTotal + 13.540 * lnHDL
           - 3.114 * lnAge * lnTotal
           + 3.114 * lnAge * lnHDL
@@ -1018,7 +1011,6 @@ document.getElementById('regionSelect').addEventListener('change', function(e){
   currentRegion = e.target.value;
   document.getElementById('authorityText').textContent = regionConfig[currentRegion].authority;
   localStorage.setItem('ascvdRegion', currentRegion);
-  // Sync with global widget
   if (window.HealthCalc) {
     HealthCalc.setRegion(regionToHealthCalc(currentRegion));
   }
@@ -1147,7 +1139,6 @@ document.getElementById('resetBtn').addEventListener('click', function(){
   document.getElementById('totalSlider').min = 130; document.getElementById('totalSlider').max = 320; document.getElementById('totalSlider').step = 1;
   document.getElementById('hdlSlider').min = 20; document.getElementById('hdlSlider').max = 100; document.getElementById('hdlSlider').step = 1;
 
-  // Reset region to derived default (not forcing to 'in')
   var defaultRegion = 'us';
   if (window.HealthCalc) defaultRegion = healthCalcToRegion(HealthCalc.getRegion());
   currentRegion = defaultRegion;
@@ -1164,7 +1155,7 @@ document.getElementById('exportBtn').addEventListener('click', function(){
 });
 
 /* ==============================================
-   AI CHAT
+   CLIENT-SIDE AI ENGINE (NO BACKEND REQUIRED)
    ============================================== */
 function addChatMessage(text, sender){
   var messagesDiv = document.getElementById('aiChatMessages');
@@ -1186,6 +1177,152 @@ function showTypingIndicator(){
 }
 function removeTypingIndicator(){ var t = document.getElementById('aiTypingIndicator'); if (t) t.remove(); }
 
+function getPatientProfile(){
+  var risk = parseFloat(document.getElementById('riskPercent').innerText);
+  var category = document.getElementById('riskCategory').textContent;
+  var age = parseInt(document.getElementById('age').value);
+  var gender = document.querySelector('input[name="gender"]:checked').value;
+  var ethnicity = document.getElementById('ethnicity').value;
+  var sbp = parseInt(document.getElementById('sbp').value);
+  var bpMeds = document.querySelector('input[name="bpMeds"]:checked').value === 'yes';
+  var totalChol = parseInt(document.getElementById('totalChol').value);
+  var hdl = parseInt(document.getElementById('hdl').value);
+  var diabetes = document.querySelector('input[name="diabetes"]:checked').value === 'yes';
+  var smoker = document.querySelector('input[name="smoker"]:checked').value === 'yes';
+  var heartAge = document.getElementById('heartAgeValue').textContent;
+  var enhancerList = getEnhancerList();
+  var enhancerCount = enhancerList.length;
+  var statin = getStatinRecommendation(risk, enhancerCount);
+
+  return {
+    risk, category, age, gender, ethnicity, sbp, bpMeds, totalChol, hdl,
+    diabetes, smoker, heartAge, enhancerCount, enhancerList, statin,
+    region: currentRegion, regionName: regionConfig[currentRegion].name
+  };
+}
+
+function generateAIResponse(userMessage){
+  var p = getPatientProfile();
+  var msg = userMessage.toLowerCase();
+  var isIndian = p.ethnicity === 'south_asian' || p.region === 'in';
+  var lines = [];
+
+  function add(s){ lines.push(s); }
+
+  /* -------- DIET / INDIAN DIET -------- */
+  if (msg.match(/diet|food|eat|khana|nutrition|meal|indian/)) {
+    add('🥗 <strong>Heart-Healthy Indian Diet Plan for your ' + p.risk.toFixed(1) + '% risk</strong>');
+    add('');
+    add('• <strong>Base:</strong> Whole wheat roti / millets (jowar, bajra, ragi), dal (moong, masoor, chana), sabzi, salad, curd (low-fat).');
+    add('• <strong>Protein:</strong> Rajma, chana, paneer (low-fat), soya, fish (2x/week), eggs (if non-veg).');
+    add('• <strong>Fats:</strong> Mustard/olive oil (≤2 tsp/meal), nuts (almonds, walnuts — small handful), flax seeds. Avoid ghee excess, vanaspati, deep-fried.');
+    add('• <strong>Limit:</strong> Refined carbs (maida, white rice — swap with brown/red rice), sweets, sugary drinks, excess salt (<5g/day).');
+    add('• <strong>Plate rule:</strong> Half vegetables, quarter protein, quarter complex carbs.');
+    if (p.sbp >= 130) add('• Your BP is <strong>' + p.sbp + ' mmHg</strong> — reduce salt, pickles, papad, processed foods; DASH diet works well.');
+    if (p.totalChol >= 200) add('• Cholesterol <strong>' + p.totalChol + ' mg/dL</strong> — add 5-10g soluble fibre (oat bran, psyllium husk, apple, guava).');
+    if (p.hdl < 40) add('• HDL <strong>' + p.hdl + ' mg/dL</strong> — add daily 30-min brisk walk + walnuts/flax + avoid trans fat.');
+    add('');
+    add('⚠️ Consult a doctor for personalized medical advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- STATIN -------- */
+  if (msg.match(/statin|medicine|medication|drug|atorvastatin|rosuvastatin|dawa/)) {
+    add('💊 <strong>Statin Decision — ' + p.statin.title + '</strong>');
+    add('');
+    add('• Your 10-year ASCVD risk: <strong>' + p.risk.toFixed(1) + '%</strong> (' + p.category + ').');
+    add('• Enhancers: <strong>' + p.enhancerCount + '</strong>' + (p.enhancerCount > 0 ? ' — ' + p.enhancerList.join(', ') : ' — none'));
+    add('• ' + p.statin.detail);
+    add('');
+    if (p.risk >= 20) add('• Suggested: Atorvastatin 40–80 mg or Rosuvastatin 20–40 mg (high intensity).');
+    else if (p.risk >= 7.5) add('• Suggested: Atorvastatin 10–20 mg or Rosuvastatin 5–10 mg (moderate intensity).');
+    else if (p.risk >= 5 && p.enhancerCount > 0) add('• Discuss moderate-intensity statin with your doctor (Atorvastatin 10–20 mg).');
+    else add('• Usually no statin needed now — focus on lifestyle and repeat risk in 4–6 years.');
+    if (p.diabetes) add('• <strong>Diabetes present</strong> — many guidelines treat this as a statin indication regardless of risk score.');
+    add('');
+    add('⚠️ Consult a doctor for personalized medical advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- EXPLAIN RISKS -------- */
+  if (msg.match(/explain|risk factor|why|samjhao|highest|details/)) {
+    add('📊 <strong>Your Risk Factor Breakdown</strong>');
+    add('');
+    add('• 10-year risk: <strong>' + p.risk.toFixed(1) + '%</strong> — ' + p.category + ' (' + p.regionName + ').');
+    add('• Heart age: <strong>' + p.heartAge + '</strong> (actual age ' + p.age + ').');
+    add('');
+    add('<strong>Top modifiable factors:</strong>');
+    if (p.smoker) add('• 🚬 <strong>Smoking</strong> — biggest single improver. Quitting can cut risk ~30-50% within a few years.');
+    if (p.sbp >= 130 || p.bpMeds) add('• 🩺 <strong>BP ' + p.sbp + ' mmHg</strong>' + (p.bpMeds ? ' (on meds)' : '') + ' — aim <130/80 if tolerated.');
+    if (p.totalChol >= 200) add('• 🧪 <strong>Cholesterol ' + p.totalChol + ' mg/dL</strong> — diet + statin discussion.');
+    if (p.hdl < 40) add('• 🛡️ <strong>Low HDL ' + p.hdl + ' mg/dL</strong> — exercise, avoid trans fat, weight loss.');
+    if (p.diabetes) add('• 🍬 <strong>Diabetes</strong> — tight sugar control (HbA1c <7%) reduces heart risk.');
+    if (p.enhancerCount > 0) add('• ⚠️ Enhancers: ' + p.enhancerList.join(', '));
+    if (p.ethnicity === 'south_asian') add('• 🌏 <strong>South Asian ancestry</strong> — risk is underestimated by standard PCE (×1.4 calibration recommended).');
+    add('');
+    add('⚠️ Consult a doctor for personalized medical advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- EXERCISE -------- */
+  if (msg.match(/exercise|workout|yoga|walk|gym|activity|physical/)) {
+    add('🏃 <strong>Safe Exercise Plan — ' + p.category + '</strong>');
+    add('');
+    add('• <strong>Target:</strong> 150 min/week moderate (brisk walk, cycling, swimming) + 2× strength training.');
+    add('• <strong>Indian-friendly:</strong> 30-min brisk walk daily, yoga (Surya Namaskar), bodyweight squats, stair climbing.');
+    add('• <strong>Start slow:</strong> 10-min walks × 3/day, increase by 5 min/week.');
+    add('• <strong>Intermittent:</strong> 3 × 10-min brisk walks after meals (great for sugar control).');
+    if (p.risk >= 20) add('• ⚠️ High risk — get a doctor\'s clearance before vigorous exercise; avoid sudden heavy lifting.');
+    add('• <strong>Track:</strong> aim 7,000–10,000 steps/day; combine with the heart-healthy diet.');
+    add('');
+    add('⚠️ Consult a doctor for personalized medical advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- HEART AGE -------- */
+  if (msg.match(/heart age|vascular age|age/)) {
+    add('🫀 <strong>Heart Age Explained</strong>');
+    add('');
+    add('• Your heart age is <strong>' + p.heartAge + '</strong>, actual age <strong>' + p.age + '</strong>.');
+    add('• Heart Age = the age at which someone with ideal BP, cholesterol, non-smoker, non-diabetic status would have your same 10-year risk.');
+    add('• Higher heart age means your arteries are ageing faster than your birthday says.');
+    add('• It can be reversed! Lower BP, cholesterol, stop smoking, exercise — heart age drops.');
+    add('');
+    add('⚠️ Consult a doctor for personalized medical advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- INDIA / CSI -------- */
+  if (msg.match(/india|csi|south asian|indian/)) {
+    add('🇮🇳 <strong>India-Specific ASCVD Guidance (CSI 2023)</strong>');
+    add('');
+    add('• CSI thresholds: <5% low, 5–10% borderline, 10–20% intermediate, ≥20% high.');
+    add('• Statin generally recommended at ≥10% risk in Indian adults.');
+    add('• South Asians develop ASCVD 5–10 years earlier and 2–4× higher risk at the same BMI.');
+    add('• Standard PCE underestimates South Asian risk — use the ×1.4 calibration option.');
+    add('• Target BP: <130/80 if tolerated; LDL: <100 mg/dL (or <70 if high risk).');
+    add('• Emphasize: less refined carbs, less deep-fried food, more millets/dal/sabzi, daily walking.');
+    add('');
+    add('⚠️ Consult a doctor for personalized medical advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- DEFAULT -------- */
+  add('👋 <strong>Namaste! I can help with:</strong>');
+  add('');
+  add('• 🥗 Indian diet changes — try "What Indian diet changes should I make?"');
+  add('• 💊 Statin decision — try "Do I need a statin?"');
+  add('• 📊 Explain my risks — try "Explain my highest risk factors"');
+  add('• 🏃 Exercise plan — try "What exercise routine is safe?"');
+  add('• 🫀 Heart age — try "What is my heart age?"');
+  add('• 🇮🇳 India guidelines — try "India CSI statin advice"');
+  add('');
+  add('Your current risk: <strong>' + p.risk.toFixed(1) + '%</strong> (' + p.category + '), Heart Age: <strong>' + p.heartAge + '</strong>.');
+  add('');
+  add('⚠️ Consult a doctor for personalized medical advice.');
+  return lines.join('\n');
+}
+
 async function sendAIMessage(prefilledText){
   if (isAIProcessing) return;
   var input = document.getElementById('aiChatInput');
@@ -1197,78 +1334,18 @@ async function sendAIMessage(prefilledText){
   if (input && !prefilledText) input.value = '';
   showTypingIndicator();
 
-  var risk = document.getElementById('riskPercent').innerText;
-  var category = document.getElementById('riskCategory').textContent;
-  var age = document.getElementById('age').value;
-  var gender = document.querySelector('input[name="gender"]:checked').value;
-  var ethnicity = document.getElementById('ethnicity').value;
-  var sbp = document.getElementById('sbp').value;
-  var bpMeds = document.querySelector('input[name="bpMeds"]:checked').value;
-  var totalChol = document.getElementById('totalChol').value;
-  var hdl = document.getElementById('hdl').value;
-  var diabetes = document.querySelector('input[name="diabetes"]:checked').value;
-  var smoker = document.querySelector('input[name="smoker"]:checked').value;
-  var region = regionConfig[currentRegion].name;
-  var heartAge = document.getElementById('heartAgeValue').textContent;
-  var enhancerCount = countEnhancers();
-  var enhancerList = getEnhancerList();
-  var statin = getStatinRecommendation(currentRisk, enhancerCount);
-
-  var context = '[PATIENT PROFILE - ASCVD RISK ASSESSMENT]\n';
-  context += '- 10-Year ASCVD Risk: ' + risk + '\n';
-  context += '- Risk Category: ' + category + '\n';
-  context += '- Heart Age: ' + heartAge + '\n';
-  context += '- Clinical Guideline: ' + region + '\n';
-  context += '- Age: ' + age + ' years\n';
-  context += '- Gender: ' + gender + '\n';
-  context += '- Ethnicity: ' + ethnicity + '\n';
-  context += '- Systolic BP: ' + sbp + ' mmHg (' + (bpMeds === 'yes' ? 'on medication' : 'not on medication') + ')\n';
-  context += '- Total Cholesterol: ' + totalChol + ' mg/dL\n';
-  context += '- HDL: ' + hdl + ' mg/dL\n';
-  context += '- Diabetes: ' + (diabetes === 'yes' ? 'Yes' : 'No') + '\n';
-  context += '- Smoker: ' + (smoker === 'yes' ? 'Yes' : 'No') + '\n';
-  context += '- Risk Enhancers (' + enhancerCount + '): ' + (enhancerList.length ? enhancerList.join(', ') : 'None') + '\n';
-  context += '- Statin Recommendation: ' + statin.title + '\n';
-
-  if (ethnicity === 'south_asian') {
-    context += '- IMPORTANT: Patient is South Asian. Prefer Indian food suggestions (dal, roti, sabzi, paneer, curd, millets). Reference CSI 2023 guidelines where relevant. Note that PCE underestimates South Asian risk.\n';
-  }
-
-  context += '\n[INSTRUCTIONS]\n';
-  context += 'You are an expert Preventive Cardiologist AI serving Indian and international patients.\n';
-  context += '- Use the patient\'s actual numbers.\n';
-  context += '- For Indian patients, prefer Indian-food-friendly heart-healthy suggestions (millets, dal, sabzi, less refined carbs, less deep-fried food).\n';
-  context += '- Reference the correct guideline (CSI / ACC/AHA / NICE / ESC).\n';
-  context += '- Keep responses under 180 words, structured in bullet points.\n';
-  context += '- Use **bold** for key numbers.\n';
-  context += '- Always end with: "⚠️ Consult a doctor for personalized medical advice."\n';
-  context += '- Never give medical diagnoses.\n\n[USER QUESTION]\n' + message;
-
-  try {
-    var response = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: context })
-    });
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    var data = await response.json();
+  // Simulate natural typing delay (no backend required)
+  setTimeout(function(){
     removeTypingIndicator();
-    if (data && data.reply) addChatMessage(data.reply, 'bot');
-    else if (data && data.message) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
-  } catch (error) {
-    removeTypingIndicator();
-    console.error('AI Error:', error);
-    addChatMessage('❌ <strong>Connection Error</strong><br>AI assistant se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: focus on a heart-healthy diet, 150 min/week of exercise, and consult your physician about statin therapy based on your risk category.', 'bot');
-  } finally {
+    var reply = generateAIResponse(message);
+    addChatMessage(reply, 'bot');
     isAIProcessing = false;
-  }
+  }, 600 + Math.random() * 400);
 }
 
 /* ==============================================
    INIT — synced with HealthCalc
    ============================================== */
-// 1. Region: saved preference → HealthCalc locale → 'us' fallback
 var savedRegion = localStorage.getItem('ascvdRegion');
 if (savedRegion && regionConfig[savedRegion]) {
   currentRegion = savedRegion;
@@ -1280,11 +1357,9 @@ if (savedRegion && regionConfig[savedRegion]) {
 document.getElementById('regionSelect').value = currentRegion;
 document.getElementById('authorityText').textContent = regionConfig[currentRegion].authority;
 
-// 2. Sync with widget changes
 window.addEventListener('healthcalc:prefsChanged', function(e) {
   if (e.detail.guideline) {
     var targetRegion = healthCalcToRegion(e.detail.guideline);
-    // Only auto-switch if user hasn't explicitly chosen a region on this page
     if (targetRegion !== currentRegion && !localStorage.getItem('ascvdRegion')) {
       currentRegion = targetRegion;
       document.getElementById('regionSelect').value = targetRegion;
@@ -1294,7 +1369,6 @@ window.addEventListener('healthcalc:prefsChanged', function(e) {
   }
 });
 
-// 3. Render
 displayHistory();
 updateAll();
 </script>
