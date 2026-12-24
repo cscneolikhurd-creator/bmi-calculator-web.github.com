@@ -104,7 +104,7 @@
 }
 </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
@@ -277,9 +277,15 @@ footer a{color:var(--primary-dark);text-decoration:none}
 
 @keyframes messageSlideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){.ai-chat-messages{height:170px}.ffmi-value{font-size:40px}}
+
+@media print{
+  .top-nav,.ai-chat-panel,.btn-group,.international-bar,.health-note,.privacy-badge,footer,button,.unit-toggle,#historyList{display:none!important}
+  body{background:white;color:black;padding:0}
+  .card{box-shadow:none;border:1px solid #ccc}
+  .result-area{background:white;border:1px solid #ccc}
+}
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -287,17 +293,13 @@ footer a{color:var(--primary-dark);text-decoration:none}
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0d6efd">
 
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HealthCalc">
 <meta property="og:image" content="https://healthcalc.in/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-
-<!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 <div class="container">
@@ -318,7 +320,7 @@ footer a{color:var(--primary-dark);text-decoration:none}
     </div>
   </nav>
 
-  <div class="health-note">💪 Kouri et al. formula · Age-adjusted natural limits · Indian protein sources</div>
+  <div class="health-note">💪 Kouri et al. formula · Age-adjusted natural limits · Indian protein sources · AI Coach</div>
 
   <div class="card">
     <div class="privacy-badge">
@@ -487,6 +489,7 @@ footer a{color:var(--primary-dark);text-decoration:none}
         <span class="ai-suggestion-chip" data-msg="How much muscle can I realistically gain in 1 year?">⏰ 1-year gains</span>
         <span class="ai-suggestion-chip" data-msg="Best workout split for natural lifters?">🏋️ Workout split</span>
         <span class="ai-suggestion-chip" data-msg="Do I need whey protein or can I use paneer/dal?">🥛 Whey vs paneer</span>
+        <span class="ai-suggestion-chip" data-msg="Best diet plan to increase FFMI at home?">🍽️ Diet plan</span>
       </div>
       <div class="ai-chat-input-row">
         <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Ask about muscle building..." aria-label="Type your question" onkeypress="if(event.key==='Enter')sendAIMessage()">
@@ -583,7 +586,7 @@ var ffmiData = null;
 var ffmiHistory = JSON.parse(localStorage.getItem('ffmiHistory') || '[]');
 
 /* ==============================================
-   INDIAN & INTL PROTEIN DB (per 100g / per serving)
+   INDIAN & INTL PROTEIN DB
    ============================================== */
 var PROTEIN_DB = {
   india: {
@@ -664,7 +667,6 @@ var PROTEIN_DB = {
 function escapeHTML(str) {
   return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
-
 function showError(msg) {
   var el = document.getElementById('errorBanner');
   el.textContent = msg;
@@ -745,12 +747,10 @@ function setUnit(unit) {
    ============================================== */
 function getNaturalLimit(gender, age) {
   var base = gender === 'female' ? 22 : 25;
-  // Subtract ~0.15 FFMI per decade over 30
   if (age > 30) {
     var decadesOver = (age - 30) / 10;
     base -= decadesOver * 0.15;
   }
-  // Teen benefit (testosterone + growth) — slight bump
   if (age < 25) base += 0.3;
   return Math.round(base * 10) / 10;
 }
@@ -763,15 +763,9 @@ function getGainPotential(adjFFMI, naturalLimit, trainingAge, gender, age) {
   if (headroom < 0.5) {
     return { months: '—', ffmiGain: '≈ 0', text: 'You are at/near your natural limit. Focus on maintenance, body recomposition, and strength.' };
   }
-
-  // Rate of gain: beginner faster
   var monthsPerPoint = { beginner: 6, intermediate: 12, advanced: 24 }[trainingAge] || 12;
-
-  // Age penalty: slower after 40
   if (age > 40) monthsPerPoint *= 1.4;
   if (age > 50) monthsPerPoint *= 1.8;
-
-  // Women gain slower FFMI-wise
   if (gender === 'female') monthsPerPoint *= 1.2;
 
   var realisticGain = Math.min(headroom, 3);
@@ -785,7 +779,6 @@ function getGainPotential(adjFFMI, naturalLimit, trainingAge, gender, age) {
   } else {
     text += 'This would bring you close to your age-adjusted natural limit.';
   }
-
   return { months: months, ffmiGain: realisticGain.toFixed(1), text: text };
 }
 
@@ -836,7 +829,6 @@ function calculateFFMI(fromButton) {
     bf = parseFloat(document.getElementById('bodyfatImp').value);
   }
 
-  // Validation
   if (isNaN(w) || isNaN(hm) || isNaN(bf) || w <= 0 || hm <= 0) {
     showError('Please enter valid weight and height.');
     return;
@@ -862,11 +854,9 @@ function calculateFFMI(fromButton) {
   document.getElementById('rawFFMI').textContent = rawFFMI.toFixed(1);
   document.getElementById('leanMass').textContent = lm.toFixed(1);
 
-  // Natural limit (age-adjusted)
   var naturalLimit = getNaturalLimit(gender, age);
   document.getElementById('naturalLimitDisplay').textContent = '~' + naturalLimit;
 
-  // Classification
   var badge = document.getElementById('statusBadge');
   badge.style.display = 'inline-block';
   var classification = '', badgeClass = '';
@@ -889,7 +879,6 @@ function calculateFFMI(fromButton) {
   badge.textContent = classification;
   badge.className = 'status-badge ' + badgeClass;
 
-  // Natural note
   var note = '';
   if (lifterType === 'natural') {
     if (adjFFMI > naturalLimit + 0.5) {
@@ -906,25 +895,21 @@ function calculateFFMI(fromButton) {
   }
   document.getElementById('naturalNote').textContent = note;
 
-  // Range chart (fixed: separate ranges for male/female)
   var minFFMI = gender === 'male' ? 15 : 12;
   var maxFFMI = gender === 'male' ? 28 : 24;
   document.getElementById('rangeChart').style.display = 'block';
   var pct = Math.max(0, Math.min(100, ((adjFFMI - minFFMI) / (maxFFMI - minFFMI)) * 100));
   document.getElementById('rangeMarker').style.left = pct + '%';
 
-  // Labels
   var labels = gender === 'male'
     ? ['15','18','20','22','25','28']
     : ['12','14','16','18','20','22'];
   document.getElementById('rangeLabels').innerHTML = labels.map(function(l){ return '<span>' + l + '</span>'; }).join('');
 
-  // Gain potential
   var gain = getGainPotential(adjFFMI, naturalLimit, trainingAge, gender, age);
   document.getElementById('gainBox').style.display = 'block';
   document.getElementById('gainText').innerHTML = gain.text;
 
-  // Protein box
   document.getElementById('proteinBox').style.display = 'block';
   renderProteinBox(w, diet, currentRegion);
 
@@ -1055,7 +1040,7 @@ function clearHistory() {
 renderHistory();
 
 /* ==============================================
-   AI CHAT (XSS-safe)
+   CLIENT-SIDE AI ENGINE (NO BACKEND REQUIRED)
    ============================================== */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
@@ -1077,26 +1062,146 @@ function showTyping() {
 }
 function hideTyping() { var t = document.getElementById('aiTyping'); if (t) t.remove(); }
 
-function getFFMIContext() {
-  if (!ffmiData) return '[User is on FFMI Calculator — no calculation yet]';
-  var ctx = '[FFMI PROFILE]\n';
-  ctx += '- Adjusted FFMI: ' + ffmiData.adjFFMI.toFixed(1) + '\n';
-  ctx += '- Raw FFMI: ' + ffmiData.rawFFMI.toFixed(1) + '\n';
-  ctx += '- Classification: ' + ffmiData.classification + '\n';
-  ctx += '- Gender: ' + ffmiData.gender + '\n';
-  ctx += '- Age: ' + ffmiData.age + '\n';
-  ctx += '- Lifter type: ' + ffmiData.lifterType + '\n';
-  ctx += '- Training age: ' + ffmiData.trainingAge + '\n';
-  ctx += '- Diet: ' + ffmiData.diet + '\n';
-  ctx += '- Body fat: ' + ffmiData.bodyFat + '%\n';
-  ctx += '- Lean mass: ' + ffmiData.leanMass.toFixed(1) + ' kg\n';
-  ctx += '- Bodyweight: ' + ffmiData.weight.toFixed(1) + ' kg\n';
-  ctx += '- Age-adjusted natural limit: ~' + ffmiData.naturalLimit + '\n';
-  ctx += '- Headroom to limit: ' + (ffmiData.naturalLimit - ffmiData.adjFFMI).toFixed(1) + ' FFMI\n';
-  if (currentRegion === 'india') {
-    ctx += '\n- IMPORTANT: User is in India. Prefer Indian protein sources: paneer (18g/100g), soya chunks (52g/100g), dal (9g/cup), rajma, chole, curd, besan, sprouts, tofu. Address the South Asian protein-gap problem. For vegetarians, emphasize dal+rice, roti+paneer combinations for complete amino acid profile.\n';
+function generateFFMIReply(userMessage) {
+  var msg = userMessage.toLowerCase();
+  var lines = [];
+  function add(s){ lines.push(s); }
+
+  var d = ffmiData;
+  var isIndian = currentRegion === 'india';
+  var dietLabel = d ? d.diet : 'veg';
+  var veg = dietLabel === 'veg' || dietLabel === 'vegan';
+
+  /* -------- NO CALC YET -------- */
+  if (!d) {
+    add('💪 <strong>Please calculate your FFMI first</strong> — fill weight, height, body fat and click "Calculate My FFMI".');
+    add('');
+    add('Then I can give you personalized advice on:');
+    add('• How close you are to your age-adjusted natural limit');
+    add('• Realistic muscle gain timeline');
+    add('• Indian protein sources (paneer, soya chunks, dal)');
+    add('• Training and diet plan');
+    add('');
+    add('⚠️ Consult a fitness professional for personalized advice.');
+    return lines.join('\n');
   }
-  return ctx;
+
+  var headroom = (d.naturalLimit - d.adjFFMI).toFixed(1);
+
+  /* -------- VEGETARIAN FFMI -------- */
+  if (msg.match(/vegetarian|veg\b|shakahari|increase my ffmi/)) {
+    add('🥬 <strong>Vegetarian FFMI Plan for you</strong>');
+    add('');
+    add('• Current FFMI: <strong>' + d.adjFFMI.toFixed(1) + '</strong> — ' + d.classification + '. Headroom: ~<strong>' + headroom + '</strong> FFMI points.');
+    add('• <strong>Protein target:</strong> ' + Math.round(d.weight * 1.6) + '–' + Math.round(d.weight * 2.2) + ' g/day.');
+    add('• <strong>Top Indian veg sources:</strong> Soya chunks (52g/100g), paneer (18g/100g), besan (22g/100g), sprouts (24g/100g), dal (9g/cup), rajma/chole (13g/cup), curd (11g/100g), peanuts (26g/100g).');
+    add('• <strong>Combine</strong> dal+rice, roti+paneer, soya+curd for complete amino acids.');
+    add('• <strong>Training:</strong> 3–4 days/week progressive overload, 2× muscle group frequency.');
+    add('• <strong>Surplus:</strong> +300–500 kcal above maintenance for lean gain.');
+    if (d.diet === 'vegan') add('• ⚠️ Vegan: B12 supplement + 3–5g creatine/day strongly recommended.');
+    add('');
+    add('⚠️ Consult a fitness professional for personalized advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- INDIAN PROTEIN -------- */
+  if (msg.match(/indian protein|protein source|paneer|soya|dal|whey/)) {
+    add('🥘 <strong>Best Indian Protein Sources</strong>');
+    add('');
+    add('• <strong>Soya chunks (dry):</strong> 52g/100g — cheapest, highest protein. Boil, squeeze, curry.');
+    add('• <strong>Paneer:</strong> 18g/100g — great for veg, moderate fat.');
+    add('• <strong>Besan (gram flour):</strong> 22g/100g — chilla, kadhi, dhokla.');
+    add('• <strong>Sprouts (moong):</strong> 24g/100g — cheap, digestible.');
+    add('• <strong>Dal (cooked):</strong> 9g/cup — combine with rice for complete protein.');
+    add('• <strong>Rajma/chole:</strong> 13g/cup — fibre + protein.');
+    add('• <strong>Curd/Greek yogurt:</strong> 11g/100g — add to meals or post-workout.');
+    add('');
+    add('💡 <strong>Whey vs paneer:</strong> Whey is convenience, not magic. Paneer/dal/soya can hit target if you plan 4–5 protein meals/day.');
+    add('');
+    add('⚠️ Consult a fitness professional for personalized advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- 1-YEAR GAINS -------- */
+  if (msg.match(/1 year|one year|how much muscle|gain.*year|realistic/)) {
+    var monthsPerPoint = { beginner: 6, intermediate: 12, advanced: 24 }[d.trainingAge] || 12;
+    var gain1yr = (12 / monthsPerPoint).toFixed(1);
+    add('⏰ <strong>Realistic 1-Year Muscle Gain</strong>');
+    add('');
+    add('• Your training age: <strong>' + d.trainingAge + '</strong>, age: <strong>' + d.age + '</strong>.');
+    add('• Expected FFMI gain in 12 months: ~<strong>' + gain1yr + ' points</strong> (if training + protein are consistent).');
+    add('• Current FFMI: <strong>' + d.adjFFMI.toFixed(1) + '</strong> → 12-month target: ~<strong>' + (d.adjFFMI + parseFloat(gain1yr)).toFixed(1) + '</strong>.');
+    add('• Headroom to natural limit: <strong>' + headroom + '</strong> FFMI points.');
+    add('• <strong>Beginners</strong> gain fastest; <strong>advanced</strong> lifters gain slowly.');
+    add('• <strong>Protein:</strong> ' + Math.round(d.weight * 1.6) + '–' + Math.round(d.weight * 2.2) + ' g/day. <strong>Sleep:</strong> 7–9 hrs.');
+    add('• <strong>Training:</strong> Progressive overload, 10–20 hard sets/muscle/week.');
+    add('');
+    add('⚠️ Consult a fitness professional for personalized advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- WORKOUT SPLIT -------- */
+  if (msg.match(/workout|split|routine|training|exercise|gym/)) {
+    add('🏋️ <strong>Best Workout Split for You</strong>');
+    add('');
+    add('• <strong>Beginner:</strong> Full-body 3×/week (squat, push, pull, hinge, carry).');
+    add('• <strong>Intermediate:</strong> Upper/Lower 4×/week or Push-Pull-Legs 3–6×/week.');
+    add('• <strong>Advanced:</strong> PPL 6×/week or Upper/Lower/Push/Pull with periodization.');
+    add('• <strong>Key lifts:</strong> Squat, deadlift, bench, row, overhead press, pull-up.');
+    add('• <strong>Progressive overload:</strong> Add weight/reps each week. Track everything.');
+    add('• <strong>Volume:</strong> 10–20 hard sets per muscle group per week.');
+    add('• <strong>Rest:</strong> 48–72 hrs per muscle; 7–9 hrs sleep.');
+    if (d.age > 45) add('• ⚠️ Age ' + d.age + ': warm up thoroughly, prioritize recovery, avoid ego lifting.');
+    add('');
+    add('⚠️ Consult a fitness professional for personalized advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- DIET PLAN -------- */
+  if (msg.match(/diet plan|meal plan|what to eat|khana|food plan/)) {
+    add('🍽️ <strong>Daily Diet Plan (Indian, ' + (veg ? 'Vegetarian' : 'Non-Veg') + ')</strong>');
+    add('');
+    add('• <strong>Protein target:</strong> ' + Math.round(d.weight * 1.6) + '–' + Math.round(d.weight * 2.2) + ' g/day.');
+    add('• <strong>Breakfast:</strong> 2 moong dal chilla + curd, or oats + milk + peanuts.');
+    add('• <strong>Mid-morning:</strong> Sprouts chaat or paneer bhurji.');
+    add('• <strong>Lunch:</strong> 2 roti + dal + sabzi + salad + curd (add soya chunks for +20g protein).');
+    add('• <strong>Post-workout:</strong> Paneer/tofu + banana, or whey if convenient.');
+    add('• <strong>Dinner:</strong> Rice/roti + rajma/chole + vegetables.');
+    add('• <strong>Before bed:</strong> Milk or curd (slow protein).');
+    add('• <strong>Calories:</strong> +300–500 surplus if gaining; maintenance if recomposition.');
+    add('');
+    add('⚠️ Consult a fitness professional for personalized advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- NATURAL LIMIT -------- */
+  if (msg.match(/natural limit|limit|steroid|natural/)) {
+    add('📊 <strong>Your Natural FFMI Limit</strong>');
+    add('');
+    add('• Age-adjusted natural limit for you: <strong>~' + d.naturalLimit + '</strong>.');
+    add('• Current FFMI: <strong>' + d.adjFFMI.toFixed(1) + '</strong> — ' + d.classification + '.');
+    add('• Headroom: <strong>' + headroom + '</strong> FFMI points.');
+    add('• Kouri et al. (1995): drug-free male lifters rarely exceed <strong>25</strong> adjusted FFMI; women <strong>22</strong>.');
+    add('• Age >30 reduces limit ~0.15 FFMI per decade.');
+    add('• ⚠️ FFMI is <strong>not diagnostic</strong> — never accuse someone of steroid use based on FFMI.');
+    add('');
+    add('⚠️ Consult a fitness professional for personalized advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- DEFAULT -------- */
+  add('💪 <strong>Your FFMI: ' + d.adjFFMI.toFixed(1) + '</strong> — ' + d.classification + '. Natural limit: ~' + d.naturalLimit + '. Headroom: ~' + headroom + ' points.');
+  add('');
+  add('I can help with:');
+  add('• 🥬 Vegetarian FFMI plan — ask "vegetarian FFMI"');
+  add('• 🥘 Indian protein sources — ask "Indian protein"');
+  add('• ⏰ 1-year gains — ask "1 year gains"');
+  add('• 🏋️ Workout split — ask "workout split"');
+  add('• 🍽️ Diet plan — ask "diet plan"');
+  add('• 📊 Natural limit — ask "natural limit"');
+  add('');
+  add('⚠️ Consult a fitness professional for personalized advice.');
+  return lines.join('\n');
 }
 
 async function sendAIMessage(prefilled) {
@@ -1110,36 +1215,12 @@ async function sendAIMessage(prefilled) {
   if (input && !prefilled) input.value = '';
   showTyping();
 
-  var context = getFFMIContext();
-  var fullPrompt = "You are an expert Fitness & Bodybuilding AI for HealthCalc.in.\n\n" +
-    "Provide evidence-based, structured muscle-building advice in bullet points.\n" +
-    "Reference the user's actual FFMI and natural limit when relevant.\n" +
-    "Include specific training (progressive overload, exercise selection) and nutrition (protein per kg) recommendations.\n" +
-    (currentRegion === 'india' ? "Use Indian food sources: paneer, soya chunks, dal, rajma, curd, besan, sprouts, tofu. Address vegetarian muscle-building.\n" : "Use international food examples.\n") +
-    "Keep responses under 200 words. Use **bold** for key facts.\n" +
-    "Never diagnose. Never encourage steroid use.\n" +
-    "Always end with: '⚠️ Consult a fitness professional for personalized advice.'\n\n" +
-    context + "\n\n[USER QUESTION]\n" + msg;
-
-  try {
-    var response = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
-    });
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    var data = await response.json();
+  setTimeout(function(){
     hideTyping();
-    if (data && data.reply && data.reply.trim()) addChatMessage(data.reply, 'bot');
-    else if (data && data.message && data.message.trim()) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
-  } catch(e) {
-    hideTyping();
-    console.error('AI Error:', e);
-    addChatMessage('💪 <strong>Connection Error</strong><br>AI coach se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: progressive overload, 1.6–2.2g protein/kg, 300–500 kcal surplus, 7–9 hrs sleep, train each muscle 2x/week.<br><br>⚠️ Consult a fitness professional.', 'bot');
-  } finally {
+    var reply = generateFFMIReply(msg);
+    addChatMessage(reply, 'bot');
     isAIProcessing = false;
-  }
+  }, 500 + Math.random() * 400);
 }
 
 document.querySelectorAll('.ai-suggestion-chip').forEach(function(chip) {
