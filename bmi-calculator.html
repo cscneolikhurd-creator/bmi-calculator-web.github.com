@@ -12,7 +12,6 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://healthcalc.in/bac-calculator.html">
 
-<!-- JSON-LD Schema for SEO -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,14 +54,12 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 
-<!-- Libraries -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="global.css">
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -73,7 +70,7 @@
 <style>
 :root {
   --primary: #667eea; --primary-hover: #5a67d8; --primary-light: #e0e7ff; --secondary: #764ba2;
-  --danger: #ef4444; --warning: #f59e0b; --success: #10b981; --dark: #0f172a; --card-bg: #ffffff; 
+  --danger: #ef4444; --warning: #f59e0b; --success: #10b981; --dark: #0f172a; --card-bg: #ffffff;
   --text: #1e293b; --text-muted: #64748b; --border: #e2e8f0;
   --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
   --shadow-sm: 0 2px 4px rgba(0,0,0,0.02); --shadow-md: 0 8px 16px rgba(0,0,0,0.06);
@@ -88,7 +85,6 @@ body.dark {
 body { font-family: 'Inter', sans-serif; background: var(--bg-gradient); color: var(--text); line-height: 1.6; min-height: 100vh; transition: var(--transition); }
 .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
 
-/* Right padding to prevent overlap with global prefs widget */
 .top-nav { background: var(--card-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 16px 240px 16px 24px; border-radius: 100px; margin-bottom: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 16px; z-index: 1000; flex-wrap: wrap; gap: 10px; }
 .nav-links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 14px; padding: 8px 20px; border-radius: 50px; transition: var(--transition); }
@@ -104,7 +100,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg-gradient); color: 
 .unit-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
 .hero { text-align: center; padding: 30px 20px 40px; }
-.hero h1 { font-size: clamp(26px, 5vw, 42px); font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; color: transparent; margin-bottom: 12px; letter-spacing: -1px; }
+.hero h1 { font-size: clamp(26px, 5vw, 42px); font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 12px; letter-spacing: -1px; }
 .hero p { font-size: 16px; color: var(--text-muted); max-width: 760px; margin: 0 auto; }
 .health-authority-note { background: var(--primary-light); color: var(--primary-hover); padding: 10px 20px; border-radius: 50px; font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; }
 
@@ -122,7 +118,7 @@ body.dark .privacy-badge { background: #052e16; color: #6ee7b7; border-color: #1
 label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--text); font-size: 14px; }
 label i { color: var(--primary); margin-right: 6px; }
 
-input, select { width: 100%; padding: 14px 16px; border: 2px solid var(--border); border-radius: var(--radius-md); font-size: 15px; background: var(--card-bg); color: var(--text); outline: none; transition: var(--transition); font-weight: 500; }
+input, select { width: 100%; padding: 14px 16px; border: 2px solid var(--border); border-radius: var(--radius-md); font-size: 15px; background: var(--card-bg); color: var(--text); outline: none; transition: var(--transition); font-weight: 500; font-family: inherit; }
 input:focus, select:focus { border-color: var(--primary); }
 
 .drink-item { background: var(--card-bg); padding: 16px; border-radius: var(--radius-md); margin-bottom: 12px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
@@ -130,21 +126,20 @@ input:focus, select:focus { border-color: var(--primary); }
 .drink-item input { flex: 1; min-width: 80px; margin-bottom: 0; }
 .remove-drink { background: #fee2e2; color: var(--danger); border: none; padding: 14px 20px; border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: var(--transition); }
 .remove-drink:hover { background: #fecaca; }
-.add-drink-btn { background: var(--primary-light); color: var(--primary-hover); border: 2px dashed var(--primary); padding: 14px; border-radius: var(--radius-md); cursor: pointer; font-weight: 700; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; transition: var(--transition); margin-top: 10px; }
+.add-drink-btn { background: var(--primary-light); color: var(--primary-hover); border: 2px dashed var(--primary); padding: 14px; border-radius: var(--radius-md); cursor: pointer; font-weight: 700; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; transition: var(--transition); margin-top: 10px; font-family: inherit; }
 .add-drink-btn:hover { background: var(--primary); color: white; }
 
 .standard-drinks-display { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 12px 16px; border-radius: var(--radius-md); font-size: 13px; font-weight: 600; margin-top: 12px; }
 body.dark .standard-drinks-display { background: #422006; color: #fcd34d; border-color: #92400e; }
 
-.calc-btn { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border: none; padding: 18px; width: 100%; border-radius: 50px; font-size: 18px; font-weight: 800; cursor: pointer; margin: 20px 0; transition: var(--transition); box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3); display: flex; justify-content: center; gap: 10px; align-items: center; }
+.calc-btn { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border: none; padding: 18px; width: 100%; border-radius: 50px; font-size: 18px; font-weight: 800; cursor: pointer; margin: 20px 0; transition: var(--transition); box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3); display: flex; justify-content: center; gap: 10px; align-items: center; font-family: inherit; }
 .calc-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(102, 126, 234, 0.4); }
 .calc-btn.secondary { background: var(--card-bg); color: var(--text); border: 2px solid var(--border); box-shadow: none; }
 .calc-btn.green { background: linear-gradient(135deg,#10b981,#059669); box-shadow: 0 8px 20px rgba(16,185,129,0.3); }
 
-/* RESULT & PDF TARGET */
 .result-box { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-radius: var(--radius-xl); padding: 32px; color: white; text-align: center; border: 2px solid transparent; transition: all 0.4s; position: relative; }
 .medically-reviewed-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(16,185,129,0.15); color: #6ee7b7; padding: 6px 14px; border-radius: 50px; font-size: 11px; font-weight: 700; margin-bottom: 20px; border: 1px solid rgba(16,185,129,0.3); }
-.bac-value { font-size: 64px; font-weight: 900; background: linear-gradient(135deg, #fbbf24, #f59e0b); -webkit-background-clip: text; color: transparent; margin: 10px 0; line-height: 1; }
+.bac-value { font-size: 64px; font-weight: 900; background: linear-gradient(135deg, #fbbf24, #f59e0b); -webkit-background-clip: text; background-clip: text; color: transparent; margin: 10px 0; line-height: 1; }
 .bac-label { font-size: 15px; opacity: 0.8; font-weight: 500; }
 .bac-badge { display: inline-block; margin-top: 8px; padding: 6px 16px; border-radius: 30px; font-size: 12px; font-weight: 800; letter-spacing: 1px; }
 .bac-badge.legal { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3); }
@@ -159,6 +154,7 @@ body.dark .standard-drinks-display { background: #422006; color: #fcd34d; border
 .safety-message { margin-top: 16px; padding: 16px; border-radius: var(--radius-md); font-size: 14px; font-weight: 700; }
 .safety-message.critical { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
 .safety-message.safe { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3); }
+.safety-message.warning { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); }
 .safety-message.emergency { background: rgba(239,68,68,0.35); color: white; border: 2px solid #ef4444; animation: pulse 1.5s infinite; }
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.7); } 50% { box-shadow: 0 0 0 12px rgba(239,68,68,0); } }
 
@@ -170,24 +166,28 @@ body.dark .standard-drinks-display { background: #422006; color: #fcd34d; border
 .legal-info-box { background: rgba(255,255,255,0.05); padding: 16px; border-radius: 12px; margin-top: 16px; text-align: left; font-size: 12px; }
 .legal-info-box h4 { color: #fbbf24; margin-bottom: 8px; font-size: 14px; }
 
-/* AI CHAT */
 .ai-chat-panel { margin-top: 20px; border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-lg); overflow: hidden; background: rgba(15,23,42,0.6); backdrop-filter: blur(16px); text-align: left; }
 .ai-chat-header { background: linear-gradient(135deg, rgba(102,126,234,0.2), rgba(118,75,162,0.2)); color: white; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
 .ai-chat-messages { height: 280px; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; font-size: 14px; }
-.ai-message { max-width: 85%; padding: 14px 18px; line-height: 1.5; }
+.ai-message { max-width: 85%; padding: 14px 18px; line-height: 1.5; animation: slideIn 0.3s ease; word-wrap: break-word; }
+@keyframes slideIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 .ai-message-bot { background: rgba(255,255,255,0.1); color: #f8fafc; border-radius: 16px; border-top-left-radius: 4px; align-self: flex-start; }
 .ai-message-user { background: var(--primary); color: white; font-weight: 500; border-radius: 16px; border-top-right-radius: 4px; align-self: flex-end; }
 .ai-chat-suggestions { display: flex; overflow-x: auto; gap: 8px; padding: 12px 16px; background: rgba(0,0,0,0.2); }
+.ai-chat-suggestions::-webkit-scrollbar { display: none; }
 .ai-suggestion-chip { background: rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 50px; font-size: 12px; cursor: pointer; color: #cbd5e1; white-space: nowrap; transition: var(--transition); border: 1px solid transparent; }
 .ai-suggestion-chip:hover { background: rgba(255,255,255,0.2); color: white; }
 .ai-chat-input-row { display: flex; gap: 12px; padding: 16px; background: rgba(0,0,0,0.4); }
-.ai-chat-input { flex: 1; padding: 14px 20px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white; font-size: 14px; outline: none; }
-.ai-chat-send-btn { width: 48px; height: 48px; border-radius: 50%; background: var(--primary); color: white; border: none; cursor: pointer; font-size: 18px; }
+.ai-chat-input { flex: 1; padding: 14px 20px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: white; font-size: 14px; outline: none; font-family: inherit; }
+.ai-chat-input:focus { border-color: var(--primary); }
+.ai-chat-send-btn { width: 48px; height: 48px; border-radius: 50%; background: var(--primary); color: white; border: none; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+.ai-chat-send-btn:hover { background: var(--primary-hover); }
 .typing-dots { display: flex; gap: 4px; padding: 4px; }
 .typing-dots div { width: 6px; height: 6px; background: #cbd5e1; border-radius: 50%; animation: typing 1.4s infinite ease-in-out; }
+.typing-dots div:nth-child(1) { animation-delay: -0.32s; }
+.typing-dots div:nth-child(2) { animation-delay: -0.16s; }
 @keyframes typing { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
 
-/* INTERLINKING SECTION (SEO) */
 .interlink-section { margin-top: 40px; padding: 30px; background: var(--card-bg); border-radius: var(--radius-xl); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
 .interlink-title { font-size: 22px; font-weight: 800; margin-bottom: 20px; color: var(--text); text-align: center; }
 .interlink-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
@@ -200,6 +200,15 @@ body.dark .standard-drinks-display { background: #422006; color: #fcd34d; border
   .card { padding: 20px; }
   .top-nav { padding: 12px 16px; }
   .nav-links a { font-size: 12px; padding: 6px 12px; }
+}
+
+@media print {
+  .top-nav, .ai-chat-panel, .btn-group, .international-bar, .privacy-badge, footer, button, .add-drink-btn, .remove-drink, .interlink-section, .hero .health-authority-note { display: none !important; }
+  body { background: white; color: black; padding: 0; }
+  .card { box-shadow: none; border: 1px solid #ccc; }
+  .result-box { background: white !important; color: black !important; border: 2px solid #333; }
+  .bac-value { color: #f59e0b !important; -webkit-text-fill-color: #f59e0b !important; }
+  .legal-card { background: #f5f5f5 !important; color: black !important; border: 1px solid #999 !important; }
 }
 </style>
 </head>
@@ -331,7 +340,6 @@ body.dark .standard-drinks-display { background: #422006; color: #fcd34d; border
 
     <button class="calc-btn" onclick="calculateBAC()"><i class="fas fa-calculator"></i> Calculate BAC</button>
 
-    <!-- PDF TARGET START -->
     <div id="pdf-content">
       <div class="result-box" id="resultBox">
         <div class="medically-reviewed-badge">
@@ -350,7 +358,7 @@ body.dark .standard-drinks-display { background: #422006; color: #fcd34d; border
         <div class="sober-time" id="soberTime">⏱️ Enter details to calculate sober time.<div class="sober-time-clock" id="soberTimeClock"></div></div>
         <div id="safetyMessage" class="safety-message"></div>
         <div class="chart-container"><canvas id="eliminationChart"></canvas></div>
-        
+
         <div class="legal-info-box">
           <h4>⚖️ Legal Info for <span id="penaltyCountry">India</span></h4>
           <span id="penaltyText"></span>
@@ -361,6 +369,7 @@ body.dark .standard-drinks-display { background: #422006; color: #fcd34d; border
             <div style="display:flex; align-items:center; gap:8px;">
               <i class="fas fa-robot" style="color:var(--primary-light);"></i>
               <span>Global BAC Safety Assistant</span>
+              <span style="font-size:10px; background:rgba(16,185,129,0.2); color:#6ee7b7; padding:3px 10px; border-radius:20px; margin-left:auto;">🟢 Online</span>
             </div>
           </div>
           <div class="ai-chat-messages" id="aiChatMessages">
@@ -372,6 +381,8 @@ body.dark .standard-drinks-display { background: #422006; color: #fcd34d; border
             <div class="ai-suggestion-chip" onclick="sendAIMessage('Based on my BAC, how long until I am completely sober?')">⏱️ My sober time?</div>
             <div class="ai-suggestion-chip" onclick="sendAIMessage('What are the exact penalties in my selected country?')">⚖️ Local legal limits</div>
             <div class="ai-suggestion-chip" onclick="sendAIMessage('What actually works to reduce BAC faster?')">⚡ Reduce BAC fast?</div>
+            <div class="ai-suggestion-chip" onclick="sendAIMessage('What are the signs of alcohol poisoning?')">🚨 Alcohol poisoning</div>
+            <div class="ai-suggestion-chip" onclick="sendAIMessage('How can I safely get home after drinking?')">🚕 Safe ride home</div>
           </div>
           <div class="ai-chat-input-row">
             <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Ask about alcohol safety..." onkeypress="if(event.key==='Enter')sendAIMessage()">
@@ -380,7 +391,6 @@ body.dark .standard-drinks-display { background: #422006; color: #fcd34d; border
         </div>
       </div>
     </div>
-    <!-- PDF TARGET END -->
 
     <div style="display:flex; gap:12px; margin-top:24px; margin-bottom:24px; flex-wrap:wrap;">
       <button class="calc-btn secondary" style="flex:1; min-width:120px; margin:0;" onclick="resetAll()"><i class="fas fa-redo"></i> Reset</button>
@@ -388,7 +398,6 @@ body.dark .standard-drinks-display { background: #422006; color: #fcd34d; border
       <button class="calc-btn green" style="flex:1; min-width:120px; margin:0;" onclick="shareResult()"><i class="fas fa-share-alt"></i> Share</button>
     </div>
 
-    <!-- INTERLINKING SECTION (SEO & UX) -->
     <div class="interlink-section">
       <h3 class="interlink-title">Explore More Health Tools</h3>
       <div class="interlink-grid">
@@ -416,6 +425,7 @@ var isAIProcessing = false;
 var currentUnitBAC = 'metric';
 var currentCountry = 'in';
 var eliminationChartInstance = null;
+var chartData = null;
 
 /* ==============================================
    GLOBAL DATA DICTIONARIES
@@ -474,7 +484,6 @@ function setUnit(unit, skipGlobalSync) {
   document.querySelectorAll('.unit-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.unitbac === unit); });
   document.getElementById('metricFieldsBAC').style.display = (unit === 'metric') ? 'block' : 'none';
   document.getElementById('imperialFieldsBAC').style.display = (unit === 'imperial') ? 'block' : 'none';
-  // Sync with the global prefs widget (prevents double-source-of-truth)
   if (!skipGlobalSync && window.HealthCalc) HealthCalc.setUnits(unit);
   calculateBAC();
 }
@@ -494,9 +503,6 @@ function setCountry(code) {
   currentCountry = code;
   localStorage.setItem('healthcalc_country', code);
   document.getElementById('countrySelect').value = code;
-  // NOTE: Units are intentionally NOT auto-switched here.
-  // The user's unit choice (via global widget or page buttons) is respected.
-  // On first page load, units are derived from locale by global.js anyway.
   calculateBAC();
 }
 
@@ -522,38 +528,35 @@ function getDrinkBreakdown() {
   return { breakdown: breakdown, totalAlcohol: totalAlcohol };
 }
 
-var chartData = null;
-
 function calculateBAC() {
   var gender = currentUnitBAC === 'metric' ? document.getElementById('gender').value : document.getElementById('genderImp').value;
   var weight;
   if (currentUnitBAC === 'metric') weight = parseFloat(document.getElementById('weightMetricBAC').value);
   else { var wl = parseFloat(document.getElementById('weightImpBAC').value); weight = wl * 0.453592; }
-  
+
   var hours = parseFloat(document.getElementById('hours').value);
   var metabolism = 0.015;
-  
+
   if (isNaN(weight) || weight <= 0) return;
   if (isNaN(hours) || hours < 0) hours = 0;
-  
+
   var data = getDrinkBreakdown();
   var totalAlcohol = data.totalAlcohol;
-  
-  // Dynamic Standard Drinks based on country
+
   var stdDrinkWeight = countryData[currentCountry].stdDrinkG;
   var stdDrinks = totalAlcohol / stdDrinkWeight;
   document.getElementById('stdDrinkText').textContent = stdDrinks.toFixed(1) + ' (' + stdDrinkWeight + 'g per drink)';
-  
+
   if (totalAlcohol === 0) {
     document.getElementById('bacResult').innerText = '0.000%';
     updateResults(0, metabolism);
     return;
   }
-  
+
   var r = gender === 'male' ? 0.68 : 0.55;
   var bac = (totalAlcohol / (weight * r)) / 10;
   bac = Math.max(0, parseFloat((bac - (hours * metabolism)).toFixed(3)));
-  
+
   document.getElementById('bacResult').innerText = bac.toFixed(3) + '%';
   updateResults(bac, metabolism);
 }
@@ -561,28 +564,27 @@ function calculateBAC() {
 function updateResults(bac, metabolism) {
   var cd = countryData[currentCountry];
   var limit = cd.limit;
-  
+
   document.getElementById('scaleIndicator').style.left = Math.min(bac * 500, 100) + '%';
-  
+
   var badge = document.getElementById('bacStatusBadge');
   if (limit === 0) {
     badge.innerHTML = bac > 0 ? '<span class="bac-badge over">⚠️ ANY ALCOHOL = ILLEGAL</span>' : '<span class="bac-badge legal">✅ Sober</span>';
   } else {
     badge.innerHTML = bac >= limit ? '<span class="bac-badge over">🚫 OVER LEGAL LIMIT</span>' : '<span class="bac-badge legal">✅ Below Legal Limit</span>';
   }
-  
+
   var displayCountries = ['in', 'us', 'uk-eng', 'ae', 'de', 'au'];
   var gridHtml = '';
   displayCountries.forEach(function(code) {
     var c = countryData[code]; if (!c) return;
-    // FIX: Each card evaluates against ITS OWN limit, not current selected country
     var status = c.limit === 0
       ? (bac > 0 ? '<span style="color:#fca5a5; font-weight:bold;">ZERO</span>' : '<span style="color:#6ee7b7; font-weight:bold;">OK</span>')
       : (bac >= c.limit ? '<span style="color:#fca5a5; font-weight:bold;">OVER</span>' : '<span style="color:#6ee7b7; font-weight:bold;">SAFE</span>');
     gridHtml += '<div class="legal-card' + (code === currentCountry ? ' selected' : '') + '"><div>' + c.flag + ' ' + c.name + '</div><div style="margin:4px 0; font-size:14px; font-weight:bold;">' + (c.limit === 0 ? '0.00%' : c.limit.toFixed(2) + '%') + '</div><div>' + status + '</div></div>';
   });
   document.getElementById('legalLimitsGrid').innerHTML = gridHtml;
-  
+
   var soberHtml = '', soberClockHtml = '';
   if (bac > 0) {
     var htz = bac / metabolism;
@@ -595,19 +597,18 @@ function updateResults(bac, metabolism) {
   }
   document.getElementById('soberTime').innerHTML = soberHtml;
   document.getElementById('soberTimeClock').innerHTML = soberClockHtml;
-  
+
   var sm = '', sc = '';
-  // Dynamic Emergency Numbers
   if (bac >= 0.25) { sm = '⚠️ <strong>SEVERE:</strong> High BAC. Risk of poisoning. Call ' + cd.emergency + ' immediately. Do NOT drive.'; sc = 'critical'; }
   else if (bac >= limit) { sm = '⚠️ <strong>CRITICAL:</strong> You are OVER the legal limit in ' + cd.name + '. DO NOT DRIVE.'; sc = 'critical'; }
   else if (bac > 0) { sm = '⚠️ <strong>CAUTION:</strong> Any alcohol impairs driving. Use a designated driver.'; sc = 'warning'; }
   else { sm = '✅ Sober and legally safe.'; sc = 'safe'; }
-  
+
   var se = document.getElementById('safetyMessage');
   se.innerHTML = sm; se.className = 'safety-message ' + sc;
   document.getElementById('penaltyCountry').textContent = cd.name;
   document.getElementById('penaltyText').textContent = cd.penalty;
-  
+
   chartData = { bac: bac, metabolism: metabolism, limit: limit };
   updateEliminationChart();
 }
@@ -616,18 +617,17 @@ function updateEliminationChart() {
   if (!chartData) return;
   var canvas = document.getElementById('eliminationChart');
   if (!canvas) return;
-  
   if (eliminationChartInstance) eliminationChartInstance.destroy();
-  
+
   var maxHours = Math.max(6, Math.ceil(chartData.bac / chartData.metabolism) + 2);
   var labels = [], data = [], limitLine = [];
-  
+
   for (var h = 0; h <= maxHours; h += 0.5) {
     labels.push(h + 'h');
     data.push(Math.max(0, chartData.bac - chartData.metabolism * h));
     limitLine.push(chartData.limit > 0 ? chartData.limit : 0);
   }
-  
+
   var isDark = document.body.classList.contains('dark');
   var textColor = isDark ? '#94a3b8' : '#64748b';
   var gridColor = isDark ? '#334155' : '#e2e8f0';
@@ -647,14 +647,13 @@ function updateEliminationChart() {
    ============================================== */
 function addDrink() {
   var div = document.createElement('div'); div.className = 'drink-item';
-  div.innerHTML = `
-    <select class="drink-type" onchange="calculateBAC()">
-      <optgroup label="🇮🇳 Indian Beer"><option value="kingfisher-strong">🍺 Kingfisher Strong (650ml, 8%)</option><option value="kingfisher-premium">🍺 Kingfisher Premium (650ml, 4.8%)</option></optgroup>
-      <optgroup label="🇮🇳 Indian Spirits"><option value="old-monk">🥃 Old Monk Rum (60ml, 42.8%)</option><option value="blenders-pride">🥃 Blenders Pride (60ml, 42.8%)</option></optgroup>
-      <optgroup label="🌍 Western"><option value="beer">🍺 Beer (355ml, 5%)</option><option value="wine">🍷 Wine (148ml, 12%)</option></optgroup>
-    </select>
-    <input type="number" class="drink-quantity" placeholder="Qty" value="1" step="0.5" min="0" oninput="calculateBAC()">
-    <button class="remove-drink" title="Remove Drink" onclick="removeDrink(this)"><i class="fas fa-trash-alt"></i></button>`;
+  div.innerHTML = '<select class="drink-type" onchange="calculateBAC()">' +
+    '<optgroup label="🇮🇳 Indian Beer"><option value="kingfisher-strong">🍺 Kingfisher Strong (650ml, 8%)</option><option value="kingfisher-premium">🍺 Kingfisher Premium (650ml, 4.8%)</option></optgroup>' +
+    '<optgroup label="🇮🇳 Indian Spirits"><option value="old-monk">🥃 Old Monk Rum (60ml, 42.8%)</option><option value="blenders-pride">🥃 Blenders Pride (60ml, 42.8%)</option></optgroup>' +
+    '<optgroup label="🌍 Western"><option value="beer">🍺 Beer (355ml, 5%)</option><option value="wine">🍷 Wine (148ml, 12%)</option></optgroup>' +
+    '</select>' +
+    '<input type="number" class="drink-quantity" placeholder="Qty" value="1" step="0.5" min="0" oninput="calculateBAC()">' +
+    '<button class="remove-drink" title="Remove Drink" onclick="removeDrink(this)"><i class="fas fa-trash-alt"></i></button>';
   document.getElementById('drinksContainer').appendChild(div);
   calculateBAC();
 }
@@ -671,19 +670,25 @@ function resetAll() {
   document.getElementById('hours').value = 1;
   var container = document.getElementById('drinksContainer');
   container.innerHTML = ''; addDrink(); container.querySelector('.drink-quantity').value = 1;
+  document.getElementById('aiChatMessages').innerHTML =
+    '<div class="ai-message ai-message-bot"><strong>Chat reset. 👋</strong><br>Calculate your BAC above, then ask me about sober time, local laws, or safety.</div>';
   calculateBAC();
 }
 
 /* ==============================================
-   PREMIUM EXPORT & SHARE (FIXED FOR DARK MODE)
+   PREMIUM EXPORT & SHARE
    ============================================== */
 async function shareResult() {
   var text = 'My estimated BAC: ' + document.getElementById('bacResult').innerText + '\nCalculated on HealthCalc.in';
   if (navigator.share) {
     try { await navigator.share({ title: 'My BAC Result', text: text, url: window.location.href }); } catch(e) {}
   } else {
-    await navigator.clipboard.writeText(text + ' ' + window.location.href);
-    alert('✅ Result copied to clipboard!');
+    try {
+      await navigator.clipboard.writeText(text + ' ' + window.location.href);
+      alert('✅ Result copied to clipboard!');
+    } catch(e) {
+      prompt('Copy:', text + ' ' + window.location.href);
+    }
   }
 }
 
@@ -692,8 +697,6 @@ function exportPDF() {
     alert('Please calculate BAC first.'); return;
   }
   const element = document.getElementById('pdf-content');
-  
-  // Force Light Mode for PDF generation
   let wasDark = document.body.classList.contains('dark');
   if (wasDark) document.body.classList.remove('dark');
 
@@ -701,12 +704,12 @@ function exportPDF() {
 
   html2pdf().set(opt).from(element).save().then(() => {
     if (wasDark) document.body.classList.add('dark');
-    if (chartData) updateEliminationChart(); // Re-render chart with dark/light colors
+    if (chartData) updateEliminationChart();
   });
 }
 
 /* ==============================================
-   AI CHAT WITH FULL GLOBAL CONTEXT
+   CLIENT-SIDE AI ENGINE (NO BACKEND REQUIRED)
    ============================================== */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
@@ -716,80 +719,201 @@ function addChatMessage(text, sender) {
   msgDiv.innerHTML = text;
   md.appendChild(msgDiv); md.scrollTop = md.scrollHeight;
 }
+function showTyping() {
+  var md = document.getElementById('aiChatMessages');
+  var td = document.createElement('div'); td.id = 'aiTypingIndicator'; td.className = 'ai-message ai-message-bot';
+  td.innerHTML = '<div class="typing-dots"><div></div><div></div><div></div></div>';
+  md.appendChild(td); md.scrollTop = md.scrollHeight;
+}
+function hideTyping() { var t = document.getElementById('aiTypingIndicator'); if (t) t.remove(); }
+
+function generateBACReply(userMessage) {
+  var msg = userMessage.toLowerCase();
+  var lines = [];
+  function add(s){ lines.push(s); }
+
+  var cd = countryData[currentCountry];
+  var bacText = document.getElementById('bacResult').innerText;
+  var bac = parseFloat(bacText) || 0;
+  var data = getDrinkBreakdown();
+  var drinkSummary = data.breakdown.map(function(d){ return d.qty + 'x ' + d.name; }).join(', ') || 'None';
+
+  /* -------- SOBER TIME -------- */
+  if (msg.match(/sober|how long|time|when.*safe|drive/)) {
+    add('⏱️ <strong>Your Sobriety Time</strong>');
+    add('');
+    add('• Current BAC: <strong>' + bacText + '</strong>');
+    if (bac > 0) {
+      var htz = bac / 0.015;
+      var hrs = Math.floor(htz), mins = Math.round((htz - hrs) * 60);
+      add('• Time to zero: <strong>' + (hrs > 0 ? hrs + 'h ' : '') + mins + 'm</strong>');
+      add('• Legal to drive in ' + cd.name + ' (below ' + cd.limit + '%): <strong>' + Math.max(0, Math.ceil((bac - cd.limit) / 0.015 * 10) / 10).toFixed(1) + 'h</strong>');
+    } else {
+      add('• You are at <strong>0.000%</strong> — safe to drive.');
+    }
+    add('');
+    add('• <strong>Rate:</strong> ~0.015% per hour (fixed — nothing speeds this up).');
+    add('• Coffee, cold showers, food, exercise — <strong>do NOT reduce BAC</strong>.');
+    add('• Only <strong>time</strong> lowers BAC.');
+    add('');
+    add('⚠️ Never drink and drive.');
+    return lines.join('\n');
+  }
+
+  /* -------- LOCAL LEGAL LIMITS -------- */
+  if (msg.match(/legal|limit|penalty|law|fine|country|punish/)) {
+    add('⚖️ <strong>' + cd.flag + ' Legal Info — ' + cd.name + '</strong>');
+    add('');
+    add('• Legal limit: <strong>' + (cd.limit === 0 ? '0.00% (zero tolerance)' : cd.limit.toFixed(2) + '%') + '</strong>');
+    add('• Your BAC: <strong>' + bacText + '</strong> → ' + (bac >= cd.limit ? '🚫 OVER LIMIT' : '✅ Below limit'));
+    add('• Emergency number: <strong>' + cd.emergency + '</strong>');
+    add('• Penalty: ' + cd.penalty);
+    add('');
+    add('• Other countries:');
+    ['in','us','uk-eng','ae','de','au'].forEach(function(code) {
+      var c = countryData[code];
+      add('  – ' + c.flag + ' ' + c.name + ': ' + (c.limit === 0 ? '0.00%' : c.limit.toFixed(2) + '%'));
+    });
+    add('');
+    add('⚠️ Never drink and drive.');
+    return lines.join('\n');
+  }
+
+  /* -------- REDUCE BAC FAST -------- */
+  if (msg.match(/reduce|faster|speed|sober up|coffee|cold shower/)) {
+    add('⚡ <strong>What Actually Works to Reduce BAC</strong>');
+    add('');
+    add('• <strong>Only TIME</strong> reduces BAC — ~0.015% per hour.');
+    add('• <strong>Myths that do NOT work:</strong>');
+    add('  – ☕ Coffee — only masks drowsiness, BAC unchanged');
+    add('  – 🚿 Cold shower — wakes you up, BAC unchanged');
+    add('  – 🍔 Food — slows absorption before drinking, but does NOT lower existing BAC');
+    add('  – 🏃 Exercise — BAC unchanged');
+    add('  – 💊 "Sober-up" pills — no proven benefit');
+    add('');
+    add('• <strong>What helps:</strong> Water (hydration), rest, time, and a safe ride home.');
+    add('• <strong>Emergency:</strong> If BAC ≥ 0.25%, call ' + cd.emergency + ' — risk of alcohol poisoning.');
+    add('');
+    add('⚠️ Never drink and drive.');
+    return lines.join('\n');
+  }
+
+  /* -------- ALCOHOL POISONING -------- */
+  if (msg.match(/poison|emergency|hospital| overdose|severe/)) {
+    add('🚨 <strong>Alcohol Poisoning — Emergency Signs</strong>');
+    add('');
+    add('Call <strong>' + cd.emergency + '</strong> immediately if someone has:');
+    add('• Confusion, slurred speech, unconsciousness');
+    add('• Vomiting repeatedly');
+    add('• Seizures');
+    add('• Slow breathing (<8 breaths/min)');
+    add('• Pale/blue skin, low body temperature');
+    add('');
+    add('• <strong>Do NOT</strong> leave them alone.');
+    add('• <strong>Do NOT</strong> induce vomiting.');
+    add('• Place them on their side (recovery position).');
+    add('• Stay with them until help arrives.');
+    add('');
+    add('⚠️ Never drink and drive.');
+    return lines.join('\n');
+  }
+
+  /* -------- SAFE RIDE HOME -------- */
+  if (msg.match(/ride|home|taxi|cab|uber|ola|driver|transport/)) {
+    add('🚕 <strong>Safe Ride Home Options</strong>');
+    add('');
+    add('• <strong>Designated driver:</strong> Plan before drinking.');
+    add('• <strong>Cab apps:</strong> Uber, Ola, Rapido (India), local taxis.');
+    add('• <strong>Public transport:</strong> Metro, bus — safe if not too late.');
+    add('• <strong>Friends/family:</strong> Call someone sober.');
+    add('• <strong>Stay over:</strong> Sleep at the venue if possible.');
+    add('• <strong>Emergency:</strong> Call ' + cd.emergency + ' if unsafe.');
+    add('');
+    add('• Your BAC: <strong>' + bacText + '</strong> — ' + (bac > 0 ? 'do NOT drive.' : 'you are sober.'));
+    add('');
+    add('⚠️ Never drink and drive.');
+    return lines.join('\n');
+  }
+
+  /* -------- HOW BAC IS CALCULATED -------- */
+  if (msg.match(/calculate|formula|widmark|how.*work|accurate/)) {
+    add('🧮 <strong>How BAC Is Calculated (Widmark Formula)</strong>');
+    add('');
+    add('• Formula: <strong>BAC = (Alcohol in grams) / (Weight in kg × r × 10) − (Hours × 0.015)</strong>');
+    add('• <strong>r factor:</strong> Male ~0.68, Female ~0.55 (body water %).');
+    add('• <strong>Elimination:</strong> ~0.015% per hour.');
+    add('• <strong>Food:</strong> Empty stomach absorbs faster (peak 15–30 min); full meal slows absorption.');
+    add('• <strong>Accuracy:</strong> ±20% — varies by liver health, genetics, medications, hydration.');
+    add('');
+    add('• Your drinks: ' + drinkSummary);
+    add('• Your BAC: <strong>' + bacText + '</strong>');
+    add('');
+    add('⚠️ Never drink and drive.');
+    return lines.join('\n');
+  }
+
+  /* -------- DEFAULT -------- */
+  add('🍷 <strong>BAC Safety Assistant</strong>');
+  add('');
+  add('• Current BAC: <strong>' + bacText + '</strong>');
+  add('• Country: ' + cd.flag + ' ' + cd.name + ' (limit ' + (cd.limit === 0 ? '0.00%' : cd.limit.toFixed(2) + '%') + ')');
+  add('• Drinks: ' + drinkSummary);
+  add('');
+  add('I can help with:');
+  add('• ⏱️ Sober time — ask "sober time"');
+  add('• ⚖️ Local legal limits — ask "legal limits"');
+  add('• ⚡ Reduce BAC fast — ask "reduce BAC"');
+  add('• 🚨 Alcohol poisoning — ask "poisoning"');
+  add('• 🚕 Safe ride home — ask "safe ride"');
+  add('• 🧮 How BAC works — ask "formula"');
+  add('');
+  add('⚠️ Never drink and drive.');
+  return lines.join('\n');
+}
 
 async function sendAIMessage(prefilledText) {
   if (isAIProcessing) return;
   var input = document.getElementById('aiChatInput');
   var message = prefilledText || input.value.trim();
   if (!message) return;
-  
+
   isAIProcessing = true;
   addChatMessage(message, 'user');
   if (!prefilledText) input.value = '';
-  
-  var md = document.getElementById('aiChatMessages');
-  var td = document.createElement('div'); td.id = 'aiTypingIndicator'; td.className = 'ai-message ai-message-bot';
-  td.innerHTML = '<div class="typing-dots"><div></div><div></div><div></div></div>';
-  md.appendChild(td); md.scrollTop = md.scrollHeight;
-  
-  var cd = countryData[currentCountry];
-  var data = getDrinkBreakdown();
-  
-  // Deep Context for AI
-  var context = `[USER PROFILE - BAC ASSESSMENT]\n`;
-  context += `- Current BAC: ${document.getElementById('bacResult').innerText}\n`;
-  context += `- Selected Country: ${cd.name} (Legal limit: ${cd.limit}%)\n`;
-  context += `- Emergency Number for this country: ${cd.emergency}\n`;
-  context += `- Gender: ${currentUnitBAC === 'metric' ? document.getElementById('gender').value : document.getElementById('genderImp').value}\n`;
-  context += `- Drinks consumed: ${data.breakdown.map(d => d.qty + 'x ' + d.name).join(', ') || 'None'}\n`;
-  context += `\n[INSTRUCTIONS]\nYou are an expert BAC Safety Assistant. Use the user's exact numbers. Reference the local laws of ${cd.name}. Keep responses under 150 words. Use **bold** for key numbers. Always end with: "⚠️ Never drink and drive."\n\n[USER QUESTION]\n${message}`;
-  
-  try {
-    var response = await fetch('/api/chat', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userMessage: context })
-    });
-    var resData = await response.json();
-    document.getElementById('aiTypingIndicator')?.remove();
-    addChatMessage(resData.reply || resData.message || 'AI is currently unavailable.', 'bot');
-  } catch (e) {
-    document.getElementById('aiTypingIndicator')?.remove();
-    addChatMessage('❌ <strong>Connection Error</strong><br>Please try again. Only time reduces BAC.', 'bot');
-  } finally {
+  showTyping();
+
+  setTimeout(function(){
+    hideTyping();
+    var reply = generateBACReply(message);
+    addChatMessage(reply, 'bot');
     isAIProcessing = false;
-  }
+  }, 550 + Math.random() * 400);
 }
 
 /* ==============================================
    INIT
    ============================================== */
-/* Helper: derive initial country from user's browser locale */
 function getInitialCountryFromRegion() {
   if (window.HealthCalc) {
-    var region = HealthCalc.getRegion(); // 'US' | 'UK' | 'EU' | 'AU' | 'CA' | 'IN'
+    var region = HealthCalc.getRegion();
     var map = { 'US': 'us', 'UK': 'uk-eng', 'EU': 'de', 'AU': 'au', 'CA': 'ca', 'IN': 'in' };
     if (map[region]) return map[region];
   }
-  return 'us'; // international default
+  return 'us';
 }
 
 window.addEventListener('load', function() {
-  // 1) Sync units from global widget (auto-detected from locale)
   if (window.HealthCalc) setUnit(HealthCalc.getUnits(), true);
-
-  // 2) Determine initial country: saved → region-derived → 'us'
   var saved = localStorage.getItem('healthcalc_country');
   var initialCountry = (saved && countryData[saved]) ? saved : getInitialCountryFromRegion();
   document.getElementById('countrySelect').value = initialCountry;
   currentCountry = initialCountry;
-
-  // 3) Calc
   calculateBAC();
 });
 
-// Sync when user changes units via the global widget
 window.addEventListener('healthcalc:prefsChanged', function(e) {
   if (e.detail.units && e.detail.units !== currentUnitBAC) {
-    setUnit(e.detail.units, true); // true = skip HealthCalc.setUnits (avoid loop)
+    setUnit(e.detail.units, true);
   }
 });
 </script>
