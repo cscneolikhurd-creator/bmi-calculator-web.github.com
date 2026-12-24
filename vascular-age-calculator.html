@@ -106,7 +106,7 @@
 }
 </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="global.css">
 
@@ -131,7 +131,6 @@ body.dark {
 body { font-family: 'Inter', sans-serif; background: var(--bg-gradient); min-height: 100vh; padding: 20px; color: var(--text); transition: background 0.3s, color 0.3s; }
 .container { max-width: 1150px; margin: 0 auto; }
 
-/* Right padding to prevent overlap with global prefs widget */
 .top-nav { background: rgba(255,255,255,0.9); backdrop-filter: blur(12px); padding: 14px 240px 14px 24px; border-radius: 100px; margin-bottom: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 16px; z-index: 1000; flex-wrap: wrap; gap: 10px; }
 body.dark .top-nav { background: rgba(30,41,59,0.9); }
 .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -152,7 +151,6 @@ body.dark .privacy-badge { background: #052e16; color: #6ee7b7; border-color: #1
 .breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 500; }
 .breadcrumb a:hover { text-decoration: underline; }
 
-/* Override global sticky for this tool (page has its own top-nav) */
 .international-bar { position: static; display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; margin-bottom: 20px; background: var(--card-bg); padding: 12px 16px; border-radius: 14px; border: 1px solid var(--border); }
 .region-selector { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .region-selector label { font-weight: 600; font-size: 13px; }
@@ -324,9 +322,21 @@ footer a { color: var(--primary); text-decoration: none; }
 @media (max-width: 480px) {
   .top-nav { padding: 10px 120px 10px 14px; }
 }
+
+@media print {
+  .top-nav, .ai-chat-panel, .btn-group, .international-bar, .privacy-badge, footer, button, .breadcrumb, #historyList, .health-authority-note, .hero .badge-container { display: none !important; }
+  body { background: white; color: black; padding: 0; }
+  .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+  .score-box { background: white !important; color: black !important; border: 2px solid #333; }
+  .score-number { color: #dc2626 !important; }
+  .age-comparison { background: #f5f5f5 !important; color: #333 !important; }
+  .metric-card, .gauge-container, .rec-section { background: #f9f9f9 !important; }
+  .whatif-box, .india-box { background: white !important; border: 1px solid #999 !important; color: black !important; }
+  .whatif-box h3, .india-box h3 { color: #333 !important; }
+  .whatif-item, .india-box li { color: #333 !important; }
+}
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -334,17 +344,13 @@ footer a { color: var(--primary); text-decoration: none; }
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0d6efd">
 
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HealthCalc">
 <meta property="og:image" content="https://healthcalc.in/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-
-<!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 
@@ -583,6 +589,8 @@ footer a { color: var(--primary); text-decoration: none; }
           <span class="ai-suggestion-chip" data-msg="What BP and LDL targets should Indians aim for?">🎯 India targets</span>
           <span class="ai-suggestion-chip" data-msg="Explain South Asian heart risk (South Asian phenotype)">🧬 South Asian risk</span>
           <span class="ai-suggestion-chip" data-msg="What if I quit smoking and exercise 60 min/day?">🔮 What-if gains</span>
+          <span class="ai-suggestion-chip" data-msg="How to lower my heart age by 10 years?">📉 Lower heart age</span>
+          <span class="ai-suggestion-chip" data-msg="Explain PWV and arterial stiffness">📊 PWV explained</span>
         </div>
         <div class="ai-chat-input-row">
           <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Ask about heart health..." aria-label="Ask a question" onkeypress="if(event.key==='Enter')sendAIMessage()">
@@ -681,12 +689,8 @@ var vascularHistory = JSON.parse(localStorage.getItem('vascularHistory') || '[]'
 /* ==============================================
    REGION MAPPING (page ↔ HealthCalc)
    ============================================== */
-function regionToHealthCalc(r) {
-  return r === 'india' ? 'IN' : 'US';
-}
-function healthCalcToRegion(r) {
-  return r === 'IN' ? 'india' : 'international';
-}
+function regionToHealthCalc(r) { return r === 'india' ? 'IN' : 'US'; }
+function healthCalcToRegion(r) { return r === 'IN' ? 'india' : 'international'; }
 
 /* ==============================================
    HELPERS
@@ -732,12 +736,9 @@ function setRegion(region, skipSync) {
   document.getElementById('region').value = region;
   localStorage.setItem('vascular_region', region);
   document.getElementById('indiaBox').style.display = (region === 'india') ? 'block' : 'none';
-
-  // Sync with global widget
   if (!skipSync && window.HealthCalc) {
     HealthCalc.setRegion(regionToHealthCalc(region));
   }
-
   if (vascularData) calculateVascularAge(false);
 }
 
@@ -1065,7 +1066,7 @@ document.getElementById('sbpRange').addEventListener('input', function() {
 });
 
 /* ==============================================
-   AI CHAT (XSS-safe + India-aware)
+   CLIENT-SIDE AI ENGINE (NO BACKEND REQUIRED)
    ============================================== */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
@@ -1086,28 +1087,151 @@ function showTyping() {
 }
 function hideTyping() { var t = document.getElementById('aiTyping'); if (t) t.remove(); }
 
-function getVascularContext() {
-  if (!vascularData) return '[User is on Vascular Age Calculator — no calculation yet. Region: ' + currentRegion + ']';
-  var ctx = '[VASCULAR PROFILE — ' + (currentRegion === 'india' ? 'Indian (CSI)' : 'International (AHA/ACC)') + ']\n';
-  ctx += '- Chronological age: ' + vascularData.age + '\n';
-  ctx += '- Vascular age: ' + vascularData.vascularAge + ' (' + (vascularData.diff > 0 ? '+' : '') + vascularData.diff + ')\n';
-  ctx += '- Sex: ' + vascularData.gender + '\n';
-  ctx += '- SBP: ' + vascularData.sbp + ' mmHg' + (vascularData.bpMeds ? ' (on meds)' : '') + '\n';
-  ctx += '- Total cholesterol: ' + vascularData.cholesterol + ' mg/dL\n';
-  ctx += '- HDL: ' + vascularData.hdl + ' mg/dL\n';
-  ctx += '- Smoking: ' + ['Never','Former','Current'][vascularData.smoking] + '\n';
-  ctx += '- Diabetes: ' + (vascularData.diabetes ? 'Yes' : 'No') + '\n';
-  ctx += '- Exercise: ' + ['≥60 min/day','30-60 min/day','15-30 min/day','<15 min/day'][vascularData.exercise] + '\n';
-  ctx += '- Family history: ' + (vascularData.familyHistory ? 'Yes' : 'No') + '\n';
-  ctx += '- South Asian calibration: ' + (vascularData.southAsian ? 'Applied (×1.4)' : 'Not applied') + '\n';
-  ctx += '- PWV estimate: ' + vascularData.pwv + ' m/s\n';
-  ctx += '- CVD risk estimate: ' + vascularData.cvdRisk + '%\n';
-  if (currentRegion === 'india') {
-    ctx += '\n- IMPORTANT: User is in India. Use CSI 2023 thresholds (≥10% = high/statin), ICS 2023 BP targets (<130/80), ICMR diet (bajra/jowar/ragi, dal, mustard oil, <5g salt), ICMR 60 min/day exercise. Address South Asian phenotype (higher risk at same BMI, TOFI). Note this is a HEURISTIC — recommend cardiologist for statin decisions.\n';
-  } else {
-    ctx += '\n- User is using international (AHA/ACC) context.\n';
+function generateVascularReply(userMessage) {
+  var msg = userMessage.toLowerCase();
+  var lines = [];
+  function add(s){ lines.push(s); }
+
+  var d = vascularData;
+  var isIndia = currentRegion === 'india';
+
+  /* -------- NO CALC YET -------- */
+  if (!d) {
+    add('❤️ <strong>Please calculate your vascular age first</strong> — fill the form and click "Calculate Vascular Age".');
+    add('');
+    add('Then I can give you personalized advice on:');
+    add('• Indian diet for heart health (bajra, dal, mustard oil)');
+    add('• BP & LDL targets (ICS 2023: <130/80, LDL <100)');
+    add('• South Asian phenotype risk');
+    add('• What-if gains (quit smoking, exercise)');
+    add('');
+    add('⚠️ Consult a cardiologist for personalized medical advice.');
+    return lines.join('\n');
   }
-  return ctx;
+
+  var diff = d.diff;
+
+  /* -------- INDIAN DIET -------- */
+  if (msg.match(/indian diet|diet|food|eat|khana|dash|mediterranean|nutrition/)) {
+    add('🥘 <strong>Heart-Healthy Indian Diet (for ' + d.vascularAge + ' yrs vascular age)</strong>');
+    add('');
+    add('• <strong>Grains:</strong> Bajra, jowar, ragi roti, brown rice, whole wheat — avoid maida/white rice.');
+    add('• <strong>Protein:</strong> Dal 2–3 servings/day, rajma, chole, low-fat curd, paneer (moderate), fish 2x/week (if non-veg).');
+    add('• <strong>Fats:</strong> Mustard/rice bran oil (≤2 tsp/meal), 1 tsp ghee max, walnuts/almonds, flax seeds.');
+    add('• <strong>Vegetables:</strong> 5+ servings/day (palak, methi, lauki, bhindi, cabbage, carrot).');
+    add('• <strong>Fruits:</strong> 2/day (guava, apple, papaya, orange — avoid juice).');
+    add('• <strong>Salt:</strong> &lt;5g/day (avoid pickles, papad, processed foods).');
+    add('• <strong>Avoid:</strong> Samosa, pakora, mithai, sugary drinks, deep-fried snacks.');
+    if (d.sbp >= 130) add('• Your BP is <strong>' + d.sbp + ' mmHg</strong> — DASH-Indian diet + low salt is key.');
+    if (d.cholesterol >= 200) add('• Cholesterol <strong>' + d.cholesterol + ' mg/dL</strong> — add soluble fiber (oat bran, psyllium, apples).');
+    add('');
+    add('⚠️ Consult a cardiologist for personalized medical advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- INDIA TARGETS -------- */
+  if (msg.match(/target|bp target|ldl|cholesterol target|india target|csi|ics/)) {
+    add('🎯 <strong>India Targets (CSI 2023 / ICS 2023)</strong>');
+    add('');
+    add('• <strong>BP:</strong> &lt;130/80 mmHg (ICS 2023); &lt;120/80 ideal.');
+    add('• <strong>LDL:</strong> &lt;100 mg/dL; &lt;70 if high risk (diabetes, CVD).');
+    add('• <strong>HbA1c:</strong> &lt;7% if diabetic.');
+    add('• <strong>Triglycerides:</strong> &lt;150 mg/dL.');
+    add('• <strong>HDL:</strong> &gt;40 (men), &gt;50 (women).');
+    add('• <strong>Statin threshold (CSI):</strong> 10-year ASCVD ≥10% = high risk → statin.');
+    add('• <strong>Exercise:</strong> 60 min/day moderate (ICMR 2024).');
+    if (d) {
+      add('');
+      add('<strong>Your numbers:</strong> BP ' + d.sbp + ' mmHg, Total chol ' + d.cholesterol + ' mg/dL, HDL ' + d.hdl + ' mg/dL.');
+    }
+    add('');
+    add('⚠️ Consult a cardiologist for personalized medical advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- SOUTH ASIAN RISK -------- */
+  if (msg.match(/south asian|phenotype|tofi|why.*indian|indian.*risk|asian.*heart/)) {
+    add('🧬 <strong>South Asian Heart Risk (TOFI Phenotype)</strong>');
+    add('');
+    add('• South Asians develop CVD <strong>5–10 years earlier</strong> and have <strong>2–4× higher risk</strong> at the same BMI.');
+    add('• <strong>TOFI</strong> = "Thin Outside, Fat Inside" — normal BMI but high visceral fat.');
+    add('• Up to <strong>30% of normal-BMI Indians</strong> have metabolic syndrome.');
+    add('• Drivers: higher visceral fat, lower muscle mass, higher insulin resistance, elevated Lp(a).');
+    add('• Standard Framingham/PCE <strong>under-estimate by 30–40%</strong> → use ×1.4 calibration.');
+    add('• <strong>Better markers:</strong> waist-to-height ratio (&lt;0.5 healthy), body fat %, fasting insulin.');
+    if (d && d.southAsian) add('• ✅ You applied South Asian calibration (×1.4).');
+    add('');
+    add('⚠️ Consult a cardiologist for personalized medical advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- WHAT-IF GAINS -------- */
+  if (msg.match(/what.?if|quit smoking|exercise|gain|lower.*age|improve/)) {
+    add('🔮 <strong>What-If Gains for your ' + d.vascularAge + ' yrs vascular age</strong>');
+    add('');
+    if (d.smoking === 2) add('• <strong>Quit smoking:</strong> up to <strong>-10 years</strong> vascular age in 1 year.');
+    if (d.sbp >= 130) add('• <strong>Lower BP to 130/80:</strong> -' + Math.round((d.sbp - 130) * 0.15) + ' years.');
+    if (d.cholesterol >= 200) add('• <strong>Lower cholesterol (LDL <100):</strong> -' + Math.round((d.cholesterol - 200) * 0.05) + ' years.');
+    if (d.hdl < 50) add('• <strong>Raise HDL to 55:</strong> -3 years.');
+    if (d.exercise >= 2) add('• <strong>Exercise 60 min/day:</strong> -4 years.');
+    if (d.diabetes) add('• <strong>Manage HbA1c <7%:</strong> -5 years.');
+    if (d.smoking !== 2 && d.sbp < 130 && d.cholesterol < 200 && d.exercise === 0) {
+      add('• You are already doing great! Keep maintaining your healthy habits.');
+    }
+    add('');
+    add('💡 Combine multiple changes for compounding benefits.');
+    add('');
+    add('⚠️ Consult a cardiologist for personalized medical advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- LOWER HEART AGE -------- */
+  if (msg.match(/lower.*heart age|reduce.*vascular|reverse|younger/)) {
+    add('📉 <strong>How to Lower Your Heart Age by 10+ Years</strong>');
+    add('');
+    add('• <strong>Quit smoking</strong> — biggest single gain (-10 yrs in 1 year).');
+    add('• <strong>BP to <130/80</strong> — DASH-Indian diet, low salt (<5g), medication if needed.');
+    add('• <strong>LDL to <100</strong> — soluble fiber, statin if high risk (CSI ≥10%).');
+    add('• <strong>Exercise 60 min/day</strong> — brisk walk, yoga, strength 2x/week.');
+    add('• <strong>Weight loss 5–10%</strong> — especially visceral fat (waist-to-height <0.5).');
+    add('• <strong>Sleep 7–9 hours</strong>, manage stress (pranayama, meditation).');
+    add('• <strong>Indian diet:</strong> bajra/jowar/ragi, dal, sabzi, low-fat curd, mustard oil, no deep-fried.');
+    add('');
+    add('⚠️ Consult a cardiologist for personalized medical advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- PWV EXPLAINED -------- */
+  if (msg.match(/pwv|pulse wave|arterial stiffness|stiff/)) {
+    add('📊 <strong>PWV (Pulse Wave Velocity) Explained</strong>');
+    add('');
+    add('• PWV measures <strong>arterial stiffness</strong> — how fast pulse travels between arteries.');
+    add('• <strong>&lt;7 m/s</strong> healthy, <strong>7–9 m/s</strong> moderate, <strong>&gt;9 m/s</strong> elevated risk.');
+    add('• PWV naturally rises with age and BP — a 65-year-old has higher PWV than a 30-year-old.');
+    add('• Your estimated PWV: <strong>' + d.pwv + ' m/s</strong>.');
+    add('• True PWV requires direct measurement (carotid-femoral, pulse wave analysis).');
+    add('• This tool is a <strong>heuristic</strong> — not a validated clinical measurement.');
+    add('');
+    add('⚠️ Consult a cardiologist for personalized medical advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- DEFAULT -------- */
+  add('❤️ <strong>Your Vascular Age: ' + d.vascularAge + ' yrs</strong> (' + (diff > 0 ? '+' : '') + diff + ' vs actual ' + d.age + ')');
+  add('');
+  add('• CVD risk: <strong>' + d.cvdRisk + '%</strong> (' + (isIndia ? 'CSI' : 'AHA/ACC') + ').');
+  add('• PWV: <strong>' + d.pwv + ' m/s</strong>.');
+  add('');
+  add('I can help with:');
+  add('• 🥘 Indian diet — ask "Indian diet"');
+  add('• 🎯 India targets — ask "India targets"');
+  add('• 🧬 South Asian risk — ask "South Asian risk"');
+  add('• 🔮 What-if gains — ask "what-if gains"');
+  add('• 📉 Lower heart age — ask "lower heart age"');
+  add('• 📊 PWV explained — ask "PWV explained"');
+  add('');
+  add('⚠️ Consult a cardiologist for personalized medical advice.');
+  return lines.join('\n');
 }
 
 async function sendAIMessage(prefilled) {
@@ -1120,37 +1244,12 @@ async function sendAIMessage(prefilled) {
   if (input && !prefilled) input.value = '';
   showTyping();
 
-  var context = getVascularContext();
-  var fullPrompt = "You are an expert Preventive Cardiology AI for HealthCalc.in.\n\n" +
-    "Follow CSI 2023 (India) and AHA/ACC guidelines.\n" +
-    "Provide evidence-based, structured advice in bullet points.\n" +
-    "Reference the user's actual vascular age, BP, cholesterol, etc.\n" +
-    (currentRegion === 'india' ? "Use Indian context: CSI thresholds, ICS BP targets (<130/80), ICMR diet (bajra, dal, mustard oil, <5g salt), ICMR 60 min/day exercise, South Asian phenotype (TOFI).\n" : "Use international context (AHA/ACC, DASH/Mediterranean).\n") +
-    "Be transparent that this tool is a HEURISTIC estimate, not validated Framingham.\n" +
-    "Keep responses under 200 words. Use **bold** for key facts.\n" +
-    "Never diagnose. For statin decisions, recommend cardiologist.\n" +
-    "Always end with: '⚠️ Consult a cardiologist for personalized medical advice.'\n\n" +
-    context + "\n\n[USER QUESTION]\n" + msg;
-
-  try {
-    var res = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    var data = await res.json();
+  setTimeout(function(){
     hideTyping();
-    if (data && data.reply && data.reply.trim()) addChatMessage(data.reply, 'bot');
-    else if (data && data.message && data.message.trim()) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
-  } catch(e) {
-    hideTyping();
-    console.error('AI Error:', e);
-    addChatMessage('❤️ <strong>Connection Error</strong><br>AI assistant se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: DASH-Indian diet, 60 min/day exercise, quit smoking, BP <130/80, LDL <100.<br><br>⚠️ Consult a cardiologist.', 'bot');
-  } finally {
+    var reply = generateVascularReply(msg);
+    addChatMessage(reply, 'bot');
     isAIProcessing = false;
-  }
+  }, 550 + Math.random() * 400);
 }
 
 document.querySelectorAll('.ai-suggestion-chip').forEach(function(chip) {
@@ -1161,10 +1260,8 @@ document.getElementById('aiSendBtn').addEventListener('click', function() { send
 /* ==============================================
    INIT — synced with HealthCalc
    ============================================== */
-// 1. Load saved form data first (may set region via skipSync)
 loadFromLocalStorage();
 
-// 2. If no saved region preference, derive from HealthCalc locale
 if (!localStorage.getItem('vascular_region')) {
   if (window.HealthCalc) {
     var derivedRegion = healthCalcToRegion(HealthCalc.getRegion());
@@ -1174,7 +1271,6 @@ if (!localStorage.getItem('vascular_region')) {
   }
 }
 
-// 3. Sync on widget changes
 window.addEventListener('healthcalc:prefsChanged', function(e) {
   if (e.detail.guideline) {
     var targetRegion = healthCalcToRegion(e.detail.guideline);
@@ -1187,7 +1283,6 @@ window.addEventListener('healthcalc:prefsChanged', function(e) {
   }
 });
 
-// 4. Render
 renderHistory();
 calculateVascularAge(false);
 </script>
