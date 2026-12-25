@@ -233,8 +233,9 @@ body.dark .guideline-box { background: #172554; color: #93c5fd; border-color: #1
 .ai-chat-messages { height: 220px; overflow-y: auto; padding: 10px; background: var(--gray-50); display: flex; flex-direction: column; gap: 6px; }
 .ai-chat-messages::-webkit-scrollbar { width: 5px; }
 .ai-chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
-.ai-message-bot { background: var(--card-bg); padding: 8px 12px; border-radius: 10px; border-top-left-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); max-width: 85%; font-size: 12px; align-self: flex-start; color: var(--text); border: 1px solid var(--border); word-wrap: break-word; }
-.ai-message-user { background: var(--primary); color: white; padding: 8px 12px; border-radius: 10px; border-top-right-radius: 3px; max-width: 85%; font-size: 12px; align-self: flex-end; word-wrap: break-word; }
+.ai-message-bot { background: var(--card-bg); padding: 8px 12px; border-radius: 10px; border-top-left-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); max-width: 85%; font-size: 12px; align-self: flex-start; color: var(--text); border: 1px solid var(--border); word-wrap: break-word; animation: messageSlideIn 0.3s ease; }
+.ai-message-user { background: var(--primary); color: white; padding: 8px 12px; border-radius: 10px; border-top-right-radius: 3px; max-width: 85%; font-size: 12px; align-self: flex-end; word-wrap: break-word; animation: messageSlideIn 0.3s ease; }
+@keyframes messageSlideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .ai-chat-suggestions { display: flex; flex-wrap: wrap; gap: 5px; padding: 8px 10px; background: var(--card-bg); border-top: 1px solid var(--border); }
 .ai-suggestion-chip { background: var(--gray-100); padding: 5px 10px; border-radius: 12px; font-size: 10px; cursor: pointer; border: 1px solid var(--border); color: var(--text-muted); white-space: nowrap; transition: all 0.2s; }
 .ai-suggestion-chip:hover { background: var(--primary); color: white; border-color: var(--primary); }
@@ -262,9 +263,16 @@ footer { text-align: center; margin-top: 16px; font-size: 11px; color: white; op
 footer a { color: white; }
 
 @media(max-width: 600px) { .ai-chat-messages { height: 180px; } h1 { font-size: 20px; } .cal-big { font-size: 36px; } .top-nav { padding: 10px 14px; } }
+
+@media print {
+  .top-nav, .ai-chat-panel, .btn-group, .international-bar, .privacy-badge, footer, button, .cat-tabs, #historyList, .health-note, .badges, .unit-toggle, .faq-section, .medical-disclaimer, .activity-search, .faq-section h2 { display: none !important; }
+  body { background: white; color: black; padding: 0; }
+  .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+  .calorie-circle { background: #f0f0f0 !important; }
+  .cal-big, .metric-val { color: #059669 !important; }
+}
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -272,17 +280,13 @@ footer a { color: white; }
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0d6efd">
 
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HealthCalc">
 <meta property="og:image" content="https://healthcalc.in/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-
-<!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 <div class="container">
@@ -459,6 +463,7 @@ footer a { color: white; }
         <span class="ai-suggestion-chip" data-msg="How to create a weekly workout plan for Indian lifestyle?">📋 Weekly plan</span>
         <span class="ai-suggestion-chip" data-msg="What is EPOC and how to maximize it?">⚡ EPOC afterburn</span>
         <span class="ai-suggestion-chip" data-msg="How many calories should I burn daily for weight loss?">🎯 Daily target</span>
+        <span class="ai-suggestion-chip" data-msg="Best Indian diet plan for weight loss?">🥘 Indian diet</span>
       </div>
       <div class="ai-chat-input-row">
         <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Ask about fitness..." aria-label="Ask a question" onkeypress="if(event.key==='Enter')sendAIMessage()">
@@ -554,10 +559,9 @@ function escapeHTML(str) {
 }
 
 /* ============================================
-   ACTIVITIES DATABASE (60+ including Indian)
+   ACTIVITIES DATABASE
    ============================================ */
 var activities = [
-  // 🇮🇳 INDIAN SPORTS
   { name: 'Cricket (batting/bowling, casual)', met: 4.8, category: 'indian' },
   { name: 'Cricket (competitive match)', met: 6.0, category: 'indian' },
   { name: 'Cricket (fast bowling practice)', met: 7.5, category: 'indian' },
@@ -574,8 +578,6 @@ var activities = [
   { name: 'Bollywood dance', met: 5.5, category: 'indian' },
   { name: 'Kalaripayattu (martial art)', met: 8.0, category: 'indian' },
   { name: 'Field hockey', met: 7.8, category: 'indian' },
-
-  // 🏃 CARDIO
   { name: 'Walking (slow) 3 km/h', met: 2.8, category: 'cardio' },
   { name: 'Walking (moderate) 5 km/h', met: 4.3, category: 'cardio' },
   { name: 'Walking (brisk) 6.5 km/h', met: 5.0, category: 'cardio' },
@@ -595,29 +597,21 @@ var activities = [
   { name: 'Elliptical trainer', met: 5.0, category: 'cardio' },
   { name: 'Stair climber', met: 6.0, category: 'cardio' },
   { name: 'Treadmill (incline walk)', met: 6.0, category: 'cardio' },
-
-  // 🏋️ STRENGTH
   { name: 'Weight training (light)', met: 3.0, category: 'strength' },
   { name: 'Weight training (moderate)', met: 4.5, category: 'strength' },
   { name: 'Weight training (intense)', met: 6.0, category: 'strength' },
   { name: 'Bodyweight (push-ups, pull-ups)', met: 4.0, category: 'strength' },
   { name: 'Kettlebell training', met: 8.0, category: 'strength' },
   { name: 'Circuit training', met: 7.2, category: 'strength' },
-
-  // ⚡ HIIT
   { name: 'HIIT / CrossFit', met: 8.5, category: 'hiit' },
   { name: 'Jumping rope (fast)', met: 12.3, category: 'hiit' },
   { name: 'Box jumps', met: 8.0, category: 'hiit' },
   { name: 'Burpees', met: 8.0, category: 'hiit' },
   { name: 'Tabata protocol', met: 9.0, category: 'hiit' },
-
-  // 🧘 FLEXIBILITY
   { name: 'Stretching', met: 2.3, category: 'flexibility' },
   { name: 'Pilates', met: 3.0, category: 'flexibility' },
   { name: 'Tai Chi', met: 3.0, category: 'flexibility' },
   { name: 'Pranayama (breathing)', met: 1.5, category: 'flexibility' },
-
-  // 🏏 SPORTS
   { name: 'Boxing (sparring)', met: 6.5, category: 'sport' },
   { name: 'Boxing (bag/punching)', met: 5.5, category: 'sport' },
   { name: 'Tennis (singles)', met: 7.0, category: 'sport' },
@@ -630,8 +624,6 @@ var activities = [
   { name: 'Karate / Taekwondo', met: 10.3, category: 'sport' },
   { name: 'Judo', met: 10.3, category: 'sport' },
   { name: 'Skiing (downhill)', met: 7.0, category: 'sport' },
-
-  // 🏠 DAILY
   { name: 'Housework (light)', met: 2.5, category: 'daily' },
   { name: 'Housework (heavy)', met: 3.8, category: 'daily' },
   { name: 'Gardening', met: 4.0, category: 'daily' },
@@ -684,7 +676,6 @@ function setRegion(region) {
   currentRegion = region;
   document.getElementById('region').value = region;
   localStorage.setItem('met_region', region);
-  // Filter out Indian activities if international
   if (region === 'international') {
     currentCategory = 'all';
     filterCategory('all');
@@ -694,37 +685,24 @@ function setRegion(region) {
 document.getElementById('region').addEventListener('change', function(e){ setRegion(e.target.value); });
 if (localStorage.getItem('met_region')) setRegion(localStorage.getItem('met_region'));
 
-/* ============================================
-   UNIT SWITCH (FIXED: clean logic)
-   ============================================ */
 function setUnit(unit) {
   var wantMetric = unit === 'metric';
-  if (wantMetric === isMetric) return; // No change
-
+  if (wantMetric === isMetric) return;
   var weightInput = document.getElementById('weight');
   var w = parseFloat(weightInput.value);
-
   if (!isNaN(w) && w > 0) {
-    if (wantMetric) {
-      weightInput.value = (w / 2.20462).toFixed(1);
-    } else {
-      weightInput.value = (w * 2.20462).toFixed(1);
-    }
+    if (wantMetric) weightInput.value = (w / 2.20462).toFixed(1);
+    else weightInput.value = (w * 2.20462).toFixed(1);
   }
-
   isMetric = wantMetric;
   document.querySelectorAll('.unit-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.unit === unit); });
   document.getElementById('weightUnitLabel').textContent = isMetric ? 'kg' : 'lbs';
   calculateMET(false);
 }
 
-/* ============================================
-   CATEGORY FILTER
-   ============================================ */
 function filterCategory(cat) {
   currentCategory = cat;
   document.querySelectorAll('.cat-tab').forEach(function(b){ b.classList.toggle('active', b.dataset.cat === cat); });
-  // Clear search and show filtered list
   document.getElementById('activitySearch').value = '';
   showActivityList();
 }
@@ -733,11 +711,8 @@ function showActivityList() {
   var search = document.getElementById('activitySearch').value.toLowerCase().trim();
   var list = document.getElementById('activityList');
   var filtered = activities.filter(function(a) {
-    // Region filter
     if (currentRegion === 'international' && a.category === 'indian') return false;
-    // Category filter
     if (currentCategory !== 'all' && a.category !== currentCategory) return false;
-    // Search filter
     if (search && !a.name.toLowerCase().includes(search)) return false;
     return true;
   });
@@ -773,16 +748,12 @@ function selectActivity(name, met) {
   calculateMET(false);
 }
 
-// Close dropdown on outside click
 document.addEventListener('click', function(e) {
   if (!e.target.closest('.activity-search')) {
     document.getElementById('activityList').classList.remove('show');
   }
 });
 
-/* ============================================
-   CALCULATION (FIXED: fitness efficiency adjustment)
-   ============================================ */
 function calculateMET(fromButton) {
   if (fromButton) {
     var btn = document.getElementById('calcBtn');
@@ -803,18 +774,14 @@ function calculateMET(fromButton) {
   var intensity = parseFloat(document.getElementById('intensity').value) || 1;
   var fitness = document.getElementById('fitness').value;
 
-  // ✅ FIXED: Fitness efficiency adjustment
-  // Beginners burn ~10% more than trained athletes at same work rate
   var fitnessMultiplier;
   if (fitness === 'beginner') fitnessMultiplier = 1.10;
   else if (fitness === 'advanced') fitnessMultiplier = 0.92;
   else fitnessMultiplier = 1.0;
 
-  // MET formula: Calories = MET × 3.5 × weight (kg) / 200 × minutes
   var calPerMin = (met * 3.5 * weight / 200) * intensity * fitnessMultiplier;
   var totalCal = calPerMin * duration;
 
-  // EPOC afterburn
   var epocFactor;
   if (met >= 8) epocFactor = fitness === 'beginner' ? 0.25 : (fitness === 'intermediate' ? 0.15 : 0.10);
   else if (met >= 5) epocFactor = fitness === 'beginner' ? 0.15 : 0.10;
@@ -830,10 +797,7 @@ function calculateMET(fromButton) {
   document.getElementById('perHour').textContent = Math.round(calPerMin * 60);
   document.getElementById('epocCal').textContent = '+' + epocCal;
 
-  // Severe warnings
   document.getElementById('heartWarning').classList.toggle('show', met >= 8);
-
-  // Food equivalents
   updateFoodEquivalents(totalCal);
 
   metData = {
@@ -849,9 +813,6 @@ function calculateMET(fromButton) {
   saveToHistory();
 }
 
-/* ============================================
-   FOOD EQUIVALENTS (region-aware)
-   ============================================ */
 function updateFoodEquivalents(cal) {
   var equivalents;
   if (currentRegion === 'india') {
@@ -872,7 +833,7 @@ function updateFoodEquivalents(cal) {
       { icon: '☕', name: 'Coffee with milk', cal: 60 },
       { icon: '🍫', name: 'Chocolate squares', cal: 50 },
       { icon: '🍌', name: 'Banana', cal: 105 },
-      { icon: '🥗', name: 'Apple', cal: 95 },
+      { icon: '🍎', name: 'Apple', cal: 95 },
       { icon: '🥤', name: 'Soft drink can', cal: 140 },
       { icon: '🍪', name: 'Cookies', cal: 50 }
     ];
@@ -887,9 +848,6 @@ function updateFoodEquivalents(cal) {
   document.getElementById('equivalentBox').style.display = 'block';
 }
 
-/* ============================================
-   EVENT LISTENERS
-   ============================================ */
 ['weight', 'duration', 'intensity', 'fitness'].forEach(function(id) {
   var el = document.getElementById(id);
   if (el) {
@@ -898,9 +856,6 @@ function updateFoodEquivalents(cal) {
   }
 });
 
-/* ============================================
-   RESET
-   ============================================ */
 function resetAll() {
   document.getElementById('weight').value = isMetric ? '70' : '154';
   document.getElementById('duration').value = '30';
@@ -914,9 +869,6 @@ function resetAll() {
     '<div class="ai-message-bot"><strong>Chat reset. 👋</strong><br>Calculate your calories above, then ask me about cricket, surya namaskar, EPOC, or fitness plans.</div>';
 }
 
-/* ============================================
-   EXPORT + SHARE
-   ============================================ */
 function exportPDF() {
   if (!metData) { alert('Please calculate first.'); return; }
   window.print();
@@ -944,9 +896,6 @@ async function shareResult() {
   }
 }
 
-/* ============================================
-   HISTORY
-   ============================================ */
 function saveToHistory() {
   if (!metData) return;
   var now = new Date();
@@ -994,7 +943,7 @@ function clearHistory() {
 }
 
 /* ============================================
-   AI CHAT
+   CLIENT-SIDE AI ENGINE (NO BACKEND REQUIRED)
    ============================================ */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
@@ -1015,24 +964,147 @@ function showTyping() {
 }
 function hideTyping() { var t = document.getElementById('aiTyping'); if (t) t.remove(); }
 
-function getMETContext() {
-  if (!metData) return '[User is on MET Calculator — no calculation yet. Region: ' + currentRegion + ']';
-  var ctx = '[WORKOUT PROFILE — ' + (currentRegion === 'india' ? 'Indian context' : 'International') + ']\n';
-  ctx += '- Activity: ' + metData.activity + '\n';
-  ctx += '- MET value: ' + metData.met + '\n';
-  ctx += '- Duration: ' + metData.duration + ' min\n';
-  ctx += '- Weight: ' + metData.weight.toFixed(1) + ' kg\n';
-  ctx += '- Fitness level: ' + metData.fitness + '\n';
-  ctx += '- Intensity: ' + metData.intensity + 'x\n';
-  ctx += '- Calories burned: ' + metData.totalCal + ' kcal\n';
-  ctx += '- EPOC afterburn: +' + metData.epoc + ' kcal\n';
-  if (currentRegion === 'india') {
-    ctx += '\n- IMPORTANT: User is in India. Reference Indian activities: cricket (4.8-6.0 METs), kabaddi (7.0), kho-kho (6.0), surya namaskar (4-7), bhangra (6.5), garba (5.5), Bollywood dance (5.5). ICMR 2024 recommends 60 min/day. Address India\'s high diabetes/heart disease burden. Indian food equivalents: roti (120 kcal), samosa (260), chai (105).\n';
+function generateMETReply(userMessage) {
+  var msg = userMessage.toLowerCase();
+  var lines = [];
+  function add(s){ lines.push(s); }
+
+  var d = metData;
+  var isIndia = currentRegion === 'india';
+
+  /* -------- CRICKET -------- */
+  if (msg.match(/cricket/)) {
+    add('🏏 <strong>Cricket Calories & How to Burn More</strong>');
+    add('');
+    add('• <strong>Casual (batting/bowling):</strong> 4.8 METs = ~350 kcal/hr for 70kg');
+    add('• <strong>Competitive match:</strong> 6.0 METs = ~440 kcal/hr');
+    add('• <strong>Fast bowling:</strong> 7.5 METs = ~550 kcal/hr');
+    add('• <strong>Gully cricket:</strong> 4.0 METs = ~290 kcal/hr');
+    add('');
+    add('💡 <strong>To burn more:</strong>');
+    add('• Play T20/ODI format (more action than Test)');
+    add('• Bowl fast instead of slow spin');
+    add('• Add 15-min jog/warmup before match');
+    add('• Play 3–4 times/week for ICMR 60 min/day target');
+    add('• Combine with strength training 2×/week');
+    add('');
+    add('⚠️ Consult a fitness professional for personalized advice.');
+    return lines.join('\n');
   }
-  if (metData.met >= 8) {
-    ctx += '\n- WARNING: Activity is high-intensity (MET ≥ 8). Mention heart condition precautions if user is over 60 or has hypertension.\n';
+
+  /* -------- SURYA NAMASKAR -------- */
+  if (msg.match(/surya|namaskar|sun salutation|yoga/)) {
+    add('🧘 <strong>Surya Namaskar for Weight Loss</strong>');
+    add('');
+    add('• <strong>Fast pace:</strong> 7.0 METs = ~520 kcal/hr');
+    add('• <strong>Slow pace:</strong> 4.0 METs = ~290 kcal/hr');
+    add('• <strong>12 rounds (15–20 min):</strong> ~100–150 kcal');
+    add('');
+    add('💡 <strong>Is it enough for weight loss?</strong>');
+    add('• <strong>Yes</strong> if done 20–30 min daily + calorie control.');
+    add('• <strong>Best:</strong> 12–24 rounds (20–40 min), 5–6 days/week.');
+    add('• <strong>Combine</strong> with walking + strength training for best results.');
+    add('• <strong>ICMR:</strong> Aim 60 min/day total activity.');
+    add('');
+    add('⚠️ Consult a fitness professional for personalized advice.');
+    return lines.join('\n');
   }
-  return ctx;
+
+  /* -------- WEEKLY PLAN -------- */
+  if (msg.match(/weekly|week.*plan|routine|schedule|split/)) {
+    add('📋 <strong>Weekly Workout Plan (Indian Lifestyle)</strong>');
+    add('');
+    add('• <strong>Monday:</strong> 30-min brisk walk + 15-min bodyweight strength');
+    add('• <strong>Tuesday:</strong> Surya Namaskar 20 rounds + core');
+    add('• <strong>Wednesday:</strong> Cricket / badminton / kabaddi (60 min)');
+    add('• <strong>Thursday:</strong> Strength training 45 min (gym or home)');
+    add('• <strong>Friday:</strong> 30-min walk + yoga 20 min');
+    add('• <strong>Saturday:</strong> Sport or long walk (60 min)');
+    add('• <strong>Sunday:</strong> Rest / light stretching');
+    add('');
+    add('💡 <strong>ICMR target:</strong> 60 min/day moderate activity → 420 min/week.');
+    add('');
+    add('⚠️ Consult a fitness professional for personalized advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- EPOC -------- */
+  if (msg.match(/epoc|afterburn|after burn/)) {
+    add('⚡ <strong>EPOC — Afterburn Explained</strong>');
+    add('');
+    add('• <strong>EPOC</strong> = Excess Post-exercise Oxygen Consumption.');
+    add('• Extra calories burned after exercise for recovery.');
+    add('• <strong>High-intensity (MET ≥8):</strong> 10–25% extra');
+    add('• <strong>Moderate (MET 5-8):</strong> 5–15% extra');
+    add('• <strong>Low (MET <5):</strong> ~5% extra');
+    add('• <strong>Beginners</strong> get more EPOC than trained athletes.');
+    add('');
+    add('💡 <strong>To maximize EPOC:</strong>');
+    add('• HIIT (20–30 min) > steady cardio');
+    add('• Strength training with compound lifts');
+    add('• Sprint intervals (running, cycling)');
+    add('• Keep rest periods short (30–60 sec)');
+    add('');
+    if (d) add('• <strong>Your EPOC:</strong> +' + d.epoc + ' kcal (from ' + d.totalCal + ' kcal workout)');
+    add('');
+    add('⚠️ Consult a fitness professional for personalized advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- DAILY TARGET -------- */
+  if (msg.match(/daily|target|how many calories|weight loss|burn/)) {
+    add('🎯 <strong>Daily Calorie Burn Target</strong>');
+    add('');
+    add('• <strong>General health:</strong> ICMR 60 min/day moderate activity');
+    add('• <strong>Weight loss:</strong> 300–500 kcal/session, 3–5×/week');
+    add('• <strong>Weight maintenance:</strong> 200–300 kcal/session');
+    add('');
+    add('💡 <strong>Realistic weekly burn:</strong>');
+    add('• Walking 30 min/day = 150–200 kcal/day');
+    add('• Surya Namaskar 20 min = 100–150 kcal');
+    add('• Cricket 2×/week = 700–900 kcal');
+    add('• Strength 3×/week = 600–900 kcal');
+    add('');
+    add('🎯 <strong>Total target:</strong> 1,500–2,500 kcal/week from exercise');
+    add('');
+    if (d) add('• <strong>Your workout:</strong> ' + d.totalCal + ' kcal — ' + (d.totalCal >= 300 ? '✅ Good session!' : '💡 Add more time/intensity for fat loss.'));
+    add('');
+    add('⚠️ Consult a fitness professional for personalized advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- INDIAN DIET -------- */
+  if (msg.match(/diet|food|eat|khana|indian/)) {
+    add('🥘 <strong>Indian Diet Plan for Weight Loss</strong>');
+    add('');
+    add('• <strong>Breakfast:</strong> 2 idli + sambar, or poha + peanuts, or 2 eggs + roti');
+    add('• <strong>Mid-morning:</strong> Fruit (apple/guava) or buttermilk');
+    add('• <strong>Lunch:</strong> 2 roti + dal + sabzi + salad + curd');
+    add('• <strong>Snack:</strong> Sprouts chaat or roasted chana');
+    add('• <strong>Dinner:</strong> 1 roti + paneer sabzi + vegetables (early, 7–8 PM)');
+    add('');
+    add('💡 <strong>Avoid:</strong> Deep-fried (samosa, pakora), sweets, sugary drinks, excess oil, late-night eating.');
+    add('💡 <strong>Focus:</strong> Protein at every meal, 2–3L water, 60 min activity daily.');
+    add('');
+    add('⚠️ Consult a registered dietitian for personalized nutrition.');
+    return lines.join('\n');
+  }
+
+  /* -------- DEFAULT -------- */
+  add('🏃 <strong>Fitness AI Coach</strong>');
+  add('');
+  if (d) add('• Your workout: <strong>' + d.totalCal + ' kcal</strong> (' + d.activity + ', ' + d.duration + ' min)');
+  add('');
+  add('I can help with:');
+  add('• 🏏 Cricket — ask "cricket calories"');
+  add('• 🧘 Surya Namaskar — ask "surya namaskar"');
+  add('• 📋 Weekly plan — ask "weekly plan"');
+  add('• ⚡ EPOC — ask "EPOC"');
+  add('• 🎯 Daily target — ask "daily target"');
+  add('• 🥘 Indian diet — ask "Indian diet"');
+  add('');
+  add('⚠️ Consult a fitness professional for personalized advice.');
+  return lines.join('\n');
 }
 
 async function sendAIMessage(prefilled) {
@@ -1046,37 +1118,12 @@ async function sendAIMessage(prefilled) {
   if (input && !prefilled) input.value = '';
   showTyping();
 
-  var context = getMETContext();
-  var fullPrompt = "You are an expert Fitness & Exercise Science AI for HealthCalc.in.\n\n" +
-    "Provide evidence-based, structured fitness advice in bullet points.\n" +
-    "Reference the user's workout data when relevant.\n" +
-    (currentRegion === 'india'
-      ? "Use Indian context: cricket, kabaddi, kho-kho, surya namaskar, bhangra, garba, Bollywood dance. ICMR 60 min/day. Indian foods for calorie equivalents (roti, samosa, chai).\n"
-      : "Use international context.\n") +
-    "Include specific durations and intensities when suggesting plans.\n" +
-    "Keep responses under 200 words. Use **bold** for key facts.\n" +
-    "Never diagnose. Always end with: '⚠️ Consult a fitness professional for personalized advice.'\n\n" +
-    context + "\n\n[USER QUESTION]\n" + msg;
-
-  try {
-    var response = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
-    });
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    var data = await response.json();
+  setTimeout(function(){
     hideTyping();
-    if (data && data.reply && data.reply.trim()) addChatMessage(data.reply, 'bot');
-    else if (data && data.message && data.message.trim()) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
-  } catch(e) {
-    hideTyping();
-    console.error('AI Error:', e);
-    addChatMessage('🏃 <strong>Connection Error</strong><br>AI coach se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: ICMR 60 min/day, mix cardio + strength, HIIT for EPOC. Cricket burns ~350 kcal/hr, surya namaskar ~520 kcal/hr.<br><br>⚠️ Consult a fitness professional.', 'bot');
-  } finally {
+    var reply = generateMETReply(msg);
+    addChatMessage(reply, 'bot');
     isAIProcessing = false;
-  }
+  }, 550 + Math.random() * 400);
 }
 
 document.querySelectorAll('.ai-suggestion-chip').forEach(function(chip) {
