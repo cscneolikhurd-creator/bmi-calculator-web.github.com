@@ -225,9 +225,10 @@ body.dark .ai-chat-panel { background: #1e293b; border-color: #334155; }
 body.dark .ai-chat-messages { background: #0f172a; }
 .ai-chat-messages::-webkit-scrollbar { width: 5px; }
 .ai-chat-messages::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 10px; }
-.ai-message-bot { background: var(--card-bg); padding: 10px 14px; border-radius: 12px; border-top-left-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); max-width: 85%; font-size: 12px; line-height: 1.5; align-self: flex-start; color: var(--text); border: 1px solid var(--gray-200); word-wrap: break-word; }
+.ai-message-bot { background: var(--card-bg); padding: 10px 14px; border-radius: 12px; border-top-left-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); max-width: 85%; font-size: 12px; line-height: 1.5; align-self: flex-start; color: var(--text); border: 1px solid var(--gray-200); word-wrap: break-word; animation: messageSlideIn 0.3s ease; }
 body.dark .ai-message-bot { background: #1e293b; color: #e2e8f0; }
-.ai-message-user { background: var(--primary); color: white; padding: 10px 14px; border-radius: 12px; border-top-right-radius: 4px; max-width: 85%; font-size: 12px; line-height: 1.5; align-self: flex-end; word-wrap: break-word; }
+.ai-message-user { background: var(--primary); color: white; padding: 10px 14px; border-radius: 12px; border-top-right-radius: 4px; max-width: 85%; font-size: 12px; line-height: 1.5; align-self: flex-end; word-wrap: break-word; animation: messageSlideIn 0.3s ease; }
+@keyframes messageSlideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .ai-chat-suggestions { display: flex; flex-wrap: wrap; gap: 5px; padding: 8px 12px; background: var(--card-bg); border-top: 1px solid var(--gray-200); }
 body.dark .ai-chat-suggestions { background: #1e293b; border-color: #334155; }
 .ai-suggestion-chip { background: var(--gray-100); padding: 6px 12px; border-radius: 15px; font-size: 10px; cursor: pointer; border: 1px solid var(--gray-200); color: var(--text-muted); transition: all 0.2s; white-space: nowrap; }
@@ -281,9 +282,17 @@ footer { text-align: center; margin-top: 24px; color: rgba(255,255,255,0.85); fo
 footer a { color: white; text-decoration: none; }
 
 @media(max-width: 600px) { .ai-chat-messages { height: 200px; } .card { padding: 20px; } .top-nav { padding: 10px 14px; } }
+
+@media print {
+  .international-bar, .ai-chat-panel, .btn-group, .privacy-badge, footer, button, .tab-container, .safety-alert, .emergency-box, .india-warning-box, .severe-alert, .interlinks, .faq-section, .medical-disclaimer, .drug-tabs, .drug-search, .preset-meds { display: none !important; }
+  body { background: white; color: black; padding: 0; }
+  .card { box-shadow: none; border: 1px solid #ccc; }
+  .result-box { background: white !important; }
+  .info-card .val { color: #5a67d8 !important; }
+  .tab-pane { display: block !important; }
+}
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -291,17 +300,13 @@ footer a { color: white; text-decoration: none; }
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0d6efd">
 
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HealthCalc">
 <meta property="og:image" content="https://healthcalc.in/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-
-<!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 <div class="container">
@@ -368,11 +373,8 @@ footer a { color: white; text-decoration: none; }
       <button class="tab-btn" data-tab="history" onclick="switchTab('history')">📋 History</button>
     </div>
 
-    <!-- SINGLE DOSE -->
     <div class="tab-pane active" id="singleTab">
-      <div class="preset-meds" id="presetMeds">
-        <!-- Populated by JS based on region -->
-      </div>
+      <div class="preset-meds" id="presetMeds"></div>
       <div class="row-2">
         <div class="form-group">
           <label for="medNameSingle"><i class="fas fa-capsules"></i> Medication Name</label>
@@ -417,7 +419,6 @@ footer a { color: white; text-decoration: none; }
       <div class="hint-hi">लिवर/किडनी की समस्या में दवा ज्यादा देर तक शरीर में रहती है।</div>
     </div>
 
-    <!-- MULTI DOSE -->
     <div class="tab-pane" id="multiTab">
       <div class="form-group">
         <label for="medNameMulti"><i class="fas fa-capsules"></i> Medication Name</label>
@@ -450,7 +451,6 @@ footer a { color: white; text-decoration: none; }
       </div>
     </div>
 
-    <!-- DRUG DATABASE -->
     <div class="tab-pane" id="infoTab">
       <h3 style="margin-bottom:10px;color:var(--text);font-size:15px;">📚 Drug Database (Click to Load)</h3>
       <div class="drug-tabs" id="drugCategoryTabs">
@@ -477,7 +477,6 @@ footer a { color: white; text-decoration: none; }
       </div>
     </div>
 
-    <!-- HISTORY -->
     <div class="tab-pane" id="historyTab">
       <h3 style="margin-bottom:10px;color:var(--text);font-size:15px;">📋 Your Recent Calculations</h3>
       <div id="historyList"><p style="color:var(--text-muted);text-align:center;font-size:13px;">No history yet. Calculate something first!</p></div>
@@ -494,7 +493,6 @@ footer a { color: white; text-decoration: none; }
       <button class="btn-reset btn-share" onclick="shareResult()"><i class="fas fa-share-alt"></i> Share</button>
     </div>
 
-    <!-- RESULTS -->
     <div class="result-box" id="resultBox">
       <div class="conc-grid">
         <div class="info-card">
@@ -553,6 +551,7 @@ footer a { color: white; text-decoration: none; }
           <span class="ai-suggestion-chip" data-msg="Do Ayurvedic medicines interact with my prescription drugs?">🌿 Herbal interactions</span>
           <span class="ai-suggestion-chip" data-msg="How does liver disease affect drug half-life?">🫀 Liver effect</span>
           <span class="ai-suggestion-chip" data-msg="What are emergency poison control numbers in India?">🚨 Emergency</span>
+          <span class="ai-suggestion-chip" data-msg="What is steady state and when is it reached?">📊 Steady state</span>
         </div>
         <div class="ai-chat-input-row">
           <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Ask about medication..." aria-label="Ask a question" onkeypress="if(event.key==='Enter')sendAIMessage()">
@@ -645,10 +644,9 @@ var isAIProcessing = false;
 var medHistory = JSON.parse(localStorage.getItem('medHalfLifeHistory') || '[]');
 
 /* ============================================
-   DRUG DATABASE (India + International)
+   DRUG DATABASE
    ============================================ */
 var DRUG_DB = [
-  // Pain / Fever
   { name: 'Paracetamol (Crocin, Dolo 650, Calpol, Metacin)', half: 2.5, dose: 650, cat: 'pain', brand: 'Indian brands' },
   { name: 'Ibuprofen (Brufen, Combiflam)', half: 2, dose: 400, cat: 'pain', brand: 'Indian brands' },
   { name: 'Aspirin (Ecosprin)', half: 0.3, dose: 325, cat: 'pain', brand: 'Indian brand' },
@@ -656,8 +654,6 @@ var DRUG_DB = [
   { name: 'Naproxen (Naprosyn)', half: 14, dose: 250, cat: 'pain', brand: 'International' },
   { name: 'Tramadol (Ultracet)', half: 6, dose: 50, cat: 'pain', brand: 'Indian brand' },
   { name: 'Caffeine', half: 5, dose: 100, cat: 'pain', brand: 'International' },
-
-  // Antibiotics
   { name: 'Amoxicillin (Mox, Novamox)', half: 1.5, dose: 500, cat: 'antibiotic', brand: 'Indian brands' },
   { name: 'Azithromycin (Azee, Azithral)', half: 68, dose: 500, cat: 'antibiotic', brand: 'Indian brands' },
   { name: 'Ciprofloxacin (Ciplox)', half: 4, dose: 500, cat: 'antibiotic', brand: 'Indian brand' },
@@ -665,23 +661,17 @@ var DRUG_DB = [
   { name: 'Ceftriaxone (Monocef)', half: 8, dose: 1000, cat: 'antibiotic', brand: 'Indian brand' },
   { name: 'Doxycycline (Doxy-1)', half: 18, dose: 100, cat: 'antibiotic', brand: 'Indian brand' },
   { name: 'Levofloxacin (Levoflox)', half: 7, dose: 500, cat: 'antibiotic', brand: 'Indian brand' },
-
-  // TB Drugs (India-critical)
   { name: 'Isoniazid (INH) — TB', half: 2.5, dose: 300, cat: 'tb', brand: 'DOTS India' },
   { name: 'Rifampicin (Rifadin) — TB', half: 3.5, dose: 600, cat: 'tb', brand: 'DOTS India' },
   { name: 'Pyrazinamide — TB', half: 10, dose: 1500, cat: 'tb', brand: 'DOTS India' },
   { name: 'Ethambutol — TB', half: 3.5, dose: 1200, cat: 'tb', brand: 'DOTS India' },
   { name: 'Bedaquiline — MDR-TB', half: 720, dose: 400, cat: 'tb', brand: 'DOTS-Plus' },
-
-  // Diabetes
   { name: 'Metformin (Glycomet, Glucophage, Obimet)', half: 6, dose: 500, cat: 'diabetes', brand: 'Indian brands' },
   { name: 'Glimepiride (Amaryl)', half: 5, dose: 1, cat: 'diabetes', brand: 'Indian brand' },
   { name: 'Gliclazide (Diamicron)', half: 11, dose: 80, cat: 'diabetes', brand: 'Indian brand' },
   { name: 'Sitagliptin (Januvia)', half: 12, dose: 100, cat: 'diabetes', brand: 'International' },
   { name: 'Insulin (rapid) — Humalog', half: 1.5, dose: 10, cat: 'diabetes', brand: 'Units, not mg' },
   { name: 'Insulin (basal) — Lantus', half: 24, dose: 20, cat: 'diabetes', brand: 'Units, not mg' },
-
-  // BP / Heart
   { name: 'Amlodipine (Amlopres, Norvasc)', half: 40, dose: 5, cat: 'bp', brand: 'Indian brands' },
   { name: 'Metoprolol (Metolar, Betaloc)', half: 4, dose: 50, cat: 'bp', brand: 'Indian brands' },
   { name: 'Atenolol (Tenormin)', half: 7, dose: 50, cat: 'bp', brand: 'Indian brand' },
@@ -691,21 +681,15 @@ var DRUG_DB = [
   { name: 'Rosuvastatin (Rosuvas)', half: 19, dose: 10, cat: 'bp', brand: 'Indian brand' },
   { name: 'Warfarin (Warf)', half: 40, dose: 5, cat: 'bp', brand: 'Narrow index — monitor' },
   { name: 'Digoxin (Lanoxin)', half: 40, dose: 0.25, cat: 'bp', brand: 'Narrow index — monitor' },
-
-  // Psychiatric
   { name: 'Sertraline (Zoloft, Daxid)', half: 26, dose: 50, cat: 'psych', brand: 'Indian brand Daxid' },
   { name: 'Fluoxetine (Prozac, Fludac)', half: 72, dose: 20, cat: 'psych', brand: 'Active metabolite 7–15 days' },
   { name: 'Escitalopram (Nexito, Cipralex)', half: 30, dose: 10, cat: 'psych', brand: 'Indian brand Nexito' },
   { name: 'Diazepam (Valium, Calmpose)', half: 36, dose: 5, cat: 'psych', brand: 'Indian brand Calmpose' },
   { name: 'Alprazolam (Alprax, Xanax)', half: 12, dose: 0.5, cat: 'psych', brand: 'Indian brand Alprax' },
   { name: 'Clonazepam (Rivotril)', half: 30, dose: 0.5, cat: 'psych', brand: 'Indian brand' },
-
-  // Thyroid
   { name: 'Levothyroxine (Thyronorm, Eltroxin)', half: 168, dose: 0.1, cat: 'thyroid', brand: 'Dose in mcg, not mg' },
   { name: 'Carbimazole (Neo-Mercazole)', half: 6, dose: 10, cat: 'thyroid', brand: 'Indian brand' },
   { name: 'Methimazole (Tapazole)', half: 6, dose: 10, cat: 'thyroid', brand: 'International' },
-
-  // Antihistamines
   { name: 'Cetirizine (Cetzine, Zyrtec)', half: 8, dose: 10, cat: 'pain', brand: 'Indian brand' },
   { name: 'Loratadine (Claritin)', half: 10, dose: 10, cat: 'pain', brand: 'International' },
   { name: 'Montelukast (Montair)', half: 5, dose: 10, cat: 'pain', brand: 'Indian brand' }
@@ -717,7 +701,6 @@ var DRUG_DB = [
 function escapeHTML(str) {
   return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
-
 function formatDate(date) { return new Date(date).toLocaleDateString('en-IN', {month:'short', day:'numeric', year:'numeric'}); }
 
 /* ============================================
@@ -762,10 +745,8 @@ if (localStorage.getItem('med_lang') === 'hi') setLanguage('hi');
 function onCountryChange() {
   currentCountry = document.getElementById('countrySelect').value;
   localStorage.setItem('med_country', currentCountry);
-  // Show India warning box for India
   var indiaBox = document.getElementById('indiaWarningBox');
   indiaBox.classList.toggle('show', currentCountry === 'in');
-  // Reload presets
   renderPresets();
 }
 if (localStorage.getItem('med_country')) {
@@ -778,7 +759,7 @@ if (localStorage.getItem('med_country')) {
 document.getElementById('indiaWarningBox').classList.toggle('show', currentCountry === 'in');
 
 /* ============================================
-   PRESETS (region-specific)
+   PRESETS
    ============================================ */
 function renderPresets() {
   var presets;
@@ -843,7 +824,7 @@ function renderDrugTable() {
     return currentDrugCategory === 'all' || d.cat === currentDrugCategory;
   });
 
-  var html = filtered.map(function(d, i) {
+  var html = filtered.map(function(d) {
     return '<tr onclick="loadDrugFromDB(' + DRUG_DB.indexOf(d) + ')">' +
       '<td><strong>' + escapeHTML(d.name) + '</strong><br><span class="drug-brand">' + escapeHTML(d.brand) + '</span></td>' +
       '<td>' + d.half + 'h</td>' +
@@ -947,7 +928,6 @@ function calculateSingle() {
   document.getElementById('remainingPct').textContent = remainingPct.toFixed(1) + '%';
   document.getElementById('elimTime').textContent = elimTime95.toFixed(1) + 'h';
 
-  // Chart
   var points = [];
   var maxHours = Math.max(48, halfLife * 6);
   for (var i = 0; i <= 100; i++) {
@@ -1185,7 +1165,7 @@ function clearHistory() {
 }
 
 /* ============================================
-   AI CHAT
+   CLIENT-SIDE AI ENGINE (NO BACKEND REQUIRED)
    ============================================ */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
@@ -1196,7 +1176,6 @@ function addChatMessage(text, sender) {
   md.appendChild(div);
   md.scrollTop = md.scrollHeight;
 }
-
 function showTyping() {
   var md = document.getElementById('aiChatMessages');
   var d = document.createElement('div');
@@ -1207,22 +1186,148 @@ function showTyping() {
 }
 function hideTyping() { var t = document.getElementById('aiTyping'); if (t) t.remove(); }
 
-function getMedContext() {
-  var ctx = '[MEDICATION PROFILE — ' + (currentCountry === 'in' ? 'Indian context' : 'International') + ']\n';
-  if (currentMedData) {
-    ctx += '- Drug: ' + currentMedData.medName + '\n';
-    ctx += '- Mode: ' + currentMedData.mode + '\n';
-    ctx += '- Half-life: ' + currentMedData.halfLife + 'h\n';
-    ctx += '- Current concentration: ' + currentMedData.currentConc.toFixed(2) + ' mg\n';
-    ctx += '- % remaining: ' + currentMedData.remainingPct.toFixed(1) + '%\n';
-    if (currentMedData.organMult && currentMedData.organMult > 1) {
-      ctx += '- Organ adjustment applied: half-life ×' + currentMedData.organMult + '\n';
-    }
+function generateMedReply(userMessage) {
+  var msg = userMessage.toLowerCase();
+  var lines = [];
+  function add(s){ lines.push(s); }
+
+  var d = currentMedData;
+  var isIndia = currentCountry === 'in';
+
+  /* -------- CROCIN / DOLO / PARACETAMOL -------- */
+  if (msg.match(/crocin|dolo|paracetamol|calpol|metacin/)) {
+    add('🌡️ <strong>Crocin / Dolo 650 (Paracetamol)</strong>');
+    add('');
+    add('• <strong>Half-life:</strong> 1.5–4 hours (avg 2–3h)');
+    add('• <strong>Peak effect:</strong> 30–60 min after dose');
+    add('• <strong>Duration:</strong> 4–6 hours');
+    add('• <strong>Dose:</strong> 500–650 mg every 4–6 hours');
+    add('• <strong>Max:</strong> 4,000 mg/day (adults) — NEVER exceed');
+    add('');
+    add('⚠️ <strong>Liver warning:</strong> Paracetamol overdose causes liver failure. Avoid alcohol. Check other medicines for hidden paracetamol (Combiflam, D-cold, etc.) to prevent double-dosing.');
+    add('');
+    add('💡 <strong>Indian brands:</strong> Crocin, Dolo 650, Calpol, Metacin, Pacimol, Fepanil — all paracetamol.');
+    add('');
+    add('⚠️ Educational only. Consult your doctor or pharmacist for medical advice.');
+    return lines.join('\n');
   }
-  if (currentCountry === 'in') {
-    ctx += '\n- IMPORTANT: User is in India. Context: Indian drug brand names (Crocin, Dolo 650, Combiflam, Glycomet, Thyronorm, Amlopres). TB burden (highest globally) — Rifampicin, Isoniazid, Pyrazinamide, Ethambutol half-lives. Ayurvedic interactions: ashwagandha (thyroid), tulsi/turmeric (blood thinning), garcinia (statins), neem (liver). Emergency numbers: AIIMS 1800-116-117, Ambulance 108, National 112. Indian liver/kidney disease prevalence high (CKD 17%).\n';
+
+  /* -------- TB DRUGS -------- */
+  if (msg.match(/tb|rifampicin|isoniazid|pyrazinamide|ethambutol|dots|tuberculosis/)) {
+    add('🦠 <strong>TB Drugs (DOTS India)</strong>');
+    add('');
+    add('• <strong>Rifampicin:</strong> 3.5h — potent liver enzyme inducer (affects many drugs)');
+    add('• <strong>Isoniazid:</strong> 2.5h — 50% Indians are slow acetylators (higher levels)');
+    add('• <strong>Pyrazinamide:</strong> 10h — longest half-life');
+    add('• <strong>Ethambutol:</strong> 3.5h — eye checkup needed');
+    add('');
+    add('💡 <strong>DOTS regimen:</strong>');
+    add('• Intensive phase: 2 months (HRZE)');
+    add('• Continuation: 4 months (HR)');
+    add('• Total: 6 months (9 months for some cases)');
+    add('• <strong>NEVER skip doses</strong> — leads to MDR-TB');
+    add('');
+    add('⚠️ <strong>Rifampicin</strong> reduces effectiveness of oral contraceptives, warfarin, many HIV drugs. Always tell your doctor about ALL medicines.');
+    add('');
+    add('⚠️ Educational only. Consult your doctor or pharmacist for medical advice.');
+    return lines.join('\n');
   }
-  return ctx;
+
+  /* -------- AYURVEDIC INTERACTIONS -------- */
+  if (msg.match(/ayurvedic|herbal|ashwagandha|tulsi|turmeric|garcinia|neem|triphala|supplement/)) {
+    add('🌿 <strong>Ayurvedic/Herbal Drug Interactions</strong>');
+    add('');
+    add('• <strong>Ashwagandha:</strong> Alters thyroid hormone metabolism — caution with Thyronorm');
+    add('• <strong>Tulsi/Turmeric (high dose):</strong> Mild blood-thinning — caution with warfarin, aspirin');
+    add('• <strong>Garcinia cambogia:</strong> Affects statin metabolism — avoid with atorvastatin');
+    add('• <strong>Neem:</strong> Alters liver enzymes — affects many drugs');
+    add('• <strong>Triphala:</strong> Can affect drug absorption');
+    add('• <strong>St John\'s Wort:</strong> Reduces effectiveness of many drugs (contraceptives, antidepressants)');
+    add('');
+    add('💡 <strong>Rule:</strong> Tell your doctor about ALL supplements — even "natural" ones. Bring the actual bottle to your appointment.');
+    add('');
+    add('⚠️ Educational only. Consult your doctor or pharmacist for medical advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- LIVER / KIDNEY -------- */
+  if (msg.match(/liver|kidney|cirrhosis|renal|egfr|hepatic/)) {
+    add('🫀 <strong>Liver/Kidney Disease & Drug Half-Life</strong>');
+    add('');
+    add('• Liver metabolizes most drugs; kidney excretes them.');
+    add('• <strong>Cirrhosis:</strong> Half-life can DOUBLE or TRIPLE for many drugs.');
+    add('• <strong>CKD (India: 17% prevalence):</strong> Renal drug accumulation.');
+    add('');
+    add('💡 <strong>What to do:</strong>');
+    add('• Inform your doctor about ANY liver/kidney issue');
+    add('• Get LFT and KFT (eGFR) checked regularly');
+    add('• Avoid NSAIDs (ibuprofen, diclofenac) in CKD');
+    add('• Dose adjustment often needed (use our calculator)');
+    add('');
+    add('⚠️ Educational only. Consult your doctor or pharmacist for medical advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- EMERGENCY -------- */
+  if (msg.match(/emergency|overdose|poison|ambulance|hospital|helpline/)) {
+    add('🚨 <strong>Emergency Poison Control — India</strong>');
+    add('');
+    add('• <strong>National Poison Information Centre (AIIMS):</strong> 1800-116-117');
+    add('• <strong>AIIMS Delhi Poison Control:</strong> 011-26593677');
+    add('• <strong>Ambulance:</strong> 108');
+    add('• <strong>National Emergency:</strong> 112');
+    add('');
+    add('🌍 <strong>International:</strong>');
+    add('• US: 1-800-222-1222 (Poison Control) / 911');
+    add('• UK: 999 / NHS 111');
+    add('• Canada: 911 / Provincial poison control');
+    add('• Australia: 000 / 13 11 26 (Poisons Info)');
+    add('');
+    add('⚠️ <strong>In overdose:</strong>');
+    add('• Go to nearest emergency room IMMEDIATELY');
+    add('• Do NOT induce vomiting unless advised by doctor');
+    add('• Bring the medicine bottle/package');
+    add('• Stay with the person until help arrives');
+    add('');
+    add('⚠️ Educational only. Consult your doctor or pharmacist for medical advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- STEADY STATE -------- */
+  if (msg.match(/steady state|accumulation|when.*reach|how many doses/)) {
+    add('📊 <strong>Steady State & Drug Accumulation</strong>');
+    add('');
+    add('• <strong>Steady state</strong> = drug concentration stable (in = out).');
+    add('• Reached after <strong>4–5 half-lives</strong> of regular dosing.');
+    add('• Time to steady state depends ONLY on half-life.');
+    add('');
+    add('💡 <strong>Examples:</strong>');
+    add('• Paracetamol (2.5h): 12h to steady state');
+    add('• Metformin (6h): 24–30h');
+    add('• Amlodipine (40h): 7–8 days');
+    add('• Thyroxine (168h): 4–5 weeks');
+    add('');
+    if (d) add('• <strong>Your drug:</strong> half-life ' + d.halfLife + 'h → steady state in ~' + (d.halfLife * 4.32).toFixed(1) + 'h');
+    add('');
+    add('⚠️ Educational only. Consult your doctor or pharmacist for medical advice.');
+    return lines.join('\n');
+  }
+
+  /* -------- DEFAULT -------- */
+  add('💊 <strong>Medication AI Assistant</strong>');
+  add('');
+  if (d) add('• Your drug: <strong>' + d.medName + '</strong> (' + d.halfLife + 'h half-life)');
+  add('');
+  add('I can help with:');
+  add('• 🌡️ Crocin/Dolo — ask "Crocin/Dolo"');
+  add('• 🦠 TB drugs — ask "TB drugs"');
+  add('• 🌿 Ayurvedic interactions — ask "Ayurvedic"');
+  add('• 🫀 Liver/kidney effect — ask "liver"');
+  add('• 🚨 Emergency numbers — ask "emergency"');
+  add('• 📊 Steady state — ask "steady state"');
+  add('');
+  add('⚠️ Educational only. Consult your doctor or pharmacist for medical advice.');
+  return lines.join('\n');
 }
 
 async function sendAIMessage(prefilled) {
@@ -1236,37 +1341,12 @@ async function sendAIMessage(prefilled) {
   if (input && !prefilled) input.value = '';
   showTyping();
 
-  var context = getMedContext();
-  var fullPrompt = "You are an expert Pharmacology & Medication AI Assistant for HealthCalc.in.\n\n" +
-    "Provide evidence-based, structured medication information in bullet points.\n" +
-    "Reference the user's drug data when relevant.\n" +
-    (currentCountry === 'in'
-      ? "Use Indian context: brand names (Crocin, Dolo, Combiflam, Glycomet), TB drugs, Ayurvedic interactions, AIIMS poison control 1800-116-117 / 108 / 112.\n"
-      : "Use international context.\n") +
-    "Keep responses under 200 words. Use **bold** for key facts.\n" +
-    "NEVER advise the user to change dose, skip doses, or make treatment decisions.\n" +
-    "End with: '⚠️ Educational only. Consult your doctor or pharmacist for medical advice.'\n\n" +
-    context + "\n\n[USER QUESTION]\n" + msg;
-
-  try {
-    var response = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
-    });
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    var data = await response.json();
+  setTimeout(function(){
     hideTyping();
-    if (data && data.reply && data.reply.trim()) addChatMessage(data.reply, 'bot');
-    else if (data && data.message && data.message.trim()) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
-  } catch(e) {
-    hideTyping();
-    console.error('AI Error:', e);
-    addChatMessage('💊 <strong>Connection Error</strong><br>AI assistant se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: half-life = time for 50% elimination, 4-5 half-lives = 95-97% cleared. Emergency: India 1800-116-117 / 108 / 112.<br><br>⚠️ Consult your pharmacist.', 'bot');
-  } finally {
+    var reply = generateMedReply(msg);
+    addChatMessage(reply, 'bot');
     isAIProcessing = false;
-  }
+  }, 550 + Math.random() * 400);
 }
 
 document.querySelectorAll('.ai-suggestion-chip').forEach(function(chip) {
