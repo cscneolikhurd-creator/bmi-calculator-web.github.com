@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#dc2626">
 
 <title>HealthCalc Blog 2026: Health Guides, Calculator Tips & Medical Insights | India + Global</title>
-<meta name="description" content="Evidence-based health guides from HealthCalc. Learn about BMI, ASCVD risk, keto diet, pregnancy care, FFMI, and more. India (ICMR) + International (WHO) guidelines.">
-<meta name="keywords" content="health blog, health calculator guide, BMI explained, ASCVD risk, keto diet india, pregnancy guide, health tips india">
+<meta name="description" content="Evidence-based health guides from HealthCalc. Learn about BMI, ASCVD risk, keto diet, pregnancy care, FFMI, sleep cycles, and 37+ health topics. India (ICMR) + International (WHO) guidelines.">
+<meta name="keywords" content="health blog, health calculator guide, BMI explained, ASCVD risk, keto diet india, pregnancy guide, health tips india, body fat, FFMI, sleep cycle, calorie deficit">
 <meta name="author" content="HealthCalc">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://healthcalc.in/blog/">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
 <meta property="og:title" content="HealthCalc Blog | Health Guides & Calculator Tips">
-<meta property="og:description" content="Evidence-based health guides from HealthCalc. India + International guidelines.">
+<meta property="og:description" content="Evidence-based health guides from HealthCalc. India + International guidelines. 37+ articles.">
 <meta property="og:url" content="https://healthcalc.in/blog/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HealthCalc">
@@ -38,7 +38,7 @@
   "@type": "Blog",
   "name": "HealthCalc Blog",
   "url": "https://healthcalc.in/blog/",
-  "description": "Evidence-based health guides from HealthCalc.",
+  "description": "Evidence-based health guides from HealthCalc. 37+ articles on BMI, heart health, keto, pregnancy, fitness, and more.",
   "publisher": {
     "@type": "Organization",
     "name": "HealthCalc",
@@ -97,6 +97,11 @@ body { font-family: 'Inter', sans-serif; background: var(--bg-gradient); color: 
 .hero h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; background: linear-gradient(135deg, var(--primary), #991b1b); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 12px; }
 .hero p { font-size: 16px; color: var(--text-muted); max-width: 700px; margin: 0 auto; }
 
+.stats-row { display: flex; justify-content: center; gap: 30px; margin: 24px 0; flex-wrap: wrap; }
+.stat-item { text-align: center; }
+.stat-number { font-size: 28px; font-weight: 900; color: var(--primary); }
+.stat-label { font-size: 12px; color: var(--text-muted); }
+
 .search-bar { max-width: 600px; margin: 24px auto; position: relative; }
 .search-bar input { width: 100%; padding: 16px 20px 16px 50px; border: 2px solid var(--border); border-radius: 50px; font-size: 15px; background: var(--card-bg); color: var(--text); outline: none; transition: var(--transition); font-family: inherit; }
 .search-bar input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1); }
@@ -105,6 +110,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg-gradient); color: 
 .categories { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 24px 0; }
 .cat-btn { padding: 8px 18px; border: 2px solid var(--border); border-radius: 50px; background: var(--card-bg); color: var(--text-muted); font-weight: 600; font-size: 13px; cursor: pointer; transition: var(--transition); font-family: inherit; }
 .cat-btn:hover, .cat-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+.cat-count { font-size: 10px; opacity: 0.7; margin-left: 4px; }
 
 .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin: 30px 0; }
 .blog-card { background: var(--card-bg); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); transition: var(--transition); border: 1px solid var(--border); display: flex; flex-direction: column; }
@@ -132,10 +138,18 @@ body.dark .blog-thumb { background: linear-gradient(135deg, #450a0a, #7f1d1d); }
 
 .ad-slot { background: var(--card-bg); border: 2px dashed var(--border); border-radius: var(--radius-md); padding: 30px; text-align: center; color: var(--text-muted); font-size: 12px; margin: 20px 0; min-height: 100px; display: flex; align-items: center; justify-content: center; }
 
+.tool-cta { background: linear-gradient(135deg, var(--primary), #991b1b); color: white; padding: 40px 24px; border-radius: var(--radius-xl); text-align: center; margin: 40px 0; }
+.tool-cta h2 { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+.tool-cta p { opacity: 0.9; margin-bottom: 20px; }
+.tool-cta a { display: inline-block; background: white; color: var(--primary); padding: 12px 28px; border-radius: 50px; font-weight: 700; text-decoration: none; transition: all 0.3s; }
+.tool-cta a:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+
 footer { text-align: center; padding: 30px 16px; color: var(--text-muted); font-size: 13px; border-top: 1px solid var(--border); margin-top: 40px; }
 footer a { color: var(--primary); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
 
 @media(max-width: 768px) { .top-nav { padding: 10px 140px 10px 14px; } }
+@media(max-width: 480px) { .top-nav { padding: 10px 120px 10px 14px; } }
 </style>
 </head>
 <body>
@@ -154,11 +168,16 @@ footer a { color: var(--primary); text-decoration: none; }
   <header class="hero">
     <h1>📚 HealthCalc Blog</h1>
     <p>Evidence-based health guides, calculator tips, and medical insights — India (ICMR) + International (WHO) guidelines.</p>
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-number">37</div><div class="stat-label">Articles</div></div>
+      <div class="stat-item"><div class="stat-number">37</div><div class="stat-label">Health Tools</div></div>
+      <div class="stat-item"><div class="stat-number">6</div><div class="stat-label">Categories</div></div>
+    </div>
   </header>
 
   <div class="search-bar">
     <i class="fas fa-search"></i>
-    <input type="text" id="blogSearch" placeholder="Search articles... (BMI, keto, pregnancy, heart)" oninput="filterArticles()">
+    <input type="text" id="blogSearch" placeholder="Search articles... (BMI, keto, pregnancy, heart, sleep)" oninput="filterArticles()">
   </div>
 
   <div class="categories" id="categories">
@@ -194,84 +213,184 @@ footer a { color: var(--primary); text-decoration: none; }
     <a href="#">Next →</a>
   </div>
 
+  <div class="tool-cta">
+    <h2>🔢 Explore All 37 Free Health Tools</h2>
+    <p>BMI, ASCVD, Keto, Pregnancy, FFMI, Sleep Cycle, and more — all free, 100% private.</p>
+    <a href="../index.html#tools">View All Tools →</a>
+  </div>
+
   <div class="ad-slot">📢 AdSense 728x90 — Bottom Banner</div>
 </div>
 
 <footer>
-  <p>© 2026 HealthCalc · <a href="../privacy-policy.html">Privacy</a> · <a href="../terms-of-service.html">Terms</a> · <a href="../about.html">About</a></p>
+  <p>© 2026 HealthCalc · <a href="../privacy-policy.html">Privacy</a> · <a href="../terms-of-service.html">Terms</a> · <a href="../about.html">About</a> · <a href="../contact.html">Contact</a></p>
   <p style="margin-top:8px;font-size:11px;">Medical Disclaimer: HealthCalc content is educational only. Always consult a qualified healthcare provider.</p>
 </footer>
 
 <script>
 /* ============================================
-   BLOG ARTICLES DATA
-   Add new articles here — array me push karo
+   BLOG ARTICLES DATA — ALL 37 TOOLS
    ============================================ */
 var blogArticles = [
-  {
-    id: 1, slug: 'bmi-kya-hai.html',
+  // ===== WEIGHT (7 articles) =====
+  { id: 1, slug: 'bmi-kya-hai.html',
     title: 'BMI Kya Hai? 2026 Complete Guide (India + International)',
     excerpt: 'BMI formula, Indian vs international cutoffs, BMI 25 ka matlab, limitations, aur BMI kaise improve karein — sab detail me.',
-    category: 'weight', catLabel: 'Weight',
-    icon: '⚖️',
-    date: '2026-01-20', readTime: '8 min'
-  },
-  {
-    id: 2, slug: 'ascvd-risk-explained.html',
+    category: 'weight', catLabel: 'Weight', icon: '⚖️', date: '2026-01-20', readTime: '8 min' },
+  { id: 6, slug: 'body-fat-percentage-guide.html',
+    title: 'Body Fat Percentage Kya Hai? Healthy Range for Men & Women',
+    excerpt: 'Body fat percentage chart, healthy ranges, measurement methods (calipers, DEXA, BIA), aur Indian body fat guide.',
+    category: 'weight', catLabel: 'Weight', icon: '🧬', date: '2026-01-28', readTime: '9 min' },
+  { id: 7, slug: 'army-body-fat-standard.html',
+    title: 'US Army Body Fat Standard: Complete Guide (2026)',
+    excerpt: 'Army body fat formula, standards by age and gender, tape test method, aur compliance guide.',
+    category: 'weight', catLabel: 'Weight', icon: '🎖️', date: '2026-01-26', readTime: '7 min' },
+  { id: 8, slug: 'body-shape-analyzer.html',
+    title: 'Body Shape Analyzer: Apple vs Pear vs Hourglass Explained',
+    excerpt: 'Body shape types, health risks by shape, measurement guide, aur Indian body shape insights.',
+    category: 'weight', catLabel: 'Weight', icon: '👗', date: '2026-01-24', readTime: '7 min' },
+  { id: 9, slug: 'whr-calculator.html',
+    title: 'Waist-to-Hip Ratio (WHR): Heart Disease Risk Indicator',
+    excerpt: 'WHR formula, healthy ratios for men/women, visceral fat risk, aur Indian WHR cutoffs.',
+    category: 'weight', catLabel: 'Weight', icon: '📏', date: '2026-01-22', readTime: '8 min' },
+  { id: 10, slug: 'ponderal-index.html',
+    title: 'Ponderal Index vs BMI: Which Is More Accurate?',
+    excerpt: 'Ponderal index formula, comparison with BMI, best use cases, aur Indian relevance.',
+    category: 'weight', catLabel: 'Weight', icon: '📐', date: '2026-01-21', readTime: '6 min' },
+  { id: 11, slug: 'ideal-weight-calculator.html',
+    title: 'Ideal Body Weight: 4 Formulas Explained (Devine, Hamwi, Robinson)',
+    excerpt: 'Ideal weight formulas, height-based targets, Indian healthy weight ranges, aur limitations.',
+    category: 'weight', catLabel: 'Weight', icon: '🎯', date: '2026-01-19', readTime: '8 min' },
+
+  // ===== HEART (4 articles) =====
+  { id: 2, slug: 'ascvd-risk-explained.html',
     title: 'ASCVD Risk Score Kya Hai? 10-Year Heart Attack Risk Explained',
     excerpt: 'ACC/AHA Pooled Cohort Equations, India (CSI) thresholds, South Asian calibration, aur statin decision — complete guide.',
-    category: 'heart', catLabel: 'Heart',
-    icon: '❤️',
-    date: '2026-01-18', readTime: '10 min'
-  },
-  {
-    id: 3, slug: 'keto-diet-india-guide.html',
-    title: 'Keto Diet in India: Vegetarian Keto Guide (Paneer, Ghee, Cauliflower Rice)',
-    excerpt: 'Indian vegetarian keto ke liye best foods, dal/rice/roti warnings, keto flu prevention, aur diabetes safety.',
-    category: 'nutrition', catLabel: 'Nutrition',
-    icon: '🥑',
-    date: '2026-01-15', readTime: '9 min'
-  },
-  {
-    id: 4, slug: 'pregnancy-first-trimester.html',
-    title: 'Pregnancy First Trimester: ICMR + ACOG Complete Guide',
-    excerpt: 'Week 1-13 me kya hota hai, IFA tablets, folic acid, PMMVY, JSY, PCPNDT Act, aur danger signs — sab kuch.',
-    category: 'pregnancy', catLabel: 'Pregnancy',
-    icon: '👶',
-    date: '2026-01-12', readTime: '12 min'
-  },
-  {
-    id: 5, slug: 'ffmi-vs-bmi.html',
-    title: 'FFMI vs BMI: Which Is Better for Athletes?',
-    excerpt: 'FFMI muscle mass measure karta hai, BMI nahi. Kouri formula, natural limits, aur Indian veg bulking — complete comparison.',
-    category: 'fitness', catLabel: 'Fitness',
-    icon: '💪',
-    date: '2026-01-10', readTime: '7 min'
-  },
-  {
-    id: 6, slug: 'alcohol-bac-india.html',
-    title: 'Alcohol BAC in India: Section 185 MV Act Complete Guide',
-    excerpt: 'Legal limit 0.03%, Indian peg 20.3g alcohol, Old Monk/Blenders Pride BAC, sober time, aur penalties.',
-    category: 'lifestyle', catLabel: 'Lifestyle',
-    icon: '🍷',
-    date: '2026-01-08', readTime: '8 min'
-  },
-  {
-    id: 7, slug: 'calorie-deficit-india.html',
+    category: 'heart', catLabel: 'Heart', icon: '❤️', date: '2026-01-18', readTime: '10 min' },
+  { id: 3, slug: 'heart-risk-calculator.html',
+    title: 'Heart Disease Risk Calculator: Framingham vs ACC/AHA Explained',
+    excerpt: 'Framingham Risk Score, ACC/AHA PCE, differences, aur India-specific heart risk assessment.',
+    category: 'heart', catLabel: 'Heart', icon: '🫀', date: '2026-01-16', readTime: '9 min' },
+  { id: 4, slug: 'vascular-age.html',
+    title: 'Vascular Age Kya Hai? Heart Age vs Actual Age Explained',
+    excerpt: 'Vascular age calculation, heart age vs actual age, how to lower vascular age, aur Indian context.',
+    category: 'heart', catLabel: 'Heart', icon: '🩸', date: '2026-01-14', readTime: '7 min' },
+  { id: 5, slug: 'heart-rate-zones.html',
+    title: 'Heart Rate Zones Explained: Fat Burn vs Cardio vs Peak',
+    excerpt: '5 heart rate zones, fat burn zone, cardio zone, peak zone, aur Indian fitness context.',
+    category: 'heart', catLabel: 'Heart', icon: '💓', date: '2026-01-12', readTime: '8 min' },
+
+  // ===== NUTRITION (7 articles) =====
+  { id: 17, slug: 'calorie-calculator-guide.html',
+    title: 'Calorie Calculator: TDEE, BMR & Daily Needs Explained',
+    excerpt: 'BMR formula (Mifflin-St Jeor), TDEE calculation, activity multipliers, aur Indian food calorie guide.',
+    category: 'nutrition', catLabel: 'Nutrition', icon: '🔥', date: '2026-01-29', readTime: '10 min' },
+  { id: 18, slug: 'calorie-deficit-india.html',
     title: 'Calorie Deficit for Indians: How Many Calories to Lose Weight?',
     excerpt: 'Mifflin-St Jeor BMR, Indian food calories, 500 kcal deficit, aur sustainable weight loss plan.',
-    category: 'weight', catLabel: 'Weight',
-    icon: '🔥',
-    date: '2026-01-05', readTime: '9 min'
-  },
-  {
-    id: 8, slug: 'met-activity-cricket.html',
+    category: 'nutrition', catLabel: 'Nutrition', icon: '📉', date: '2026-01-05', readTime: '9 min' },
+  { id: 19, slug: 'macro-calculator-guide.html',
+    title: 'Macro Calculator: Protein, Carbs, Fats Guide',
+    excerpt: 'Macro split ratios, protein per kg, Indian food sources, aur muscle gain vs fat loss macros.',
+    category: 'nutrition', catLabel: 'Nutrition', icon: '🥩', date: '2026-01-27', readTime: '9 min' },
+  { id: 20, slug: 'keto-diet-india-guide.html',
+    title: 'Keto Diet in India: Vegetarian Keto Guide (Paneer, Ghee, Cauliflower Rice)',
+    excerpt: 'Indian vegetarian keto ke liye best foods, dal/rice/roti warnings, keto flu prevention, aur diabetes safety.',
+    category: 'nutrition', catLabel: 'Nutrition', icon: '🥑', date: '2026-01-15', readTime: '9 min' },
+  { id: 21, slug: 'carb-cycling-guide.html',
+    title: 'Carb Cycling Kya Hai? Complete Guide for Weight Loss',
+    excerpt: 'Carb cycling protocol, high/low carb days, Indian food timing, aur fat loss results.',
+    category: 'nutrition', catLabel: 'Nutrition', icon: '🔄', date: '2026-01-23', readTime: '8 min' },
+  { id: 22, slug: 'dri-nutrients-guide.html',
+    title: 'DRI Calculator: Daily Recommended Intake for Indians',
+    excerpt: 'ICMR DRI values, vitamins/minerals daily needs, Indian food sources, aur deficiency prevention.',
+    category: 'nutrition', catLabel: 'Nutrition', icon: '🥗', date: '2026-01-25', readTime: '9 min' },
+  { id: 23, slug: 'water-intake-guide.html',
+    title: 'Water Intake Calculator: How Much Water Daily?',
+    excerpt: 'Water intake formula, Indian climate adjustments, hydration tips, aur summer water needs.',
+    category: 'nutrition', catLabel: 'Nutrition', icon: '💧', date: '2026-01-17', readTime: '6 min' },
+
+  // ===== PREGNANCY (6 articles) =====
+  { id: 24, slug: 'pregnancy-first-trimester.html',
+    title: 'Pregnancy First Trimester: ICMR + ACOG Complete Guide',
+    excerpt: 'Week 1-13 me kya hota hai, IFA tablets, folic acid, PMMVY, JSY, PCPNDT Act, aur danger signs — sab kuch.',
+    category: 'pregnancy', catLabel: 'Pregnancy', icon: '👶', date: '2026-01-12', readTime: '12 min' },
+  { id: 25, slug: 'conception-date-guide.html',
+    title: 'Conception Date Calculator: How to Calculate',
+    excerpt: 'Conception date formula, LMP vs ultrasound dating, fertile window, aur conception signs.',
+    category: 'pregnancy', catLabel: 'Pregnancy', icon: '📅', date: '2026-01-11', readTime: '7 min' },
+  { id: 26, slug: 'ovulation-calculator-guide.html',
+    title: 'Ovulation Calculator: Fertile Window Explained',
+    excerpt: 'Ovulation day calculation, fertile window, cycle length, aur TTC (trying to conceive) tips.',
+    category: 'pregnancy', catLabel: 'Pregnancy', icon: '🥚', date: '2026-01-09', readTime: '8 min' },
+  { id: 27, slug: 'period-tracker-guide.html',
+    title: 'Period Tracker: Menstrual Cycle Guide',
+    excerpt: 'Menstrual cycle phases, period tracking, cycle length variations, aur PCOS awareness.',
+    category: 'pregnancy', catLabel: 'Pregnancy', icon: '📅', date: '2026-01-07', readTime: '9 min' },
+  { id: 28, slug: 'menstrual-cycle-length.html',
+    title: 'Menstrual Cycle Length: What\'s Normal?',
+    excerpt: 'Normal cycle length (21-35 days), irregular periods causes, and when to see a doctor.',
+    category: 'pregnancy', catLabel: 'Pregnancy', icon: '🌸', date: '2026-01-06', readTime: '7 min' },
+  { id: 29, slug: 'hormone-health-guide.html',
+    title: 'Hormone Health Calculator: Thyroid, Estrogen, Testosterone',
+    excerpt: 'Hormone levels, thyroid function, estrogen/testosterone balance, aur Indian hormonal health.',
+    category: 'pregnancy', catLabel: 'Pregnancy', icon: '🔬', date: '2026-01-04', readTime: '9 min' },
+
+  // ===== FITNESS (5 articles) =====
+  { id: 12, slug: 'ffmi-vs-bmi.html',
+    title: 'FFMI vs BMI: Which Is Better for Athletes?',
+    excerpt: 'FFMI muscle mass measure karta hai, BMI nahi. Kouri formula, natural limits, aur Indian veg bulking — complete comparison.',
+    category: 'fitness', catLabel: 'Fitness', icon: '💪', date: '2026-01-10', readTime: '7 min' },
+  { id: 13, slug: 'vo2max-guide.html',
+    title: 'VO₂ Max Kya Hai? Cardio Fitness Level Explained',
+    excerpt: 'VO2 max definition, normal values by age, Indian fitness levels, aur how to improve.',
+    category: 'fitness', catLabel: 'Fitness', icon: '🫁', date: '2026-01-08', readTime: '8 min' },
+  { id: 14, slug: 'met-activity-cricket.html',
     title: 'Cricket Calories: How Many Calories Does Cricket Burn?',
     excerpt: 'Cricket MET values, kabaddi, surya namaskar, bhangra — Indian activities ke calories burned guide.',
-    category: 'fitness', catLabel: 'Fitness',
-    icon: '🏏',
-    date: '2026-01-03', readTime: '6 min'
-  }
+    category: 'fitness', catLabel: 'Fitness', icon: '🏏', date: '2026-01-03', readTime: '6 min' },
+  { id: 15, slug: 'metabolic-age-guide.html',
+    title: 'Metabolic Age Kya Hai? How to Lower It Naturally',
+    excerpt: 'Metabolic age calculation, BMR comparison, how to reduce metabolic age, aur Indian lifestyle tips.',
+    category: 'fitness', catLabel: 'Fitness', icon: '⚡', date: '2026-01-02', readTime: '7 min' },
+  { id: 16, slug: 'weight-gain-india-guide.html',
+    title: 'Indian Bulking Guide: Vegetarian Weight Gain Plan',
+    excerpt: 'Paneer, soya, sattu, budget bulking, 4 protocols, aur Indian meal plans — complete weight gain guide.',
+    category: 'fitness', catLabel: 'Fitness', icon: '📈', date: '2026-01-01', readTime: '10 min' },
+
+  // ===== LIFESTYLE (8 articles) =====
+  { id: 30, slug: 'alcohol-bac-india.html',
+    title: 'Alcohol BAC in India: Section 185 MV Act Complete Guide',
+    excerpt: 'Legal limit 0.03%, Indian peg 20.3g alcohol, Old Monk/Blenders Pride BAC, sober time, aur penalties.',
+    category: 'lifestyle', catLabel: 'Lifestyle', icon: '🍷', date: '2026-01-08', readTime: '8 min' },
+  { id: 31, slug: 'sleep-cycle-guide.html',
+    title: 'Sleep Cycle Calculator: 90-Minute Cycles Explained',
+    excerpt: 'Sleep cycle phases, 90-minute cycles, optimal sleep duration, aur wake-up time calculation.',
+    category: 'lifestyle', catLabel: 'Lifestyle', icon: '😴', date: '2026-01-30', readTime: '8 min' },
+  { id: 32, slug: 'sleep-debt-guide.html',
+    title: 'Sleep Debt Calculator: How Much Sleep Do You Owe?',
+    excerpt: 'Sleep debt calculation, health effects, recovery strategies, aur Indian sleep patterns.',
+    category: 'lifestyle', catLabel: 'Lifestyle', icon: '⏰', date: '2026-01-31', readTime: '7 min' },
+  { id: 33, slug: 'circadian-rhythm-guide.html',
+    title: 'Circadian Rhythm: Your Body\'s Internal Clock',
+    excerpt: 'Circadian rhythm explanation, light exposure, jet lag, shift work, aur Indian lifestyle impact.',
+    category: 'lifestyle', catLabel: 'Lifestyle', icon: '🌙', date: '2026-02-01', readTime: '8 min' },
+  { id: 34, slug: 'gut-microbiome-india.html',
+    title: 'Gut Microbiome Health: Indian Diet Guide',
+    excerpt: 'Gut bacteria, probiotics, prebiotics, Indian fermented foods (curd, idli, dosa), aur microbiome health.',
+    category: 'lifestyle', catLabel: 'Lifestyle', icon: '🦠', date: '2026-02-02', readTime: '9 min' },
+  { id: 35, slug: 'inflammation-score-guide.html',
+    title: 'Inflammation Score: Chronic Inflammation Explained',
+    excerpt: 'Chronic inflammation causes, Indian diet triggers, anti-inflammatory foods, aur lifestyle changes.',
+    category: 'lifestyle', catLabel: 'Lifestyle', icon: '🔥', date: '2026-02-03', readTime: '8 min' },
+  { id: 36, slug: 'life-expectancy-guide.html',
+    title: 'Life Expectancy Calculator: How Long Will You Live?',
+    excerpt: 'Life expectancy factors, Indian life expectancy data, healthy habits, aur longevity tips.',
+    category: 'lifestyle', catLabel: 'Lifestyle', icon: '⏳', date: '2026-02-04', readTime: '9 min' },
+  { id: 37, slug: 'medication-half-life.html',
+    title: 'Medication Half-Life: How Long Drugs Stay in Body',
+    excerpt: 'Half-life explanation, common drugs, withdrawal, drug interactions, aur Indian pharma context.',
+    category: 'lifestyle', catLabel: 'Lifestyle', icon: '💊', date: '2026-02-05', readTime: '7 min' }
 ];
 
 var currentCategory = 'all';
