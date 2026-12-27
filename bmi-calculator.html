@@ -366,7 +366,7 @@ body.dark .standard-drinks-display { background: #422006; color: #fcd34d; border
 
         <div class="ai-chat-panel" id="aiChatPanel">
           <div class="ai-chat-header">
-            <div style="display:flex; align-items:center; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px; width:100%;">
               <i class="fas fa-robot" style="color:var(--primary-light);"></i>
               <span>Global BAC Safety Assistant</span>
               <span style="font-size:10px; background:rgba(16,185,129,0.2); color:#6ee7b7; padding:3px 10px; border-radius:20px; margin-left:auto;">🟢 Online</span>
@@ -426,6 +426,7 @@ var currentUnitBAC = 'metric';
 var currentCountry = 'in';
 var eliminationChartInstance = null;
 var chartData = null;
+var aiConversationHistory = [];
 
 /* ==============================================
    GLOBAL DATA DICTIONARIES
@@ -672,6 +673,7 @@ function resetAll() {
   container.innerHTML = ''; addDrink(); container.querySelector('.drink-quantity').value = 1;
   document.getElementById('aiChatMessages').innerHTML =
     '<div class="ai-message ai-message-bot"><strong>Chat reset. 👋</strong><br>Calculate your BAC above, then ask me about sober time, local laws, or safety.</div>';
+  aiConversationHistory = [];
   calculateBAC();
 }
 
@@ -709,13 +711,13 @@ function exportPDF() {
 }
 
 /* ==============================================
-   CLIENT-SIDE AI ENGINE (NO BACKEND REQUIRED)
+   AI CHAT UI HELPERS
    ============================================== */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
   var msgDiv = document.createElement('div');
   msgDiv.className = 'ai-message ' + (sender === 'user' ? 'ai-message-user' : 'ai-message-bot');
-  text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+  text = String(text || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
   msgDiv.innerHTML = text;
   md.appendChild(msgDiv); md.scrollTop = md.scrollHeight;
 }
@@ -727,149 +729,10 @@ function showTyping() {
 }
 function hideTyping() { var t = document.getElementById('aiTypingIndicator'); if (t) t.remove(); }
 
-function generateBACReply(userMessage) {
-  var msg = userMessage.toLowerCase();
-  var lines = [];
-  function add(s){ lines.push(s); }
-
-  var cd = countryData[currentCountry];
-  var bacText = document.getElementById('bacResult').innerText;
-  var bac = parseFloat(bacText) || 0;
-  var data = getDrinkBreakdown();
-  var drinkSummary = data.breakdown.map(function(d){ return d.qty + 'x ' + d.name; }).join(', ') || 'None';
-
-  /* -------- SOBER TIME -------- */
-  if (msg.match(/sober|how long|time|when.*safe|drive/)) {
-    add('⏱️ <strong>Your Sobriety Time</strong>');
-    add('');
-    add('• Current BAC: <strong>' + bacText + '</strong>');
-    if (bac > 0) {
-      var htz = bac / 0.015;
-      var hrs = Math.floor(htz), mins = Math.round((htz - hrs) * 60);
-      add('• Time to zero: <strong>' + (hrs > 0 ? hrs + 'h ' : '') + mins + 'm</strong>');
-      add('• Legal to drive in ' + cd.name + ' (below ' + cd.limit + '%): <strong>' + Math.max(0, Math.ceil((bac - cd.limit) / 0.015 * 10) / 10).toFixed(1) + 'h</strong>');
-    } else {
-      add('• You are at <strong>0.000%</strong> — safe to drive.');
-    }
-    add('');
-    add('• <strong>Rate:</strong> ~0.015% per hour (fixed — nothing speeds this up).');
-    add('• Coffee, cold showers, food, exercise — <strong>do NOT reduce BAC</strong>.');
-    add('• Only <strong>time</strong> lowers BAC.');
-    add('');
-    add('⚠️ Never drink and drive.');
-    return lines.join('\n');
-  }
-
-  /* -------- LOCAL LEGAL LIMITS -------- */
-  if (msg.match(/legal|limit|penalty|law|fine|country|punish/)) {
-    add('⚖️ <strong>' + cd.flag + ' Legal Info — ' + cd.name + '</strong>');
-    add('');
-    add('• Legal limit: <strong>' + (cd.limit === 0 ? '0.00% (zero tolerance)' : cd.limit.toFixed(2) + '%') + '</strong>');
-    add('• Your BAC: <strong>' + bacText + '</strong> → ' + (bac >= cd.limit ? '🚫 OVER LIMIT' : '✅ Below limit'));
-    add('• Emergency number: <strong>' + cd.emergency + '</strong>');
-    add('• Penalty: ' + cd.penalty);
-    add('');
-    add('• Other countries:');
-    ['in','us','uk-eng','ae','de','au'].forEach(function(code) {
-      var c = countryData[code];
-      add('  – ' + c.flag + ' ' + c.name + ': ' + (c.limit === 0 ? '0.00%' : c.limit.toFixed(2) + '%'));
-    });
-    add('');
-    add('⚠️ Never drink and drive.');
-    return lines.join('\n');
-  }
-
-  /* -------- REDUCE BAC FAST -------- */
-  if (msg.match(/reduce|faster|speed|sober up|coffee|cold shower/)) {
-    add('⚡ <strong>What Actually Works to Reduce BAC</strong>');
-    add('');
-    add('• <strong>Only TIME</strong> reduces BAC — ~0.015% per hour.');
-    add('• <strong>Myths that do NOT work:</strong>');
-    add('  – ☕ Coffee — only masks drowsiness, BAC unchanged');
-    add('  – 🚿 Cold shower — wakes you up, BAC unchanged');
-    add('  – 🍔 Food — slows absorption before drinking, but does NOT lower existing BAC');
-    add('  – 🏃 Exercise — BAC unchanged');
-    add('  – 💊 "Sober-up" pills — no proven benefit');
-    add('');
-    add('• <strong>What helps:</strong> Water (hydration), rest, time, and a safe ride home.');
-    add('• <strong>Emergency:</strong> If BAC ≥ 0.25%, call ' + cd.emergency + ' — risk of alcohol poisoning.');
-    add('');
-    add('⚠️ Never drink and drive.');
-    return lines.join('\n');
-  }
-
-  /* -------- ALCOHOL POISONING -------- */
-  if (msg.match(/poison|emergency|hospital| overdose|severe/)) {
-    add('🚨 <strong>Alcohol Poisoning — Emergency Signs</strong>');
-    add('');
-    add('Call <strong>' + cd.emergency + '</strong> immediately if someone has:');
-    add('• Confusion, slurred speech, unconsciousness');
-    add('• Vomiting repeatedly');
-    add('• Seizures');
-    add('• Slow breathing (<8 breaths/min)');
-    add('• Pale/blue skin, low body temperature');
-    add('');
-    add('• <strong>Do NOT</strong> leave them alone.');
-    add('• <strong>Do NOT</strong> induce vomiting.');
-    add('• Place them on their side (recovery position).');
-    add('• Stay with them until help arrives.');
-    add('');
-    add('⚠️ Never drink and drive.');
-    return lines.join('\n');
-  }
-
-  /* -------- SAFE RIDE HOME -------- */
-  if (msg.match(/ride|home|taxi|cab|uber|ola|driver|transport/)) {
-    add('🚕 <strong>Safe Ride Home Options</strong>');
-    add('');
-    add('• <strong>Designated driver:</strong> Plan before drinking.');
-    add('• <strong>Cab apps:</strong> Uber, Ola, Rapido (India), local taxis.');
-    add('• <strong>Public transport:</strong> Metro, bus — safe if not too late.');
-    add('• <strong>Friends/family:</strong> Call someone sober.');
-    add('• <strong>Stay over:</strong> Sleep at the venue if possible.');
-    add('• <strong>Emergency:</strong> Call ' + cd.emergency + ' if unsafe.');
-    add('');
-    add('• Your BAC: <strong>' + bacText + '</strong> — ' + (bac > 0 ? 'do NOT drive.' : 'you are sober.'));
-    add('');
-    add('⚠️ Never drink and drive.');
-    return lines.join('\n');
-  }
-
-  /* -------- HOW BAC IS CALCULATED -------- */
-  if (msg.match(/calculate|formula|widmark|how.*work|accurate/)) {
-    add('🧮 <strong>How BAC Is Calculated (Widmark Formula)</strong>');
-    add('');
-    add('• Formula: <strong>BAC = (Alcohol in grams) / (Weight in kg × r × 10) − (Hours × 0.015)</strong>');
-    add('• <strong>r factor:</strong> Male ~0.68, Female ~0.55 (body water %).');
-    add('• <strong>Elimination:</strong> ~0.015% per hour.');
-    add('• <strong>Food:</strong> Empty stomach absorbs faster (peak 15–30 min); full meal slows absorption.');
-    add('• <strong>Accuracy:</strong> ±20% — varies by liver health, genetics, medications, hydration.');
-    add('');
-    add('• Your drinks: ' + drinkSummary);
-    add('• Your BAC: <strong>' + bacText + '</strong>');
-    add('');
-    add('⚠️ Never drink and drive.');
-    return lines.join('\n');
-  }
-
-  /* -------- DEFAULT -------- */
-  add('🍷 <strong>BAC Safety Assistant</strong>');
-  add('');
-  add('• Current BAC: <strong>' + bacText + '</strong>');
-  add('• Country: ' + cd.flag + ' ' + cd.name + ' (limit ' + (cd.limit === 0 ? '0.00%' : cd.limit.toFixed(2) + '%') + ')');
-  add('• Drinks: ' + drinkSummary);
-  add('');
-  add('I can help with:');
-  add('• ⏱️ Sober time — ask "sober time"');
-  add('• ⚖️ Local legal limits — ask "legal limits"');
-  add('• ⚡ Reduce BAC fast — ask "reduce BAC"');
-  add('• 🚨 Alcohol poisoning — ask "poisoning"');
-  add('• 🚕 Safe ride home — ask "safe ride"');
-  add('• 🧮 How BAC works — ask "formula"');
-  add('');
-  add('⚠️ Never drink and drive.');
-  return lines.join('\n');
-}
+/* ==============================================
+   GROQ AI ENGINE (via Cloudflare Worker)
+   ============================================== */
+var WORKER_URL = "https://healthcalcchat.cscneolikhurd.workers.dev/";
 
 async function sendAIMessage(prefilledText) {
   if (isAIProcessing) return;
@@ -882,12 +745,47 @@ async function sendAIMessage(prefilledText) {
   if (!prefilledText) input.value = '';
   showTyping();
 
-  setTimeout(function(){
+  // Current BAC aur country context bhi bhejein
+  var bacText = document.getElementById('bacResult').innerText;
+  var cd = countryData[currentCountry];
+  var drinkData = getDrinkBreakdown();
+  var drinkSummary = drinkData.breakdown.map(function(d){ return d.qty + 'x ' + d.name; }).join(', ') || 'None';
+
+  var contextMessage = "User's current BAC: " + bacText +
+    " | Country: " + cd.name + " (legal limit: " + (cd.limit === 0 ? '0.00%' : cd.limit.toFixed(2) + '%') + ")" +
+    " | Emergency: " + cd.emergency +
+    " | Drinks: " + drinkSummary +
+    "\n\nUser question: " + message;
+
+  aiConversationHistory.push({ role: "user", content: contextMessage });
+  var trimmedHistory = aiConversationHistory.slice(-10);
+
+  try {
+    var response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: trimmedHistory })
+    });
+
+    if (!response.ok) {
+      throw new Error("Worker HTTP " + response.status);
+    }
+
+    var data = await response.json();
+    var reply = data && data.choices && data.choices[0] && data.choices[0].message
+      ? data.choices[0].message.content
+      : "Sorry, koi jawab nahi mila. Kripya dobara try karein.";
+
+    aiConversationHistory.push({ role: "assistant", content: reply });
     hideTyping();
-    var reply = generateBACReply(message);
     addChatMessage(reply, 'bot');
-    isAIProcessing = false;
-  }, 550 + Math.random() * 400);
+
+  } catch (e) {
+    hideTyping();
+    addChatMessage("⚠️ AI server se connect nahi ho paya.\n\nError: " + e.message + "\n\nKripya check karein ki Cloudflare Worker live hai aur GROQ_API_KEY set hai.", 'bot');
+  }
+
+  isAIProcessing = false;
 }
 
 /* ==============================================
