@@ -111,7 +111,6 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="global.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
 :root {
@@ -136,14 +135,13 @@ body.dark {
 body { background: var(--bg); color: var(--text); padding: 20px; transition: all 0.3s ease; min-height: 100vh; }
 .container { max-width: 1250px; margin: 0 auto; }
 
-/* Inline top controls (was fixed, now flows inside container to avoid widget overlap) */
 .top-controls-inline {
     display: flex;
     justify-content: flex-end;
     align-items: center;
     gap: 10px;
     margin-bottom: 12px;
-    padding-right: 230px; /* leaves space for global prefs widget at top-right */
+    padding-right: 230px;
     flex-wrap: wrap;
 }
 @media (max-width: 640px) {
@@ -472,24 +470,14 @@ footer a { color: var(--primary); text-decoration: none; }
 }
 </style>
 
-<!-- Favicon & PWA -->
+<link rel="stylesheet" href="global.css">
+
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0d6efd">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
 
 </head>
 <body>
@@ -878,9 +866,10 @@ var symptomLog = JSON.parse(localStorage.getItem('symptomLog') || '[]');
 var isAIProcessing = false;
 var currentRegion = 'international';
 var currentLang = 'en';
+var aiConversationHistory = [];
 
 /* ============================================
-   REGION MAPPING (page ↔ HealthCalc)
+   REGION MAPPING
    ============================================ */
 function regionToHealthCalc(r) {
     return r === 'india' ? 'IN' : 'US';
@@ -951,7 +940,6 @@ function setRegion(region, skipSync) {
     var indiaTip = document.getElementById('indiaTip');
     if (indiaTip) indiaTip.style.display = region === 'india' ? 'block' : 'none';
 
-    // Sync with global widget
     if (!skipSync && window.HealthCalc) {
         HealthCalc.setRegion(regionToHealthCalc(region));
     }
@@ -1104,13 +1092,11 @@ function calculateCycle(fromButton) {
     generateCalendar(cycleData);
     saveToHistory(cycleData);
 
-    // Irregular warning
     var irregularWarn = document.getElementById('irregularWarning');
     if (irregularWarn) {
         irregularWarn.classList.toggle('show', cycleLength < 21 || cycleLength > 35);
     }
 
-    // India tip
     var indiaTip = document.getElementById('indiaTip');
     if (indiaTip) indiaTip.style.display = currentRegion === 'india' ? 'block' : 'none';
 
@@ -1351,6 +1337,7 @@ function resetAll() {
     });
     cycleData = null;
     activeSymptoms = [];
+    aiConversationHistory = [];
     document.querySelectorAll('.symptom-card').forEach(function(c){ c.classList.remove('active'); });
     document.getElementById('chatMessages').innerHTML =
         '<div class="msg-bot"><strong>Chat reset. 👋</strong><br>Predict your cycle above, then ask me about PCOS, anemia, or period health.</div>';
@@ -1393,8 +1380,10 @@ async function shareResult() {
 });
 
 /* ============================================
-   AI CHAT
+   AI CHAT — CONNECTED TO CLOUDFLARE WORKER
    ============================================ */
+var WORKER_URL = "https://health-chat.cscneolikhurd.workers.dev/";
+
 function addChatMessage(text, sender) {
     var md = document.getElementById('chatMessages');
     var div = document.createElement('div');
@@ -1458,29 +1447,32 @@ async function sendAI(prefilled) {
     showTyping();
 
     var context = getPeriodContext();
-    var fullPrompt = "You are an expert Women's Health & Menstrual Cycle AI Coach for HealthCalc.in.\n\n" +
-        "Follow ACOG, NHS, WHO, and ICMR guidelines.\n" +
-        "Provide evidence-based, structured advice in bullet points.\n" +
-        "Reference the user's actual cycle data when relevant.\n" +
-        (currentRegion === 'india'
-            ? "Use Indian context: PCOS (1 in 5), thyroid (1 in 10), anemia (57%), iron-rich Indian foods (palak, dates, gur, til, bajra), pre-conception checklist (folic acid, IFA, Vitamin D).\n"
-            : "Use international context.\n") +
-        "Keep responses under 200 words. Use **bold** for key facts.\n" +
+    var fullPrompt = "You are an expert Women's Health & Menstrual Cycle AI Coach for HealthCalc.in.\n" +
+        "Follow ACOG, NHS, WHO, and ICMR guidelines. Give evidence-based advice in bullet points.\n" +
         "Never diagnose. Always end with: '⚠️ Consult a gynecologist for medical advice.'\n\n" +
         context + "\n\n[USER QUESTION]\n" + message;
 
+    aiConversationHistory.push({ role: "user", content: fullPrompt });
+    var trimmedHistory = aiConversationHistory.slice(-10);
+
     try {
-        var res = await fetch('/api/chat', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ userMessage: fullPrompt })
+        var res = await fetch(WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ messages: trimmedHistory })
         });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+
+        if (!res.ok) throw new Error('Worker HTTP ' + res.status);
+
         var data = await res.json();
+        var reply = data && data.choices && data.choices[0] && data.choices[0].message
+            ? data.choices[0].message.content
+            : "Sorry, koi jawab nahi mila.";
+
+        aiConversationHistory.push({ role: "assistant", content: reply });
         hideTyping();
-        if (data && data.reply && data.reply.trim()) addChatMessage(data.reply, 'bot');
-        else if (data && data.message && data.message.trim()) addChatMessage(data.message, 'bot');
-        else throw new Error('Invalid response');
+        addChatMessage(reply, 'bot');
+
     } catch(e) {
         hideTyping();
         console.error('AI Error:', e);
@@ -1496,9 +1488,8 @@ document.querySelectorAll('.ai-chip').forEach(function(chip) {
 document.getElementById('aiSendBtn').addEventListener('click', function(){ sendAI(); });
 
 /* ============================================
-   INIT — synced with HealthCalc
+   INIT
    ============================================ */
-// 1. Region: saved preference → HealthCalc locale → 'international' fallback
 if (localStorage.getItem('period_region')) {
     currentRegion = localStorage.getItem('period_region');
     document.getElementById('region').value = currentRegion;
@@ -1509,7 +1500,6 @@ if (localStorage.getItem('period_region')) {
     document.getElementById('indiaTip').style.display = (currentRegion === 'india') ? 'block' : 'none';
 }
 
-// 2. Sync on widget changes (only if user hasn't manually chosen)
 window.addEventListener('healthcalc:prefsChanged', function(e) {
     if (e.detail.guideline) {
         var targetRegion = healthCalcToRegion(e.detail.guideline);
@@ -1520,9 +1510,7 @@ window.addEventListener('healthcalc:prefsChanged', function(e) {
     }
 });
 
-// 3. Render saved history
 displayHistory();
-// Do NOT auto-calculate on load — waits for user to click Calculate
 </script>
 </body>
 </html>
