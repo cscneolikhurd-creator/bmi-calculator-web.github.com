@@ -105,8 +105,8 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="global.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
 <style>
 :root {
     --primary: #4d7c0f;
@@ -141,7 +141,6 @@ body.dark {
 body { background: var(--bg); color: var(--text); padding: 20px; transition: all 0.3s ease; min-height: 100vh; }
 .container { max-width: 1200px; margin: 0 auto; }
 
-/* Inline top controls (was fixed at top-right, overlapped widget) */
 .top-controls-inline { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-bottom: 12px; padding-right: 240px; flex-wrap: wrap; }
 @media (max-width: 768px) { .top-controls-inline { padding-right: 140px; } }
 @media (max-width: 480px) { .top-controls-inline { padding-right: 120px; } }
@@ -206,7 +205,6 @@ body.lang-hi .hint-hi { display: block; }
 .tab.active { background: var(--gradient-1); color: white; }
 
 .force-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
-
 .chart-wrapper { position: relative; height: 280px; margin: 20px 0; }
 
 .history-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid var(--border); }
@@ -262,6 +260,9 @@ footer a { color: var(--primary); text-decoration: none; }
 }
 </style>
 
+<!-- Load global.css last so page-specific CSS variables override cleanly -->
+<link rel="stylesheet" href="global.css">
+
 <!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
@@ -269,17 +270,6 @@ footer a { color: var(--primary); text-decoration: none; }
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0d6efd">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
 
 </head>
 <body>
@@ -582,9 +572,7 @@ let currentFatPercentage = 0;
 let isAIProcessing = false;
 
 /* ==============================================
-   REGION MAPPING (page ↔ HealthCalc)
-   For Army Body Fat, country is *military standards* choice — not locale.
-   So we only derive it once on init (from locale), never sync it back to widget.
+   REGION MAPPING
    ============================================== */
 function healthCalcToCountry(region) {
     if (region === 'IN') return 'india';
@@ -616,7 +604,6 @@ const FORCE_CONFIG = {
     ]
 };
 
-/* Standards: male/female -> ageGroup -> max % */
 const STANDARDS = {
     indian_army:   { male: { '17-20': 20, '21-27': 22, '28-39': 24, '40+': 26 }, female: { '17-20': 30, '21-27': 32, '28-39': 34, '40+': 36 } },
     indian_navy:   { male: { '17-20': 22, '21-27': 22, '28-39': 22, '40+': 22 }, female: { '17-20': 33, '21-27': 33, '28-39': 33, '40+': 33 } },
@@ -643,9 +630,6 @@ function initForceSelect() {
     currentForce = FORCE_CONFIG[currentCountry][0].key;
 }
 
-/* ==============================================
-   COUNTRY CHANGE (saves to localStorage, no widget sync)
-   ============================================== */
 function onCountryChange() {
     currentCountry = document.getElementById('country').value;
     localStorage.setItem('bodyFatCountry', currentCountry);
@@ -659,9 +643,8 @@ document.getElementById('force').addEventListener('change', function () {
 });
 
 /* ==============================================
-   THEME (uses hc_theme for consistency with widget)
+   THEME
    ============================================== */
-// Migrate old 'theme' key if present
 if (!localStorage.getItem('hc_theme') && localStorage.getItem('theme')) {
     localStorage.setItem('hc_theme', localStorage.getItem('theme'));
     localStorage.removeItem('theme');
@@ -693,7 +676,7 @@ function setLanguage(lang) {
 if (localStorage.getItem('bodyFatLang') === 'hi') setLanguage('hi');
 
 /* ==============================================
-   UNIT TOGGLE (synced with HealthCalc)
+   UNIT TOGGLE
    ============================================== */
 function setUnit(unit, skipSync) {
     currentUnit = unit;
@@ -716,7 +699,6 @@ function setUnit(unit, skipSync) {
     }
     localStorage.setItem('bodyFatUnit', unit);
 
-    // Sync with global widget
     if (!skipSync && window.HealthCalc) {
         HealthCalc.setUnits(unit);
     }
@@ -826,9 +808,6 @@ function calculateBodyFat() {
     document.getElementById('resultsCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-/* ==============================================
-   DISPLAY RESULTS
-   ============================================== */
 function displayResults(bodyFat) {
     const gender = document.getElementById('gender').value;
     const ageGroup = document.getElementById('ageGroup').value;
@@ -864,9 +843,6 @@ function displayResults(bodyFat) {
     updateChart(bodyFat, maxAllowed);
 }
 
-/* ==============================================
-   CHART
-   ============================================== */
 function updateChart(bodyFat, maxAllowed) {
     const ctx = document.getElementById('bodyFatChart').getContext('2d');
     if (bodyFatChart) bodyFatChart.destroy();
@@ -980,13 +956,13 @@ function exportPDF() {
 }
 
 /* ==============================================
-   AI CHAT
+   AI CHAT (Groq via Cloudflare Worker)
    ============================================== */
 function appendMessage(text, sender) {
     const box = document.getElementById('chatMessages');
     const div = document.createElement('div');
     div.className = sender === 'user' ? 'msg-user' : 'msg-bot';
-    text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+    text = String(text || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
     div.innerHTML = text;
     box.appendChild(div);
     box.scrollTop = box.scrollHeight;
@@ -1019,52 +995,33 @@ async function sendAI(prefilled) {
     const bmiCat = document.getElementById('bmiCategory').textContent;
     const forceLabel = FORCE_CONFIG[currentCountry].find(f => f.key === currentForce)?.label || currentForce;
 
-    let context = `[USER PROFILE - MILITARY FITNESS]
-- Country/Region: ${currentCountry === 'india' ? 'India (use Asian BMI cutoffs)' : currentCountry === 'us' ? 'United States' : 'Global'}
-- Selected Force: ${forceLabel}
-- Unit System: ${currentUnit}
-- Gender: ${gender}
-- Age Group: ${ageGroup}
-- Current Body Fat: ${currentFatPercentage > 0 ? currentFatPercentage.toFixed(1) + '%' : 'Not calculated'}
-- Max Allowed for ${forceLabel}: ${maxAllowed}%
-- BMI: ${bmiVal} (${bmiCat})
-- Height: ${document.getElementById('height').value}
-- Weight: ${document.getElementById('weight').value}
-- Neck: ${document.getElementById('neck').value}
-- Waist: ${document.getElementById('waist').value}
-`;
+    const context = `[User Profile - Military Fitness]
+Country: ${currentCountry === 'india' ? 'India (Asian BMI)' : currentCountry === 'us' ? 'United States' : 'Global'}
+Force: ${forceLabel}
+Gender: ${gender}, Age Group: ${ageGroup}
+Body Fat: ${currentFatPercentage > 0 ? currentFatPercentage.toFixed(1) + '%' : 'Not calculated'}
+Max Allowed: ${maxAllowed}%
+BMI: ${bmiVal} (${bmiCat})
+Height: ${document.getElementById('height').value}, Weight: ${document.getElementById('weight').value}
+Neck: ${document.getElementById('neck').value}, Waist: ${document.getElementById('waist').value}
 
-    if (currentFatPercentage > 0 && currentFatPercentage > maxAllowed) {
-        context += `- User is OVER standard by ${(currentFatPercentage - maxAllowed).toFixed(1)}%\n`;
-    }
-
-    context += `
-[INSTRUCTIONS]
-You are an expert Military Fitness AI Coach serving both Indian and international armed forces personnel.
-- Use the user's actual numbers.
-- Indian users: prefer Indian-food-friendly diet suggestions (dal, roti, sabzi, paneer, curd, etc.).
-- Reference the correct force standards (Indian Army / Navy / IAF / BSF / CRPF / CAPF / Police OR US Army / Navy / Marines / Air Force).
-- Mention Asian BMI cutoffs when relevant for Indian users.
-- Keep responses under 160 words.
-- Use **bold** for key numbers.
-- Be encouraging and practical.
-- Never give medical diagnoses; recommend consulting a medical officer for official testing.
-
-[USER QUESTION]
-${message}`;
+User Question: ${message}`;
 
     try {
-        const response = await fetch('/api/chat', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ userMessage: context })
+        const WORKER_URL = "https://health-chat.cscneolikhurd.workers.dev/";
+        const response = await fetch(WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ messages: [{ role: "user", content: context }] })
         });
-        if (!response.ok) throw new Error('HTTP ' + response.status);
+
+        if (!response.ok) throw new Error("Worker HTTP " + response.status);
+
         const data = await response.json();
+        const reply = data.choices?.[0]?.message?.content || "Sorry, koi jawab nahi mila.";
+
         removeTyping();
-        if (data.reply) appendMessage(data.reply, 'bot');
-        else if (data.message) appendMessage(data.message, 'bot');
-        else throw new Error('Invalid response');
+        appendMessage(reply, 'bot');
     } catch (error) {
         removeTyping();
         console.error('AI Chat Error:', error);
@@ -1075,16 +1032,14 @@ ${message}`;
 }
 
 /* ==============================================
-   INIT — synced with HealthCalc
+   INIT
    ============================================== */
 (function init() {
-    // 1. Migrate old theme key + read preference
     if (localStorage.getItem('hc_theme') === 'dark') {
         document.body.classList.add('dark');
         document.getElementById('themeIcon').className = 'fas fa-sun';
     }
 
-    // 2. Units: saved preference → HealthCalc locale → 'metric'
     var savedUnit = localStorage.getItem('bodyFatUnit');
     if (savedUnit) {
         setUnit(savedUnit, true);
@@ -1094,7 +1049,6 @@ ${message}`;
         setUnit('metric', true);
     }
 
-    // 3. Country: saved preference → HealthCalc locale → 'us' (international fallback)
     var savedCountry = localStorage.getItem('bodyFatCountry');
     if (savedCountry && FORCE_CONFIG[savedCountry]) {
         currentCountry = savedCountry;
@@ -1106,22 +1060,18 @@ ${message}`;
         document.getElementById('country').value = derived;
         initForceSelect();
     } else {
-        initForceSelect(); // defaults to us
+        initForceSelect();
     }
 
-    // 4. Sync unit changes from widget (country is user-specific, not synced from widget)
     window.addEventListener('healthcalc:prefsChanged', function(e) {
         if (e.detail.units) {
             var targetUnit = e.detail.units === 'imperial' ? 'imperial' : 'metric';
             if (targetUnit !== currentUnit) setUnit(targetUnit, true);
         }
-        // Country intentionally NOT synced from widget — user's military branch choice is specific
     });
 
-    // 5. Render history
     displayHistory();
 
-    // 6. Service worker registration
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
     }
