@@ -63,7 +63,7 @@
         "Yoga/Surya Namaskar as Zone 2 cardio",
         "India heat/humidity adjustment",
         "AI fitness coach",
-        "Bilingual English / Hindi",
+        "5-language UI",
         "Progress history"
       ],
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.7", "ratingCount": "1423" }
@@ -177,10 +177,8 @@ input:focus, select:focus { outline: none; border-color: var(--primary); box-sha
 .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media(max-width: 500px) { .row-2 { grid-template-columns: 1fr; } }
 .input-hint { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
-.hint-hi { display: none; font-size: 11px; color: var(--primary); margin-top: 3px; font-style: italic; }
-body.lang-hi .hint-hi { display: block; }
-body.lang-bn .hint-bn, body.lang-ta .hint-ta, body.lang-te .hint-te { display: block; }
-.hint-bn, .hint-ta, .hint-te { display: none; font-size: 11px; color: var(--primary); margin-top: 3px; font-style: italic; }
+.hint-hi, .hint-bn, .hint-ta, .hint-te { display: none; font-size: 11px; color: var(--primary); margin-top: 3px; font-style: italic; }
+body.lang-hi .hint-hi, body.lang-bn .hint-bn, body.lang-ta .hint-ta, body.lang-te .hint-te { display: block; }
 
 .advanced-box { background: var(--gray-50); border-radius: 12px; padding: 14px; margin: 12px 0; }
 body.dark .advanced-box { background: #0f172a; }
@@ -620,6 +618,27 @@ var aiConversationHistory = [];
 var WORKER_URL = 'https://health-chat.cscneolikhurd.workers.dev/';
 
 /* ==============================================
+   REGION SYNC (global.js <-> local)
+   global.js uses: US, UK, EU, AU, CA, IN
+   Local uses: 'india' / 'international'
+   ============================================== */
+function globalRegionToLocal(r) {
+  return (r === 'IN') ? 'india' : 'international';
+}
+function localRegionToGlobal(r) {
+  return (r === 'india') ? 'IN' : 'US';
+}
+function applyGlobalRegion(globalRegion) {
+  var local = globalRegionToLocal(globalRegion);
+  if (local !== currentRegion) {
+    currentRegion = local;
+    document.getElementById('region').value = local;
+    document.getElementById('indiaBox').style.display = (local === 'india') ? 'block' : 'none';
+    if (vo2Data) calculateVO2(false);
+  }
+}
+
+/* ==============================================
    HELPERS
    ============================================== */
 function escapeHTML(str) {
@@ -627,7 +646,7 @@ function escapeHTML(str) {
 }
 
 /* ==============================================
-   THEME (sync with global.js)
+   THEME (sync with global.js + hc_theme)
    ============================================== */
 function initTheme() {
   var s = localStorage.getItem('hc_theme') || localStorage.getItem('healthcalc_theme') || 'dark';
@@ -654,7 +673,6 @@ function setLanguage(lang) {
   document.body.classList.remove('lang-hi','lang-bn','lang-ta','lang-te');
   if (lang !== 'en') document.body.classList.add('lang-' + lang);
   localStorage.setItem('vo2_lang', lang);
-  localStorage.setItem('hc_lang', lang);
 
   var sub = document.getElementById('heroSubtitle');
   var healthNote = document.getElementById('healthNote');
@@ -715,17 +733,35 @@ function setLanguage(lang) {
     regionLabel.textContent = 'Region / Norms:';
   }
 }
-var savedLang = localStorage.getItem('vo2_lang') || localStorage.getItem('hc_lang');
+var savedLang = localStorage.getItem('vo2_lang');
 if (savedLang && ['en','hi','bn','ta','te'].indexOf(savedLang) !== -1) setLanguage(savedLang);
 
 function setRegion(region) {
   currentRegion = region;
   document.getElementById('region').value = region;
-  localStorage.setItem('vo2_region', region);
   document.getElementById('indiaBox').style.display = (region === 'india') ? 'block' : 'none';
+  // Sync to global.js
+  if (window.HealthCalc && HealthCalc.setRegion) {
+    var gr = localRegionToGlobal(region);
+    if (HealthCalc.getRegion() !== gr) HealthCalc.setRegion(gr);
+  }
   if (vo2Data) calculateVO2(false);
 }
-if (localStorage.getItem('vo2_region')) setRegion(localStorage.getItem('vo2_region'));
+
+/* ==============================================
+   LISTEN TO GLOBAL PREFS CHANGE
+   ============================================== */
+window.addEventListener('healthcalc:prefsChanged', function(e) {
+  var detail = e.detail || {};
+  if (detail.guideline) applyGlobalRegion(detail.guideline);
+  if (detail.units) {
+    var wu = document.getElementById('weightUnit');
+    if (wu && wu.value !== detail.units) {
+      wu.value = detail.units;
+      if (vo2Data) calculateVO2(false);
+    }
+  }
+});
 
 /* ==============================================
    METHOD SWITCH
@@ -768,12 +804,21 @@ function getFitnessNorms(gender, age, region) {
 
 function getFitnessLevel(vo2, gender, age, region) {
   var n = getFitnessNorms(gender, age, region);
-  if (vo2 < n.poor) return { label: currentLang === 'hi' ? '🔴 खराब' : currentLang === 'bn' ? '🔴 খারাপ' : currentLang === 'ta' ? '🔴 மோசம்' : currentLang === 'te' ? '🔴 చెడు' : '🔴 Poor', cls: 'poor' };
-  if (vo2 < n.fair) return { label: currentLang === 'hi' ? '🟠 ठीक' : currentLang === 'bn' ? '🟠 মোটামুটি' : currentLang === 'ta' ? '🟠 சராசரிக்கு கீழ்' : currentLang === 'te' ? '🟠 సాధారణం కంటే తక్కువ' : '🟠 Fair', cls: 'fair' };
-  if (vo2 < n.avg) return { label: currentLang === 'hi' ? '🟡 औसत' : currentLang === 'bn' ? '🟡 গড়' : currentLang === 'ta' ? '🟡 சராசரி' : currentLang === 'te' ? '🟡 సగటు' : '🟡 Average', cls: 'avg' };
-  if (vo2 < n.good) return { label: currentLang === 'hi' ? '🟢 अच्छा' : currentLang === 'bn' ? '🟢 ভালো' : currentLang === 'ta' ? '🟢 நல்லது' : currentLang === 'te' ? '🟢 మంచి' : '🟢 Good', cls: 'good' };
-  if (vo2 < n.excellent) return { label: currentLang === 'hi' ? '💪 उत्कृष्ट' : currentLang === 'bn' ? '💪 চমৎকার' : currentLang === 'ta' ? '💪 சிறப்பு' : currentLang === 'te' ? '💪 అద్భుతం' : '💪 Excellent', cls: 'excellent' };
-  return { label: currentLang === 'hi' ? '🏆 श्रेष्ठ' : currentLang === 'bn' ? '🏆 শ্রেষ্ঠ' : currentLang === 'ta' ? '🏆 சிறந்த' : currentLang === 'te' ? '🏆 అత్యుత్తమ' : '🏆 Superior', cls: 'superior' };
+  var L = {
+    poor: { en:'🔴 Poor', hi:'🔴 खराब', bn:'🔴 খারাপ', ta:'🔴 மோசம்', te:'🔴 చెడు' },
+    fair: { en:'🟠 Fair', hi:'🟠 ठीक', bn:'🟠 মোটামুটি', ta:'🟠 சராசரிக்கு கீழ்', te:'🟠 సాధారణం కంటే తక్కువ' },
+    avg:  { en:'🟡 Average', hi:'🟡 औसत', bn:'🟡 গড়', ta:'🟡 சராசரி', te:'🟡 సగటు' },
+    good: { en:'🟢 Good', hi:'🟢 अच्छा', bn:'🟢 ভালো', ta:'🟢 நல்லது', te:'🟢 మంచి' },
+    exc:  { en:'💪 Excellent', hi:'💪 उत्कृष्ट', bn:'💪 চমৎকার', ta:'💪 சிறப்பு', te:'💪 అద్భుతం' },
+    sup:  { en:'🏆 Superior', hi:'🏆 श्रेष्ठ', bn:'🏆 শ্রেষ্ঠ', ta:'🏆 சிறந்த', te:'🏆 అత్యుత్తమ' }
+  };
+  function pick(o){ return o[currentLang] || o.en; }
+  if (vo2 < n.poor) return { label: pick(L.poor), cls: 'poor' };
+  if (vo2 < n.fair) return { label: pick(L.fair), cls: 'fair' };
+  if (vo2 < n.avg) return { label: pick(L.avg), cls: 'avg' };
+  if (vo2 < n.good) return { label: pick(L.good), cls: 'good' };
+  if (vo2 < n.excellent) return { label: pick(L.exc), cls: 'excellent' };
+  return { label: pick(L.sup), cls: 'superior' };
 }
 
 function getPercentile(vo2, gender, age, region) {
@@ -1070,6 +1115,7 @@ function getVO2Context() {
   ctx += '- Age: ' + vo2Data.age + '\n';
   ctx += '- Gender: ' + vo2Data.gender + '\n';
   ctx += '- Method: ' + (vo2Data.method === 'resting' ? 'Resting HR (Uth-Sørensen)' : 'Rockport 1-Mile Walk') + '\n';
+  ctx += '- Language: ' + currentLang + ' (respond in ' + ({en:'English',hi:'Hindi',bn:'Bengali',ta:'Tamil',te:'Telugu'}[currentLang] || 'English') + ')\n';
   var m = new Date().getMonth();
   if (currentRegion === 'india') {
     ctx += '\n- IMPORTANT: User is in India. Reference ICMR 2024 (60 min/day activity), fast Surya Namaskar as Zone 2 cardio, cricket/kabaddi/badminton as sports options, heat/humidity affecting HR by 5-15 bpm. South Asian VO2 norms ~10% lower than Western ACSM.';
@@ -1085,6 +1131,7 @@ var SYSTEM_PROMPT_VO2 = "You are an expert Cardio Fitness & Endurance Training A
   "Reference the user's actual VO2 Max and fitness level.\n" +
   "Use Indian context: yoga/Surya Namaskar, cricket, kabaddi, badminton, heat/humidity, South Asian VO2 norms (~10% lower).\n" +
   "Include specific workout plans (frequency, intensity, duration) with Indian-sports examples when relevant.\n" +
+  "Respond in the user's selected language (see context).\n" +
   "Keep responses under 200 words. Use **bold** for key numbers.\n" +
   "Never diagnose. For heart conditions, recommend physician.\n" +
   "Always end with: '⚠️ Consult a fitness professional for personalized training.'";
@@ -1152,9 +1199,22 @@ document.querySelectorAll('.ai-suggestion-chip').forEach(function(chip) {
 document.getElementById('aiSendBtn').addEventListener('click', function() { sendAIMessage(); });
 
 /* ==============================================
-   INIT
+   INIT — sync with global.js
    ============================================== */
+function initFromGlobal() {
+  if (window.HealthCalc) {
+    // Sync region from global
+    var gr = HealthCalc.getRegion && HealthCalc.getRegion();
+    if (gr) applyGlobalRegion(gr);
+    // Sync units from global
+    var isImp = HealthCalc.isImperial && HealthCalc.isImperial();
+    var wu = document.getElementById('weightUnit');
+    if (wu) wu.value = isImp ? 'lbs' : 'kg';
+  }
+}
+
 loadFromLocalStorage();
+initFromGlobal();
 renderHistory();
 calculateVO2(false);
 </script>
