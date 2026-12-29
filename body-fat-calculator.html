@@ -133,7 +133,6 @@ body.dark {
 body { font-family:'Inter',sans-serif; background:var(--bg-gradient); color:var(--text); line-height:1.6; min-height:100vh; transition:var(--transition); }
 .container { max-width:1150px; margin:0 auto; padding:20px; }
 
-/* Right padding to prevent overlap with global prefs widget */
 .top-nav { background:rgba(255,255,255,0.9); backdrop-filter:blur(12px); padding:14px 240px 14px 24px; border-radius:100px; margin-bottom:20px; box-shadow:var(--shadow-sm); border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; position:sticky; top:16px; z-index:1000; flex-wrap:wrap; gap:10px; }
 body.dark .top-nav { background:rgba(30,41,59,0.9); }
 .nav-links { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
@@ -271,25 +270,11 @@ footer a { color:var(--primary); text-decoration:none; }
 }
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 
@@ -456,7 +441,7 @@ footer a { color:var(--primary); text-decoration:none; }
     <a href="whr-calculator.html">📐 WHR</a>
     <a href="ffmi-calculator.html">💪 FFMI</a>
     <a href="ideal-weight-calculator.html">🎯 Ideal Weight</a>
-    <a href="army-body-fat.html">🎖️ Army Body Fat</a>
+    <a href="army-body-fat-calculator.html">🎖️ Army Body Fat</a>
   </nav>
 
   <footer>
@@ -529,10 +514,9 @@ var currentLang = 'en';
 var bodyData = null;
 var bodyFatChart = null;
 var measurementHistory = JSON.parse(localStorage.getItem('bodyFatHistory') || '[]');
+var aiConversationHistory = [];
+var WORKER_URL = "https://health-chat.cscneolikhurd.workers.dev/";
 
-/* ==============================================
-   STANDARDS CONFIG
-   ============================================== */
 var STANDARDS = {
   india: {
     name: 'Indian (ICMR/DFI)',
@@ -552,11 +536,8 @@ var STANDARDS = {
   }
 };
 
-/* ==============================================
-   THEME
-   ============================================== */
 function initTheme() {
-  var saved = localStorage.getItem('bodyfat_theme') || 'light';
+  var saved = localStorage.getItem('hc_theme') || 'light';
   document.body.classList.toggle('dark', saved === 'dark');
   document.getElementById('themeIcon').className = saved === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
 }
@@ -564,15 +545,12 @@ function toggleTheme() {
   document.body.classList.toggle('dark');
   var isDark = document.body.classList.contains('dark');
   document.getElementById('themeIcon').className = isDark ? 'fas fa-sun' : 'fas fa-moon';
-  localStorage.setItem('bodyfat_theme', isDark ? 'dark' : 'light');
+  localStorage.setItem('hc_theme', isDark ? 'dark' : 'light');
   if (bodyData) updateChart(bodyData);
 }
 document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
 initTheme();
 
-/* ==============================================
-   LANGUAGE
-   ============================================== */
 function setLanguage(lang) {
   currentLang = lang;
   document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
@@ -581,9 +559,6 @@ function setLanguage(lang) {
 }
 if (localStorage.getItem('bodyfat_lang') === 'hi') setLanguage('hi');
 
-/* ==============================================
-   REGION
-   ============================================== */
 function setRegion(region) {
   currentRegion = region;
   document.getElementById('regionSelect').value = region;
@@ -597,9 +572,6 @@ if (localStorage.getItem('bodyfat_region')) {
   document.getElementById('bmiLabel').textContent = STANDARDS.international.bmiLabel;
 }
 
-/* ==============================================
-   UNIT (synced with HealthCalc)
-   ============================================== */
 function setUnit(unit, skipSync) {
   if (unit === currentUnit) return;
   if (unit === 'imperial') {
@@ -632,17 +604,12 @@ function setUnit(unit, skipSync) {
   document.getElementById('metricFields').style.display = unit === 'metric' ? 'block' : 'none';
   document.getElementById('imperialFields').style.display = unit === 'imperial' ? 'block' : 'none';
 
-  // Sync with global widget
   if (!skipSync && window.HealthCalc) {
     HealthCalc.setUnits(unit);
   }
-
   if (bodyData) calculateBodyFat();
 }
 
-/* ==============================================
-   GENDER CHANGE
-   ============================================== */
 function onGenderChange() {
   var show = document.getElementById('gender').value === 'female' ? 'block' : 'none';
   document.getElementById('hipGroupMetric').style.display = show;
@@ -650,9 +617,6 @@ function onGenderChange() {
   if (bodyData) calculateBodyFat();
 }
 
-/* ==============================================
-   HELPERS
-   ============================================== */
 function showError(msg) {
   var el = document.getElementById('errorBanner');
   el.textContent = msg;
@@ -701,9 +665,6 @@ function getMetabolicAge(fatPercent, age, gender) {
   return years;
 }
 
-/* ==============================================
-   MAIN CALCULATION
-   ============================================== */
 function calculateBodyFat() {
   clearError();
   var g = document.getElementById('gender').value;
@@ -780,9 +741,6 @@ function calculateBodyFat() {
   saveToHistory(bodyData);
 }
 
-/* ==============================================
-   DISPLAY RESULTS
-   ============================================== */
 function displayResults(data) {
   document.getElementById('fatPercentVal').textContent = data.fatPercent + '%';
   var catEl = document.getElementById('fatCategoryVal');
@@ -856,9 +814,6 @@ function displayResults(data) {
   updateChart(data);
 }
 
-/* ==============================================
-   CHART
-   ============================================== */
 function updateChart(data) {
   var canvas = document.getElementById('bodyFatChart');
   if (!canvas) return;
@@ -941,9 +896,6 @@ function updateChart(data) {
   });
 }
 
-/* ==============================================
-   HISTORY
-   ============================================== */
 function saveToHistory(data) {
   var now = new Date();
   var last = measurementHistory[0];
@@ -998,9 +950,6 @@ function clearHistory() {
   }
 }
 
-/* ==============================================
-   RESET / EXPORT / SHARE
-   ============================================== */
 function resetAll() {
   document.getElementById('gender').value = 'male';
   document.getElementById('hipGroupMetric').style.display = 'none';
@@ -1032,6 +981,7 @@ function resetAll() {
       <strong>Chat reset. 👋</strong><br>Calculate your Body Fat % above, then ask me about fat loss, muscle gain, TOFI risk, or Indian-diet-friendly plans.
     </div>
   `;
+  aiConversationHistory = [];
 }
 
 function exportPDF() {
@@ -1058,14 +1008,14 @@ async function shareResult() {
 }
 
 /* ==============================================
-   AI CHAT
+   AI CHAT — Connected to Cloudflare Worker + Groq
    ============================================== */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
   if (!md) return;
   var div = document.createElement('div');
   div.className = sender === 'user' ? 'ai-message-user' : 'ai-message-bot';
-  text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+  text = String(text || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
   div.innerHTML = text;
   md.appendChild(div);
   md.scrollTop = md.scrollHeight;
@@ -1087,26 +1037,15 @@ function getBodyFatContext() {
   var massUnit = currentUnit === 'metric' ? 'kg' : 'lbs';
   var fatMass = currentUnit === 'metric' ? bodyData.fatMassKg.toFixed(1) : (bodyData.fatMassKg * 2.20462).toFixed(1);
   var leanMass = currentUnit === 'metric' ? bodyData.leanMassKg.toFixed(1) : (bodyData.leanMassKg * 2.20462).toFixed(1);
-  var ctx = '[BODY COMPOSITION PROFILE — ' + STANDARDS[currentRegion].name + ']\n';
-  ctx += '- Gender: ' + bodyData.gender + '\n';
-  ctx += '- Age: ' + bodyData.age + '\n';
-  ctx += '- Height: ' + bodyData.heightCm.toFixed(1) + ' cm\n';
-  ctx += '- Weight: ' + bodyData.weightKg.toFixed(1) + ' kg\n';
-  ctx += '- Neck: ' + bodyData.neckCm.toFixed(1) + ' cm\n';
-  ctx += '- Waist: ' + bodyData.waistCm.toFixed(1) + ' cm\n';
-  ctx += '- Hip: ' + (bodyData.hipCm > 0 ? bodyData.hipCm.toFixed(1) + ' cm' : 'N/A') + '\n';
-  ctx += '- Body Fat: ' + bodyData.fatPercent + '% (' + bodyData.category.label + ')\n';
-  ctx += '- Fat Mass: ' + fatMass + ' ' + massUnit + '\n';
-  ctx += '- Lean Mass: ' + leanMass + ' ' + massUnit + '\n';
-  ctx += '- BMI: ' + bodyData.bmi.toFixed(1) + ' (' + bodyData.bmiCat + ')\n';
-  ctx += '- WHtR: ' + bodyData.whtr.toFixed(2) + ' (' + bodyData.whtrRisk.label + ' risk)\n';
-  ctx += '- Metabolic Age: ' + bodyData.metaAge + ' (actual ' + bodyData.age + ')\n';
-  if (bodyData.tofiRisk === 'high') ctx += '- TOFI Risk: HIGH (normal BMI + high body fat)\n';
-  if (currentRegion === 'india') {
-    ctx += '\n- IMPORTANT: User is using INDIAN (ICMR/DFI) standards and Asian BMI cutoffs. Reference these when interpreting. TOFI risk is high in South Asians.\n';
-  } else {
-    ctx += '\n- User is using INTERNATIONAL (ACE + WHO BMI) standards.\n';
-  }
+  var ctx = '[Body Composition Profile — ' + STANDARDS[currentRegion].name + ']\n';
+  ctx += 'Gender: ' + bodyData.gender + ', Age: ' + bodyData.age + '\n';
+  ctx += 'Height: ' + bodyData.heightCm.toFixed(1) + ' cm, Weight: ' + bodyData.weightKg.toFixed(1) + ' kg\n';
+  ctx += 'Body Fat: ' + bodyData.fatPercent + '% (' + bodyData.category.label + ')\n';
+  ctx += 'Fat Mass: ' + fatMass + ' ' + massUnit + ', Lean Mass: ' + leanMass + ' ' + massUnit + '\n';
+  ctx += 'BMI: ' + bodyData.bmi.toFixed(1) + ' (' + bodyData.bmiCat + ')\n';
+  ctx += 'WHtR: ' + bodyData.whtr.toFixed(2) + ' (' + bodyData.whtrRisk.label + ' risk)\n';
+  ctx += 'Metabolic Age: ' + bodyData.metaAge + ' (actual ' + bodyData.age + ')\n';
+  if (bodyData.tofiRisk === 'high') ctx += 'TOFI Risk: HIGH (normal BMI + high body fat)\n';
   return ctx;
 }
 
@@ -1122,39 +1061,36 @@ async function sendAIMessage(prefilled) {
   showTyping();
 
   var context = getBodyFatContext();
-  var fullPrompt = "You are an expert Body Composition & Fitness AI Coach for HealthCalc.in.\n\n" +
-    "Provide evidence-based, structured advice in bullet points.\n" +
-    "Reference the user's actual body composition data when relevant.\n" +
-    "For Indian users (using ICMR standards), prefer Indian-food-friendly protein and diet suggestions (paneer, dal, curd, eggs, chicken, soya chunks, sprouts, millets).\n" +
-    "When TOFI risk is present, emphasize resistance training + protein over pure weight loss.\n" +
-    "Keep responses under 180 words. Use **bold** for key facts.\n" +
-    "Never diagnose. Always recommend consulting a professional.\n\n" +
-    context + "\n\n[USER QUESTION]\n" + message;
+  var contextMessage = context + '\nQuestion: ' + message;
+
+  aiConversationHistory.push({ role: 'user', content: contextMessage });
+  var trimmed = aiConversationHistory.slice(-10);
 
   try {
-    var res = await fetch('/api/chat', {
+    var res = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
+      body: JSON.stringify({ messages: trimmed })
     });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
+    if (!res.ok) throw new Error('Worker HTTP ' + res.status);
     var data = await res.json();
+    var reply = data && data.choices && data.choices[0] && data.choices[0].message
+      ? data.choices[0].message.content
+      : "Sorry, koi jawab nahi mila. Kripya dobara try karein.";
+
+    aiConversationHistory.push({ role: 'assistant', content: reply });
     hideTyping();
-    if (data && data.reply) addChatMessage(data.reply, 'bot');
-    else if (data && data.message) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
+    addChatMessage(reply, 'bot');
   } catch(e) {
     hideTyping();
+    aiConversationHistory.pop();
     console.error('AI Error:', e);
-    addChatMessage('🧬 <strong>Connection Error</strong><br>AI coach se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: 1.6–2.2g protein/kg, 300–500 kcal deficit, strength train 3–4x/week, 7–9 hrs sleep.<br><br>⚠️ Consult a trainer or doctor.', 'bot');
+    addChatMessage('🧬 <strong>Connection Error</strong><br>AI coach se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: 1.6–2.2g protein/kg, 300–500 kcal deficit, strength train 3–4x/week, 7–9 hrs sleep.', 'bot');
   } finally {
     isAIProcessing = false;
   }
 }
 
-/* ==============================================
-   INPUT LISTENERS (live update)
-   ============================================== */
 ['heightCm','weightKg','neckCm','waistCm','hipCm','age','heightIn','weightLbs','neckIn','waistIn','hipIn','ageImp'].forEach(function(id) {
   var el = document.getElementById(id);
   if (el) el.addEventListener('input', function() {
@@ -1162,10 +1098,6 @@ async function sendAIMessage(prefilled) {
   });
 });
 
-/* ==============================================
-   INIT — synced with HealthCalc
-   ============================================== */
-// 1. If no saved preferences, derive from locale
 if (!localStorage.getItem('bodyfat_region')) {
   if (window.HealthCalc) {
     currentRegion = HealthCalc.getRegion() === 'IN' ? 'india' : 'international';
@@ -1174,12 +1106,10 @@ if (!localStorage.getItem('bodyfat_region')) {
   }
 }
 
-// 2. If no saved unit preference, apply HealthCalc's default
 if (window.HealthCalc && HealthCalc.isImperial() && currentUnit !== 'imperial') {
   setUnit('imperial', true);
 }
 
-// 3. Sync with widget changes
 window.addEventListener('healthcalc:prefsChanged', function(e) {
   if (e.detail.units) {
     var targetUnit = e.detail.units === 'imperial' ? 'imperial' : 'metric';
@@ -1196,7 +1126,6 @@ window.addEventListener('healthcalc:prefsChanged', function(e) {
   }
 });
 
-// 4. Render
 if (measurementHistory.length) displayHistory();
 </script>
 </body>
