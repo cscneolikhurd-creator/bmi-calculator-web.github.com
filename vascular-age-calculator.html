@@ -7,15 +7,18 @@
 <meta name="theme-color" content="#dc2626">
 
 <title>Vascular Age Calculator 2026: India (CSI) + International | Framingham-Inspired | AI Coach | HealthCalc</title>
-<meta name="description" content="Free vascular age calculator with India (CSI) + International (AHA/ACC) context, South Asian risk calibration, family history, what-if simulation, Indian diet (dal, millets, low-oil), bilingual English/Hindi, and AI heart health coach.">
+<meta name="description" content="Free vascular age calculator with India (CSI) + International (AHA/ACC) context, South Asian risk calibration, family history, what-if simulation, Indian diet (dal, millets, low-oil), 5-language support, and AI heart health coach.">
 <meta name="keywords" content="vascular age calculator, arterial stiffness, heart age, framingham, south asian heart risk, india heart risk, CSI cardiovascular, ICMR diet, TOFI, heart age india, DASH diet india">
 <meta name="author" content="HealthCalc">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://healthcalc.in/vascular-age-calculator.html">
 
 <link rel="alternate" hreflang="en" href="https://healthcalc.in/vascular-age-calculator.html">
 <link rel="alternate" hreflang="en-in" href="https://healthcalc.in/vascular-age-calculator.html">
 <link rel="alternate" hreflang="hi-in" href="https://healthcalc.in/vascular-age-calculator.html">
+<link rel="alternate" hreflang="bn-in" href="https://healthcalc.in/vascular-age-calculator.html">
+<link rel="alternate" hreflang="ta-in" href="https://healthcalc.in/vascular-age-calculator.html">
+<link rel="alternate" hreflang="te-in" href="https://healthcalc.in/vascular-age-calculator.html">
 <link rel="alternate" hreflang="x-default" href="https://healthcalc.in/vascular-age-calculator.html">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +55,7 @@
       "browserRequirements": "Requires JavaScript",
       "description": "Vascular age calculator with India (CSI) and International (AHA/ACC) context, South Asian risk calibration, what-if simulation, and Indian diet recommendations.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "bn", "ta", "te"],
       "featureList": [
         "Vascular age / heart age estimate",
         "India (CSI) and International (AHA/ACC) thresholds",
@@ -62,7 +65,7 @@
         "Indian diet recommendations (dal, millets, low-oil)",
         "ICMR 60 min/day exercise target",
         "AI heart health coach",
-        "Bilingual English / Hindi",
+        "5-language UI",
         "Progress history"
       ],
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.6", "ratingCount": "856" }
@@ -73,7 +76,7 @@
       "url": "https://healthcalc.in/vascular-age-calculator.html",
       "name": "Vascular Age Calculator - India & International",
       "description": "Estimate vascular age with India and international context.",
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "bn", "ta", "te"],
       "isPartOf": { "@type": "WebSite", "@id": "https://healthcalc.in/#website", "url": "https://healthcalc.in", "name": "HealthCalc" },
       "about": { "@type": "MedicalCondition", "name": "Cardiovascular Disease" },
       "audience": { "@type": "PeopleAudience", "audienceType": "Adults aged 30-74" },
@@ -139,7 +142,7 @@ body.dark .top-nav { background: rgba(30,41,59,0.9); }
 .nav-tools { display: flex; gap: 8px; align-items: center; }
 .theme-toggle-btn { background: var(--card-bg); border: 1px solid var(--border); width: 40px; height: 40px; border-radius: 50%; color: var(--text); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
 .lang-toggle { display: flex; gap: 4px; }
-.lang-btn { padding: 6px 12px; border: 1px solid var(--border); border-radius: 50px; font-size: 12px; font-weight: 700; cursor: pointer; background: var(--card-bg); color: var(--text-muted); transition: all 0.2s; font-family: inherit; }
+.lang-btn { padding: 6px 10px; border: 1px solid var(--border); border-radius: 50px; font-size: 11px; font-weight: 700; cursor: pointer; background: var(--card-bg); color: var(--text-muted); transition: all 0.2s; font-family: inherit; }
 .lang-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
 .health-authority-note { background: var(--primary-light); color: var(--primary-dark); padding: 8px 16px; border-radius: 40px; font-size: 0.8rem; display: inline-block; margin-bottom: 15px; }
@@ -182,8 +185,8 @@ select:focus, input:focus { outline: none; border-color: var(--primary); }
 .double-input { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 500px) { .double-input { grid-template-columns: 1fr; } }
 .input-hint { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
-.hint-hi { display: none; font-size: 11px; color: var(--primary); margin-top: 3px; font-style: italic; }
-body.lang-hi .hint-hi { display: block; }
+.hint-hi, .hint-bn, .hint-ta, .hint-te { display: none; font-size: 11px; color: var(--primary); margin-top: 3px; font-style: italic; }
+body.lang-hi .hint-hi, body.lang-bn .hint-bn, body.lang-ta .hint-ta, body.lang-te .hint-te { display: block; }
 
 .checkbox-row { display: flex; align-items: center; gap: 8px; margin: 12px 0; font-size: 13px; font-weight: 600; }
 .checkbox-row input { width: 18px; height: 18px; accent-color: var(--primary); }
@@ -283,6 +286,7 @@ body.dark .ai-chat-input { background: #0f172a; }
 .ai-chat-input:focus { border-color: var(--primary); }
 .ai-chat-send-btn { width: 34px; height: 34px; border-radius: 50%; background: var(--primary); color: white; border: none; cursor: pointer; font-size: 14px; flex-shrink: 0; transition: all 0.2s; }
 .ai-chat-send-btn:hover { background: var(--primary-dark); transform: scale(1.05); }
+.ai-chat-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .ai-chat-disclaimer { padding: 5px 10px; background: var(--gray-50); border-top: 1px solid var(--border); text-align: center; font-size: 9px; color: var(--text-muted); }
 
 .history-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 12px; flex-wrap: wrap; gap: 6px; }
@@ -311,20 +315,16 @@ footer a { color: var(--primary); text-decoration: none; }
 
 @keyframes messageSlideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-@media (max-width: 768px) {
-  .top-nav { padding: 10px 140px 10px 14px; }
-}
+@media (max-width: 768px) { .top-nav { padding: 10px 140px 10px 14px; } }
 @media (max-width: 600px) {
   .ai-chat-messages { height: 200px; }
   .score-number { font-size: 42px; }
   .header h1 { font-size: 22px; }
 }
-@media (max-width: 480px) {
-  .top-nav { padding: 10px 120px 10px 14px; }
-}
+@media (max-width: 480px) { .top-nav { padding: 10px 120px 10px 14px; } }
 
 @media print {
-  .top-nav, .ai-chat-panel, .btn-group, .international-bar, .privacy-badge, footer, button, .breadcrumb, #historyList, .health-authority-note, .hero .badge-container { display: none !important; }
+  .top-nav, .ai-chat-panel, .btn-group, .international-bar, .privacy-badge, footer, button, .breadcrumb, #historyList, .health-authority-note, .badge-container { display: none !important; }
   body { background: white; color: black; padding: 0; }
   .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
   .score-box { background: white !important; color: black !important; border: 2px solid #333; }
@@ -342,30 +342,24 @@ footer a { color: var(--primary); text-decoration: none; }
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
 </head>
 <body>
 
 <div class="container">
   <nav class="top-nav">
     <div class="nav-links">
-      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="index.html"><i class="fas fa-home"></i> <span data-i18n="nav_home">Home</span></a>
       <a href="ascvd-risk-calculator.html"><i class="fas fa-heartbeat"></i> ASCVD</a>
-      <a href="heart-rate-calculator.html"><i class="fas fa-wave-square"></i> Heart Rate</a>
-      <a href="vascular-age-calculator.html" class="active"><i class="fas fa-heart-pulse"></i> Vascular Age</a>
+      <a href="heart-rate-calculator.html"><i class="fas fa-wave-square"></i> <span data-i18n="nav_hr">Heart Rate</span></a>
+      <a href="vascular-age-calculator.html" class="active"><i class="fas fa-heart-pulse"></i> <span data-i18n="nav_va">Vascular Age</span></a>
     </div>
     <div class="nav-tools">
       <div class="lang-toggle">
         <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
         <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिं</button>
+        <button class="lang-btn" data-lang="bn" onclick="setLanguage('bn')">বাং</button>
+        <button class="lang-btn" data-lang="ta" onclick="setLanguage('ta')">த</button>
+        <button class="lang-btn" data-lang="te" onclick="setLanguage('te')">తె</button>
       </div>
       <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle theme">
         <i class="fas fa-moon" id="themeIcon"></i>
@@ -373,158 +367,164 @@ footer a { color: var(--primary); text-decoration: none; }
     </div>
   </nav>
 
-  <div id="healthAuthorityNote" class="health-authority-note">
+  <div id="healthAuthorityNote" class="health-authority-note" data-i18n="authority_note">
     ❤️ Heuristic estimate inspired by Framingham Heart Study — NOT a validated clinical tool
   </div>
 
   <div class="breadcrumb">
-    <a href="index.html"><i class="fas fa-home"></i> Home</a> <span>›</span>
-    <a href="index.html#cardiovascular">Cardiovascular</a> <span>›</span>
-    <span>Vascular Age Calculator</span>
+    <a href="index.html"><i class="fas fa-home"></i> <span data-i18n="nav_home">Home</span></a> <span>›</span>
+    <a href="index.html#cardiovascular" data-i18n="bc_cardio">Cardiovascular</a> <span>›</span>
+    <span data-i18n="bc_va">Vascular Age Calculator</span>
   </div>
 
   <header class="header">
-    <h1>❤️ Vascular Age Calculator</h1>
-    <p id="heroSubtitle">Estimate your arterial age with <strong>India (CSI) + International (AHA/ACC)</strong> context, South Asian risk calibration, family history, what-if simulation, and Indian diet recommendations.</p>
+    <h1>❤️ <span data-i18n="hero_title">Vascular Age Calculator</span></h1>
+    <p id="heroSubtitle" data-i18n="hero_subtitle">Estimate your arterial age with <strong>India (CSI) + International (AHA/ACC)</strong> context, South Asian risk calibration, family history, what-if simulation, and Indian diet recommendations.</p>
     <div class="badge-container">
-      <span class="badge"><i class="fas fa-flag"></i> India (CSI) + International</span>
-      <span class="badge"><i class="fas fa-globe-asia"></i> South Asian calibration</span>
-      <span class="badge"><i class="fas fa-magic"></i> What-if simulation</span>
-      <span class="badge"><i class="fas fa-robot"></i> AI Coach</span>
-      <span class="badge"><i class="fas fa-lock"></i> 100% Private</span>
+      <span class="badge"><i class="fas fa-flag"></i> <span data-i18n="badge_region">India (CSI) + International</span></span>
+      <span class="badge"><i class="fas fa-globe-asia"></i> <span data-i18n="badge_sa">South Asian calibration</span></span>
+      <span class="badge"><i class="fas fa-magic"></i> <span data-i18n="badge_whatif">What-if simulation</span></span>
+      <span class="badge"><i class="fas fa-robot"></i> <span data-i18n="badge_ai">AI Coach</span></span>
+      <span class="badge"><i class="fas fa-lock"></i> <span data-i18n="badge_privacy">100% Private</span></span>
     </div>
   </header>
 
   <div class="international-bar">
     <div class="region-selector">
-      <label for="region"><i class="fas fa-globe-asia"></i> Region:</label>
+      <label for="region"><i class="fas fa-globe-asia"></i> <span data-i18n="region_label">Region:</span></label>
       <select id="region" onchange="setRegion(this.value)">
-        <option value="india">🇮🇳 India (CSI 2023)</option>
-        <option value="international" selected>🌍 International (AHA/ACC)</option>
+        <option value="india" data-i18n="region_india">🇮🇳 India (CSI 2023)</option>
+        <option value="international" selected data-i18n="region_intl">🌍 International (AHA/ACC)</option>
       </select>
     </div>
   </div>
 
-  <div class="warn-box" id="ageWarnBox" style="display:none;">
+  <div class="warn-box" id="ageWarnBox" style="display:none;" data-i18n="age_warn">
     ⚠️ <strong>Age note:</strong> Framingham-based vascular age is validated for ages 30–74. Outside this range, estimates are less reliable.
   </div>
 
   <main class="grid">
     <div class="card">
       <div class="privacy-badge">
-        <i class="fas fa-lock"></i> All calculations run in your browser. Data never leaves your device.
+        <i class="fas fa-lock"></i> <span data-i18n="privacy_text">All calculations run in your browser. Data never leaves your device.</span>
       </div>
 
-      <h2><i class="fas fa-notes-medical"></i> Your Cardiovascular Profile</h2>
+      <h2><i class="fas fa-notes-medical"></i> <span data-i18n="profile_title">Your Cardiovascular Profile</span></h2>
 
       <div class="double-input">
         <div class="input-group">
-          <div class="input-label"><i class="fas fa-venus-mars"></i> Sex</div>
+          <div class="input-label"><i class="fas fa-venus-mars"></i> <span data-i18n="lbl_sex">Sex</span></div>
           <select id="gender">
-            <option value="male">Male</option>
-            <option value="female">Female</option>
+            <option value="male" data-i18n="opt_male">Male</option>
+            <option value="female" data-i18n="opt_female">Female</option>
           </select>
         </div>
         <div class="input-group">
-          <div class="input-label"><i class="fas fa-calendar-alt"></i> Age</div>
+          <div class="input-label"><i class="fas fa-calendar-alt"></i> <span data-i18n="lbl_age">Age</span></div>
           <input type="number" id="age" value="45" min="20" max="90">
         </div>
       </div>
 
       <div class="input-group">
-        <div class="input-label"><i class="fas fa-heartbeat"></i> Systolic BP (mmHg)</div>
+        <div class="input-label"><i class="fas fa-heartbeat"></i> <span data-i18n="lbl_sbp">Systolic BP (mmHg)</span></div>
         <input type="range" id="sbpRange" min="90" max="200" value="130" step="1">
-        <div class="input-hint">Current: <span id="sbpVal">130</span> mmHg</div>
+        <div class="input-hint"><span data-i18n="lbl_current">Current:</span> <span id="sbpVal">130</span> mmHg</div>
         <div class="hint-hi">भारतीय लक्ष्य: &lt;130/80 mmHg (ICS 2023)</div>
+        <div class="hint-bn">ভারতীয় লক্ষ্য: &lt;130/80 mmHg (ICS 2023)</div>
+        <div class="hint-ta">இந்திய இலக்கு: &lt;130/80 mmHg (ICS 2023)</div>
+        <div class="hint-te">భారతీయ లక్ష్యం: &lt;130/80 mmHg (ICS 2023)</div>
       </div>
 
       <div class="input-group">
-        <div class="input-label"><i class="fas fa-pills"></i> On BP Medication?</div>
+        <div class="input-label"><i class="fas fa-pills"></i> <span data-i18n="lbl_bpmeds">On BP Medication?</span></div>
         <select id="bpMeds">
-          <option value="0">No</option>
-          <option value="1">Yes</option>
+          <option value="0" data-i18n="opt_no">No</option>
+          <option value="1" data-i18n="opt_yes">Yes</option>
         </select>
       </div>
 
       <div class="double-input">
         <div class="input-group">
-          <div class="input-label"><i class="fas fa-droplet"></i> Total Cholesterol (mg/dL)</div>
+          <div class="input-label"><i class="fas fa-droplet"></i> <span data-i18n="lbl_tchol">Total Cholesterol (mg/dL)</span></div>
           <input type="number" id="cholesterol" value="200" min="100" max="400">
         </div>
         <div class="input-group">
-          <div class="input-label"><i class="fas fa-heart"></i> HDL Cholesterol (mg/dL)</div>
+          <div class="input-label"><i class="fas fa-heart"></i> <span data-i18n="lbl_hdl">HDL Cholesterol (mg/dL)</span></div>
           <input type="number" id="hdl" value="50" min="20" max="100">
         </div>
       </div>
 
       <div class="double-input">
         <div class="input-group">
-          <div class="input-label"><i class="fas fa-smoking"></i> Smoking</div>
+          <div class="input-label"><i class="fas fa-smoking"></i> <span data-i18n="lbl_smoking">Smoking</span></div>
           <select id="smoking">
-            <option value="0">Never</option>
-            <option value="1">Former</option>
-            <option value="2">Current</option>
+            <option value="0" data-i18n="opt_never">Never</option>
+            <option value="1" data-i18n="opt_former">Former</option>
+            <option value="2" data-i18n="opt_current">Current</option>
           </select>
         </div>
         <div class="input-group">
-          <div class="input-label"><i class="fas fa-droplet"></i> Diabetes</div>
+          <div class="input-label"><i class="fas fa-droplet"></i> <span data-i18n="lbl_diabetes">Diabetes</span></div>
           <select id="diabetes">
-            <option value="0">No</option>
-            <option value="1">Yes</option>
+            <option value="0" data-i18n="opt_no">No</option>
+            <option value="1" data-i18n="opt_yes">Yes</option>
           </select>
         </div>
       </div>
 
       <div class="input-group">
-        <div class="input-label"><i class="fas fa-running"></i> Physical Activity</div>
+        <div class="input-label"><i class="fas fa-running"></i> <span data-i18n="lbl_exercise">Physical Activity</span></div>
         <select id="exercise">
-          <option value="0">≥60 min/day (ICMR ideal)</option>
-          <option value="1">30-60 min/day</option>
-          <option value="2" selected>15-30 min/day</option>
-          <option value="3">&lt;15 min/day / sedentary</option>
+          <option value="0" data-i18n="ex_0">≥60 min/day (ICMR ideal)</option>
+          <option value="1" data-i18n="ex_1">30-60 min/day</option>
+          <option value="2" selected data-i18n="ex_2">15-30 min/day</option>
+          <option value="3" data-i18n="ex_3">&lt;15 min/day / sedentary</option>
         </select>
         <div class="hint-hi">ICMR 2024: रोज़ 60 मिनट मध्यम व्यायाम।</div>
+        <div class="hint-bn">ICMR 2024: প্রতিদিন 60 মিনিট মাঝারি ব্যায়াম।</div>
+        <div class="hint-ta">ICMR 2024: தினமும் 60 நிமிடம் மிதமான உடற்பயிற்சி.</div>
+        <div class="hint-te">ICMR 2024: రోజుకు 60 నిమిషాలు మితమైన వ్యాయామం.</div>
       </div>
 
       <div class="advanced-box">
-        <div class="input-label"><i class="fas fa-plus-circle"></i> Additional Risk Factors (Optional)</div>
+        <div class="input-label"><i class="fas fa-plus-circle"></i> <span data-i18n="lbl_adv">Additional Risk Factors (Optional)</span></div>
 
         <div class="checkbox-row">
           <input type="checkbox" id="familyHistory">
-          <label for="familyHistory">Family history of premature CVD (father/brother &lt;55, mother/sister &lt;65)</label>
+          <label for="familyHistory" data-i18n="lbl_fam">Family history of premature CVD (father/brother &lt;55, mother/sister &lt;65)</label>
         </div>
-        <div class="checkbox-hint">Adds +2 to vascular age in adults</div>
+        <div class="checkbox-hint" data-i18n="fam_hint">Adds +2 to vascular age in adults</div>
 
         <div class="checkbox-row">
           <input type="checkbox" id="southAsian">
-          <label for="southAsian">South Asian ethnicity (Indian/Pakistani/Bangladeshi/Sri Lankan)</label>
+          <label for="southAsian" data-i18n="lbl_sa">South Asian ethnicity (Indian/Pakistani/Bangladeshi/Sri Lankan)</label>
         </div>
-        <div class="checkbox-hint">Standard equations under-estimate South Asian risk by 30-40%. Applies ×1.4 calibration.</div>
+        <div class="checkbox-hint" data-i18n="sa_hint">Standard equations under-estimate South Asian risk by 30-40%. Applies ×1.4 calibration.</div>
       </div>
 
-      <button class="btn-primary" id="calcBtn" onclick="calculateVascularAge(true)"><i class="fas fa-calculator"></i> Calculate Vascular Age</button>
+      <button class="btn-primary" id="calcBtn" onclick="calculateVascularAge(true)"><i class="fas fa-calculator"></i> <span data-i18n="btn_calc">Calculate Vascular Age</span></button>
 
       <div class="btn-group">
-        <button class="btn-outline" onclick="resetAll()"><i class="fas fa-redo"></i> Reset</button>
-        <button class="btn-outline" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> Export</button>
-        <button class="btn-outline btn-share" onclick="shareResult()"><i class="fas fa-share-alt"></i> Share</button>
+        <button class="btn-outline" onclick="resetAll()"><i class="fas fa-redo"></i> <span data-i18n="btn_reset">Reset</span></button>
+        <button class="btn-outline" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> <span data-i18n="btn_export">Export</span></button>
+        <button class="btn-outline btn-share" onclick="shareResult()"><i class="fas fa-share-alt"></i> <span data-i18n="btn_share">Share</span></button>
       </div>
     </div>
 
     <div class="card">
-      <h2><i class="fas fa-chart-pie"></i> Your Vascular Analysis</h2>
+      <h2><i class="fas fa-chart-pie"></i> <span data-i18n="analysis_title">Your Vascular Analysis</span></h2>
 
       <div class="score-box">
-        <div class="score-label">Estimated Vascular Age</div>
+        <div class="score-label" data-i18n="score_label">Estimated Vascular Age</div>
         <div class="score-number" id="vascularAge" aria-live="polite">—</div>
         <div id="ageComparison" class="age-comparison">—</div>
       </div>
 
       <div class="gauge-container">
-        <div class="gauge-labels"><span>Arterial Health</span><span id="healthStatus">—</span></div>
+        <div class="gauge-labels"><span data-i18n="gauge_health">Arterial Health</span><span id="healthStatus">—</span></div>
         <div class="gauge-bar"><div class="gauge-fill" id="healthGauge" style="width:0%"></div></div>
         <div class="gauge-labels" style="margin-top:6px;font-size:11px;color:var(--text-muted);">
-          <span>Healthy</span><span>Moderate</span><span>Elevated</span>
+          <span data-i18n="gauge_healthy">Healthy</span><span data-i18n="gauge_moderate">Moderate</span><span data-i18n="gauge_elevated">Elevated</span>
         </div>
       </div>
 
@@ -532,59 +532,49 @@ footer a { color: var(--primary); text-decoration: none; }
         <div class="metric-card">
           <div style="font-size:24px;margin-bottom:6px;">📊</div>
           <div class="metric-value" id="pwv">—</div>
-          <div class="metric-label">Est. PWV (m/s)</div>
+          <div class="metric-label" data-i18n="lbl_pwv">Est. PWV (m/s)</div>
           <span class="metric-badge" id="pwvBadge">—</span>
         </div>
         <div class="metric-card">
           <div style="font-size:24px;margin-bottom:6px;">❤️</div>
           <div class="metric-value" id="heartAge">—</div>
-          <div class="metric-label">Heart Age</div>
+          <div class="metric-label" data-i18n="lbl_heartage">Heart Age</div>
           <span class="metric-badge" id="heartAgeBadge">—</span>
         </div>
       </div>
 
       <div class="risk-box" id="riskBox">
         <div>
-          <div style="font-weight:600;font-size:13px;">10-Year CVD Risk (estimate)</div>
+          <div style="font-weight:600;font-size:13px;" data-i18n="risk_label">10-Year CVD Risk (estimate)</div>
           <div style="font-size:10px;color:var(--text-muted);" id="riskThresholdNote">—</div>
         </div>
         <div class="risk-value" id="cvdRisk">—</div>
       </div>
 
       <div class="whatif-box" id="whatifBox" style="display:none;">
-        <h3><i class="fas fa-magic"></i> What if you made these changes?</h3>
+        <h3><i class="fas fa-magic"></i> <span data-i18n="whatif_title">What if you made these changes?</span></h3>
         <div id="whatifItems"></div>
       </div>
 
       <div class="india-box" id="indiaBox" style="display:none;">
-        <h3><i class="fas fa-leaf"></i> Indian Heart-Healthy Actions</h3>
-        <ul>
-          <li><strong>Diet:</strong> Bajra/jowar/ragi roti, dal (2-3 servings/day), low-fat curd, paneer (moderate), mustard oil (not deep frying), 5+ servings sabzi, 2 fruits, 1 tsp ghee/meal max, &lt;5g salt/day</li>
-          <li><strong>Avoid:</strong> Fried snacks (samosa, pakora), sweets (mithai), refined flour (maida), sugary drinks, excess ghee</li>
-          <li><strong>Exercise:</strong> ICMR 2024 recommends 60 min/day moderate activity + strength 2x/week</li>
-          <li><strong>BP target:</strong> &lt;130/80 mmHg (ICS 2023); &lt;120/80 ideal</li>
-          <li><strong>LDL target:</strong> &lt;100 mg/dL; &lt;70 if high risk</li>
-          <li><strong>HbA1c:</strong> &lt;7% if diabetic</li>
-        </ul>
+        <h3><i class="fas fa-leaf"></i> <span data-i18n="india_title">Indian Heart-Healthy Actions</span></h3>
+        <ul id="indiaList"></ul>
       </div>
 
       <div class="rec-section">
-        <h3><i class="fas fa-lightbulb"></i> Recommendations</h3>
+        <h3><i class="fas fa-lightbulb"></i> <span data-i18n="rec_title">Recommendations</span></h3>
         <div id="recommendations"></div>
       </div>
 
       <div class="ai-chat-panel">
         <div class="ai-chat-header">
-          <div class="ai-chat-header-left"><span>❤️</span><span>Heart Health AI</span></div>
-          <span class="ai-chat-status">🟢 Online</span>
+          <div class="ai-chat-header-left"><span>❤️</span><span data-i18n="ai_title">Heart Health AI</span></div>
+          <span class="ai-chat-status">🟢 <span data-i18n="ai_online">Online</span></span>
         </div>
         <div class="ai-chat-messages" id="aiChatMessages" role="log">
-          <div class="ai-message-bot">
-            <strong>Namaste! 👋</strong><br>
-            I'm your Heart Health AI — trained on CSI (India) & AHA/ACC. Ask me about Indian diet, BP targets, statin decisions, or what-if scenarios.
-          </div>
+          <div class="ai-message-bot" id="aiWelcome"><strong>Namaste! 👋</strong><br>I'm your Heart Health AI — trained on CSI (India) & AHA/ACC. Ask me about Indian diet, BP targets, statin decisions, or what-if scenarios.</div>
         </div>
-        <div class="ai-chat-suggestions">
+        <div class="ai-chat-suggestions" id="aiSuggestions">
           <span class="ai-suggestion-chip" data-msg="How to lower vascular age with Indian diet?">🥘 Indian diet</span>
           <span class="ai-suggestion-chip" data-msg="What BP and LDL targets should Indians aim for?">🎯 India targets</span>
           <span class="ai-suggestion-chip" data-msg="Explain South Asian heart risk (South Asian phenotype)">🧬 South Asian risk</span>
@@ -596,15 +586,15 @@ footer a { color: var(--primary); text-decoration: none; }
           <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Ask about heart health..." aria-label="Ask a question" onkeypress="if(event.key==='Enter')sendAIMessage()">
           <button class="ai-chat-send-btn" id="aiSendBtn" onclick="sendAIMessage()" aria-label="Send">➤</button>
         </div>
-        <div class="ai-chat-disclaimer">⚠️ Educational only. Consult a cardiologist for medical advice.</div>
+        <div class="ai-chat-disclaimer" data-i18n="ai_disclaimer">⚠️ Educational only. Consult a cardiologist for medical advice.</div>
       </div>
 
       <div style="margin-top:16px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <h4 style="font-size:13px;font-weight:800;color:var(--primary);"><i class="fas fa-history"></i> History</h4>
-          <button onclick="clearHistory()" style="background:none;border:1px solid var(--danger);color:var(--danger);padding:4px 10px;border-radius:6px;cursor:pointer;font-size:10px;font-weight:600;font-family:inherit;">Clear</button>
+          <h4 style="font-size:13px;font-weight:800;color:var(--primary);"><i class="fas fa-history"></i> <span data-i18n="history_title">History</span></h4>
+          <button onclick="clearHistory()" style="background:none;border:1px solid var(--danger);color:var(--danger);padding:4px 10px;border-radius:6px;cursor:pointer;font-size:10px;font-weight:600;font-family:inherit;" data-i18n="btn_clear">Clear</button>
         </div>
-        <div id="historyList"><p style="color:var(--text-muted);text-align:center;font-size:12px;">No calculations yet.</p></div>
+        <div id="historyList"><p style="color:var(--text-muted);text-align:center;font-size:12px;" data-i18n="no_history">No calculations yet.</p></div>
       </div>
     </div>
   </main>
@@ -618,59 +608,59 @@ footer a { color: var(--primary); text-decoration: none; }
   </nav>
 
   <footer role="contentinfo">
-    <p>© 2026 HealthCalc.in — Evidence-Based Health Calculators | <a href="privacy-policy.html">Privacy</a> · <a href="terms-of-service.html">Terms</a> · <a href="report-problem.html">Report Issue</a></p>
+    <p>© 2026 HealthCalc.in — <span data-i18n="footer_tag">Evidence-Based Health Calculators</span> | <a href="privacy-policy.html" data-i18n="footer_privacy">Privacy</a> · <a href="terms-of-service.html" data-i18n="footer_terms">Terms</a> · <a href="report-problem.html" data-i18n="footer_report">Report Issue</a></p>
   </footer>
 </div>
 
 <section class="faq-section">
-  <h2>Frequently Asked Questions</h2>
+  <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
 
   <details>
-    <summary>Why are South Asians at higher heart risk?</summary>
-    <p>South Asians (Indians, Pakistanis, Bangladeshis, Sri Lankans) develop heart disease <strong>5–10 years earlier</strong> than Western populations and have <strong>2–4× higher risk at the same BMI</strong>. This is due to the "South Asian phenotype": higher visceral fat, lower muscle mass, higher insulin resistance, and elevated Lp(a). Standard Framingham/PCE equations <strong>under-estimate South Asian risk by 30–40%</strong>. This calculator offers optional <strong>×1.4 calibration</strong>.</p>
+    <summary data-i18n="faq_q1">Why are South Asians at higher heart risk?</summary>
+    <p data-i18n="faq_a1">South Asians (Indians, Pakistanis, Bangladeshis, Sri Lankans) develop heart disease <strong>5–10 years earlier</strong> than Western populations and have <strong>2–4× higher risk at the same BMI</strong>. This is due to the "South Asian phenotype": higher visceral fat, lower muscle mass, higher insulin resistance, and elevated Lp(a). Standard Framingham/PCE equations <strong>under-estimate South Asian risk by 30–40%</strong>. This calculator offers optional <strong>×1.4 calibration</strong>.</p>
   </details>
 
   <details>
-    <summary>What are CSI cardiovascular risk thresholds for Indians?</summary>
-    <p>The <strong>Cardiological Society of India (CSI) 2023</strong> guidelines recommend treating 10-year ASCVD risk <strong>≥10% as "high risk"</strong> warranting statin therapy. This is more aggressive than AHA/ACC (which treats ≥20% as high, 7.5–20% as intermediate). CSI's stricter threshold reflects South Asian baseline risk.</p>
+    <summary data-i18n="faq_q2">What are CSI cardiovascular risk thresholds for Indians?</summary>
+    <p data-i18n="faq_a2">The <strong>Cardiological Society of India (CSI) 2023</strong> guidelines recommend treating 10-year ASCVD risk <strong>≥10% as "high risk"</strong> warranting statin therapy. This is more aggressive than AHA/ACC (which treats ≥20% as high, 7.5–20% as intermediate). CSI's stricter threshold reflects South Asian baseline risk.</p>
   </details>
 
   <details>
-    <summary>What BP target should Indians aim for?</summary>
-    <p>Per <strong>ICS (Indian College of Cardiology) 2023</strong> and CSI, Indians should aim for <strong>BP &lt;130/80 mmHg</strong>. This is stricter than the older &lt;140/90 target, reflecting evidence that South Asians benefit from lower BP targets due to higher stroke and coronary disease burden.</p>
+    <summary data-i18n="faq_q3">What BP target should Indians aim for?</summary>
+    <p data-i18n="faq_a3">Per <strong>ICS (Indian College of Cardiology) 2023</strong> and CSI, Indians should aim for <strong>BP &lt;130/80 mmHg</strong>. This is stricter than the older &lt;140/90 target, reflecting evidence that South Asians benefit from lower BP targets due to higher stroke and coronary disease burden.</p>
   </details>
 
   <details>
-    <summary>What is a heart-healthy Indian diet?</summary>
-    <p>DASH + Indian adaptation: <strong>whole grains</strong> (bajra, jowar, ragi, brown rice, whole wheat roti), <strong>2–3 servings dal/legumes daily</strong>, low-fat curd, paneer in moderation, nuts (almonds, walnuts), seeds (flax, chia), 5+ servings vegetables, 2 fruits. Use <strong>mustard/rice bran oil</strong> (not deep frying), limit ghee to 1 tsp/meal, <strong>&lt;5g salt/day</strong>, avoid fried snacks, sweets, refined flour (maida), and sugary drinks.</p>
+    <summary data-i18n="faq_q4">What is a heart-healthy Indian diet?</summary>
+    <p data-i18n="faq_a4">DASH + Indian adaptation: <strong>whole grains</strong> (bajra, jowar, ragi, brown rice, whole wheat roti), <strong>2–3 servings dal/legumes daily</strong>, low-fat curd, paneer in moderation, nuts (almonds, walnuts), seeds (flax, chia), 5+ servings vegetables, 2 fruits. Use <strong>mustard/rice bran oil</strong> (not deep frying), limit ghee to 1 tsp/meal, <strong>&lt;5g salt/day</strong>, avoid fried snacks, sweets, refined flour (maida), and sugary drinks.</p>
   </details>
 
   <details>
-    <summary>What is TOFI?</summary>
-    <p><strong>TOFI = "Thin Outside, Fat Inside"</strong>. It describes people with normal BMI but high visceral fat and metabolic risk. Common in South Asians — up to 30% of normal-BMI Indians have metabolic syndrome. <strong>Waist-to-height ratio (&lt;0.5 healthy)</strong> and body fat % are better indicators than BMI alone.</p>
+    <summary data-i18n="faq_q5">What is TOFI?</summary>
+    <p data-i18n="faq_a5"><strong>TOFI = "Thin Outside, Fat Inside"</strong>. It describes people with normal BMI but high visceral fat and metabolic risk. Common in South Asians — up to 30% of normal-BMI Indians have metabolic syndrome. <strong>Waist-to-height ratio (&lt;0.5 healthy)</strong> and body fat % are better indicators than BMI alone.</p>
   </details>
 
   <details>
-    <summary>How can I lower my vascular age?</summary>
-    <p>Biggest impact: <strong>quit smoking</strong> (reduces vascular age by up to 10 years in 1 year), lower BP to &lt;130/80, LDL cholesterol to &lt;100 mg/dL (&lt;70 if high risk), HbA1c &lt;7%, exercise 60 min/day (ICMR), Mediterranean/DASH-Indian diet, weight loss 5–10%, manage stress, sleep 7–9 hours.</p>
+    <summary data-i18n="faq_q6">How can I lower my vascular age?</summary>
+    <p data-i18n="faq_a6">Biggest impact: <strong>quit smoking</strong> (reduces vascular age by up to 10 years in 1 year), lower BP to &lt;130/80, LDL cholesterol to &lt;100 mg/dL (&lt;70 if high risk), HbA1c &lt;7%, exercise 60 min/day (ICMR), Mediterranean/DASH-Indian diet, weight loss 5–10%, manage stress, sleep 7–9 hours.</p>
   </details>
 
   <details>
-    <summary>Is this calculator clinically validated?</summary>
-    <p>This is a <strong>heuristic estimate inspired by the Framingham Heart Study</strong>, NOT a validated clinical tool. True vascular age requires direct measurement of arterial stiffness (carotid-femoral PWV, pulse wave analysis). Use this as a motivational and educational tool, not for diagnosis or treatment decisions.</p>
+    <summary data-i18n="faq_q7">Is this calculator clinically validated?</summary>
+    <p data-i18n="faq_a7">This is a <strong>heuristic estimate inspired by the Framingham Heart Study</strong>, NOT a validated clinical tool. True vascular age requires direct measurement of arterial stiffness (carotid-femoral PWV, pulse wave analysis). Use this as a motivational and educational tool, not for diagnosis or treatment decisions.</p>
   </details>
 
   <details>
-    <summary>What is a normal PWV?</summary>
-    <p>Pulse Wave Velocity (PWV) measures arterial stiffness. <strong>&lt;7 m/s</strong> healthy, <strong>7–9 m/s</strong> moderate, <strong>&gt;9 m/s</strong> elevated risk. However, PWV naturally increases with age and BP — a 65-year-old will have higher PWV than a 30-year-old even at good health. Interpretation should be age-adjusted.</p>
+    <summary data-i18n="faq_q8">What is a normal PWV?</summary>
+    <p data-i18n="faq_a8">Pulse Wave Velocity (PWV) measures arterial stiffness. <strong>&lt;7 m/s</strong> healthy, <strong>7–9 m/s</strong> moderate, <strong>&gt;9 m/s</strong> elevated risk. However, PWV naturally increases with age and BP — a 65-year-old will have higher PWV than a 30-year-old even at good health. Interpretation should be age-adjusted.</p>
   </details>
 </section>
 
 <section class="medical-disclaimer">
-  <h3><i class="fas fa-triangle-exclamation" style="color:var(--warning);"></i> Medical Disclaimer</h3>
-  <p>This vascular age calculator is a <strong>heuristic estimate inspired by the Framingham Heart Study</strong> and adjusted for South Asian risk. It is <strong>not a validated clinical tool</strong>, not equivalent to an actual Framingham risk score, and NOT a substitute for direct measurement of arterial stiffness (carotid-femoral PWV, pulse wave analysis).</p>
-  <p>Actual vascular age requires direct arterial stiffness measurement. This tool is <strong>not a substitute</strong> for professional medical advice, cardiac evaluation, or treatment decisions. <strong>Do not change medications or treatment based on this tool's results.</strong></p>
-  <p>If you have cardiovascular risk factors (hypertension, diabetes, high cholesterol, family history), consult a cardiologist for proper assessment. If you experience chest pain, shortness of breath, fainting, or heart palpitations, <strong>call emergency services immediately</strong>.</p>
+  <h3><i class="fas fa-triangle-exclamation" style="color:var(--warning);"></i> <span data-i18n="disc_title">Medical Disclaimer</span></h3>
+  <p data-i18n="disc_1">This vascular age calculator is a <strong>heuristic estimate inspired by the Framingham Heart Study</strong> and adjusted for South Asian risk. It is <strong>not a validated clinical tool</strong>, not equivalent to an actual Framingham risk score, and NOT a substitute for direct measurement of arterial stiffness (carotid-femoral PWV, pulse wave analysis).</p>
+  <p data-i18n="disc_2">Actual vascular age requires direct arterial stiffness measurement. This tool is <strong>not a substitute</strong> for professional medical advice, cardiac evaluation, or treatment decisions. <strong>Do not change medications or treatment based on this tool's results.</strong></p>
+  <p data-i18n="disc_3">If you have cardiovascular risk factors (hypertension, diabetes, high cholesterol, family history), consult a cardiologist for proper assessment. If you experience chest pain, shortness of breath, fainting, or heart palpitations, <strong>call emergency services immediately</strong>.</p>
   <p><strong>Sources:</strong> D'Agostino RB Sr et al. (2008) Framingham General CVD Risk. Circulation. | Cardiological Society of India (CSI) 2023 Lipid Guidelines. | Indian College of Cardiology (ICS) 2023. | Reference Values for Arterial Stiffness Collaboration (2010). | ICMR-NIN (2024) Dietary Guidelines for Indians. | WHO South Asian CVD epidemiology.</p>
   <p><strong>Last reviewed:</strong> January 2026 | <strong>Reviewed by:</strong> HealthCalc Medical Review Team</p>
 </section>
@@ -685,6 +675,12 @@ var currentLang = 'en';
 var currentRegion = 'international';
 var vascularData = null;
 var vascularHistory = JSON.parse(localStorage.getItem('vascularHistory') || '[]');
+var aiConversationHistory = [];
+
+/* ==============================================
+   AI WORKER CONFIG
+   ============================================== */
+var WORKER_URL = 'https://health-chat.cscneolikhurd.workers.dev/';
 
 /* ==============================================
    REGION MAPPING (page ↔ HealthCalc)
@@ -698,18 +694,430 @@ function healthCalcToRegion(r) { return r === 'IN' ? 'india' : 'international'; 
 function escapeHTML(str) {
   return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
+function pickLang(o) { return (o && (o[currentLang] || o.en)) || ''; }
 
 /* ==============================================
-   THEME + LANGUAGE + REGION
+   TRANSLATIONS — 5 LANGUAGES
+   ============================================== */
+var I18N = {
+  en: {
+    nav_home:'Home', nav_hr:'Heart Rate', nav_va:'Vascular Age',
+    authority_note:'❤️ Heuristic estimate inspired by Framingham Heart Study — NOT a validated clinical tool',
+    bc_cardio:'Cardiovascular', bc_va:'Vascular Age Calculator',
+    hero_title:'Vascular Age Calculator',
+    hero_subtitle:'Estimate your arterial age with <strong>India (CSI) + International (AHA/ACC)</strong> context, South Asian risk calibration, family history, what-if simulation, and Indian diet recommendations.',
+    badge_region:'India (CSI) + International', badge_sa:'South Asian calibration',
+    badge_whatif:'What-if simulation', badge_ai:'AI Coach', badge_privacy:'100% Private',
+    region_label:'Region:', region_india:'🇮🇳 India (CSI 2023)', region_intl:'🌍 International (AHA/ACC)',
+    age_warn:'⚠️ <strong>Age note:</strong> Framingham-based vascular age is validated for ages 30–74. Outside this range, estimates are less reliable.',
+    privacy_text:'All calculations run in your browser. Data never leaves your device.',
+    profile_title:'Your Cardiovascular Profile',
+    lbl_sex:'Sex', opt_male:'Male', opt_female:'Female',
+    lbl_age:'Age', lbl_sbp:'Systolic BP (mmHg)', lbl_current:'Current:',
+    lbl_bpmeds:'On BP Medication?', opt_no:'No', opt_yes:'Yes',
+    lbl_tchol:'Total Cholesterol (mg/dL)', lbl_hdl:'HDL Cholesterol (mg/dL)',
+    lbl_smoking:'Smoking', opt_never:'Never', opt_former:'Former', opt_current:'Current',
+    lbl_diabetes:'Diabetes', lbl_exercise:'Physical Activity',
+    ex_0:'≥60 min/day (ICMR ideal)', ex_1:'30-60 min/day', ex_2:'15-30 min/day', ex_3:'<15 min/day / sedentary',
+    lbl_adv:'Additional Risk Factors (Optional)',
+    lbl_fam:'Family history of premature CVD (father/brother <55, mother/sister <65)',
+    fam_hint:'Adds +2 to vascular age in adults',
+    lbl_sa:'South Asian ethnicity (Indian/Pakistani/Bangladeshi/Sri Lankan)',
+    sa_hint:'Standard equations under-estimate South Asian risk by 30-40%. Applies ×1.4 calibration.',
+    btn_calc:'Calculate Vascular Age', btn_reset:'Reset', btn_export:'Export', btn_share:'Share',
+    analysis_title:'Your Vascular Analysis', score_label:'Estimated Vascular Age',
+    gauge_health:'Arterial Health', gauge_healthy:'Healthy', gauge_moderate:'Moderate', gauge_elevated:'Elevated',
+    lbl_pwv:'Est. PWV (m/s)', lbl_heartage:'Heart Age',
+    risk_label:'10-Year CVD Risk (estimate)',
+    whatif_title:'What if you made these changes?',
+    india_title:'Indian Heart-Healthy Actions',
+    rec_title:'Recommendations',
+    ai_title:'Heart Health AI', ai_online:'Online',
+    ai_welcome:'<strong>Namaste! 👋</strong><br>I\'m your Heart Health AI — trained on CSI (India) & AHA/ACC. Ask me about Indian diet, BP targets, statin decisions, or what-if scenarios.',
+    ai_disclaimer:'⚠️ Educational only. Consult a cardiologist for medical advice.',
+    history_title:'History', btn_clear:'Clear', no_history:'No calculations yet.',
+    footer_tag:'Evidence-Based Health Calculators', footer_privacy:'Privacy', footer_terms:'Terms', footer_report:'Report Issue',
+    faq_title:'Frequently Asked Questions',
+    faq_q1:'Why are South Asians at higher heart risk?',
+    faq_a1:'South Asians (Indians, Pakistanis, Bangladeshis, Sri Lankans) develop heart disease <strong>5–10 years earlier</strong> than Western populations and have <strong>2–4× higher risk at the same BMI</strong>. This is due to the "South Asian phenotype": higher visceral fat, lower muscle mass, higher insulin resistance, and elevated Lp(a). Standard Framingham/PCE equations <strong>under-estimate South Asian risk by 30–40%</strong>. This calculator offers optional <strong>×1.4 calibration</strong>.',
+    faq_q2:'What are CSI cardiovascular risk thresholds for Indians?',
+    faq_a2:'The <strong>Cardiological Society of India (CSI) 2023</strong> guidelines recommend treating 10-year ASCVD risk <strong>≥10% as "high risk"</strong> warranting statin therapy. This is more aggressive than AHA/ACC (which treats ≥20% as high, 7.5–20% as intermediate). CSI\'s stricter threshold reflects South Asian baseline risk.',
+    faq_q3:'What BP target should Indians aim for?',
+    faq_a3:'Per <strong>ICS (Indian College of Cardiology) 2023</strong> and CSI, Indians should aim for <strong>BP &lt;130/80 mmHg</strong>. This is stricter than the older &lt;140/90 target, reflecting evidence that South Asians benefit from lower BP targets due to higher stroke and coronary disease burden.',
+    faq_q4:'What is a heart-healthy Indian diet?',
+    faq_a4:'DASH + Indian adaptation: <strong>whole grains</strong> (bajra, jowar, ragi, brown rice, whole wheat roti), <strong>2–3 servings dal/legumes daily</strong>, low-fat curd, paneer in moderation, nuts (almonds, walnuts), seeds (flax, chia), 5+ servings vegetables, 2 fruits. Use <strong>mustard/rice bran oil</strong> (not deep frying), limit ghee to 1 tsp/meal, <strong>&lt;5g salt/day</strong>, avoid fried snacks, sweets, refined flour (maida), and sugary drinks.',
+    faq_q5:'What is TOFI?',
+    faq_a5:'<strong>TOFI = "Thin Outside, Fat Inside"</strong>. It describes people with normal BMI but high visceral fat and metabolic risk. Common in South Asians — up to 30% of normal-BMI Indians have metabolic syndrome. <strong>Waist-to-height ratio (&lt;0.5 healthy)</strong> and body fat % are better indicators than BMI alone.',
+    faq_q6:'How can I lower my vascular age?',
+    faq_a6:'Biggest impact: <strong>quit smoking</strong> (reduces vascular age by up to 10 years in 1 year), lower BP to &lt;130/80, LDL cholesterol to &lt;100 mg/dL (&lt;70 if high risk), HbA1c &lt;7%, exercise 60 min/day (ICMR), Mediterranean/DASH-Indian diet, weight loss 5–10%, manage stress, sleep 7–9 hours.',
+    faq_q7:'Is this calculator clinically validated?',
+    faq_a7:'This is a <strong>heuristic estimate inspired by the Framingham Heart Study</strong>, NOT a validated clinical tool. True vascular age requires direct measurement of arterial stiffness (carotid-femoral PWV, pulse wave analysis). Use this as a motivational and educational tool, not for diagnosis or treatment decisions.',
+    faq_q8:'What is a normal PWV?',
+    faq_a8:'Pulse Wave Velocity (PWV) measures arterial stiffness. <strong>&lt;7 m/s</strong> healthy, <strong>7–9 m/s</strong> moderate, <strong>&gt;9 m/s</strong> elevated risk. However, PWV naturally increases with age and BP — a 65-year-old will have higher PWV than a 30-year-old even at good health. Interpretation should be age-adjusted.',
+    disc_title:'Medical Disclaimer',
+    disc_1:'This vascular age calculator is a <strong>heuristic estimate inspired by the Framingham Heart Study</strong> and adjusted for South Asian risk. It is <strong>not a validated clinical tool</strong>, not equivalent to an actual Framingham risk score, and NOT a substitute for direct measurement of arterial stiffness (carotid-femoral PWV, pulse wave analysis).',
+    disc_2:'Actual vascular age requires direct arterial stiffness measurement. This tool is <strong>not a substitute</strong> for professional medical advice, cardiac evaluation, or treatment decisions. <strong>Do not change medications or treatment based on this tool\'s results.</strong>',
+    disc_3:'If you have cardiovascular risk factors (hypertension, diabetes, high cholesterol, family history), consult a cardiologist for proper assessment. If you experience chest pain, shortness of breath, fainting, or heart palpitations, <strong>call emergency services immediately</strong>.',
+    // Dynamic strings
+    years_older:'years older', years_younger:'years younger', same_as_age:'Same as your age',
+    healthy:'Healthy', moderate:'Moderate', high_risk:'High Risk', normal:'Normal',
+    moderate_risk:'Moderate Risk',
+    whatif_quit:'Quit smoking', whatif_bp:'Lower BP to 130/80',
+    whatif_chol:'Lower cholesterol (LDL <100)', whatif_hdl:'Raise HDL to 55',
+    whatif_ex:'Exercise 60 min/day', whatif_dm:'Manage HbA1c <7%',
+    rec_bp_title:'Lower BP', rec_bp_desc:'ICS target: <130/80 mmHg, DASH-Indian diet, low salt',
+    rec_smoke_title:'Quit smoking', rec_smoke_desc:'Single most effective — -10 years in 1 year',
+    rec_ex_title:'More exercise', rec_ex_desc:'ICMR: 60 min/day moderate + 2x strength',
+    rec_chol_title:'Improve cholesterol', rec_chol_desc:'Soluble fiber, omega-3s, less saturated fat',
+    rec_hdl_title:'Raise HDL', rec_hdl_desc:'Exercise + healthy fats (mustard oil, walnuts)',
+    rec_dm_title:'Manage diabetes', rec_dm_desc:'HbA1c <7%, regular glucose monitoring',
+    rec_fam_title:'Family history', rec_fam_desc:'Earlier screening + consider calcium score',
+    rec_ok_title:'Excellent heart health!', rec_ok_desc:'Keep up your healthy habits',
+    india_li_1:'<strong>Diet:</strong> Bajra/jowar/ragi roti, dal (2-3 servings/day), low-fat curd, paneer (moderate), mustard oil (not deep frying), 5+ servings sabzi, 2 fruits, 1 tsp ghee/meal max, &lt;5g salt/day',
+    india_li_2:'<strong>Avoid:</strong> Fried snacks (samosa, pakora), sweets (mithai), refined flour (maida), sugary drinks, excess ghee',
+    india_li_3:'<strong>Exercise:</strong> ICMR 2024 recommends 60 min/day moderate activity + strength 2x/week',
+    india_li_4:'<strong>BP target:</strong> &lt;130/80 mmHg (ICS 2023); &lt;120/80 ideal',
+    india_li_5:'<strong>LDL target:</strong> &lt;100 mg/dL; &lt;70 if high risk',
+    india_li_6:'<strong>HbA1c:</strong> &lt;7% if diabetic'
+  },
+  hi: {
+    nav_home:'होम', nav_hr:'हृदय गति', nav_va:'वाहिका आयु',
+    authority_note:'❤️ फ्रैमिंघम हार्ट स्टडी से प्रेरित अनुमान — मान्य चिकित्सीय उपकरण नहीं',
+    bc_cardio:'हृदय-वाहिका', bc_va:'वाहिका आयु कैलकुलेटर',
+    hero_title:'वाहिका आयु कैलकुलेटर',
+    hero_subtitle:'<strong>भारत (CSI) + अंतर्राष्ट्रीय (AHA/ACC)</strong> संदर्भ, दक्षिण एशियाई जोखिम कैलिब्रेशन, पारिवारिक इतिहास, what-if सिमुलेशन और भारतीय आहार सुझावों के साथ धमनी की आयु जानें।',
+    badge_region:'भारत (CSI) + अंतर्राष्ट्रीय', badge_sa:'दक्षिण एशियाई कैलिब्रेशन',
+    badge_whatif:'What-if सिमुलेशन', badge_ai:'AI कोच', badge_privacy:'100% निजी',
+    region_label:'क्षेत्र:', region_india:'🇮🇳 भारत (CSI 2023)', region_intl:'🌍 अंतर्राष्ट्रीय (AHA/ACC)',
+    age_warn:'⚠️ <strong>आयु नोट:</strong> फ्रैमिंघम-आधारित वाहिका आयु 30–74 वर्ष के लिए मान्य है। इस सीमा के बाहर अनुमान कम विश्वसनीय हैं।',
+    privacy_text:'सभी गणनाएँ आपके ब्राउज़र में चलती हैं। डेटा कभी आपका डिवाइस नहीं छोड़ता।',
+    profile_title:'आपकी हृदय-वाहिका प्रोफ़ाइल',
+    lbl_sex:'लिंग', opt_male:'पुरुष', opt_female:'महिला',
+    lbl_age:'आयु', lbl_sbp:'सिस्टोलिक BP (mmHg)', lbl_current:'वर्तमान:',
+    lbl_bpmeds:'BP दवा पर?', opt_no:'नहीं', opt_yes:'हाँ',
+    lbl_tchol:'कुल कोलेस्ट्रॉल (mg/dL)', lbl_hdl:'HDL कोलेस्ट्रॉल (mg/dL)',
+    lbl_smoking:'धूम्रपान', opt_never:'कभी नहीं', opt_former:'पहले', opt_current:'वर्तमान',
+    lbl_diabetes:'मधुमेह', lbl_exercise:'शारीरिक गतिविधि',
+    ex_0:'≥60 मिनट/दिन (ICMR आदर्श)', ex_1:'30-60 मिनट/दिन', ex_2:'15-30 मिनट/दिन', ex_3:'<15 मिनट/दिन / गतिहीन',
+    lbl_adv:'अतिरिक्त जोखिम कारक (वैकल्पिक)',
+    lbl_fam:'समय से पहले CVD का पारिवारिक इतिहास (पिता/भाई <55, माँ/बहन <65)',
+    fam_hint:'वयस्कों में वाहिका आयु में +2 जोड़ता है',
+    lbl_sa:'दक्षिण एशियाई मूल (भारतीय/पाकिस्तानी/बांग्लादेशी/श्रीलंकाई)',
+    sa_hint:'मानक समीकरण दक्षिण एशियाई जोखिम को 30-40% कम आँकते हैं। ×1.4 कैलिब्रेशन लागू होता है।',
+    btn_calc:'वाहिका आयु कैलकुलेट करें', btn_reset:'रीसेट', btn_export:'निर्यात', btn_share:'शेयर',
+    analysis_title:'आपका वाहिका विश्लेषण', score_label:'अनुमानित वाहिका आयु',
+    gauge_health:'धमनी स्वास्थ्य', gauge_healthy:'स्वस्थ', gauge_moderate:'मध्यम', gauge_elevated:'बढ़ा हुआ',
+    lbl_pwv:'अनु. PWV (m/s)', lbl_heartage:'हृदय आयु',
+    risk_label:'10-वर्षीय CVD जोखिम (अनुमान)',
+    whatif_title:'यदि आप ये बदलाव करें तो?',
+    india_title:'भारतीय हृदय-स्वस्थ कदम',
+    rec_title:'सुझाव',
+    ai_title:'हृदय स्वास्थ्य AI', ai_online:'ऑनलाइन',
+    ai_welcome:'<strong>नमस्ते! 👋</strong><br>मैं आपका हृदय स्वास्थ्य AI हूँ — CSI (भारत) और AHA/ACC पर प्रशिक्षित। भारतीय आहार, BP लक्ष्य, स्टैटिन निर्णय या what-if परिस्थितियों के बारे में पूछें।',
+    ai_disclaimer:'⚠️ केवल शैक्षिक। चिकित्सीय सलाह के लिए हृदय रोग विशेषज्ञ से परामर्श करें।',
+    history_title:'इतिहास', btn_clear:'साफ़ करें', no_history:'अभी तक कोई गणना नहीं।',
+    footer_tag:'साक्ष्य-आधारित स्वास्थ्य कैलकुलेटर', footer_privacy:'गोपनीयता', footer_terms:'शर्तें', footer_report:'समस्या रिपोर्ट करें',
+    faq_title:'अक्सर पूछे जाने वाले प्रश्न',
+    faq_q1:'दक्षिण एशियाई लोगों में हृदय जोखिम अधिक क्यों है?',
+    faq_a1:'दक्षिण एशियाई (भारतीय, पाकिस्तानी, बांग्लादेशी, श्रीलंकाई) पश्चिमी आबादी की तुलना में <strong>5–10 साल पहले</strong> हृदय रोग विकसित करते हैं और समान BMI पर <strong>2–4× अधिक जोखिम</strong> रखते हैं। यह "दक्षिण एशियाई फेनोटाइप" के कारण है: अधिक विसरल फैट, कम मांसपेशी, अधिक इंसुलिन प्रतिरोध, और बढ़ा हुआ Lp(a)। मानक फ्रैमिंघम/PCE समीकरण दक्षिण एशियाई जोखिम को <strong>30–40% कम आँकते हैं</strong>। यह कैलकुलेटर वैकल्पिक <strong>×1.4 कैलिब्रेशन</strong> प्रदान करता है।',
+    faq_q2:'भारतीयों के लिए CSI हृदय जोखिम सीमाएँ क्या हैं?',
+    faq_a2:'<strong>कार्डियोलॉजिकल सोसाइटी ऑफ इंडिया (CSI) 2023</strong> दिशानिर्देश 10-वर्षीय ASCVD जोखिम <strong>≥10% को "उच्च जोखिम"</strong> मानते हैं जिसमें स्टैटिन थेरेपी की आवश्यकता होती है। यह AHA/ACC (जो ≥20% को उच्च, 7.5–20% को मध्यम मानता है) से अधिक आक्रामक है। CSI की सख्त सीमा दक्षिण एशियाई बेसलाइन जोखिम को दर्शाती है।',
+    faq_q3:'भारतीयों को किस BP लक्ष्य का लक्ष्य रखना चाहिए?',
+    faq_a3:'<strong>ICS (इंडियन कॉलेज ऑफ कार्डियोलॉजी) 2023</strong> और CSI के अनुसार, भारतीयों को <strong>BP &lt;130/80 mmHg</strong> का लक्ष्य रखना चाहिए। यह पुराने &lt;140/90 लक्ष्य से सख्त है, क्योंकि दक्षिण एशियाई लोगों को स्ट्रोक और कोरोनरी रोग के अधिक बोझ के कारण कम BP लक्ष्य से लाभ होता है।',
+    faq_q4:'हृदय-स्वस्थ भारतीय आहार क्या है?',
+    faq_a4:'DASH + भारतीय अनुकूलन: <strong>साबुत अनाज</strong> (बाजरा, ज्वार, रागी, ब्राउन राइस, गेहूं की रोटी), <strong>रोज़ 2–3 सर्विंग दाल/फलियाँ</strong>, कम वसा वाला दही, पनीर (मध्यम), मेवे (बादाम, अखरोट), बीज (अलसी, चिया), 5+ सर्विंग सब्जियाँ, 2 फल। <strong>सरसों/राइस ब्रान तेल</strong> (डीप फ्राई नहीं), घी 1 चम्मच/भोजन अधिकतम, <strong>&lt;5g नमक/दिन</strong>, तला-भुना नाश्ता, मिठाई, मैदा और मीठे पेय से बचें।',
+    faq_q5:'TOFI क्या है?',
+    faq_a5:'<strong>TOFI = "बाहर से पतला, अंदर से मोटा"</strong>। यह सामान्य BMI वाले लोगों को दर्शाता है जिनमें उच्च विसरल फैट और मेटाबोलिक जोखिम होता है। दक्षिण एशियाई लोगों में आम — सामान्य BMI वाले 30% भारतीयों में मेटाबोलिक सिंड्रोम होता है। <strong>कमर-से-ऊंचाई अनुपात (&lt;0.5 स्वस्थ)</strong> और शरीर वसा % अकेले BMI से बेहतर संकेतक हैं।',
+    faq_q6:'मैं अपनी वाहिका आयु कैसे कम कर सकता हूँ?',
+    faq_a6:'सबसे बड़ा प्रभाव: <strong>धूम्रपान छोड़ें</strong> (1 साल में वाहिका आयु 10 साल तक कम), BP &lt;130/80, LDL &lt;100 mg/dL (&lt;70 यदि उच्च जोखिम), HbA1c &lt;7%, 60 मिनट/दिन व्यायाम (ICMR), भूमध्यसागरीय/DASH-भारतीय आहार, 5–10% वजन घटाएं, तनाव प्रबंधन, 7–9 घंटे नींद।',
+    faq_q7:'क्या यह कैलकुलेटर नैदानिक रूप से मान्य है?',
+    faq_a7:'यह <strong>फ्रैमिंघम हार्ट स्टडी से प्रेरित एक अनुमान</strong> है, मान्य नैदानिक उपकरण नहीं। सच्ची वाहिका आयु के लिए धमनी कठोरता का सीधा माप (कैरोटिड-फेमोरल PWV, पल्स वेव एनालिसिस) आवश्यक है। इसे प्रेरणा और शिक्षा के उपकरण के रूप में उपयोग करें, निदान या उपचार निर्णयों के लिए नहीं।',
+    faq_q8:'सामान्य PWV क्या है?',
+    faq_a8:'पल्स वेव वेलोसिटी (PWV) धमनी कठोरता को मापता है। <strong>&lt;7 m/s</strong> स्वस्थ, <strong>7–9 m/s</strong> मध्यम, <strong>&gt;9 m/s</strong> बढ़ा जोखिम। हालाँकि, PWV उम्र और BP के साथ स्वाभाविक रूप से बढ़ता है — 65 वर्षीय व्यक्ति में अच्छे स्वास्थ्य पर भी 30 वर्षीय से अधिक PWV होगा। व्याख्या उम्र-समायोजित होनी चाहिए।',
+    disc_title:'चिकित्सीय अस्वीकरण',
+    disc_1:'यह वाहिका आयु कैलकुलेटर <strong>फ्रैमिंघम हार्ट स्टडी से प्रेरित अनुमान</strong> है और दक्षिण एशियाई जोखिम के लिए समायोजित है। यह <strong>मान्य नैदानिक उपकरण नहीं</strong> है, वास्तविक फ्रैमिंघम जोखिम स्कोर के समान नहीं है, और धमनी कठोरता (कैरोटिड-फेमोरल PWV, पल्स वेव एनालिसिस) के सीधे माप का विकल्प नहीं है।',
+    disc_2:'वास्तविक वाहिका आयु के लिए सीधा धमनी कठोरता माप आवश्यक है। यह उपकरण पेशेवर चिकित्सीय सलाह, हृदय मूल्यांकन, या उपचार निर्णयों का <strong>विकल्प नहीं</strong> है। <strong>इस उपकरण के परिणामों के आधार पर दवाएं या उपचार न बदलें।</strong>',
+    disc_3:'यदि आपको हृदय जोखिम कारक (उच्च रक्तचाप, मधुमेह, उच्च कोलेस्ट्रॉल, पारिवारिक इतिहास) हैं, तो उचित मूल्यांकन के लिए हृदय रोग विशेषज्ञ से परामर्श करें। यदि आपको सीने में दर्द, सांस की तकलीफ, बेहोशी, या दिल की धड़कन महसूस हो, तो <strong>तुरंत आपातकालीन सेवाओं को कॉल करें</strong>।',
+    years_older:'वर्ष अधिक', years_younger:'वर्ष कम', same_as_age:'आपकी उम्र के बराबर',
+    healthy:'स्वस्थ', moderate:'मध्यम', high_risk:'उच्च जोखिम', normal:'सामान्य',
+    moderate_risk:'मध्यम जोखिम',
+    whatif_quit:'धूम्रपान छोड़ें', whatif_bp:'BP 130/80 तक लाएं',
+    whatif_chol:'कोलेस्ट्रॉल कम करें (LDL <100)', whatif_hdl:'HDL 55 तक बढ़ाएं',
+    whatif_ex:'रोज़ 60 मिनट व्यायाम', whatif_dm:'HbA1c <7% प्रबंधन',
+    rec_bp_title:'BP कम करें', rec_bp_desc:'ICS लक्ष्य: <130/80 mmHg, DASH-भारतीय आहार, नमक कम',
+    rec_smoke_title:'धूम्रपान छोड़ें', rec_smoke_desc:'सबसे प्रभावी हस्तक्षेप — 1 साल में -10 वर्ष',
+    rec_ex_title:'व्यायाम बढ़ाएं', rec_ex_desc:'ICMR: रोज़ 60 मिनट मध्यम + 2x ताकत',
+    rec_chol_title:'कोलेस्ट्रॉल सुधारें', rec_chol_desc:'घुलनशील फाइबर, ओमेगा-3, संतृप्त वसा कम',
+    rec_hdl_title:'HDL बढ़ाएं', rec_hdl_desc:'व्यायाम + स्वस्थ वसा (सरसों तेल, अखरोट)',
+    rec_dm_title:'मधुमेह प्रबंधन', rec_dm_desc:'HbA1c <7%, नियमित ग्लूकोज',
+    rec_fam_title:'पारिवारिक इतिहास', rec_fam_desc:'जल्दी जाँच + कैल्शियम स्कोर पर विचार',
+    rec_ok_title:'उत्कृष्ट हृदय स्वास्थ्य!', rec_ok_desc:'स्वस्थ आदतें बनाए रखें',
+    india_li_1:'<strong>आहार:</strong> बाजरा/ज्वार/रागी रोटी, दाल (2-3 सर्विंग/दिन), कम वसा दही, पनीर (मध्यम), सरसों तेल (डीप फ्राई नहीं), 5+ सब्जियाँ, 2 फल, 1 चम्मच घी/भोजन अधिकतम, &lt;5g नमक/दिन',
+    india_li_2:'<strong>बचें:</strong> तले नाश्ते (समोसा, पकौड़ा), मिठाई, मैदा, मीठे पेय, अधिक घी',
+    india_li_3:'<strong>व्यायाम:</strong> ICMR 2024 रोज़ 60 मिनट मध्यम गतिविधि + 2x/सप्ताह ताकत की सलाह देता है',
+    india_li_4:'<strong>BP लक्ष्य:</strong> &lt;130/80 mmHg (ICS 2023); &lt;120/80 आदर्श',
+    india_li_5:'<strong>LDL लक्ष्य:</strong> &lt;100 mg/dL; &lt;70 यदि उच्च जोखिम',
+    india_li_6:'<strong>HbA1c:</strong> &lt;7% यदि मधुमेह'
+  },
+  bn: {
+    nav_home:'হোম', nav_hr:'হার্ট রেট', nav_va:'ভাসকুলার বয়স',
+    authority_note:'❤️ ফ্রেমিংহাম হার্ট স্টাডি দ্বারা অনুপ্রাণিত অনুমান — বৈধ ক্লিনিক্যাল টুল নয়',
+    bc_cardio:'কার্ডিওভাসকুলার', bc_va:'ভাসকুলার বয়স ক্যালকুলেটর',
+    hero_title:'ভাসকুলার বয়স ক্যালকুলেটর',
+    hero_subtitle:'<strong>ভারত (CSI) + আন্তর্জাতিক (AHA/ACC)</strong> প্রসঙ্গ, দক্ষিণ এশীয় ঝুঁকি ক্রমাঙ্কন, পারিবারিক ইতিহাস, what-if সিমুলেশন এবং ভারতীয় খাদ্য সুপারিশের সাথে আপনার ধমনীর বয়স অনুমান করুন।',
+    badge_region:'ভারত (CSI) + আন্তর্জাতিক', badge_sa:'দক্ষিণ এশীয় ক্রমাঙ্কন',
+    badge_whatif:'What-if সিমুলেশন', badge_ai:'AI কোচ', badge_privacy:'১০০% ব্যক্তিগত',
+    region_label:'অঞ্চল:', region_india:'🇮🇳 ভারত (CSI 2023)', region_intl:'🌍 আন্তর্জাতিক (AHA/ACC)',
+    age_warn:'⚠️ <strong>বয়স নোট:</strong> ফ্রেমিংহাম-ভিত্তিক ভাসকুলার বয়স 30–74 বছর বয়সের জন্য বৈধ। এই সীমার বাইরে অনুমান কম নির্ভরযোগ্য।',
+    privacy_text:'সব গণনা আপনার ব্রাউজারে চলে। ডেটা কখনও আপনার ডিভাইস ছেড়ে যায় না।',
+    profile_title:'আপনার কার্ডিওভাসকুলার প্রোফাইল',
+    lbl_sex:'লিঙ্গ', opt_male:'পুরুষ', opt_female:'মহিলা',
+    lbl_age:'বয়স', lbl_sbp:'সিস্টোলিক BP (mmHg)', lbl_current:'বর্তমান:',
+    lbl_bpmeds:'BP ওষুধে?', opt_no:'না', opt_yes:'হ্যাঁ',
+    lbl_tchol:'মোট কোলেস্টেরল (mg/dL)', lbl_hdl:'HDL কোলেস্টেরল (mg/dL)',
+    lbl_smoking:'ধূমপান', opt_never:'কখনও না', opt_former:'পূর্বে', opt_current:'বর্তমান',
+    lbl_diabetes:'ডায়াবেটিস', lbl_exercise:'শারীরিক কার্যকলাপ',
+    ex_0:'≥60 মিনিট/দিন (ICMR আদর্শ)', ex_1:'30-60 মিনিট/দিন', ex_2:'15-30 মিনিট/দিন', ex_3:'<15 মিনিট/দিন / নিষ্ক্রিয়',
+    lbl_adv:'অতিরিক্ত ঝুঁকি কারণ (ঐচ্ছিক)',
+    lbl_fam:'অকাল CVD এর পারিবারিক ইতিহাস (বাবা/ভাই <55, মা/বোন <65)',
+    fam_hint:'প্রাপ্তবয়স্কদের ভাসকুলার বয়সে +2 যোগ করে',
+    lbl_sa:'দক্ষিণ এশীয় বংশোদ্ভূত (ভারতীয়/পাকিস্তানি/বাংলাদেশি/শ্রীলঙ্কান)',
+    sa_hint:'স্ট্যান্ডার্ড সমীকরণ দক্ষিণ এশীয় ঝুঁকি 30-40% কম অনুমান করে। ×1.4 ক্রমাঙ্কন প্রয়োগ করে।',
+    btn_calc:'ভাসকুলার বয়স গণনা করুন', btn_reset:'রিসেট', btn_export:'রপ্তানি', btn_share:'শেয়ার',
+    analysis_title:'আপনার ভাসকুলার বিশ্লেষণ', score_label:'আনুমানিক ভাসকুলার বয়স',
+    gauge_health:'ধমনী স্বাস্থ্য', gauge_healthy:'স্বাস্থ্যকর', gauge_moderate:'মধ্যম', gauge_elevated:'উন্নত',
+    lbl_pwv:'আনু. PWV (m/s)', lbl_heartage:'হার্ট বয়স',
+    risk_label:'১০-বছরের CVD ঝুঁকি (অনুমান)',
+    whatif_title:'আপনি এই পরিবর্তন করলে কী হবে?',
+    india_title:'ভারতীয় হার্ট-স্বাস্থ্যকর পদক্ষেপ',
+    rec_title:'সুপারিশ',
+    ai_title:'হার্ট হেলথ AI', ai_online:'অনলাইন',
+    ai_welcome:'<strong>নমস্কার! 👋</strong><br>আমি আপনার হার্ট হেলথ AI — CSI (ভারত) ও AHA/ACC এ প্রশিক্ষিত। ভারতীয় খাদ্য, BP লক্ষ্য, স্ট্যাটিন সিদ্ধান্ত বা what-if পরিস্থিতি সম্পর্কে জিজ্ঞাসা করুন।',
+    ai_disclaimer:'⚠️ শুধুমাত্র শিক্ষামূলক। চিকিৎসা পরামর্শের জন্য কার্ডিওলজিস্টের সাথে পরামর্শ করুন।',
+    history_title:'ইতিহাস', btn_clear:'মুছুন', no_history:'এখনও কোনো গণনা নেই।',
+    footer_tag:'প্রমাণ-ভিত্তিক স্বাস্থ্য ক্যালকুলেটর', footer_privacy:'গোপনীয়তা', footer_terms:'শর্তাবলী', footer_report:'সমস্যা রিপোর্ট',
+    faq_title:'সাধারণ প্রশ্নোত্তর',
+    faq_q1:'দক্ষিণ এশীয়দের হার্টের ঝুঁকি বেশি কেন?',
+    faq_a1:'দক্ষিণ এশীয়রা (ভারতীয়, পাকিস্তানি, বাংলাদেশি, শ্রীলঙ্কান) পশ্চিমা জনগণের তুলনায় <strong>5–10 বছর আগে</strong> হৃদরোগে আক্রান্ত হয় এবং একই BMI-তে <strong>2–4× বেশি ঝুঁকি</strong> রাখে। এটি "দক্ষিণ এশীয় ফেনোটাইপ" এর কারণে: বেশি ভিসারাল ফ্যাট, কম পেশী ভর, বেশি ইনসুলিন প্রতিরোধ এবং বর্ধিত Lp(a)। স্ট্যান্ডার্ড ফ্রেমিংহাম/PCE সমীকরণ দক্ষিণ এশীয় ঝুঁকি <strong>30–40% কম অনুমান করে</strong>। এই ক্যালকুলেটর ঐচ্ছিক <strong>×1.4 ক্রমাঙ্কন</strong> অফার করে।',
+    faq_q2:'ভারতীয়দের জন্য CSI কার্ডিওভাসকুলার ঝুঁকি সীমা কী?',
+    faq_a2:'<strong>কার্ডিওলজিক্যাল সোসাইটি অফ ইন্ডিয়া (CSI) 2023</strong> নির্দেশিকা ১০-বছরের ASCVD ঝুঁকি <strong>≥10% কে "উচ্চ ঝুঁকি"</strong> হিসেবে বিবেচনা করে স্ট্যাটিন থেরাপির প্রয়োজন। এটি AHA/ACC (যা ≥20% কে উচ্চ, 7.5–20% কে মধ্যম মানে) এর চেয়ে বেশি আক্রমণাত্মক। CSI-এর কঠোর সীমা দক্ষিণ এশীয় বেসলাইন ঝুঁকি প্রতিফলিত করে।',
+    faq_q3:'ভারতীয়দের কী BP লক্ষ্য থাকা উচিত?',
+    faq_a3:'<strong>ICS (ইন্ডিয়ান কলেজ অফ কার্ডিওলজি) 2023</strong> এবং CSI অনুসারে, ভারতীয়দের <strong>BP &lt;130/80 mmHg</strong> লক্ষ্য রাখা উচিত। এটি পুরানো &lt;140/90 লক্ষ্যের চেয়ে কঠোর, কারণ দক্ষিণ এশীয়রা স্ট্রোক ও করোনারি রোগের বেশি বোঝার কারণে কম BP লক্ষ্য থেকে উপকৃত হয়।',
+    faq_q4:'হার্ট-স্বাস্থ্যকর ভারতীয় খাদ্য কী?',
+    faq_a4:'DASH + ভারতীয় অভিযোজন: <strong>গোটা শস্য</strong> (বাজরা, জোয়ার, রাগি, ব্রাউন রাইস, গমের রুটি), <strong>প্রতিদিন 2–3 সার্ভিং ডাল/লেগুম</strong>, কম-fat দই, পনির (মধ্যম), বাদাম (কাঠবাদাম, আখরোট), বীজ (তিসি, চিয়া), 5+ সার্ভিং সবজি, 2 ফল। <strong>সরিষা/রাইস ব্রান তেল</strong> (ডিপ ফ্রাই নয়), ঘি 1 চা-চামচ/খাবার সর্বোচ্চ, <strong>&lt;5g লবণ/দিন</strong>, ভাজা স্ন্যাকস, মিষ্টি, ময়দা এবং মিষ্টি পানীয় এড়িয়ে চলুন।',
+    faq_q5:'TOFI কী?',
+    faq_a5:'<strong>TOFI = "বাইরে পাতলা, ভিতরে মোটা"</strong>। এটি স্বাভাবিক BMI কিন্তু উচ্চ ভিসারাল ফ্যাট ও মেটাবলিক ঝুঁকি সম্পন্ন মানুষকে বর্ণনা করে। দক্ষিণ এশীয়দের মধ্যে সাধারণ — স্বাভাবিক BMI ভারতীয়দের 30% পর্যন্ত মেটাবলিক সিনড্রোম আছে। <strong>কোমর-থেকে-উচ্চতা অনুপাত (&lt;0.5 স্বাস্থ্যকর)</strong> এবং শরীরের চর্বি % একা BMI এর চেয়ে ভালো সূচক।',
+    faq_q6:'আমি কীভাবে আমার ভাসকুলার বয়স কমাতে পারি?',
+    faq_a6:'সবচেয়ে বড় প্রভাব: <strong>ধূমপান ছাড়ুন</strong> (1 বছরে ভাসকুলার বয়স 10 বছর পর্যন্ত কমায়), BP &lt;130/80, LDL &lt;100 mg/dL (&lt;70 যদি উচ্চ ঝুঁকি), HbA1c &lt;7%, 60 মিনিট/দিন ব্যায়াম (ICMR), ভূমধ্যসাগরীয়/DASH-ভারতীয় খাদ্য, 5–10% ওজন হ্রাস, স্ট্রেস ব্যবস্থাপনা, 7–9 ঘণ্টা ঘুম।',
+    faq_q7:'এই ক্যালকুলেটর কি ক্লিনিক্যালি বৈধ?',
+    faq_a7:'এটি <strong>ফ্রেমিংহাম হার্ট স্টাডি দ্বারা অনুপ্রাণিত একটি অনুমান</strong>, বৈধ ক্লিনিক্যাল টুল নয়। প্রকৃত ভাসকুলার বয়সের জন্য ধমনী কঠোরতার সরাসরি পরিমাপ (ক্যারোটিড-ফেমোরাল PWV, পালস ওয়েভ বিশ্লেষণ) প্রয়োজন। এটি অনুপ্রেরণা ও শিক্ষার টুল হিসেবে ব্যবহার করুন, রোগ নির্ণয় বা চিকিৎসা সিদ্ধান্তের জন্য নয়।',
+    faq_q8:'স্বাভাবিক PWV কী?',
+    faq_a8:'পালস ওয়েভ ভেলোসিটি (PWV) ধমনী কঠোরতা পরিমাপ করে। <strong>&lt;7 m/s</strong> স্বাস্থ্যকর, <strong>7–9 m/s</strong> মধ্যম, <strong>&gt;9 m/s</strong> উন্নত ঝুঁকি। তবে PWV বয়স ও BP এর সাথে স্বাভাবিকভাবে বাড়ে — 65 বছরের ব্যক্তির ভালো স্বাস্থ্যেও 30 বছরের চেয়ে বেশি PWV থাকবে। ব্যাখ্যা বয়স-সমন্বিত হওয়া উচিত।',
+    disc_title:'চিকিৎসা দাবিত্যাগ',
+    disc_1:'এই ভাসকুলার বয়স ক্যালকুলেটর <strong>ফ্রেমিংহাম হার্ট স্টাডি দ্বারা অনুপ্রাণিত একটি অনুমান</strong> এবং দক্ষিণ এশীয় ঝুঁকির জন্য সমন্বিত। এটি <strong>বৈধ ক্লিনিক্যাল টুল নয়</strong>, প্রকৃত ফ্রেমিংহাম ঝুঁকি স্কোরের সমতুল্য নয়, এবং ধমনী কঠোরতার (ক্যারোটিড-ফেমোরাল PWV, পালস ওয়েভ বিশ্লেষণ) সরাসরি পরিমাপের বিকল্প নয়।',
+    disc_2:'প্রকৃত ভাসকুলার বয়সের জন্য সরাসরি ধমনী কঠোরতা পরিমাপ প্রয়োজন। এই টুল পেশাদার চিকিৎসা পরামর্শ, কার্ডিয়াক মূল্যায়ন বা চিকিৎসা সিদ্ধান্তের <strong>বিকল্প নয়</strong>। <strong>এই টুলের ফলাফলের ভিত্তিতে ওষুধ বা চিকিৎসা পরিবর্তন করবেন না।</strong>',
+    disc_3:'যদি আপনার কার্ডিওভাসকুলার ঝুঁকি কারণ থাকে (উচ্চ রক্তচাপ, ডায়াবেটিস, উচ্চ কোলেস্টেরল, পারিবারিক ইতিহাস), সঠিক মূল্যায়নের জন্য কার্ডিওলজিস্টের সাথে পরামর্শ করুন। যদি আপনি বুকে ব্যথা, শ্বাসকষ্ট, অজ্ঞান হওয়া বা হার্ট প্যালপিটেশন অনুভব করেন, <strong>অবিলম্বে ইমার্জেন্সি সার্ভিসে কল করুন</strong>।',
+    years_older:'বছর বেশি', years_younger:'বছর কম', same_as_age:'আপনার বয়সের সমান',
+    healthy:'স্বাস্থ্যকর', moderate:'মধ্যম', high_risk:'উচ্চ ঝুঁকি', normal:'স্বাভাবিক',
+    moderate_risk:'মধ্যম ঝুঁকি',
+    whatif_quit:'ধূমপান ছাড়ুন', whatif_bp:'BP 130/80 এ নামান',
+    whatif_chol:'কোলেস্টেরল কমান (LDL <100)', whatif_hdl:'HDL 55 এ বাড়ান',
+    whatif_ex:'প্রতিদিন 60 মিনিট ব্যায়াম', whatif_dm:'HbA1c <7% ব্যবস্থাপনা',
+    rec_bp_title:'BP কমান', rec_bp_desc:'ICS লক্ষ্য: <130/80 mmHg, DASH-ভারতীয় খাদ্য, কম লবণ',
+    rec_smoke_title:'ধূমপান ছাড়ুন', rec_smoke_desc:'সবচেয়ে কার্যকর হস্তক্ষেপ — 1 বছরে -10 বছর',
+    rec_ex_title:'ব্যায়াম বাড়ান', rec_ex_desc:'ICMR: প্রতিদিন 60 মিনিট মধ্যম + 2x শক্তি',
+    rec_chol_title:'কোলেস্টেরল উন্নত করুন', rec_chol_desc:'দ্রবণীয় ফাইবার, ওমেগা-3, কম স্যাচুরেটেড ফ্যাট',
+    rec_hdl_title:'HDL বাড়ান', rec_hdl_desc:'ব্যায়াম + স্বাস্থ্যকর ফ্যাট (সরিষা তেল, আখরোট)',
+    rec_dm_title:'ডায়াবেটিস ব্যবস্থাপনা', rec_dm_desc:'HbA1c <7%, নিয়মিত গ্লুকোজ পর্যবেক্ষণ',
+    rec_fam_title:'পারিবারিক ইতিহাস', rec_fam_desc:'আগে স্ক্রিনিং + ক্যালসিয়াম স্কোর বিবেচনা',
+    rec_ok_title:'চমৎকার হার্ট স্বাস্থ্য!', rec_ok_desc:'স্বাস্থ্যকর অভ্যাস বজায় রাখুন',
+    india_li_1:'<strong>খাদ্য:</strong> বাজরা/জোয়ার/রাগি রুটি, ডাল (2-3 সার্ভিং/দিন), কম-fat দই, পনির (মধ্যম), সরিষা তেল (ডিপ ফ্রাই নয়), 5+ সবজি, 2 ফল, 1 চা-চামচ ঘি/খাবার সর্বোচ্চ, &lt;5g লবণ/দিন',
+    india_li_2:'<strong>এড়িয়ে চলুন:</strong> ভাজা স্ন্যাকস (সমোসা, পাকোড়া), মিষ্টি, ময়দা, মিষ্টি পানীয়, অতিরিক্ত ঘি',
+    india_li_3:'<strong>ব্যায়াম:</strong> ICMR 2024 প্রতিদিন 60 মিনিট মধ্যম কার্যকলাপ + সপ্তাহে 2x শক্তি সুপারিশ করে',
+    india_li_4:'<strong>BP লক্ষ্য:</strong> &lt;130/80 mmHg (ICS 2023); &lt;120/80 আদর্শ',
+    india_li_5:'<strong>LDL লক্ষ্য:</strong> &lt;100 mg/dL; &lt;70 যদি উচ্চ ঝুঁকি',
+    india_li_6:'<strong>HbA1c:</strong> &lt;7% যদি ডায়াবেটিক'
+  },
+  ta: {
+    nav_home:'முகப்பு', nav_hr:'இதயத் துடிப்பு', nav_va:'வாஸ்குலர் வயது',
+    authority_note:'❤️ ஃபிராமிங்காம் இதய ஆய்வால் ஈர்க்கப்பட்ட மதிப்பீடு — சரிபார்க்கப்பட்ட மருத்துவ கருவி அல்ல',
+    bc_cardio:'இதய நாள அமைப்பு', bc_va:'வாஸ்குலர் வயது கால்குலேட்டர்',
+    hero_title:'வாஸ்குலர் வயது கால்குலேட்டர்',
+    hero_subtitle:'<strong>இந்தியா (CSI) + சர்வதேச (AHA/ACC)</strong> சூழல், தென் ஆசிய ஆபத்து அளவீடு, குடும்ப வரலாறு, what-if உருவகப்படுத்துதல் மற்றும் இந்திய உணவு பரிந்துரைகளுடன் உங்கள் தமனி வயதை மதிப்பிடுங்கள்.',
+    badge_region:'இந்தியா (CSI) + சர்வதேச', badge_sa:'தென் ஆசிய அளவீடு',
+    badge_whatif:'What-if உருவகப்படுத்துதல்', badge_ai:'AI பயிற்சியாளர்', badge_privacy:'100% தனிப்பட்டது',
+    region_label:'பிராந்தியம்:', region_india:'🇮🇳 இந்தியா (CSI 2023)', region_intl:'🌍 சர்வதேச (AHA/ACC)',
+    age_warn:'⚠️ <strong>வயது குறிப்பு:</strong> ஃபிராமிங்காம் அடிப்படையிலான வாஸ்குலர் வயது 30–74 வயதுக்கு சரிபார்க்கப்பட்டது. இந்த வரம்புக்கு வெளியே மதிப்பீடுகள் குறைவாக நம்பகமானவை.',
+    privacy_text:'அனைத்து கணக்கீடுகளும் உங்கள் உலாவியில் இயங்குகின்றன. தரவு உங்கள் சாதனத்தை விட்டு வெளியேறாது.',
+    profile_title:'உங்கள் இதய நாள சுயவிவரம்',
+    lbl_sex:'பாலினம்', opt_male:'ஆண்', opt_female:'பெண்',
+    lbl_age:'வயது', lbl_sbp:'சிஸ்டாலிக் BP (mmHg)', lbl_current:'தற்போது:',
+    lbl_bpmeds:'BP மருந்தில் உள்ளீர்களா?', opt_no:'இல்லை', opt_yes:'ஆம்',
+    lbl_tchol:'மொத்த கொழுப்பு (mg/dL)', lbl_hdl:'HDL கொழுப்பு (mg/dL)',
+    lbl_smoking:'புகைபிடித்தல்', opt_never:'ஒருபோதும் இல்லை', opt_former:'முன்பு', opt_current:'தற்போது',
+    lbl_diabetes:'நீரிழிவு', lbl_exercise:'உடல் செயல்பாடு',
+    ex_0:'≥60 நிமிடம்/நாள் (ICMR சிறந்தது)', ex_1:'30-60 நிமிடம்/நாள்', ex_2:'15-30 நிமிடம்/நாள்', ex_3:'<15 நிமிடம்/நாள் / அமர்ந்திருத்தல்',
+    lbl_adv:'கூடுதல் ஆபத்து காரணிகள் (விருப்பம்)',
+    lbl_fam:'முன்கூட்டிய CVD குடும்ப வரலாறு (தந்தை/சகோதரர் <55, தாய்/சகோதரி <65)',
+    fam_hint:'பெரியவர்களின் வாஸ்குலர் வயதில் +2 சேர்க்கிறது',
+    lbl_sa:'தென் ஆசிய இனம் (இந்தியன்/பாகிஸ்தானி/வங்காளதேசி/இலங்கை)',
+    sa_hint:'நிலையான சமன்பாடுகள் தென் ஆசிய ஆபத்தை 30-40% குறைவாக மதிப்பிடுகின்றன. ×1.4 அளவீடு பொருந்தும்.',
+    btn_calc:'வாஸ்குலர் வயதைக் கணக்கிடுங்கள்', btn_reset:'மீட்டமை', btn_export:'ஏற்றுமதி', btn_share:'பகிர்',
+    analysis_title:'உங்கள் வாஸ்குலர் பகுப்பாய்வு', score_label:'மதிப்பிடப்பட்ட வாஸ்குலர் வயது',
+    gauge_health:'தமனி ஆரோக்கியம்', gauge_healthy:'ஆரோக்கியம்', gauge_moderate:'மிதமானது', gauge_elevated:'உயர்ந்தது',
+    lbl_pwv:'மதிப்பிடப்பட்ட PWV (m/s)', lbl_heartage:'இதய வயது',
+    risk_label:'10-ஆண்டு CVD ஆபத்து (மதிப்பீடு)',
+    whatif_title:'இந்த மாற்றங்களைச் செய்தால் என்ன ஆகும்?',
+    india_title:'இந்திய இதய-ஆரோக்கிய நடவடிக்கைகள்',
+    rec_title:'பரிந்துரைகள்',
+    ai_title:'இதய ஆரோக்கிய AI', ai_online:'ஆன்லைன்',
+    ai_welcome:'<strong>வணக்கம்! 👋</strong><br>நான் உங்கள் இதய ஆரோக்கிய AI — CSI (இந்தியா) & AHA/ACC இல் பயிற்சி பெற்றது. இந்திய உணவு, BP இலக்குகள், ஸ்டாட்டின் முடிவுகள் அல்லது what-if சூழ்நிலைகள் பற்றி கேளுங்கள்.',
+    ai_disclaimer:'⚠️ கல்வி நோக்கத்திற்கு மட்டும். மருத்துவ ஆலோசனைக்கு இதய நிபுணரை அணுகவும்.',
+    history_title:'வரலாறு', btn_clear:'அழி', no_history:'இன்னும் கணக்கீடுகள் இல்லை.',
+    footer_tag:'ஆதாரம் சார்ந்த சுகாதார கால்குலேட்டர்கள்', footer_privacy:'தனியுரிமை', footer_terms:'விதிமுறைகள்', footer_report:'சிக்கலைப் புகாரளிக்கவும்',
+    faq_title:'அடிக்கடி கேட்கப்படும் கேள்விகள்',
+    faq_q1:'தென் ஆசியர்களுக்கு இதய ஆபத்து அதிகமாக இருப்பது ஏன்?',
+    faq_a1:'தென் ஆசியர்கள் (இந்தியர்கள், பாகிஸ்தானிகள், வங்காளதேசிகள், இலங்கையர்கள்) மேற்கத்திய மக்களை விட <strong>5–10 ஆண்டுகள் முன்பே</strong> இதய நோயை உருவாக்குகிறார்கள் மற்றும் அதே BMI இல் <strong>2–4× அதிக ஆபத்து</strong> உள்ளது. இது "தென் ஆசிய பினோடைப்" காரணமாகும்: அதிக விஸரல் கொழுப்பு, குறைந்த தசை நிறை, அதிக இன்சுலின் எதிர்ப்பு மற்றும் உயர்ந்த Lp(a). நிலையான ஃபிராமிங்காம்/PCE சமன்பாடுகள் தென் ஆசிய ஆபத்தை <strong>30–40% குறைவாக மதிப்பிடுகின்றன</strong>. இந்த கால்குலேட்டர் விருப்பமான <strong>×1.4 அளவீடு</strong> வழங்குகிறது.',
+    faq_q2:'இந்தியர்களுக்கான CSI இதய ஆபத்து வரம்புகள் என்ன?',
+    faq_a2:'<strong>கார்டியாலஜிக்கல் சொசைட்டி ஆஃப் இந்தியா (CSI) 2023</strong> வழிகாட்டுதல்கள் 10-ஆண்டு ASCVD ஆபத்து <strong>≥10% ஐ "அதிக ஆபத்து"</strong> எனக் கருதி ஸ்டாட்டின் சிகிச்சை தேவை என்கின்றன. இது AHA/ACC (≥20% அதிகம், 7.5–20% மிதமானது) ஐ விட ஆக்கிரமிப்பானது. CSI இன் கடுமையான வரம்பு தென் ஆசிய அடிப்படை ஆபத்தை பிரதிபலிக்கிறது.',
+    faq_q3:'இந்தியர்கள் எந்த BP இலக்கை நோக்கமாகக் கொள்ள வேண்டும்?',
+    faq_a3:'<strong>ICS (இந்தியன் காலேஜ் ஆஃப் கார்டியாலஜி) 2023</strong> மற்றும் CSI படி, இந்தியர்கள் <strong>BP &lt;130/80 mmHg</strong> ஐ இலக்காகக் கொள்ள வேண்டும். இது பழைய &lt;140/90 இலக்கை விட கடுமையானது, ஏனெனில் தென் ஆசியர்கள் பக்கவாதம் மற்றும் கொரோனரி நோய் அதிக சுமை காரணமாக குறைந்த BP இலக்குகளால் பயனடைகிறார்கள்.',
+    faq_q4:'இதய-ஆரோக்கியமான இந்திய உணவு என்ன?',
+    faq_a4:'DASH + இந்திய தழுவல்: <strong>முழு தானியங்கள்</strong> (கம்பு, சோளம், கேழ்வரகு, கைக்குத்தல் அரிசி, கோதுமை ரொட்டி), <strong>தினமும் 2–3 பரிமாறல் பருப்பு/பருப்பு வகைகள்</strong>, குறைந்த கொழுப்பு தயிர், பனீர் (மிதமாக), கொட்டைகள் (பாதாம், வால்நட்), விதைகள் (ஆளி, சியா), 5+ பரிமாறல் காய்கறிகள், 2 பழங்கள். <strong>கடுகு/அரிசி தவிடு எண்ணெய்</strong> (ஆழமாக பொரிக்க வேண்டாம்), நெய் 1 தேக்கரண்டி/உணவு அதிகபட்சம், <strong>&lt;5g உப்பு/நாள்</strong>, பொரித்த சிற்றுண்டிகள், இனிப்புகள், மைதா மற்றும் இனிப்பு பானங்களைத் தவிர்க்கவும்.',
+    faq_q5:'TOFI என்றால் என்ன?',
+    faq_a5:'<strong>TOFI = "வெளியே மெலிதான, உள்ளே கொழுப்பு"</strong>. இது சாதாரண BMI ஆனால் அதிக விஸரல் கொழுப்பு மற்றும் வளர்சிதை மாற்ற ஆபத்து உள்ளவர்களை விவரிக்கிறது. தென் ஆசியர்களில் பொதுவானது — சாதாரண BMI இந்தியர்களில் 30% வரை வளர்சிதை மாற்ற சிண்ட்ரோம் உள்ளது. <strong>இடுப்பு-உயரம் விகிதம் (&lt;0.5 ஆரோக்கியம்)</strong> மற்றும் உடல் கொழுப்பு % மட்டும் BMI ஐ விட சிறந்த குறிகாட்டிகள்.',
+    faq_q6:'என் வாஸ்குலர் வயதை எப்படி குறைக்க முடியும்?',
+    faq_a6:'மிகப்பெரிய தாக்கம்: <strong>புகைபிடிப்பதை நிறுத்தவும்</strong> (1 ஆண்டில் வாஸ்குலர் வயது 10 ஆண்டுகள் வரை குறைகிறது), BP &lt;130/80, LDL &lt;100 mg/dL (&lt;70 அதிக ஆபத்து), HbA1c &lt;7%, 60 நிமிடம்/நாள் உடற்பயிற்சி (ICMR), மத்திய தரைக்கடல்/DASH-இந்திய உணவு, 5–10% எடை இழப்பு, மன அழுத்தம் நிர்வகிக்கவும், 7–9 மணி நேரம் தூக்கம்.',
+    faq_q7:'இந்த கால்குலேட்டர் மருத்துவ ரீதியாக சரிபார்க்கப்பட்டதா?',
+    faq_a7:'இது <strong>ஃபிராமிங்காம் இதய ஆய்வால் ஈர்க்கப்பட்ட ஒரு மதிப்பீடு</strong>, சரிபார்க்கப்பட்ட மருத்துவ கருவி அல்ல. உண்மையான வாஸ்குலர் வயதுக்கு தமனி விறைப்பின் நேரடி அளவீடு (காரோடிட்-ஃபெமோரல் PWV, பல்ஸ் வேவ் பகுப்பாய்வு) தேவை. இதை ஊக்குவிப்பு மற்றும் கல்வி கருவியாகப் பயன்படுத்தவும், நோய் கண்டறிதல் அல்லது சிகிச்சை முடிவுகளுக்கு அல்ல.',
+    faq_q8:'சாதாரண PWV என்ன?',
+    faq_a8:'பல்ஸ் வேவ் வேலாசிட்டி (PWV) தமனி விறைப்பை அளவிடுகிறது. <strong>&lt;7 m/s</strong> ஆரோக்கியம், <strong>7–9 m/s</strong> மிதமானது, <strong>&gt;9 m/s</strong> உயர்ந்த ஆபத்து. இருப்பினும், PWV வயது மற்றும் BP உடன் இயற்கையாக அதிகரிக்கிறது — 65 வயதுடையவருக்கு நல்ல ஆரோக்கியத்திலும் 30 வயதுடையவரை விட அதிக PWV இருக்கும். விளக்கம் வயது-சரிசெய்யப்பட்டதாக இருக்க வேண்டும்.',
+    disc_title:'மருத்துவ மறுப்பு',
+    disc_1:'இந்த வாஸ்குலர் வயது கால்குலேட்டர் <strong>ஃபிராமிங்காம் இதய ஆய்வால் ஈர்க்கப்பட்ட ஒரு மதிப்பீடு</strong> மற்றும் தென் ஆசிய ஆபத்துக்காக சரிசெய்யப்பட்டது. இது <strong>சரிபார்க்கப்பட்ட மருத்துவ கருவி அல்ல</strong>, உண்மையான ஃபிராமிங்காம் ஆபத்து மதிப்பெண்ணுக்கு சமமானதல்ல, மற்றும் தமனி விறைப்பின் (காரோடிட்-ஃபெமோரல் PWV, பல்ஸ் வேவ் பகுப்பாய்வு) நேரடி அளவீட்டுக்கு மாற்றாக அல்ல.',
+    disc_2:'உண்மையான வாஸ்குலர் வயதுக்கு நேரடி தமனி விறைப்பு அளவீடு தேவை. இந்த கருவி தொழில்முறை மருத்துவ ஆலோசனை, இதய மதிப்பீடு அல்லது சிகிச்சை முடிவுகளுக்கு <strong>மாற்றாக அல்ல</strong>. <strong>இந்த கருவியின் முடிவுகளின் அடிப்படையில் மருந்துகள் அல்லது சிகிச்சையை மாற்ற வேண்டாம்.</strong>',
+    disc_3:'உங்களுக்கு இதய ஆபத்து காரணிகள் (உயர் இரத்த அழுத்தம், நீரிழிவு, உயர் கொழுப்பு, குடும்ப வரலாறு) இருந்தால், சரியான மதிப்பீட்டுக்கு இதய நிபுணரை அணுகவும். மார்பு வலி, மூச்சுத் திணறல், மயக்கம் அல்லது இதயத் துடிப்பு ஏற்பட்டால், <strong>உடனடியாக அவசர சேவைகளை அழைக்கவும்</strong>.',
+    years_older:'ஆண்டுகள் அதிகம்', years_younger:'ஆண்டுகள் குறைவு', same_as_age:'உங்கள் வயதுக்கு சமம்',
+    healthy:'ஆரோக்கியம்', moderate:'மிதமானது', high_risk:'அதிக ஆபத்து', normal:'சாதாரணம்',
+    moderate_risk:'மிதமான ஆபத்து',
+    whatif_quit:'புகைபிடிப்பதை நிறுத்தவும்', whatif_bp:'BP 130/80 ஆக குறைக்கவும்',
+    whatif_chol:'கொழுப்பைக் குறைக்கவும் (LDL <100)', whatif_hdl:'HDL 55 ஆக உயர்த்தவும்',
+    whatif_ex:'தினமும் 60 நிமிடம் உடற்பயிற்சி', whatif_dm:'HbA1c <7% நிர்வாகம்',
+    rec_bp_title:'BP குறைக்கவும்', rec_bp_desc:'ICS இலக்கு: <130/80 mmHg, DASH-இந்திய உணவு, குறைந்த உப்பு',
+    rec_smoke_title:'புகைபிடிப்பதை நிறுத்தவும்', rec_smoke_desc:'மிகச் சிறந்த தலையீடு — 1 ஆண்டில் -10 ஆண்டுகள்',
+    rec_ex_title:'அதிக உடற்பயிற்சி', rec_ex_desc:'ICMR: தினமும் 60 நிமிடம் மிதமானது + 2x வலிமை',
+    rec_chol_title:'கொழுப்பை மேம்படுத்தவும்', rec_chol_desc:'கரையக்கூடிய நார்ச்சத்து, ஒமேகா-3, குறைந்த நிறைவுற்ற கொழுப்பு',
+    rec_hdl_title:'HDL உயர்த்தவும்', rec_hdl_desc:'உடற்பயிற்சி + ஆரோக்கியமான கொழுப்புகள் (கடுகு எண்ணெய், வால்நட்)',
+    rec_dm_title:'நீரிழிவு நிர்வாகம்', rec_dm_desc:'HbA1c <7%, வழக்கமான குளுக்கோஸ் கண்காணிப்பு',
+    rec_fam_title:'குடும்ப வரலாறு', rec_fam_desc:'முன்னதாக பரிசோதனை + கால்சியம் ஸ்கோரைக் கவனிக்கவும்',
+    rec_ok_title:'சிறந்த இதய ஆரோக்கியம்!', rec_ok_desc:'உங்கள் ஆரோக்கியமான பழக்கங்களைத் தொடரவும்',
+    india_li_1:'<strong>உணவு:</strong> கம்பு/சோளம்/கேழ்வரகு ரொட்டி, பருப்பு (2-3 பரிமாறல்/நாள்), குறைந்த கொழுப்பு தயிர், பனீர் (மிதமாக), கடுகு எண்ணெய் (ஆழமாக பொரிக்க வேண்டாம்), 5+ காய்கறிகள், 2 பழங்கள், 1 தேக்கரண்டி நெய்/உணவு அதிகபட்சம், &lt;5g உப்பு/நாள்',
+    india_li_2:'<strong>தவிர்க்கவும்:</strong> பொரித்த சிற்றுண்டிகள் (சமோசா, பக்கோடா), இனிப்புகள், மைதா, இனிப்பு பானங்கள், அதிக நெய்',
+    india_li_3:'<strong>உடற்பயிற்சி:</strong> ICMR 2024 தினமும் 60 நிமிடம் மிதமான செயல்பாடு + வாரம் 2x வலிமை பரிந்துரைக்கிறது',
+    india_li_4:'<strong>BP இலக்கு:</strong> &lt;130/80 mmHg (ICS 2023); &lt;120/80 சிறந்தது',
+    india_li_5:'<strong>LDL இலக்கு:</strong> &lt;100 mg/dL; &lt;70 அதிக ஆபத்து',
+    india_li_6:'<strong>HbA1c:</strong> &lt;7% நீரிழிவு இருந்தால்'
+  },
+  te: {
+    nav_home:'హోమ్', nav_hr:'హార్ట్ రేట్', nav_va:'వాస్కులర్ వయస్సు',
+    authority_note:'❤️ ఫ్రేమింగ్‌హామ్ హార్ట్ స్టడీ నుండి ప్రేరణ పొందిన అంచనా — ధృవీకరించబడిన క్లినికల్ సాధనం కాదు',
+    bc_cardio:'కార్డియోవాస్కులర్', bc_va:'వాస్కులర్ వయస్సు కాలిక్యులేటర్',
+    hero_title:'వాస్కులర్ వయస్సు కాలిక్యులేటర్',
+    hero_subtitle:'<strong>భారతదేశం (CSI) + అంతర్జాతీయ (AHA/ACC)</strong> సందర్భం, దక్షిణ ఆసియా ప్రమాద క్రమాంకనం, కుటుంబ చరిత్ర, what-if అనుకరణ మరియు భారతీయ ఆహార సిఫార్సులతో మీ ధమని వయస్సును అంచనా వేయండి.',
+    badge_region:'భారతదేశం (CSI) + అంతర్జాతీయ', badge_sa:'దక్షిణ ఆసియా క్రమాంకనం',
+    badge_whatif:'What-if అనుకరణ', badge_ai:'AI కోచ్', badge_privacy:'100% ప్రైవేట్',
+    region_label:'ప్రాంతం:', region_india:'🇮🇳 భారతదేశం (CSI 2023)', region_intl:'🌍 అంతర్జాతీయ (AHA/ACC)',
+    age_warn:'⚠️ <strong>వయస్సు గమనిక:</strong> ఫ్రేమింగ్‌హామ్ ఆధారిత వాస్కులర్ వయస్సు 30–74 సంవత్సరాలకు ధృవీకరించబడింది. ఈ పరిధి వెలుపల అంచనాలు తక్కువ నమ్మకమైనవి.',
+    privacy_text:'అన్ని గణనలు మీ బ్రౌజర్‌లో నడుస్తాయి. డేటా మీ పరికరాన్ని ఎప్పుడూ వదిలిపోదు.',
+    profile_title:'మీ కార్డియోవాస్కులర్ ప్రొఫైల్',
+    lbl_sex:'లింగం', opt_male:'పురుషుడు', opt_female:'స్త్రీ',
+    lbl_age:'వయస్సు', lbl_sbp:'సిస్టోలిక్ BP (mmHg)', lbl_current:'ప్రస్తుతం:',
+    lbl_bpmeds:'BP మందుపై ఉన్నారా?', opt_no:'లేదు', opt_yes:'అవును',
+    lbl_tchol:'మొత్తం కొలెస్ట్రాల్ (mg/dL)', lbl_hdl:'HDL కొలెస్ట్రాల్ (mg/dL)',
+    lbl_smoking:'ధూమపానం', opt_never:'ఎప్పుడూ లేదు', opt_former:'మునుపు', opt_current:'ప్రస్తుతం',
+    lbl_diabetes:'డయాబెటిస్', lbl_exercise:'శారీరక కార్యకలాపం',
+    ex_0:'≥60 నిమిషాలు/రోజు (ICMR ఆదర్శం)', ex_1:'30-60 నిమిషాలు/రోజు', ex_2:'15-30 నిమిషాలు/రోజు', ex_3:'<15 నిమిషాలు/రోజు / నిశ్చలం',
+    lbl_adv:'అదనపు ప్రమాద కారకాలు (ఐచ్ఛికం)',
+    lbl_fam:'అకాల CVD కుటుంబ చరిత్ర (తండ్రి/సోదరుడు <55, తల్లి/సోదరి <65)',
+    fam_hint:'పెద్దల వాస్కులర్ వయస్సుకు +2 జోడిస్తుంది',
+    lbl_sa:'దక్షిణ ఆసియా జాతి (భారతీయ/పాకిస్తానీ/బంగ్లాదేశీ/శ్రీలంక)',
+    sa_hint:'ప్రామాణిక సమీకరణాలు దక్షిణ ఆసియా ప్రమాదాన్ని 30-40% తక్కువగా అంచనా వేస్తాయి. ×1.4 క్రమాంకనం వర్తిస్తుంది.',
+    btn_calc:'వాస్కులర్ వయస్సును లెక్కించండి', btn_reset:'రీసెట్', btn_export:'ఎగుమతి', btn_share:'షేర్',
+    analysis_title:'మీ వాస్కులర్ విశ్లేషణ', score_label:'అంచనా వాస్కులర్ వయస్సు',
+    gauge_health:'ధమని ఆరోగ్యం', gauge_healthy:'ఆరోగ్యకరం', gauge_moderate:'మితమైనది', gauge_elevated:'పెరిగినది',
+    lbl_pwv:'అంచనా PWV (m/s)', lbl_heartage:'హార్ట్ వయస్సు',
+    risk_label:'10-సంవత్సరాల CVD ప్రమాదం (అంచనా)',
+    whatif_title:'మీరు ఈ మార్పులు చేస్తే ఏమవుతుంది?',
+    india_title:'భారతీయ హార్ట్-ఆరోగ్యకర చర్యలు',
+    rec_title:'సిఫార్సులు',
+    ai_title:'హార్ట్ హెల్త్ AI', ai_online:'ఆన్‌లైన్',
+    ai_welcome:'<strong>నమస్కారం! 👋</strong><br>నేను మీ హార్ట్ హెల్త్ AI — CSI (భారతదేశం) & AHA/ACC పై శిక్షణ పొందాను. భారతీయ ఆహారం, BP లక్ష్యాలు, స్టాటిన్ నిర్ణయాలు లేదా what-if పరిస్థితుల గురించి అడగండి.',
+    ai_disclaimer:'⚠️ విద్యా ప్రయోజనాల కోసం మాత్రమే. వైద్య సలహా కోసం కార్డియాలజిస్ట్‌ను సంప్రదించండి.',
+    history_title:'చరిత్ర', btn_clear:'తొలగించు', no_history:'ఇంకా లెక్కలు లేవు.',
+    footer_tag:'ఆధారిత ఆరోగ్య కాలిక్యులేటర్లు', footer_privacy:'గోప్యత', footer_terms:'నిబంధనలు', footer_report:'సమస్యను నివేదించండి',
+    faq_title:'తరచుగా అడిగే ప్రశ్నలు',
+    faq_q1:'దక్షిణ ఆసియన్లకు హృదయ ప్రమాదం ఎక్కువ ఎందుకు?',
+    faq_a1:'దక్షిణ ఆసియన్లు (భారతీయులు, పాకిస్తానీలు, బంగ్లాదేశీలు, శ్రీలంకలు) పాశ్చాత్య జనాభా కంటే <strong>5–10 సంవత్సరాలు ముందే</strong> హృదయ సమస్యలను అభివృద్ధి చేస్తారు మరియు అదే BMI వద్ద <strong>2–4× ఎక్కువ ప్రమాదం</strong> కలిగి ఉంటారు. ఇది "దక్షిణ ఆసియా ఫినోటైప్" కారణంగా: ఎక్కువ విసెరల్ కొవ్వు, తక్కువ కండర ద్రవ్యరాశి, ఎక్కువ ఇన్సులిన్ నిరోధకత మరియు పెరిగిన Lp(a). ప్రామాణిక ఫ్రేమింగ్‌హామ్/PCE సమీకరణాలు దక్షిణ ఆసియా ప్రమాదాన్ని <strong>30–40% తక్కువగా అంచనా వేస్తాయి</strong>. ఈ కాలిక్యులేటర్ ఐచ్ఛిక <strong>×1.4 క్రమాంకనం</strong> అందిస్తుంది.',
+    faq_q2:'భారతీయులకు CSI హృదయ ప్రమాద పరిమితులు ఏమిటి?',
+    faq_a2:'<strong>కార్డియాలజికల్ సొసైటీ ఆఫ్ ఇండియా (CSI) 2023</strong> మార్గదర్శకాలు 10-సంవత్సరాల ASCVD ప్రమాదం <strong>≥10% ను "అధిక ప్రమాదం"</strong>గా పరిగణించి స్టాటిన్ చికిత్స అవసరమని సూచిస్తాయి. ఇది AHA/ACC (≥20% అధికం, 7.5–20% మితమైనది) కంటే మరింత దూకుడుగా ఉంటుంది. CSI యొక్క కఠినమైన పరిమితి దక్షిణ ఆసియా ప్రాథమిక ప్రమాదాన్ని ప్రతిబింబిస్తుంది.',
+    faq_q3:'భారతీయులు ఏ BP లక్ష్యాన్ని లక్ష్యంగా పెట్టుకోవాలి?',
+    faq_a3:'<strong>ICS (ఇండియన్ కాలేజ్ ఆఫ్ కార్డియాలజీ) 2023</strong> మరియు CSI ప్రకారం, భారతీయులు <strong>BP &lt;130/80 mmHg</strong> లక్ష్యంగా పెట్టుకోవాలి. ఇది పాత &lt;140/90 లక్ష్యం కంటే కఠినమైనది, ఎందుకంటే దక్షిణ ఆసియన్లు స్ట్రోక్ మరియు కరోనరీ వ్యాధి ఎక్కువ భారం కారణంగా తక్కువ BP లక్ష్యాల నుండి ప్రయోజనం పొందుతారు.',
+    faq_q4:'హార్ట్-ఆరోగ్యకర భారతీయ ఆహారం ఏమిటి?',
+    faq_a4:'DASH + భారతీయ అనుసరణ: <strong>తృణధాన్యాలు</strong> (సజ్జలు, జొన్నలు, రాగి, బ్రౌన్ రైస్, గోధుమ రొట్టె), <strong>రోజుకు 2–3 సర్వింగ్‌ల పప్పు/పప్పుధాన్యాలు</strong>, తక్కువ కొవ్వు పెరుగు, పనీర్ (మితంగా), గింజలు (బాదం, వాల్‌నట్), విత్తనాలు (అవిసె, చియా), 5+ సర్వింగ్‌ల కూరగాయలు, 2 పండ్లు. <strong>ఆవాలు/బియ్యం తవుడు నూనె</strong> (డీప్ ఫ్రై కాదు), నెయ్యి 1 టీస్పూన్/భోజనం గరిష్టం, <strong>&lt;5g ఉప్పు/రోజు</strong>, వేయించిన స్నాక్స్, స్వీట్లు, మైదా మరియు తీపి పానీయాలను నివారించండి.',
+    faq_q5:'TOFI అంటే ఏమిటి?',
+    faq_a5:'<strong>TOFI = "బయట సన్నగా, లోపల కొవ్వు"</strong>. ఇది సాధారణ BMI కానీ అధిక విసెరల్ కొవ్వు మరియు జీవక్రియ ప్రమాదం ఉన్న వ్యక్తులను వివరిస్తుంది. దక్షిణ ఆసియన్లలో సాధారణం — సాధారణ BMI భారతీయులలో 30% వరకు జీవక్రియ సిండ్రోమ్ ఉంది. <strong>నడుము-ఎత్తు నిష్పత్తి (&lt;0.5 ఆరోగ్యకరం)</strong> మరియు శరీర కొవ్వు % మాత్రమే BMI కంటే మెరుగైన సూచికలు.',
+    faq_q6:'నా వాస్కులర్ వయస్సును ఎలా తగ్గించగలను?',
+    faq_a6:'అతిపెద్ద ప్రభావం: <strong>ధూమపానం మానేయండి</strong> (1 సంవత్సరంలో వాస్కులర్ వయస్సు 10 సంవత్సరాలు వరకు తగ్గుతుంది), BP &lt;130/80, LDL &lt;100 mg/dL (&lt;70 అధిక ప్రమాదం), HbA1c &lt;7%, 60 నిమిషాలు/రోజు వ్యాయామం (ICMR), మధ్యధరా/DASH-భారతీయ ఆహారం, 5–10% బరువు తగ్గింపు, ఒత్తిడి నిర్వహణ, 7–9 గంటల నిద్ర.',
+    faq_q7:'ఈ కాలిక్యులేటర్ క్లినికల్‌గా ధృవీకరించబడిందా?',
+    faq_a7:'ఇది <strong>ఫ్రేమింగ్‌హామ్ హార్ట్ స్టడీ నుండి ప్రేరణ పొందిన అంచనా</strong>, ధృవీకరించబడిన క్లినికల్ సాధనం కాదు. నిజమైన వాస్కులర్ వయస్సుకు ధమని దృఢత్వం యొక్క ప్రత్యక్ష కొలత (కరోటిడ్-ఫెమోరల్ PWV, పల్స్ వేవ్ విశ్లేషణ) అవసరం. దీనిని ప్రేరణ మరియు విద్యా సాధనంగా ఉపయోగించండి, రోగ నిర్ధారణ లేదా చికిత్స నిర్ణయాల కోసం కాదు.',
+    faq_q8:'సాధారణ PWV ఏమిటి?',
+    faq_a8:'పల్స్ వేవ్ వెలాసిటీ (PWV) ధమని దృఢత్వాన్ని కొలుస్తుంది. <strong>&lt;7 m/s</strong> ఆరోగ్యకరం, <strong>7–9 m/s</strong> మితమైనది, <strong>&gt;9 m/s</strong> పెరిగిన ప్రమాదం. అయితే, PWV వయస్సు మరియు BP తో సహజంగా పెరుగుతుంది — 65 ఏళ్ల వ్యక్తికి మంచి ఆరోగ్యంతో కూడా 30 ఏళ్ల వ్యక్తి కంటే ఎక్కువ PWV ఉంటుంది. వ్యాఖ్యానం వయస్సు-సర్దుబాటు చేయబడాలి.',
+    disc_title:'వైద్య నిరాకరణ',
+    disc_1:'ఈ వాస్కులర్ వయస్సు కాలిక్యులేటర్ <strong>ఫ్రేమింగ్‌హామ్ హార్ట్ స్టడీ నుండి ప్రేరణ పొందిన అంచనా</strong> మరియు దక్షిణ ఆసియా ప్రమాదం కోసం సర్దుబాటు చేయబడింది. ఇది <strong>ధృవీకరించబడిన క్లినికల్ సాధనం కాదు</strong>, నిజమైన ఫ్రేమింగ్‌హామ్ ప్రమాద స్కోర్‌కు సమానం కాదు మరియు ధమని దృఢత్వం (కరోటిడ్-ఫెమోరల్ PWV, పల్స్ వేవ్ విశ్లేషణ) యొక్క ప్రత్యక్ష కొలతకు ప్రత్యామ్నాయం కాదు.',
+    disc_2:'నిజమైన వాస్కులర్ వయస్సుకు ప్రత్యక్ష ధమని దృఢత్వ కొలత అవసరం. ఈ సాధనం వృత్తిపరమైన వైద్య సలహా, కార్డియాక్ మూల్యాంకనం లేదా చికిత్స నిర్ణయాలకు <strong>ప్రత్యామ్నాయం కాదు</strong>. <strong>ఈ సాధనం ఫలితాల ఆధారంగా మందులు లేదా చికిత్సను మార్చవద్దు.</strong>',
+    disc_3:'మీకు కార్డియోవాస్కులర్ ప్రమాద కారకాలు (అధిక రక్తపోటు, డయాబెటిస్, అధిక కొలెస్ట్రాల్, కుటుంబ చరిత్ర) ఉంటే, సరైన మూల్యాంకనం కోసం కార్డియాలజిస్ట్‌ను సంప్రదించండి. మీకు ఛాతీ నొప్పి, శ్వాస ఆడకపోవడం, స్పృహ కోల్పోవడం లేదా గుండె దడ ఉంటే, <strong>వెంటనే అత్యవసర సేవలకు కాల్ చేయండి</strong>.',
+    years_older:'సంవత్సరాలు ఎక్కువ', years_younger:'సంవత్సరాలు తక్కువ', same_as_age:'మీ వయస్సుకు సమానం',
+    healthy:'ఆరోగ్యకరం', moderate:'మితమైనది', high_risk:'అధిక ప్రమాదం', normal:'సాధారణం',
+    moderate_risk:'మితమైన ప్రమాదం',
+    whatif_quit:'ధూమపానం మానేయండి', whatif_bp:'BP 130/80 కి తగ్గించండి',
+    whatif_chol:'కొలెస్ట్రాల్ తగ్గించండి (LDL <100)', whatif_hdl:'HDL 55 కి పెంచండి',
+    whatif_ex:'రోజుకు 60 నిమిషాలు వ్యాయామం', whatif_dm:'HbA1c <7% నిర్వహణ',
+    rec_bp_title:'BP తగ్గించండి', rec_bp_desc:'ICS లక్ష్యం: <130/80 mmHg, DASH-భారతీయ ఆహారం, తక్కువ ఉప్పు',
+    rec_smoke_title:'ధూమపానం మానేయండి', rec_smoke_desc:'అత్యంత ప్రభావవంతమైన జోక్యం — 1 సంవత్సరంలో -10 సంవత్సరాలు',
+    rec_ex_title:'ఎక్కువ వ్యాయామం', rec_ex_desc:'ICMR: రోజుకు 60 నిమిషాలు మితమైనది + 2x బలం',
+    rec_chol_title:'కొలెస్ట్రాల్ మెరుగుపరచండి', rec_chol_desc:'కరిగే ఫైబర్, ఒమేగా-3, తక్కువ సంతృప్త కొవ్వు',
+    rec_hdl_title:'HDL పెంచండి', rec_hdl_desc:'వ్యాయామం + ఆరోగ్యకర కొవ్వులు (ఆవాల నూనె, వాల్‌నట్)',
+    rec_dm_title:'డయాబెటిస్ నిర్వహణ', rec_dm_desc:'HbA1c <7%, క్రమమైన గ్లూకోజ్ పర్యవేక్షణ',
+    rec_fam_title:'కుటుంబ చరిత్ర', rec_fam_desc:'ముందుగా స్క్రీనింగ్ + కాల్షియం స్కోర్‌ను పరిగణించండి',
+    rec_ok_title:'అద్భుతమైన హృదయ ఆరోగ్యం!', rec_ok_desc:'మీ ఆరోగ్యకర అలవాట్లను కొనసాగించండి',
+    india_li_1:'<strong>ఆహారం:</strong> సజ్జలు/జొన్నలు/రాగి రొట్టె, పప్పు (2-3 సర్వింగ్‌లు/రోజు), తక్కువ కొవ్వు పెరుగు, పనీర్ (మితంగా), ఆవాల నూనె (డీప్ ఫ్రై కాదు), 5+ కూరగాయలు, 2 పండ్లు, 1 టీస్పూన్ నెయ్యి/భోజనం గరిష్టం, &lt;5g ఉప్పు/రోజు',
+    india_li_2:'<strong>నివారించండి:</strong> వేయించిన స్నాక్స్ (సమోసా, పకోడీ), స్వీట్లు, మైదా, తీపి పానీయాలు, అధిక నెయ్యి',
+    india_li_3:'<strong>వ్యాయామం:</strong> ICMR 2024 రోజుకు 60 నిమిషాలు మితమైన కార్యకలాపం + వారానికి 2x బలం సిఫార్సు చేస్తుంది',
+    india_li_4:'<strong>BP లక్ష్యం:</strong> &lt;130/80 mmHg (ICS 2023); &lt;120/80 ఆదర్శం',
+    india_li_5:'<strong>LDL లక్ష్యం:</strong> &lt;100 mg/dL; &lt;70 అధిక ప్రమాదం',
+    india_li_6:'<strong>HbA1c:</strong> &lt;7% డయాబెటిస్ ఉంటే'
+  }
+};
+
+function applyTranslations(lang) {
+  var t = I18N[lang] || I18N.en;
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+}
+
+/* ==============================================
+   THEME
    ============================================== */
 function initTheme() {
-  var s = localStorage.getItem('healthcalc_theme') || 'light';
+  var s = localStorage.getItem('hc_theme') || localStorage.getItem('healthcalc_theme') || 'light';
   document.body.classList.toggle('dark', s === 'dark');
   document.getElementById('themeIcon').className = s === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
 }
 function toggleTheme() {
   var isDark = document.body.classList.contains('dark');
   var newTheme = isDark ? 'light' : 'dark';
+  localStorage.setItem('hc_theme', newTheme);
   localStorage.setItem('healthcalc_theme', newTheme);
   document.body.classList.toggle('dark', !isDark);
   document.getElementById('themeIcon').className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
@@ -717,29 +1125,69 @@ function toggleTheme() {
 document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
 initTheme();
 
+/* ==============================================
+   LANGUAGE
+   ============================================== */
 function setLanguage(lang) {
+  if (['en','hi','bn','ta','te'].indexOf(lang) === -1) lang = 'en';
   currentLang = lang;
   document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
-  document.body.classList.toggle('lang-hi', lang === 'hi');
+  document.body.classList.remove('lang-hi','lang-bn','lang-ta','lang-te');
+  if (lang !== 'en') document.body.classList.add('lang-' + lang);
+  document.documentElement.lang = lang;
   localStorage.setItem('vascular_lang', lang);
-  var subtitle = document.getElementById('heroSubtitle');
-  if (lang === 'hi') {
-    subtitle.innerHTML = '<strong>भारत (CSI) + अंतर्राष्ट्रीय (AHA/ACC)</strong> संदर्भ के साथ धमनी की आयु, दक्षिण एशियाई जोखिम कैलिब्रेशन, पारिवारिक इतिहास, what-if सिमुलेशन, और भारतीय आहार सुझाव।';
+
+  // Sync to global if available
+  if (window.HealthCalc && typeof HealthCalc.setLanguage === 'function') {
+    HealthCalc.setLanguage(lang);
   } else {
-    subtitle.innerHTML = 'Estimate your arterial age with <strong>India (CSI) + International (AHA/ACC)</strong> context, South Asian risk calibration, family history, what-if simulation, and Indian diet recommendations.';
+    localStorage.setItem('hc_lang_v1', lang);
+  }
+
+  applyTranslations(lang);
+
+  // Re-render dynamic parts
+  renderIndiaList();
+  if (vascularData) calculateVascularAge(false);
+  renderHistory();
+  updateWelcome();
+  updateSuggestionLabels();
+}
+
+function updateWelcome() {
+  var t = I18N[currentLang] || I18N.en;
+  var w = document.getElementById('aiWelcome');
+  if (w && !document.getElementById('aiChatMessages').querySelector('.ai-message-user')) {
+    w.innerHTML = t.ai_welcome;
   }
 }
-if (localStorage.getItem('vascular_lang') === 'hi') setLanguage('hi');
 
+function updateSuggestionLabels() {
+  // suggestion chips can be kept as-is, AI responds in user's language
+}
+
+/* ==============================================
+   REGION
+   ============================================== */
 function setRegion(region, skipSync) {
   currentRegion = region;
   document.getElementById('region').value = region;
   localStorage.setItem('vascular_region', region);
   document.getElementById('indiaBox').style.display = (region === 'india') ? 'block' : 'none';
-  if (!skipSync && window.HealthCalc) {
+  renderIndiaList();
+  if (!skipSync && window.HealthCalc && typeof HealthCalc.setRegion === 'function') {
     HealthCalc.setRegion(regionToHealthCalc(region));
   }
   if (vascularData) calculateVascularAge(false);
+}
+
+function renderIndiaList() {
+  var t = I18N[currentLang] || I18N.en;
+  var ul = document.getElementById('indiaList');
+  if (!ul) return;
+  ul.innerHTML = ['india_li_1','india_li_2','india_li_3','india_li_4','india_li_5','india_li_6'].map(function(k){
+    return '<li>' + (t[k] || '') + '</li>';
+  }).join('');
 }
 
 /* ==============================================
@@ -747,21 +1195,21 @@ function setRegion(region, skipSync) {
    ============================================== */
 function getRiskThresholds(region) {
   if (region === 'india') {
-    return { low: 5, moderate: 10, high: 20, statin: 10, label: 'CSI 2023: ≥10% = high (statin)' };
+    return { low: 5, moderate: 10, high: 20, statin: 10, label: currentLang === 'hi' ? 'CSI 2023: ≥10% = उच्च (स्टैटिन)' : currentLang === 'bn' ? 'CSI 2023: ≥10% = উচ্চ (স্ট্যাটিন)' : currentLang === 'ta' ? 'CSI 2023: ≥10% = அதிகம் (ஸ்டாட்டின்)' : currentLang === 'te' ? 'CSI 2023: ≥10% = అధికం (స్టాటిన్)' : 'CSI 2023: ≥10% = high (statin)' };
   }
   return { low: 5, moderate: 7.5, high: 20, statin: 7.5, label: 'AHA/ACC: ≥7.5% = intermediate (discuss statin)' };
 }
 
 /* ==============================================
    MAIN CALCULATION
-   NOTE: HEURISTIC inspired by Framingham, NOT actual PCE.
    ============================================== */
 function calculateVascularAge(fromButton) {
+  var t = I18N[currentLang] || I18N.en;
   if (fromButton) {
     var btn = document.getElementById('calcBtn');
     btn.disabled = true;
     var orig = btn.innerHTML;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Calculating...';
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + (currentLang === 'hi' ? 'गणना...' : currentLang === 'bn' ? 'গণনা...' : currentLang === 'ta' ? 'கணக்கிடுகிறது...' : currentLang === 'te' ? 'లెక్కిస్తోంది...' : 'Calculating...');
     setTimeout(function(){ btn.disabled = false; btn.innerHTML = orig; }, 350);
   }
 
@@ -789,33 +1237,25 @@ function calculateVascularAge(fromButton) {
 
   var riskScore = 0;
   riskScore += (age - 40) * 0.9;
-
   if (sbp >= 160) riskScore += 18;
   else if (sbp >= 140) riskScore += 12;
   else if (sbp >= 130) riskScore += 6;
   else if (sbp >= 120) riskScore += 2;
-
   if (bpMeds) riskScore += 4;
-
   if (chol >= 280) riskScore += 10;
   else if (chol >= 240) riskScore += 7;
   else if (chol >= 200) riskScore += 3;
-
   if (hdl < 35) riskScore += 8;
   else if (hdl < 45) riskScore += 4;
   else if (hdl >= 60) riskScore -= 3;
-
   if (smoking === 2) riskScore += 15;
   else if (smoking === 1) riskScore += 3;
-
   if (diabetes) riskScore += 12;
   if (gender === 'female' && age < 55) riskScore -= 4;
-
   if (exercise === 0) riskScore -= 3;
   else if (exercise === 1) riskScore += 1;
   else if (exercise === 2) riskScore += 5;
   else riskScore += 8;
-
   if (familyHistory) riskScore += 6;
   if (southAsian) riskScore *= 1.4;
 
@@ -837,20 +1277,20 @@ function calculateVascularAge(fromButton) {
 
   var diff = vascularAge - age;
   var diffText = diff > 0
-    ? diff + (currentLang === 'hi' ? ' वर्ष अधिक' : ' years older')
-    : (diff < 0 ? Math.abs(diff) + (currentLang === 'hi' ? ' वर्ष कम' : ' years younger') : (currentLang === 'hi' ? 'आपकी उम्र के बराबर' : 'Same as your age'));
+    ? diff + ' ' + t.years_older
+    : (diff < 0 ? Math.abs(diff) + ' ' + t.years_younger : t.same_as_age);
   document.getElementById('ageComparison').textContent = diffText;
 
   document.getElementById('pwv').textContent = pwv;
   var pwvBadge = document.getElementById('pwvBadge');
-  if (pwv < 7) { pwvBadge.textContent = currentLang === 'hi' ? 'स्वस्थ' : 'Healthy'; pwvBadge.className = 'metric-badge badge-low'; }
-  else if (pwv < 9) { pwvBadge.textContent = currentLang === 'hi' ? 'मध्यम' : 'Moderate'; pwvBadge.className = 'metric-badge badge-moderate'; }
-  else { pwvBadge.textContent = currentLang === 'hi' ? 'उच्च जोखिम' : 'High Risk'; pwvBadge.className = 'metric-badge badge-high'; }
+  if (pwv < 7) { pwvBadge.textContent = t.healthy; pwvBadge.className = 'metric-badge badge-low'; }
+  else if (pwv < 9) { pwvBadge.textContent = t.moderate; pwvBadge.className = 'metric-badge badge-moderate'; }
+  else { pwvBadge.textContent = t.high_risk; pwvBadge.className = 'metric-badge badge-high'; }
 
   var heartBadge = document.getElementById('heartAgeBadge');
   if (diff > 5) { heartBadge.textContent = '+' + diff; heartBadge.className = 'metric-badge badge-high'; }
   else if (diff < -5) { heartBadge.textContent = diff; heartBadge.className = 'metric-badge badge-low'; }
-  else { heartBadge.textContent = currentLang === 'hi' ? 'सामान्य' : 'Normal'; heartBadge.className = 'metric-badge badge-moderate'; }
+  else { heartBadge.textContent = t.normal; heartBadge.className = 'metric-badge badge-moderate'; }
 
   var healthPercent = Math.min(100, Math.max(0, ((pwv - 5) / 8) * 100));
   var gauge = document.getElementById('healthGauge');
@@ -860,34 +1300,29 @@ function calculateVascularAge(fromButton) {
   else if (healthPercent < 66) gauge.classList.add('moderate');
   else gauge.classList.add('high');
 
-  var statusText = healthPercent < 33
-    ? (currentLang === 'hi' ? 'स्वस्थ' : 'Healthy')
-    : (healthPercent < 66 ? (currentLang === 'hi' ? 'मध्यम जोखिम' : 'Moderate Risk') : (currentLang === 'hi' ? 'उच्च जोखिम' : 'High Risk'));
+  var statusText = healthPercent < 33 ? t.healthy : (healthPercent < 66 ? t.moderate_risk : t.high_risk);
   document.getElementById('healthStatus').textContent = statusText;
 
   document.getElementById('cvdRisk').textContent = cvdRisk + '%';
-
   var thresholds = getRiskThresholds(currentRegion);
   document.getElementById('riskThresholdNote').textContent = thresholds.label;
-
-  var riskBox = document.getElementById('riskBox');
-  riskBox.classList.toggle('high', cvdRisk >= thresholds.high);
+  document.getElementById('riskBox').classList.toggle('high', cvdRisk >= thresholds.high);
 
   // WHAT-IF
   var whatifs = [];
-  if (smoking === 2) whatifs.push({ label: currentLang === 'hi' ? 'धूम्रपान छोड़ें' : 'Quit smoking', ageDelta: -Math.round(riskScore * 0.10) - 3 });
-  if (sbp >= 130) whatifs.push({ label: currentLang === 'hi' ? 'BP 130/80 तक लाएं' : 'Lower BP to 130/80', ageDelta: -Math.round((sbp - 130) * 0.15) });
-  if (chol >= 200) whatifs.push({ label: currentLang === 'hi' ? 'कोलेस्ट्रॉल कम करें (LDL <100)' : 'Lower cholesterol (LDL <100)', ageDelta: -Math.round((chol - 200) * 0.05) });
-  if (hdl < 50) whatifs.push({ label: currentLang === 'hi' ? 'HDL 55 तक बढ़ाएं' : 'Raise HDL to 55', ageDelta: -3 });
-  if (exercise >= 2) whatifs.push({ label: currentLang === 'hi' ? 'रोज़ 60 मिनट व्यायाम' : 'Exercise 60 min/day', ageDelta: -4 });
-  if (diabetes) whatifs.push({ label: currentLang === 'hi' ? 'HbA1c <7% प्रबंधन' : 'Manage HbA1c <7%', ageDelta: -5 });
+  if (smoking === 2) whatifs.push({ label: t.whatif_quit, ageDelta: -Math.round(riskScore * 0.10) - 3 });
+  if (sbp >= 130) whatifs.push({ label: t.whatif_bp, ageDelta: -Math.round((sbp - 130) * 0.15) });
+  if (chol >= 200) whatifs.push({ label: t.whatif_chol, ageDelta: -Math.round((chol - 200) * 0.05) });
+  if (hdl < 50) whatifs.push({ label: t.whatif_hdl, ageDelta: -3 });
+  if (exercise >= 2) whatifs.push({ label: t.whatif_ex, ageDelta: -4 });
+  if (diabetes) whatifs.push({ label: t.whatif_dm, ageDelta: -5 });
 
   var whatifBox = document.getElementById('whatifBox');
   if (whatifs.length > 0) {
     whatifBox.style.display = 'block';
     document.getElementById('whatifItems').innerHTML = whatifs.map(function(w) {
       var newAge = Math.max(20, vascularAge + w.ageDelta);
-      return '<div class="whatif-item"><span>' + escapeHTML(w.label) + '</span><span class="whatif-gain">→ ' + newAge + ' years (-' + Math.abs(w.ageDelta) + ')</span></div>';
+      return '<div class="whatif-item"><span>' + escapeHTML(w.label) + '</span><span class="whatif-gain">→ ' + newAge + ' (-' + Math.abs(w.ageDelta) + ')</span></div>';
     }).join('');
   } else {
     whatifBox.style.display = 'none';
@@ -895,14 +1330,14 @@ function calculateVascularAge(fromButton) {
 
   // RECOMMENDATIONS
   var recs = [];
-  if (sbp >= 130) recs.push({ icon: '❤️', title: currentLang === 'hi' ? 'BP कम करें' : 'Lower BP', desc: currentLang === 'hi' ? 'ICS लक्ष्य: <130/80 mmHg, DASH-भारतीय आहार, नमक कम' : 'ICS target: <130/80 mmHg, DASH-Indian diet, low salt' });
-  if (smoking === 2) recs.push({ icon: '🚭', title: currentLang === 'hi' ? 'धूम्रपान छोड़ें' : 'Quit smoking', desc: currentLang === 'hi' ? 'सबसे प्रभावी हस्तक्षेप — 1 साल में -10 वर्ष' : 'Single most effective — -10 years in 1 year' });
-  if (exercise >= 2) recs.push({ icon: '🏃', title: currentLang === 'hi' ? 'व्यायाम बढ़ाएं' : 'More exercise', desc: currentLang === 'hi' ? 'ICMR: रोज़ 60 मिनट मध्यम + 2x ताकत' : 'ICMR: 60 min/day moderate + 2x strength' });
-  if (chol >= 200) recs.push({ icon: '🥗', title: currentLang === 'hi' ? 'कोलेस्ट्रॉल सुधारें' : 'Improve cholesterol', desc: currentLang === 'hi' ? 'घुलनशील फाइबर, ओमेगा-3, संतृप्त वसा कम' : 'Soluble fiber, omega-3s, less saturated fat' });
-  if (hdl < 45) recs.push({ icon: '🏋️', title: currentLang === 'hi' ? 'HDL बढ़ाएं' : 'Raise HDL', desc: currentLang === 'hi' ? 'व्यायाम + स्वस्थ वसा (सरसों तेल, अखरोट)' : 'Exercise + healthy fats (mustard oil, walnuts)' });
-  if (diabetes) recs.push({ icon: '💊', title: currentLang === 'hi' ? 'मधुमेह प्रबंधन' : 'Manage diabetes', desc: currentLang === 'hi' ? 'HbA1c <7%, नियमित ग्लूकोज' : 'HbA1c <7%, regular glucose monitoring' });
-  if (familyHistory) recs.push({ icon: '👪', title: currentLang === 'hi' ? 'पारिवारिक इतिहास' : 'Family history', desc: currentLang === 'hi' ? 'जल्दी जाँच + कैल्शियम स्कोर पर विचार' : 'Earlier screening + consider calcium score' });
-  if (recs.length === 0) recs.push({ icon: '🎉', title: currentLang === 'hi' ? 'उत्कृष्ट हृदय स्वास्थ्य!' : 'Excellent heart health!', desc: currentLang === 'hi' ? 'स्वस्थ आदतें बनाए रखें' : 'Keep up your healthy habits' });
+  if (sbp >= 130) recs.push({ icon: '❤️', title: t.rec_bp_title, desc: t.rec_bp_desc });
+  if (smoking === 2) recs.push({ icon: '🚭', title: t.rec_smoke_title, desc: t.rec_smoke_desc });
+  if (exercise >= 2) recs.push({ icon: '🏃', title: t.rec_ex_title, desc: t.rec_ex_desc });
+  if (chol >= 200) recs.push({ icon: '🥗', title: t.rec_chol_title, desc: t.rec_chol_desc });
+  if (hdl < 45) recs.push({ icon: '🏋️', title: t.rec_hdl_title, desc: t.rec_hdl_desc });
+  if (diabetes) recs.push({ icon: '💊', title: t.rec_dm_title, desc: t.rec_dm_desc });
+  if (familyHistory) recs.push({ icon: '👪', title: t.rec_fam_title, desc: t.rec_fam_desc });
+  if (recs.length === 0) recs.push({ icon: '🎉', title: t.rec_ok_title, desc: t.rec_ok_desc });
 
   document.getElementById('recommendations').innerHTML = recs.slice(0, 6).map(function(r) {
     return '<div class="rec-item"><div class="rec-icon">' + r.icon + '</div><div><div class="rec-title">' + escapeHTML(r.title) + '</div><div class="rec-desc">' + escapeHTML(r.desc) + '</div></div></div>';
@@ -982,25 +1417,27 @@ function saveToHistory() {
 }
 
 function renderHistory() {
+  var t = I18N[currentLang] || I18N.en;
   var list = document.getElementById('historyList');
   if (!vascularHistory.length) {
-    list.innerHTML = '<p style="color:var(--text-muted);text-align:center;font-size:12px;">' + (currentLang === 'hi' ? 'अभी तक कोई गणना नहीं।' : 'No calculations yet.') + '</p>';
+    list.innerHTML = '<p style="color:var(--text-muted);text-align:center;font-size:12px;">' + t.no_history + '</p>';
     return;
   }
   list.innerHTML = vascularHistory.slice(0, 8).map(function(e) {
     var d = new Date(e.date);
-    var dateStr = d.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : 'en-IN', { month: 'short', day: 'numeric' });
+    var dateStr = d.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : currentLang === 'bn' ? 'bn-IN' : currentLang === 'ta' ? 'ta-IN' : currentLang === 'te' ? 'te-IN' : 'en-IN', { month: 'short', day: 'numeric' });
     var flag = e.region === 'india' ? '🇮🇳' : '🌍';
     return '<div class="history-item">' +
-      '<div><div style="font-weight:600;">' + flag + ' Vascular age ' + e.vascularAge + ' yrs (' + (e.diff > 0 ? '+' : '') + e.diff + ')</div>' +
-      '<div class="history-date">' + dateStr + ' · Actual age ' + e.age + '</div></div>' +
+      '<div><div style="font-weight:600;">' + flag + ' ' + e.vascularAge + ' yrs (' + (e.diff > 0 ? '+' : '') + e.diff + ')</div>' +
+      '<div class="history-date">' + dateStr + ' · ' + e.age + '</div></div>' +
       '<div class="history-value">' + e.cvdRisk + '%</div>' +
       '</div>';
   }).join('');
 }
 
 function clearHistory() {
-  if (confirm(currentLang === 'hi' ? 'सारा इतिहास साफ़ करें?' : 'Clear all history?')) {
+  var t = I18N[currentLang] || I18N.en;
+  if (confirm(currentLang === 'hi' ? 'सारा इतिहास साफ़ करें?' : currentLang === 'bn' ? 'সব ইতিহাস মুছবেন?' : currentLang === 'ta' ? 'அனைத்து வரலாற்றையும் அழிக்கவா?' : currentLang === 'te' ? 'మొత్తం చరిత్రను తొలగించాలా?' : 'Clear all history?')) {
     vascularHistory = [];
     localStorage.removeItem('vascularHistory');
     renderHistory();
@@ -1024,13 +1461,18 @@ function resetAll() {
   document.getElementById('exercise').value = '2';
   document.getElementById('familyHistory').checked = false;
   document.getElementById('southAsian').checked = false;
-  calculateVascularAge(false);
+
+  // Clear AI conversation history
+  aiConversationHistory = [];
+  var t = I18N[currentLang] || I18N.en;
   document.getElementById('aiChatMessages').innerHTML =
-    '<div class="ai-message-bot"><strong>Chat reset. 👋</strong><br>' + (currentLang === 'hi' ? 'कैलकुलेट करें, फिर पूछें।' : 'Calculate, then ask.') + '</div>';
+    '<div class="ai-message-bot" id="aiWelcome">' + t.ai_welcome + '</div>';
+
+  calculateVascularAge(false);
 }
 
 function exportPDF() {
-  if (!vascularData) { alert(currentLang === 'hi' ? 'पहले कैलकुलेट करें' : 'Calculate first.'); return; }
+  if (!vascularData) { alert('Calculate first.'); return; }
   window.print();
 }
 
@@ -1043,9 +1485,7 @@ async function shareResult() {
     try {
       await navigator.clipboard.writeText(text + ' ' + window.location.href);
       alert('✅ Copied!');
-    } catch(e) {
-      prompt('Copy:', text + ' ' + window.location.href);
-    }
+    } catch(e) { prompt('Copy:', text + ' ' + window.location.href); }
   }
 }
 
@@ -1066,7 +1506,7 @@ document.getElementById('sbpRange').addEventListener('input', function() {
 });
 
 /* ==============================================
-   CLIENT-SIDE AI ENGINE (NO BACKEND REQUIRED)
+   AI CHAT — REAL WORKER INTEGRATION
    ============================================== */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
@@ -1081,175 +1521,101 @@ function showTyping() {
   var md = document.getElementById('aiChatMessages');
   var d = document.createElement('div');
   d.id = 'aiTyping'; d.className = 'ai-message-bot';
-  d.textContent = 'AI thinking...';
+  d.innerHTML = '<span style="opacity:0.7;">❤️ ' + (currentLang === 'hi' ? 'सोच रहा है...' : 'AI thinking...') + '</span>';
   md.appendChild(d);
   md.scrollTop = md.scrollHeight;
 }
 function hideTyping() { var t = document.getElementById('aiTyping'); if (t) t.remove(); }
 
-function generateVascularReply(userMessage) {
-  var msg = userMessage.toLowerCase();
-  var lines = [];
-  function add(s){ lines.push(s); }
-
+function getVascularContext() {
+  if (!vascularData) return '[User is on Vascular Age Calculator — no calculation yet. Region: ' + currentRegion + ']';
   var d = vascularData;
-  var isIndia = currentRegion === 'india';
-
-  /* -------- NO CALC YET -------- */
-  if (!d) {
-    add('❤️ <strong>Please calculate your vascular age first</strong> — fill the form and click "Calculate Vascular Age".');
-    add('');
-    add('Then I can give you personalized advice on:');
-    add('• Indian diet for heart health (bajra, dal, mustard oil)');
-    add('• BP & LDL targets (ICS 2023: <130/80, LDL <100)');
-    add('• South Asian phenotype risk');
-    add('• What-if gains (quit smoking, exercise)');
-    add('');
-    add('⚠️ Consult a cardiologist for personalized medical advice.');
-    return lines.join('\n');
+  var ctx = '[VASCULAR AGE PROFILE — ' + (currentRegion === 'india' ? 'Indian (CSI 2023)' : 'International (AHA/ACC)') + ']\n';
+  ctx += '- Actual age: ' + d.age + '\n';
+  ctx += '- Vascular age: ' + d.vascularAge + ' (' + (d.diff > 0 ? '+' : '') + d.diff + ')\n';
+  ctx += '- Sex: ' + d.gender + '\n';
+  ctx += '- Systolic BP: ' + d.sbp + ' mmHg' + (d.bpMeds ? ' (on medication)' : '') + '\n';
+  ctx += '- Total cholesterol: ' + d.cholesterol + ' mg/dL\n';
+  ctx += '- HDL: ' + d.hdl + ' mg/dL\n';
+  ctx += '- Smoking: ' + (d.smoking === 2 ? 'Current' : d.smoking === 1 ? 'Former' : 'Never') + '\n';
+  ctx += '- Diabetes: ' + (d.diabetes ? 'Yes' : 'No') + '\n';
+  ctx += '- Physical activity: ' + ['≥60 min/day','30-60 min/day','15-30 min/day','<15 min/day'][d.exercise] + '\n';
+  ctx += '- Family history of premature CVD: ' + (d.familyHistory ? 'Yes' : 'No') + '\n';
+  ctx += '- South Asian calibration: ' + (d.southAsian ? 'Applied (×1.4)' : 'Not applied') + '\n';
+  ctx += '- Estimated PWV: ' + d.pwv + ' m/s\n';
+  ctx += '- 10-year CVD risk estimate: ' + d.cvdRisk + '%\n';
+  ctx += '- Language: ' + currentLang + ' (respond in ' + ({en:'English',hi:'Hindi',bn:'Bengali',ta:'Tamil',te:'Telugu'}[currentLang] || 'English') + ')\n';
+  if (currentRegion === 'india') {
+    ctx += '\n- IMPORTANT: User is in India. Reference CSI 2023 (≥10% = high risk → statin), ICS 2023 (BP <130/80), ICMR 2024 (60 min/day activity), South Asian phenotype (TOFI, 5-10 years earlier CVD, 2-4x risk at same BMI), Indian diet (bajra/jowar/ragi, dal, mustard oil, <5g salt).\n';
   }
-
-  var diff = d.diff;
-
-  /* -------- INDIAN DIET -------- */
-  if (msg.match(/indian diet|diet|food|eat|khana|dash|mediterranean|nutrition/)) {
-    add('🥘 <strong>Heart-Healthy Indian Diet (for ' + d.vascularAge + ' yrs vascular age)</strong>');
-    add('');
-    add('• <strong>Grains:</strong> Bajra, jowar, ragi roti, brown rice, whole wheat — avoid maida/white rice.');
-    add('• <strong>Protein:</strong> Dal 2–3 servings/day, rajma, chole, low-fat curd, paneer (moderate), fish 2x/week (if non-veg).');
-    add('• <strong>Fats:</strong> Mustard/rice bran oil (≤2 tsp/meal), 1 tsp ghee max, walnuts/almonds, flax seeds.');
-    add('• <strong>Vegetables:</strong> 5+ servings/day (palak, methi, lauki, bhindi, cabbage, carrot).');
-    add('• <strong>Fruits:</strong> 2/day (guava, apple, papaya, orange — avoid juice).');
-    add('• <strong>Salt:</strong> &lt;5g/day (avoid pickles, papad, processed foods).');
-    add('• <strong>Avoid:</strong> Samosa, pakora, mithai, sugary drinks, deep-fried snacks.');
-    if (d.sbp >= 130) add('• Your BP is <strong>' + d.sbp + ' mmHg</strong> — DASH-Indian diet + low salt is key.');
-    if (d.cholesterol >= 200) add('• Cholesterol <strong>' + d.cholesterol + ' mg/dL</strong> — add soluble fiber (oat bran, psyllium, apples).');
-    add('');
-    add('⚠️ Consult a cardiologist for personalized medical advice.');
-    return lines.join('\n');
-  }
-
-  /* -------- INDIA TARGETS -------- */
-  if (msg.match(/target|bp target|ldl|cholesterol target|india target|csi|ics/)) {
-    add('🎯 <strong>India Targets (CSI 2023 / ICS 2023)</strong>');
-    add('');
-    add('• <strong>BP:</strong> &lt;130/80 mmHg (ICS 2023); &lt;120/80 ideal.');
-    add('• <strong>LDL:</strong> &lt;100 mg/dL; &lt;70 if high risk (diabetes, CVD).');
-    add('• <strong>HbA1c:</strong> &lt;7% if diabetic.');
-    add('• <strong>Triglycerides:</strong> &lt;150 mg/dL.');
-    add('• <strong>HDL:</strong> &gt;40 (men), &gt;50 (women).');
-    add('• <strong>Statin threshold (CSI):</strong> 10-year ASCVD ≥10% = high risk → statin.');
-    add('• <strong>Exercise:</strong> 60 min/day moderate (ICMR 2024).');
-    if (d) {
-      add('');
-      add('<strong>Your numbers:</strong> BP ' + d.sbp + ' mmHg, Total chol ' + d.cholesterol + ' mg/dL, HDL ' + d.hdl + ' mg/dL.');
-    }
-    add('');
-    add('⚠️ Consult a cardiologist for personalized medical advice.');
-    return lines.join('\n');
-  }
-
-  /* -------- SOUTH ASIAN RISK -------- */
-  if (msg.match(/south asian|phenotype|tofi|why.*indian|indian.*risk|asian.*heart/)) {
-    add('🧬 <strong>South Asian Heart Risk (TOFI Phenotype)</strong>');
-    add('');
-    add('• South Asians develop CVD <strong>5–10 years earlier</strong> and have <strong>2–4× higher risk</strong> at the same BMI.');
-    add('• <strong>TOFI</strong> = "Thin Outside, Fat Inside" — normal BMI but high visceral fat.');
-    add('• Up to <strong>30% of normal-BMI Indians</strong> have metabolic syndrome.');
-    add('• Drivers: higher visceral fat, lower muscle mass, higher insulin resistance, elevated Lp(a).');
-    add('• Standard Framingham/PCE <strong>under-estimate by 30–40%</strong> → use ×1.4 calibration.');
-    add('• <strong>Better markers:</strong> waist-to-height ratio (&lt;0.5 healthy), body fat %, fasting insulin.');
-    if (d && d.southAsian) add('• ✅ You applied South Asian calibration (×1.4).');
-    add('');
-    add('⚠️ Consult a cardiologist for personalized medical advice.');
-    return lines.join('\n');
-  }
-
-  /* -------- WHAT-IF GAINS -------- */
-  if (msg.match(/what.?if|quit smoking|exercise|gain|lower.*age|improve/)) {
-    add('🔮 <strong>What-If Gains for your ' + d.vascularAge + ' yrs vascular age</strong>');
-    add('');
-    if (d.smoking === 2) add('• <strong>Quit smoking:</strong> up to <strong>-10 years</strong> vascular age in 1 year.');
-    if (d.sbp >= 130) add('• <strong>Lower BP to 130/80:</strong> -' + Math.round((d.sbp - 130) * 0.15) + ' years.');
-    if (d.cholesterol >= 200) add('• <strong>Lower cholesterol (LDL <100):</strong> -' + Math.round((d.cholesterol - 200) * 0.05) + ' years.');
-    if (d.hdl < 50) add('• <strong>Raise HDL to 55:</strong> -3 years.');
-    if (d.exercise >= 2) add('• <strong>Exercise 60 min/day:</strong> -4 years.');
-    if (d.diabetes) add('• <strong>Manage HbA1c <7%:</strong> -5 years.');
-    if (d.smoking !== 2 && d.sbp < 130 && d.cholesterol < 200 && d.exercise === 0) {
-      add('• You are already doing great! Keep maintaining your healthy habits.');
-    }
-    add('');
-    add('💡 Combine multiple changes for compounding benefits.');
-    add('');
-    add('⚠️ Consult a cardiologist for personalized medical advice.');
-    return lines.join('\n');
-  }
-
-  /* -------- LOWER HEART AGE -------- */
-  if (msg.match(/lower.*heart age|reduce.*vascular|reverse|younger/)) {
-    add('📉 <strong>How to Lower Your Heart Age by 10+ Years</strong>');
-    add('');
-    add('• <strong>Quit smoking</strong> — biggest single gain (-10 yrs in 1 year).');
-    add('• <strong>BP to <130/80</strong> — DASH-Indian diet, low salt (<5g), medication if needed.');
-    add('• <strong>LDL to <100</strong> — soluble fiber, statin if high risk (CSI ≥10%).');
-    add('• <strong>Exercise 60 min/day</strong> — brisk walk, yoga, strength 2x/week.');
-    add('• <strong>Weight loss 5–10%</strong> — especially visceral fat (waist-to-height <0.5).');
-    add('• <strong>Sleep 7–9 hours</strong>, manage stress (pranayama, meditation).');
-    add('• <strong>Indian diet:</strong> bajra/jowar/ragi, dal, sabzi, low-fat curd, mustard oil, no deep-fried.');
-    add('');
-    add('⚠️ Consult a cardiologist for personalized medical advice.');
-    return lines.join('\n');
-  }
-
-  /* -------- PWV EXPLAINED -------- */
-  if (msg.match(/pwv|pulse wave|arterial stiffness|stiff/)) {
-    add('📊 <strong>PWV (Pulse Wave Velocity) Explained</strong>');
-    add('');
-    add('• PWV measures <strong>arterial stiffness</strong> — how fast pulse travels between arteries.');
-    add('• <strong>&lt;7 m/s</strong> healthy, <strong>7–9 m/s</strong> moderate, <strong>&gt;9 m/s</strong> elevated risk.');
-    add('• PWV naturally rises with age and BP — a 65-year-old has higher PWV than a 30-year-old.');
-    add('• Your estimated PWV: <strong>' + d.pwv + ' m/s</strong>.');
-    add('• True PWV requires direct measurement (carotid-femoral, pulse wave analysis).');
-    add('• This tool is a <strong>heuristic</strong> — not a validated clinical measurement.');
-    add('');
-    add('⚠️ Consult a cardiologist for personalized medical advice.');
-    return lines.join('\n');
-  }
-
-  /* -------- DEFAULT -------- */
-  add('❤️ <strong>Your Vascular Age: ' + d.vascularAge + ' yrs</strong> (' + (diff > 0 ? '+' : '') + diff + ' vs actual ' + d.age + ')');
-  add('');
-  add('• CVD risk: <strong>' + d.cvdRisk + '%</strong> (' + (isIndia ? 'CSI' : 'AHA/ACC') + ').');
-  add('• PWV: <strong>' + d.pwv + ' m/s</strong>.');
-  add('');
-  add('I can help with:');
-  add('• 🥘 Indian diet — ask "Indian diet"');
-  add('• 🎯 India targets — ask "India targets"');
-  add('• 🧬 South Asian risk — ask "South Asian risk"');
-  add('• 🔮 What-if gains — ask "what-if gains"');
-  add('• 📉 Lower heart age — ask "lower heart age"');
-  add('• 📊 PWV explained — ask "PWV explained"');
-  add('');
-  add('⚠️ Consult a cardiologist for personalized medical advice.');
-  return lines.join('\n');
+  return ctx;
 }
+
+var SYSTEM_PROMPT_VASCULAR = "You are an expert Cardiovascular Health AI for HealthCalc.in.\n\n" +
+  "Follow CSI 2023 (India), ICS 2023, AHA/ACC, and ICMR 2024 guidelines.\n" +
+  "Provide evidence-based, structured advice in bullet points.\n" +
+  "Reference the user's actual vascular age, BP, cholesterol, and risk factors.\n" +
+  "Use Indian context: South Asian phenotype (TOFI, earlier CVD, 2-4x risk), Indian diet (bajra, jowar, ragi, dal, mustard oil, low salt), yoga, heat/humidity.\n" +
+  "Respond in the user's selected language (see context).\n" +
+  "Keep responses under 200 words. Use **bold** for key numbers.\n" +
+  "Never diagnose. For medical decisions, recommend a cardiologist.\n" +
+  "Always end with: '⚠️ Consult a cardiologist for personalized medical advice.'";
 
 async function sendAIMessage(prefilled) {
   if (isAIProcessing) return;
   var input = document.getElementById('aiChatInput');
   var msg = prefilled || (input ? input.value.trim() : '');
   if (!msg) return;
+
   isAIProcessing = true;
+  var sendBtn = document.getElementById('aiSendBtn');
+  if (sendBtn) sendBtn.disabled = true;
+
   addChatMessage(msg, 'user');
   if (input && !prefilled) input.value = '';
   showTyping();
 
-  setTimeout(function(){
+  var context = getVascularContext();
+  var messages = [
+    { role: 'system', content: SYSTEM_PROMPT_VASCULAR },
+    { role: 'system', content: context }
+  ];
+  aiConversationHistory.forEach(function(m) { messages.push(m); });
+  messages.push({ role: 'user', content: msg });
+
+  try {
+    var res = await fetch(WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: messages })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    var data = await res.json();
+    var reply = '';
+    if (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) {
+      reply = data.choices[0].message.content;
+    } else if (data && data.reply) {
+      reply = data.reply;
+    } else if (data && data.message) {
+      reply = data.message;
+    }
     hideTyping();
-    var reply = generateVascularReply(msg);
-    addChatMessage(reply, 'bot');
+    if (reply && reply.trim()) {
+      addChatMessage(reply, 'bot');
+      aiConversationHistory.push({ role: 'user', content: msg });
+      aiConversationHistory.push({ role: 'assistant', content: reply });
+      if (aiConversationHistory.length > 20) aiConversationHistory = aiConversationHistory.slice(-20);
+    } else {
+      throw new Error('Invalid response');
+    }
+  } catch(e) {
+    hideTyping();
+    console.error('AI Error:', e);
+    addChatMessage('❤️ <strong>Connection Error</strong><br>AI se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: quit smoking, BP <130/80, exercise 60 min/day, Indian DASH diet.<br><br>⚠️ Consult a cardiologist.', 'bot');
+  } finally {
     isAIProcessing = false;
-  }, 550 + Math.random() * 400);
+    if (sendBtn) sendBtn.disabled = false;
+  }
 }
 
 document.querySelectorAll('.ai-suggestion-chip').forEach(function(chip) {
@@ -1258,31 +1624,53 @@ document.querySelectorAll('.ai-suggestion-chip').forEach(function(chip) {
 document.getElementById('aiSendBtn').addEventListener('click', function() { sendAIMessage(); });
 
 /* ==============================================
-   INIT — synced with HealthCalc
+   INIT — synced with global.js
    ============================================== */
 loadFromLocalStorage();
 
 if (!localStorage.getItem('vascular_region')) {
-  if (window.HealthCalc) {
+  if (window.HealthCalc && typeof HealthCalc.getRegion === 'function') {
     var derivedRegion = healthCalcToRegion(HealthCalc.getRegion());
     currentRegion = derivedRegion;
     document.getElementById('region').value = derivedRegion;
     document.getElementById('indiaBox').style.display = (derivedRegion === 'india') ? 'block' : 'none';
+    renderIndiaList();
   }
 }
 
 window.addEventListener('healthcalc:prefsChanged', function(e) {
-  if (e.detail.guideline) {
+  if (e.detail && e.detail.guideline) {
     var targetRegion = healthCalcToRegion(e.detail.guideline);
     if (targetRegion !== currentRegion && !localStorage.getItem('vascular_region')) {
       currentRegion = targetRegion;
       document.getElementById('region').value = targetRegion;
       document.getElementById('indiaBox').style.display = (targetRegion === 'india') ? 'block' : 'none';
+      renderIndiaList();
       if (vascularData) calculateVascularAge(false);
     }
   }
 });
 
+// Language boot: global first, then local
+(function initLang(){
+  var saved = null;
+  if (window.HealthCalc && typeof HealthCalc.getLanguage === 'function') saved = HealthCalc.getLanguage();
+  if (!saved) saved = localStorage.getItem('vascular_lang') || localStorage.getItem('hc_lang_v1');
+  if (saved && ['en','hi','bn','ta','te'].indexOf(saved) !== -1) {
+    setLanguage(saved);
+  } else {
+    setLanguage('en');
+  }
+})();
+
+// Listen for language changes from other tools
+window.addEventListener('healthcalc:langChanged', function(e) {
+  if (e.detail && e.detail.lang && e.detail.lang !== currentLang) {
+    setLanguage(e.detail.lang);
+  }
+});
+
+renderIndiaList();
 renderHistory();
 calculateVascularAge(false);
 </script>
