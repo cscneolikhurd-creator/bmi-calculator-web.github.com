@@ -109,6 +109,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="global.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
 <style>
@@ -281,19 +282,6 @@ body.dark .disagreement-box strong { color: #fcd34d; }
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 <div class="container">
@@ -657,6 +645,7 @@ body.dark .disagreement-box strong { color: #fcd34d; }
   <p><strong>Last reviewed:</strong> January 2026 | <strong>Reviewed by:</strong> HealthCalc Medical Review Team</p>
 </section>
 
+<script src="global.js"></script>
 <script>
 /* ==============================================
    GLOBAL STATE
@@ -668,6 +657,17 @@ var bodyCompData = null;
 var bodyCompChart = null;
 var calcHistory = JSON.parse(localStorage.getItem('piHistory') || '[]');
 var isAIProcessing = false;
+var aiConversationHistory = [];
+var WORKER_URL = "https://health-chat.cscneolikhurd.workers.dev/";
+
+var SYSTEM_PROMPT = "You are an expert Body Composition & Ponderal Index AI for HealthCalc.in. " +
+    "Provide evidence-based, structured body composition advice in bullet points. " +
+    "Reference the user's PI, BMI, and other indices. " +
+    "Explain that PI cutoffs change with height (PI = BMI / height). " +
+    "When user is Indian: use Asian BMI cutoffs (23 overweight, 25 obese), ICMR guidelines, Indian food examples (dal, roti, paneer, millets, sabzi). Note South Asian phenotype (TOFI risk). " +
+    "Keep responses under 200 words. Use **bold** for key facts. " +
+    "Never diagnose. Never claim PI is definitive. " +
+    "Always end with: '⚠️ Consult a physician or registered dietitian for personalized advice. PI is educational only.'";
 
 /* ==============================================
    HELPERS
@@ -677,19 +677,21 @@ function escapeHTML(str) {
 }
 
 /* ==============================================
-   THEME + LANGUAGE + REGION
+   THEME + LANGUAGE + REGION — synced with global widget
    ============================================== */
+function applyTheme(t) {
+  document.body.classList.toggle('dark', t === 'dark');
+  var icon = document.getElementById('themeIcon');
+  if (icon) icon.className = t === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  try { localStorage.setItem('healthcalc_theme', t); localStorage.setItem('hc_theme', t); } catch(e) {}
+}
 function initTheme() {
-  var s = localStorage.getItem('healthcalc_theme') || 'light';
-  document.body.classList.toggle('dark', s === 'dark');
-  document.getElementById('themeIcon').className = s === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  var s = localStorage.getItem('hc_theme') || localStorage.getItem('healthcalc_theme') || 'light';
+  applyTheme(s);
 }
 function toggleTheme() {
   var isDark = document.body.classList.contains('dark');
-  var newTheme = isDark ? 'light' : 'dark';
-  localStorage.setItem('healthcalc_theme', newTheme);
-  document.body.classList.toggle('dark', !isDark);
-  document.getElementById('themeIcon').className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  applyTheme(isDark ? 'light' : 'dark');
   if (bodyCompData) setTimeout(drawBodyCompChart, 60);
 }
 document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
@@ -699,7 +701,7 @@ function setLanguage(lang) {
   currentLang = lang;
   document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
   document.body.classList.toggle('lang-hi', lang === 'hi');
-  localStorage.setItem('pi_lang', lang);
+  try { localStorage.setItem('pi_lang', lang); } catch(e) {}
   var sub = document.getElementById('heroSubtitle');
   if (lang === 'hi') {
     sub.textContent = 'भारत (एशियाई) + अंतर्राष्ट्रीय कटऑफ के साथ पॉन्डरल इंडेक्स, ऊंचाई-समायोजित सीमा, बाल चिकित्सा PI तालिका, और AI स्वास्थ्य कोचिंग।';
@@ -712,7 +714,7 @@ if (localStorage.getItem('pi_lang') === 'hi') setLanguage('hi');
 function setRegion(region) {
   currentRegion = region;
   document.getElementById('region').value = region;
-  localStorage.setItem('pi_region', region);
+  try { localStorage.setItem('pi_region', region); } catch(e) {}
   if (bodyCompData) calculatePI(false);
 }
 if (localStorage.getItem('pi_region')) setRegion(localStorage.getItem('pi_region'));
@@ -734,9 +736,9 @@ function getBMICutoffs(region) {
 function getPICutoffs(heightM, region) {
   var bmiCuts = getBMICutoffs(region);
   return {
-    under: bmiCuts.under / heightM,      // PI below this = underweight
-    normalHigh: bmiCuts.normal / heightM, // PI above this = overweight
-    overHigh: bmiCuts.over / heightM,     // PI above this = obese
+    under: bmiCuts.under / heightM,
+    normalHigh: bmiCuts.normal / heightM,
+    overHigh: bmiCuts.over / heightM,
     bmiCuts: bmiCuts
   };
 }
@@ -817,7 +819,6 @@ function calculatePI(fromButton) {
 
   var isPediatric = age < 18;
 
-  // Pediatric categorization
   var category, catColor, catBg;
   if (isPediatric) {
     var pedRange;
@@ -831,7 +832,6 @@ function calculatePI(fromButton) {
     else if (pi <= pedRange.high) { category = 'Normal (Pediatric)'; catColor = '#065f46'; catBg = '#d1fae5'; }
     else { category = 'High (Pediatric)'; catColor = '#991b1b'; catBg = '#fee2e2'; }
   } else {
-    // Adult: height-adjusted + region-aware cutoffs
     var cuts = getPICutoffs(heightM, currentRegion);
     if (pi < cuts.under) { category = 'Underweight'; catColor = '#1e40af'; catBg = '#dbeafe'; }
     else if (pi <= cuts.normalHigh) { category = 'Normal / Healthy'; catColor = '#065f46'; catBg = '#d1fae5'; }
@@ -839,7 +839,6 @@ function calculatePI(fromButton) {
     else { category = 'Obese'; catColor = '#991b1b'; catBg = '#fee2e2'; }
   }
 
-  // BMI Category
   var bmiCuts = getBMICutoffs(currentRegion);
   var bmiCategory;
   if (bmi < bmiCuts.under) bmiCategory = 'Underweight';
@@ -847,13 +846,11 @@ function calculatePI(fromButton) {
   else if (bmi < bmiCuts.over) bmiCategory = 'Overweight';
   else bmiCategory = 'Obese';
 
-  // Detect disagreement
   var disagreement = false;
   var piObesity = category === 'Overweight' || category === 'Obese';
   var bmiObesity = bmiCategory === 'Overweight' || bmiCategory === 'Obese';
   if (piObesity !== bmiObesity) disagreement = true;
 
-  // Height extremity note
   var heightExtreme = height < 160 || height > 185;
 
   bodyCompData = {
@@ -888,7 +885,6 @@ function displayResults(data) {
   document.getElementById('corpulenceValue').textContent = data.corpulenceIndex.toFixed(2);
   document.getElementById('bodySurfaceValue').textContent = data.bsa.toFixed(2);
 
-  // Height-adjusted scale
   var scaleEl = document.getElementById('scaleVisual');
   var noteEl = document.getElementById('scaleNote');
 
@@ -929,7 +925,6 @@ function displayResults(data) {
     });
   }
 
-  // Height extremity note
   var heightBox = document.getElementById('heightNoteBox');
   if (data.heightExtreme && !data.isPediatric) {
     heightBox.style.display = 'block';
@@ -939,7 +934,6 @@ function displayResults(data) {
     heightBox.style.display = 'none';
   }
 
-  // Disagreement box
   var disBox = document.getElementById('disagreementBox');
   if (data.disagreement) {
     disBox.style.display = 'block';
@@ -951,7 +945,7 @@ function displayResults(data) {
 }
 
 /* ==============================================
-   CHART (fixed thresholds + labels)
+   CHART
    ============================================== */
 function drawBodyCompChart() {
   if (!bodyCompData) return;
@@ -1041,7 +1035,7 @@ function saveToHistory(data) {
     date: data.date
   });
   if (calcHistory.length > 20) calcHistory = calcHistory.slice(0, 20);
-  localStorage.setItem('piHistory', JSON.stringify(calcHistory));
+  try { localStorage.setItem('piHistory', JSON.stringify(calcHistory)); } catch(e) {}
   displayHistory();
 }
 
@@ -1054,7 +1048,7 @@ function displayHistory() {
   list.innerHTML = calcHistory.slice(0, 10).map(function(entry) {
     var regionFlag = entry.region === 'india' ? '🇮🇳' : '🌍';
     return '<div class="history-item">' +
-      '<div><strong>' + regionFlag + ' PI: ' + entry.pi.toFixed(2) + '</strong> • ' + entry.category +
+      '<div><strong>' + regionFlag + ' PI: ' + entry.pi.toFixed(2) + '</strong> • ' + escapeHTML(entry.category) +
       '<div style="font-size:11px;color:var(--text-secondary);">' +
       'BMI: ' + entry.bmi.toFixed(1) + ' • ' + entry.weight.toFixed(1) + 'kg • ' + entry.height.toFixed(1) + 'cm' +
       '</div></div>' +
@@ -1087,7 +1081,7 @@ function loadHistory(id) {
 document.getElementById('clearHistoryBtn').addEventListener('click', function() {
   if (confirm('Clear all history?')) {
     calcHistory = [];
-    localStorage.removeItem('piHistory');
+    try { localStorage.removeItem('piHistory'); } catch(e) {}
     displayHistory();
   }
 });
@@ -1111,6 +1105,7 @@ function resetAll() {
   if (bodyCompChart) { bodyCompChart.destroy(); bodyCompChart = null; }
   document.getElementById('chatMessages').innerHTML =
     '<div class="msg-bot"><strong>Chat reset. 👋</strong><br>Calculate your PI above, then ask me about PI vs BMI, height adjustment, or pediatric PI.</div>';
+  aiConversationHistory = [];
 }
 
 function exportPDF() {
@@ -1163,7 +1158,7 @@ function loadFromLocalStorage() {
 }
 
 /* ==============================================
-   AI CHAT
+   AI CHAT — Connected to Cloudflare Worker + Groq
    ============================================== */
 function addChatMessage(text, sender) {
   var md = document.getElementById('chatMessages');
@@ -1218,33 +1213,32 @@ async function sendAI(prefilled) {
   if (input && !prefilled) input.value = '';
   showTyping();
 
-  var context = getBodyCompContext();
-  var fullPrompt = "You are an expert Body Composition & Ponderal Index AI for HealthCalc.in.\n\n" +
-    "Provide evidence-based, structured body composition advice in bullet points.\n" +
-    "Reference the user's PI, BMI, and other indices.\n" +
-    "Explain PI cutoffs change with height (PI = BMI / height).\n" +
-    (currentRegion === 'india' ? "Use Indian context: Asian BMI cutoffs (23/25), ICMR guidelines, Indian food examples.\n" : "") +
-    "Keep responses under 200 words. Use **bold** for key facts.\n" +
-    "Never diagnose. Never claim PI is definitive.\n" +
-    "Always end with: '⚠️ Consult a physician or registered dietitian for personalized advice. PI is educational only.'\n\n" +
-    context + "\n\n[USER QUESTION]\n" + message;
+  var contextMessage = getBodyCompContext() + '\n\n[USER QUESTION]\n' + message;
+
+  aiConversationHistory.push({ role: 'user', content: contextMessage });
+  var trimmed = aiConversationHistory.slice(-10);
+  var messagesPayload = [{ role: 'system', content: SYSTEM_PROMPT }].concat(trimmed);
 
   try {
-    var response = await fetch('/api/chat', {
+    var response = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
+      body: JSON.stringify({ messages: messagesPayload })
     });
-    if (!response.ok) throw new Error('HTTP ' + response.status);
+    if (!response.ok) throw new Error('Worker HTTP ' + response.status);
     var data = await response.json();
+    var reply = data && data.choices && data.choices[0] && data.choices[0].message
+      ? data.choices[0].message.content
+      : "Sorry, koi jawab nahi mila. Kripya dobara try karein.";
+
+    aiConversationHistory.push({ role: 'assistant', content: reply });
     hideTyping();
-    if (data && data.reply && data.reply.trim()) addChatMessage(data.reply, 'bot');
-    else if (data && data.message && data.message.trim()) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
+    addChatMessage(reply, 'bot');
   } catch(e) {
     hideTyping();
+    aiConversationHistory.pop();
     console.error('AI Error:', e);
-    addChatMessage('📐 <strong>Connection Error</strong><br>AI coach se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: PI = weight / height³. For Indians, PI cutoffs are height-adjusted. Get body fat tested (DEXA/InBody) for accuracy.<br><br>⚠️ Consult a physician.', 'bot');
+    addChatMessage('📐 **Connection Error** — AI coach se connect nahi ho pa raha. Please try again.\n\n💡 Meanwhile: PI = weight / height³. For Indians, PI cutoffs are height-adjusted. Get body fat tested (DEXA/InBody) for accuracy.\n\n⚠️ Consult a physician.', 'bot');
   } finally {
     isAIProcessing = false;
   }
