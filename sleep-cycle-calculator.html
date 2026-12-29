@@ -281,15 +281,6 @@ footer a { color: var(--secondary); text-decoration: none; }
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
 </head>
 <body>
 
@@ -541,6 +532,17 @@ var currentRegion = 'international';
 var currentLang = 'en';
 var isAIProcessing = false;
 var sleepHistory = JSON.parse(localStorage.getItem('sleepHistory') || '[]');
+var aiConversationHistory = [];
+var WORKER_URL = "https://health-chat.cscneolikhurd.workers.dev/";
+
+var SYSTEM_PROMPT = "You are an expert Sleep Science & Circadian Rhythm AI for HealthCalc.in. " +
+    "Provide evidence-based, structured sleep advice in bullet points. " +
+    "Reference the user's actual sleep profile (wake/sleep time, chronotype, sleep debt, work pattern). " +
+    "Include specific, actionable steps with timing. " +
+    "When user is in India: discuss shift work (IT/BPO), Indian summer heat, ayurvedic sleep aids (Ashwagandha, Brahmi, Jatamansi, warm milk + nutmeg), OTT/WhatsApp late-night screen habits. " +
+    "When user is international: reference CDC/NHS/AASM guidelines. " +
+    "Keep responses under 200 words. Use **bold** for key facts. " +
+    "Never diagnose. Always end with: '⚠️ Educational only. Consult a sleep specialist for chronic issues.'";
 
 /* ==============================================
    REGION MAPPING (page ↔ HealthCalc)
@@ -569,7 +571,7 @@ function setLanguage(lang) {
   currentLang = lang;
   document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
   document.body.classList.toggle('lang-hi', lang === 'hi');
-  localStorage.setItem('sleep_lang', lang);
+  try { localStorage.setItem('sleep_lang', lang); } catch(e) {}
   var subtitle = document.getElementById('heroSubtitle');
   if (lang === 'hi') {
     subtitle.textContent = '90-मिनट स्लीप साइकल के साथ अपना अलार्म सेट करें। भारत शिफ्ट-वर्क मोड, आयुर्वेदिक नींद सहायक, और AI स्लीप कोच।';
@@ -581,7 +583,7 @@ if (localStorage.getItem('sleep_lang') === 'hi') setLanguage('hi');
 
 function onRegionSelect(region) {
   setRegion(region, false);
-  localStorage.setItem('sleep_region', region);
+  try { localStorage.setItem('sleep_region', region); } catch(e) {}
 }
 
 function setRegion(region, skipSync) {
@@ -833,7 +835,7 @@ function saveToHistory() {
     region: currentRegion
   });
   if (sleepHistory.length > 20) sleepHistory = sleepHistory.slice(0, 20);
-  localStorage.setItem('sleepHistory', JSON.stringify(sleepHistory));
+  try { localStorage.setItem('sleepHistory', JSON.stringify(sleepHistory)); } catch(e) {}
   renderHistory();
 }
 
@@ -857,7 +859,7 @@ function renderHistory() {
 function clearHistory() {
   if (confirm('Clear all sleep history?')) {
     sleepHistory = [];
-    localStorage.removeItem('sleepHistory');
+    try { localStorage.removeItem('sleepHistory'); } catch(e) {}
     renderHistory();
   }
 }
@@ -881,6 +883,7 @@ function resetAll() {
   calculateSleep(false);
   document.getElementById('aiChatMessages').innerHTML =
     '<div class="ai-message-bot"><strong>Chat reset. 👋</strong><br>Adjust your schedule above, then ask me about shift work, ayurvedic aids, or screen time.</div>';
+  aiConversationHistory = [];
 }
 
 /* ==============================================
@@ -926,7 +929,7 @@ document.getElementById('fallAsleep').addEventListener('input', function() {
 });
 
 /* ==============================================
-   CLIENT-SIDE AI ENGINE (NO BACKEND REQUIRED)
+   AI CHAT — Connected to Cloudflare Worker + Groq
    ============================================== */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
@@ -949,147 +952,45 @@ function showTyping() {
 }
 function hideTyping() { var t = document.getElementById('aiTyping'); if (t) t.remove(); }
 
-function generateSleepReply(userMessage) {
-  var msg = userMessage.toLowerCase();
-  var lines = [];
-  function add(s){ lines.push(s); }
-
+function getSleepContext() {
   var chrono = document.getElementById('chronotype').value;
+  var cd = chronoData[chrono] || chronoData.bear;
   var debt = document.getElementById('sleepDebt').textContent;
   var wakeTime = document.getElementById('wakeTime').value;
+  var sleepTime = document.getElementById('sleepTime').value;
+  var ageGroup = document.getElementById('ageGroup').value;
   var workPattern = document.getElementById('workPattern').value;
-  var isIndia = currentRegion === 'india';
+  var fallAsleep = document.getElementById('fallAsleep').value;
+  var avgSleep = document.getElementById('avgSleep').value;
+  var targetSleep = document.getElementById('targetSleep').value;
 
-  /* -------- NIGHT SHIFT -------- */
-  if (msg.match(/night shift|shift|night duty|rotating/)) {
-    add('🌙 <strong>Night Shift Sleep Plan</strong>');
-    add('');
-    add('• <strong>Dark room:</strong> Blackout curtains + eye mask + white noise machine.');
-    add('• <strong>Consistent schedule:</strong> Sleep/wake at same times even on off days.');
-    add('• <strong>Caffeine:</strong> Avoid after 3 AM (6 hrs before shift end).');
-    add('• <strong>Sleep window:</strong> Target 7–8 hrs immediately after shift.');
-    add('• <strong>Fixed shifts > rotating:</strong> Rotating shifts worsen circadian disruption.');
-    add('• <strong>Meals:</strong> Light meals during shift; avoid heavy meals before sleep.');
-    if (workPattern === 'night_shift') add('• ✅ Your work pattern is set to night shift — use 16:00 wake target.');
-    add('');
-    add('⚠️ Educational only. Consult a sleep specialist for chronic issues.');
-    return lines.join('\n');
+  var ctx = '[SLEEP PROFILE — ' + (currentRegion === 'india' ? 'Indian context (shift work, ayurveda, heat)' : 'International (CDC/NHS/AASM)') + ']\n';
+  ctx += '- Wake time: ' + wakeTime + '\n';
+  ctx += '- Sleep time: ' + sleepTime + '\n';
+  ctx += '- Time to fall asleep: ' + fallAsleep + ' min\n';
+  ctx += '- Age group: ' + ageGroup + '\n';
+  ctx += '- Work pattern: ' + workPattern + '\n';
+  ctx += '- Chronotype: ' + cd.name + ' (' + cd.desc + ')\n';
+  ctx += '- Avg sleep (last 7 days): ' + avgSleep + ' hrs/night\n';
+  ctx += '- Target sleep: ' + targetSleep + ' hrs/night\n';
+  if (debt && debt !== '--') {
+    ctx += '- Weekly sleep debt: ' + debt + ' hours\n';
   }
-
-  /* -------- AYURVEDA -------- */
-  if (msg.match(/ayurveda|brahmi|ashwagandha|jatamansi|herb|natural/)) {
-    add('🌿 <strong>Ayurvedic Sleep Aids</strong>');
-    add('');
-    add('• <strong>Warm milk + nutmeg</strong> — tryptophan + sedative effect (1 hr before bed).');
-    add('• <strong>Ashwagandha</strong> 300–600 mg at night — reduces cortisol, improves sleep quality.');
-    add('• <strong>Brahmi</strong> 300 mg — supports calm (not for acute anxiety).');
-    add('• <strong>Jatamansi</strong> — traditional sedative (consult practitioner).');
-    add('• <strong>Warm foot bath</strong> with rock salt — draws blood from head, aids sleep.');
-    add('• <strong>Nasya with Anu Taila</strong> — 2 drops in nostrils.');
-    add('• <strong>Shirodhara / Shiro abhyanga</strong> — oil on forehead for stress relief.');
-    add('');
-    add('⚠️ Supportive only — not replacements for medical treatment. Consult an AYUSH practitioner.');
-    return lines.join('\n');
+  if (currentRegion === 'india') {
+    ctx += '\n- IMPORTANT: User is in India. Discuss Indian context: IT/BPO shift work, joint family sleep challenges, Indian summer heat (Apr-Jun, room temp >30°C), ayurvedic sleep aids (Ashwagandha 300-600mg, Brahmi 300mg, Jatamansi, warm milk + nutmeg), late-night OTT/WhatsApp habits. Reference ICMR-NIN 2024 and AYUSH Ministry.\n';
+  } else {
+    ctx += '\n- User is using international context. Reference CDC/NHS/AASM guidelines.\n';
   }
-
-  /* -------- PHONE SCROLLING -------- */
-  if (msg.match(/phone|scroll|screen|whatsapp|ott|netflix|instagram/)) {
-    add('📵 <strong>Fix Late-Night Phone Scrolling</strong>');
-    add('');
-    add('• <strong>No screens 60 min before bed</strong> — blue light delays melatonin by 1–2 hrs.');
-    add('• <strong>Night Shift/warm display</strong> after 8 PM on all devices.');
-    add('• <strong>Phone outside bedroom</strong> — charge in another room overnight.');
-    add('• <strong>Replace with:</strong> E-reader (warm light), physical book, journaling, gentle stretching.');
-    add('• <strong>Bedtime alarm:</strong> Set a "start winding down" alarm at 9:30 PM.');
-    add('• <strong>App limits:</strong> 30-min daily limit on social apps after 9 PM.');
-    add('• <strong>Sleep debt recovery:</strong> Add 1 hr/night for 5–7 nights.');
-    add('');
-    add('⚠️ Educational only. Consult a sleep specialist for chronic issues.');
-    return lines.join('\n');
+  if (workPattern === 'night_shift' || workPattern === 'rotating') {
+    ctx += '\n- WARNING: User works ' + workPattern + '. Address shift-work sleep hygiene directly: blackout curtains, eye mask, fixed schedule, caffeine cutoff, sleep window after shift.\n';
   }
-
-  /* -------- FIX DEBT -------- */
-  if (msg.match(/debt|fix|recover|tired|fatigue/)) {
-    add('📊 <strong>Fix Your Sleep Debt</strong>');
-    add('');
-    if (debt && debt !== '--') add('• Your current weekly debt: <strong>' + debt + ' hours</strong>.');
-    add('• <strong>Rule:</strong> You cannot fix sleep debt in one night.');
-    add('• <strong>Add 1–1.5 hrs/night</strong> for 3–7 nights until repaid.');
-    add('• <strong>Naps:</strong> 20 min max (not more — worsens night sleep).');
-    add('• <strong>Caffeine cutoff:</strong> 2 PM.');
-    add('• <strong>Morning sunlight:</strong> 10 min within 30 min of waking.');
-    add('• <strong>Consistent bedtime</strong> — even weekends.');
-    add('• <strong>Avoid:</strong> Sleeping in >1 hr on weekends (social jetlag).');
-    add('');
-    add('⚠️ Educational only. Consult a sleep specialist for chronic issues.');
-    return lines.join('\n');
+  if (chrono === 'dolphin') {
+    ctx += '\n- User is Dolphin chronotype (light sleeper, prone to insomnia). Be gentle about sleep anxiety and emphasize relaxation techniques.\n';
   }
-
-  /* -------- HEAT / SUMMER -------- */
-  if (msg.match(/heat|summer|hot|garmi|temperature/)) {
-    add('☀️ <strong>Sleeping in Indian Summer Heat</strong>');
-    add('');
-    add('• <strong>Room temp:</strong> Optimal 18–22°C; if no AC, aim for fan + cross-ventilation.');
-    add('• <strong>Cool shower</strong> 1 hr before bed — lowers core temp.');
-    add('• <strong>Cotton/linen bedding</strong> — breathable, not synthetic.');
-    add('• <strong>Fan + wet towel</strong> on forehead or neck — quick cooling trick.');
-    add('• <strong>Light cotton clothes</strong> — avoid heavy pajamas.');
-    add('• <strong>Hydrate</strong> — but reduce fluids 1 hr before bed.');
-    add('• <strong>Avoid alcohol</strong> — worsens heat-related dehydration during sleep.');
-    add('• <strong>Cool feet:</strong> Cool water basin for feet before bed.');
-    add('');
-    add('⚠️ Educational only. Consult a sleep specialist for chronic issues.');
-    return lines.join('\n');
+  if (chrono === 'wolf') {
+    ctx += '\n- User is Wolf chronotype (night owl). Suggest shifting chronotype earlier via morning light + exercise.\n';
   }
-
-  /* -------- CHRONOTYPE -------- */
-  if (msg.match(/chronotype|lion|bear|wolf|dolphin|morning|night owl/)) {
-    add('🦁 <strong>Chronotype Optimization</strong>');
-    add('');
-    add('• Your chronotype: <strong>' + chronoData[chrono].name + '</strong> — ' + chronoData[chrono].desc);
-    add('• <strong>Lion:</strong> Bed 9–10 PM, wake 5–6 AM. Peak: morning.');
-    add('• <strong>Bear:</strong> Bed 10:30–11:30 PM, wake 7–8 AM. Peak: mid-morning (~55% of people).');
-    add('• <strong>Wolf:</strong> Bed 12–1 AM, wake 9–10 AM. Peak: evening.');
-    add('• <strong>Dolphin:</strong> Bed 11:30 PM, wake 6:30–7:30 AM. Light sleeper.');
-    add('• <strong>Match work:</strong> Schedule important tasks during your peak window.');
-    add('• <strong>Shift chronotype:</strong> Morning light + early exercise can shift Wolf earlier.');
-    add('');
-    add('⚠️ Educational only. Consult a sleep specialist for chronic issues.');
-    return lines.join('\n');
-  }
-
-  /* -------- SLEEP CYCLE BASICS -------- */
-  if (msg.match(/cycle|90 min|how long|best time|wake up/)) {
-    add('😴 <strong>Sleep Cycle Basics</strong>');
-    add('');
-    add('• <strong>Cycle length:</strong> ~90 min (N1 → N2 → N3 → REM).');
-    add('• <strong>Adults:</strong> 4–6 cycles/night (7–9 hrs).');
-    add('• <strong>Wake at cycle end</strong> — avoids sleep inertia (grogginess).');
-    add('• <strong>Your wake time:</strong> ' + wakeTime);
-    add('• <strong>Best bedtimes:</strong> See the calculated cycle list above.');
-    add('• <strong>Pro tip:</strong> 7.5 hrs (5 complete cycles) > 8 hrs (mid-cycle wake).');
-    add('');
-    add('⚠️ Educational only. Consult a sleep specialist for chronic issues.');
-    return lines.join('\n');
-  }
-
-  /* -------- DEFAULT -------- */
-  add('😴 <strong>Sleep AI Coach</strong>');
-  add('');
-  if (debt && debt !== '--') add('• Your weekly sleep debt: <strong>' + debt + ' hours</strong>.');
-  add('• Chronotype: <strong>' + chronoData[chrono].name + '</strong>.');
-  add('');
-  add('I can help with:');
-  add('• 🌙 Night shift — ask "night shift"');
-  add('• 🌿 Ayurveda — ask "ayurvedic aids"');
-  add('• 📵 Phone scrolling — ask "phone scrolling"');
-  add('• 📊 Fix debt — ask "fix sleep debt"');
-  add('• ☀️ Heat sleep — ask "summer heat"');
-  add('• 🦁 Chronotype — ask "chronotype"');
-  add('• 😴 Sleep cycle basics — ask "sleep cycle"');
-  add('');
-  add('⚠️ Educational only. Consult a sleep specialist for chronic issues.');
-  return lines.join('\n');
+  return ctx;
 }
 
 async function sendAIMessage(prefilled) {
@@ -1097,17 +998,41 @@ async function sendAIMessage(prefilled) {
   var input = document.getElementById('aiChatInput');
   var msg = prefilled || (input ? input.value.trim() : '');
   if (!msg) return;
+
   isAIProcessing = true;
   addChatMessage(msg, 'user');
   if (input && !prefilled) input.value = '';
   showTyping();
 
-  setTimeout(function(){
+  var contextMessage = getSleepContext() + '\n\n[USER QUESTION]\n' + msg;
+
+  aiConversationHistory.push({ role: 'user', content: contextMessage });
+  var trimmed = aiConversationHistory.slice(-10);
+  var messagesPayload = [{ role: 'system', content: SYSTEM_PROMPT }].concat(trimmed);
+
+  try {
+    var response = await fetch(WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: messagesPayload })
+    });
+    if (!response.ok) throw new Error('Worker HTTP ' + response.status);
+    var data = await response.json();
+    var reply = data && data.choices && data.choices[0] && data.choices[0].message
+      ? data.choices[0].message.content
+      : "Sorry, koi jawab nahi mila. Kripya dobara try karein.";
+
+    aiConversationHistory.push({ role: 'assistant', content: reply });
     hideTyping();
-    var reply = generateSleepReply(msg);
     addChatMessage(reply, 'bot');
+  } catch(e) {
+    hideTyping();
+    aiConversationHistory.pop();
+    console.error('AI Error:', e);
+    addChatMessage('😴 **Connection Error** — AI coach se connect nahi ho pa raha. Please try again.\n\n💡 Meanwhile: 90-min cycles, consistent wake time, no screens 60 min before bed, morning sunlight.\n\n⚠️ Consult a sleep specialist for chronic issues.', 'bot');
+  } finally {
     isAIProcessing = false;
-  }, 550 + Math.random() * 400);
+  }
 }
 
 document.querySelectorAll('.ai-suggestion-chip').forEach(function(chip) {
