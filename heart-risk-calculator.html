@@ -303,19 +303,6 @@ body.dark .interpretation-box { background: #0f172a; }
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 <div class="container">
@@ -591,6 +578,20 @@ var isAIProcessing = false;
 var cholesterolUnit = 'mgdl';
 var currentMethod = 'framingham';
 var riskData = null;
+var aiConversationHistory = [];
+var WORKER_URL = "https://health-chat.cscneolikhurd.workers.dev/";
+
+var SYSTEM_PROMPT = "You are an expert Preventive Cardiology AI Assistant for HealthCalc.in. " +
+    "Provide evidence-based, structured heart health advice in bullet points. " +
+    "Reference the user's actual risk profile when relevant. " +
+    "Include specific diet (Mediterranean/DASH), exercise, and lifestyle recommendations. " +
+    "If the user is South Asian, prefer Indian heart-healthy food suggestions (millets, dal, sabzi, less refined carbs, less deep-fried snacks) and reference CSI 2023 where relevant. " +
+    "Keep responses under 180 words. Use **bold** for key facts. " +
+    "Never diagnose. Always end with: '⚠️ Consult a cardiologist for personalized medical advice.'";
+
+function escapeHTML(str) {
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
 
 // ==============================================
 // REGION MAPPING (page ↔ HealthCalc)
@@ -605,21 +606,21 @@ function healthCalcToPageCountry(r) {
 }
 
 // ==============================================
-// THEME (key: healthcalc_theme — matches other tools)
+// THEME — synced with global widget (hc_theme + healthcalc_theme)
 // ==============================================
-function initTheme() {
-    var s = localStorage.getItem('healthcalc_theme') || 'light';
-    document.body.classList.toggle('dark', s === 'dark');
-    document.querySelectorAll('.theme-option').forEach(function(b) {
-        b.classList.toggle('active', b.dataset.theme === s);
-    });
-}
-function setTheme(t) {
-    localStorage.setItem('healthcalc_theme', t);
+function applyTheme(t) {
     document.body.classList.toggle('dark', t === 'dark');
     document.querySelectorAll('.theme-option').forEach(function(b) {
         b.classList.toggle('active', b.dataset.theme === t);
     });
+    try { localStorage.setItem('healthcalc_theme', t); localStorage.setItem('hc_theme', t); } catch(e) {}
+}
+function initTheme() {
+    var s = localStorage.getItem('hc_theme') || localStorage.getItem('healthcalc_theme') || 'light';
+    applyTheme(s);
+}
+function setTheme(t) {
+    applyTheme(t);
 }
 document.querySelectorAll('.theme-option').forEach(function(b) {
     b.addEventListener('click', function() { setTheme(this.dataset.theme); });
@@ -790,6 +791,7 @@ document.getElementById('resetBtn').addEventListener('click', function() {
 
     document.getElementById('aiChatMessages').innerHTML =
         '<div class="ai-message-bot"><strong>👋 Chat reset.</strong><br><br>Calculate your heart risk above, then ask me about prevention, diet, or exercise!</div>';
+    aiConversationHistory = [];
 });
 
 // ==============================================
@@ -847,7 +849,7 @@ function saveToLocalStorage() {
         diabetic: document.getElementById('diabetic').value,
         race: document.getElementById('race').value
     };
-    localStorage.setItem('heartRiskCalculator', JSON.stringify(data));
+    try { localStorage.setItem('heartRiskCalculator', JSON.stringify(data)); } catch(e) {}
 }
 
 function loadFromLocalStorage() {
@@ -889,22 +891,22 @@ function loadFromLocalStorage() {
 
 // Country → sync with HealthCalc
 document.getElementById('countrySelect').addEventListener('change', function(e) {
-    localStorage.setItem('healthcalc_country', e.target.value);
+    try { localStorage.setItem('healthcalc_country', e.target.value); } catch(err) {}
     if (window.HealthCalc) {
         HealthCalc.setRegion(pageCountryToHealthCalc(e.target.value));
     }
 });
 
 // ==============================================
-// AI CHAT
+// AI CHAT — Connected to Cloudflare Worker + Groq
 // ==============================================
 function addChatMessage(text, sender) {
     var md = document.getElementById('aiChatMessages');
     if (!md) return;
     var div = document.createElement('div');
     div.className = sender === 'user' ? 'ai-message-user' : 'ai-message-bot';
-    text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
-    div.innerHTML = text;
+    var safe = escapeHTML(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+    div.innerHTML = safe;
     md.appendChild(div);
     md.scrollTop = md.scrollHeight;
 }
@@ -920,7 +922,7 @@ function showTyping() {
     md.scrollTop = md.scrollHeight;
 }
 
-function removeTyping() {
+function hideTyping() {
     var t = document.getElementById('aiTypingIndicator');
     if (t) t.remove();
 }
@@ -953,35 +955,32 @@ async function sendAIMessage(prefilled) {
     if (input && !prefilled) input.value = '';
     showTyping();
 
-    var context = getHeartContext();
-    var fullPrompt = "You are an expert Preventive Cardiology AI Assistant for HealthCalc.in.\n\n" +
-        "Provide evidence-based, structured heart health advice in bullet points.\n" +
-        "Reference the user's actual risk profile when relevant.\n" +
-        "Include specific diet (Mediterranean/DASH), exercise, and lifestyle recommendations.\n" +
-        "Keep responses under 180 words. Use **bold** for key facts.\n" +
-        "Never diagnose. Always end with: '⚠️ Consult a cardiologist for personalized medical advice.'\n\n" +
-        context + "\n\n[USER QUESTION]\n" + message;
+    var contextMessage = getHeartContext() + '\n\n[USER QUESTION]\n' + message;
+
+    aiConversationHistory.push({ role: 'user', content: contextMessage });
+    var trimmed = aiConversationHistory.slice(-10);
+    var messagesPayload = [{ role: 'system', content: SYSTEM_PROMPT }].concat(trimmed);
 
     try {
-        var response = await fetch('/api/chat', {
+        var response = await fetch(WORKER_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ userMessage: fullPrompt })
+            body: JSON.stringify({ messages: messagesPayload })
         });
-        if (!response.ok) throw new Error('HTTP ' + response.status);
+        if (!response.ok) throw new Error('Worker HTTP ' + response.status);
         var data = await response.json();
-        removeTyping();
-        if (data && data.reply && data.reply.trim()) {
-            addChatMessage(data.reply, 'bot');
-        } else if (data && data.message && data.message.trim()) {
-            addChatMessage(data.message, 'bot');
-        } else {
-            throw new Error('Invalid response');
-        }
+        var reply = data && data.choices && data.choices[0] && data.choices[0].message
+            ? data.choices[0].message.content
+            : "Sorry, koi jawab nahi mila. Kripya dobara try karein.";
+
+        aiConversationHistory.push({ role: 'assistant', content: reply });
+        hideTyping();
+        addChatMessage(reply, 'bot');
     } catch(e) {
-        removeTyping();
+        hideTyping();
+        aiConversationHistory.pop();
         console.error('AI Error:', e);
-        addChatMessage('❤️ <strong>Connection Error</strong><br>AI assistant se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: Mediterranean diet, 150 min/week exercise, quit smoking, control BP <130/80, manage cholesterol.<br><br>⚠️ Consult a cardiologist.', 'bot');
+        addChatMessage('❤️ **Connection Error** — AI assistant se connect nahi ho pa raha. Please try again.\n\n💡 Meanwhile: Mediterranean diet, 150 min/week exercise, quit smoking, control BP <130/80, manage cholesterol.\n\n⚠️ Consult a cardiologist.', 'bot');
     } finally {
         isAIProcessing = false;
     }
@@ -998,7 +997,6 @@ document.getElementById('aiChatInput').addEventListener('keypress', function(e) 
 // ==============================================
 // INIT — synced with HealthCalc
 // ==============================================
-// 1. Country: saved preference → HealthCalc locale → 'us' fallback
 (function() {
     var saved = localStorage.getItem('healthcalc_country');
     if (!saved && window.HealthCalc) {
@@ -1008,7 +1006,6 @@ document.getElementById('aiChatInput').addEventListener('keypress', function(e) 
     document.getElementById('countrySelect').value = saved;
 })();
 
-// 2. Sync on widget changes (only if user hasn't explicitly chosen)
 window.addEventListener('healthcalc:prefsChanged', function(e) {
     if (e.detail.guideline && !localStorage.getItem('healthcalc_country')) {
         var target = healthCalcToPageCountry(e.detail.guideline);
@@ -1016,7 +1013,6 @@ window.addEventListener('healthcalc:prefsChanged', function(e) {
     }
 });
 
-// 3. Load saved form + calculate
 loadFromLocalStorage();
 </script>
 </body>
