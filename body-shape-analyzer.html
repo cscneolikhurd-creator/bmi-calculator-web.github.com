@@ -295,15 +295,6 @@ footer a{color:white;text-decoration:none}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
 </head>
 <body>
 <div class="container">
@@ -502,33 +493,35 @@ var bodyResult = null;
 var currentRegion = 'international';
 var currentLang = 'en';
 var bodyHistory = JSON.parse(localStorage.getItem('bodyShapeHistory') || '[]');
+var aiConversationHistory = [];
+var WORKER_URL = "https://health-chat.cscneolikhurd.workers.dev/";
+
+function escapeHTML(str){
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
 
 /* ==============================================
    REGION MAPPING (page ↔ HealthCalc)
    ============================================== */
-function healthCalcToRegion(r) {
-    return r === 'IN' ? 'india' : 'international';
-}
-function regionToHealthCalc(r) {
-    return r === 'india' ? 'IN' : 'US';
-}
+function healthCalcToRegion(r){ return r === 'IN' ? 'india' : 'international'; }
+function regionToHealthCalc(r){ return r === 'india' ? 'IN' : 'US'; }
 
 /* ==============================================
-   THEME
+   THEME — synced with global widget (hc_theme + healthcalc_theme)
    ============================================== */
-function initTheme(){
-    var s = localStorage.getItem('healthcalc_theme') || 'light';
-    document.body.classList.toggle('dark', s === 'dark');
-    document.querySelectorAll('.theme-option').forEach(function(b){
-        b.classList.toggle('active', b.dataset.theme === s);
-    });
-}
-function setTheme(t){
-    localStorage.setItem('healthcalc_theme', t);
+function applyTheme(t){
     document.body.classList.toggle('dark', t === 'dark');
     document.querySelectorAll('.theme-option').forEach(function(b){
         b.classList.toggle('active', b.dataset.theme === t);
     });
+    try { localStorage.setItem('healthcalc_theme', t); localStorage.setItem('hc_theme', t); } catch(e){}
+}
+function initTheme(){
+    var s = localStorage.getItem('hc_theme') || localStorage.getItem('healthcalc_theme') || 'light';
+    applyTheme(s);
+}
+function setTheme(t){
+    applyTheme(t);
     if (bodyResult && somatoChart) drawSomatotypeChart(bodyResult);
 }
 document.querySelectorAll('.theme-option').forEach(function(b){
@@ -537,7 +530,7 @@ document.querySelectorAll('.theme-option').forEach(function(b){
 initTheme();
 
 /* ==============================================
-   REGION + LANGUAGE (synced with HealthCalc)
+   REGION + LANGUAGE
    ============================================== */
 function setRegion(region, skipSync){
     currentRegion = region;
@@ -559,7 +552,7 @@ function setLanguage(lang){
     currentLang = lang;
     document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
     document.body.classList.toggle('lang-hi', lang === 'hi');
-    localStorage.setItem('bodyShape_lang', lang);
+    try { localStorage.setItem('bodyShape_lang', lang); } catch(e){}
 }
 if (localStorage.getItem('bodyShape_lang') === 'hi') setLanguage('hi');
 
@@ -933,7 +926,7 @@ function displayHistory(){
         var dateStr = d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' });
         var timeStr = d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
         return '<div class="history-item">' +
-            '<div><div style="font-weight:600;">' + e.somaType + '</div>' +
+            '<div><div style="font-weight:600;">' + escapeHTML(e.somaType) + '</div>' +
             '<div class="history-date">' + dateStr + ' at ' + timeStr + '</div></div>' +
             '<div style="text-align:right;"><span class="history-value">' + e.endo + '/' + e.meso + '/' + e.ecto + '</span></div>' +
             '</div>';
@@ -962,6 +955,7 @@ function resetAll(){
 
     document.getElementById('aiChatMessages').innerHTML =
         '<div class="ai-message-bot"><strong>Chat reset. 👋</strong><br>Analyze your body type above, then ask me for personalized diet plans and workout routines!</div>';
+    aiConversationHistory = [];
 }
 document.getElementById('resetBtn').addEventListener('click', resetAll);
 
@@ -988,15 +982,14 @@ document.getElementById('shareBtn').addEventListener('click', async function(){
 });
 
 /* ==============================================
-   CLIENT-SIDE AI ENGINE (NO BACKEND REQUIRED)
+   AI CHAT — Connected to Cloudflare Worker + Groq
    ============================================== */
 function addChatMessage(text, sender){
     var md = document.getElementById('aiChatMessages');
     if (!md) return;
     var div = document.createElement('div');
     div.className = sender === 'user' ? 'ai-message-user' : 'ai-message-bot';
-    var safe = String(text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-    safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+    var safe = escapeHTML(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
     div.innerHTML = safe;
     md.appendChild(div);
     md.scrollTop = md.scrollHeight;
@@ -1011,221 +1004,53 @@ function showTyping(){
 }
 function hideTyping(){ var t = document.getElementById('aiTyping'); if (t) t.remove(); }
 
-function generateSomatoReply(userMessage){
-    var msg = userMessage.toLowerCase();
-    var lines = [];
-    function add(s){ lines.push(s); }
-
-    var isIndia = currentRegion === 'india';
-    var st = bodyResult ? bodyResult.somaType : null;
-
-    /* -------- NO ANALYSIS YET -------- */
-    if (!bodyResult) {
-        add('🧬 <strong>Please analyze your body type first</strong> — answer the 4 questions and click "Analyze My Body Type".');
-        add('');
-        add('Then I can give you:');
-        add('• 🥗 Diet plan (Indian or International)');
-        add('• 🏋️ Workout routine for your somatotype');
-        add('• 🔄 Body recomposition strategy');
-        add('• 🏃 Cardio recommendations');
-        add('');
-        add('⚠️ Consult a fitness professional for personalized advice.');
-        return lines.join('\n');
-    }
-
-    var isEndo = st.includes('Endomorph');
-    var isMeso = st.includes('Mesomorph');
-    var isEcto = st.includes('Ectomorph');
-
-    /* -------- INDIAN DIET -------- */
-    if (msg.match(/diet|food|eat|nutrition|indian|khana/)) {
-        add('🥗 <strong>Indian Diet Plan for ' + st + '</strong>');
-        add('');
-        if (isEndo && isMeso) {
-            add('• <strong>Protein:</strong> Paneer, dal, rajma, chole, eggs, chicken, fish, curd, soya chunks.');
-            add('• <strong>Carbs:</strong> Bajra, jowar, ragi roti; brown rice; oats; limit white rice/maida.');
-            add('• <strong>Avoid:</strong> Fried snacks (samosa, pakora), mithai, white rice, refined flour.');
-            add('• <strong>Strategy:</strong> High protein, moderate fat, lower carbs. Time carbs around workouts.');
-        } else if (isEndo) {
-            add('• <strong>Protein:</strong> Dal, sabzi, paneer, curd, eggs, chicken, fish, sprouts, soya chunks.');
-            add('• <strong>Carbs:</strong> Bajra, jowar, ragi roti, brown rice, oats, limited potato.');
-            add('• <strong>Avoid:</strong> Mithai, fried food, white rice, maida, sugary drinks, frequent chai with sugar.');
-            add('• <strong>Strategy:</strong> Lower carb, higher protein & healthy fats. Portion control. Try 16:8 intermittent fasting.');
-        } else if (isEcto) {
-            add('• <strong>Protein:</strong> Paneer, eggs, chicken, fish, dal with ghee, curd, whole milk, soya chunks.');
-            add('• <strong>Carbs:</strong> White rice, khichdi, roti with ghee, poha, upma, bananas, dates, potato.');
-            add('• <strong>Avoid:</strong> Skipping meals, excessive cardio, very low-fat diets.');
-            add('• <strong>Strategy:</strong> Calorie surplus. 5–6 meals daily. Combine with heavy compound lifts.');
-        } else {
-            add('• <strong>Protein:</strong> Dal, paneer, curd, eggs, chicken, fish, sprouts.');
-            add('• <strong>Carbs:</strong> Roti, rice (portion), oats, millets (bajra/jowar/ragi).');
-            add('• <strong>Avoid:</strong> Deep-fried snacks, excessive sugar, refined flour.');
-            add('• <strong>Strategy:</strong> Balanced Mediterranean-style. Whole foods. Moderate all macros.');
-        }
-        add('');
-        add('💡 <strong>Timing:</strong> Spread protein across 4–5 meals. Pre/post-workout carbs help performance.');
-        add('');
-        add('⚠️ Consult a fitness professional for personalized advice.');
-        return lines.join('\n');
-    }
-
-    /* -------- WORKOUT -------- */
-    if (msg.match(/workout|training|exercise|gym|routine|split/)) {
-        add('🏋️ <strong>Workout Plan for ' + st + '</strong>');
-        add('');
-        if (isEndo && isMeso) {
-            add('• <strong>Focus:</strong> Body recomposition — build muscle, lose fat.');
-            add('• <strong>Split:</strong> 4× strength + 2× HIIT per week.');
-            add('• <strong>Lifts:</strong> Squat, deadlift, bench, row, overhead press.');
-            add('• <strong>Cardio:</strong> HIIT 2–3×/week (20 min), plus daily 8–10k steps.');
-        } else if (isEndo) {
-            add('• <strong>Focus:</strong> Fat loss + strength retention.');
-            add('• <strong>Split:</strong> Strength 3–4×/week + HIIT 2–3×/week.');
-            add('• <strong>Lifts:</strong> Compound movements — squat, deadlift, bench, row.');
-            add('• <strong>Cardio:</strong> HIIT 2–3×/week + 8–10k daily steps.');
-        } else if (isEcto) {
-            add('• <strong>Focus:</strong> Muscle gain.');
-            add('• <strong>Split:</strong> Push-pull-legs or upper/lower — 4–5×/week.');
-            add('• <strong>Lifts:</strong> Heavy compound lifts — squat, deadlift, bench, row, overhead press.');
-            add('• <strong>Cardio:</strong> Limit to 1–2×/week (20 min low-intensity).');
-            add('• <strong>Volume:</strong> 10–20 hard sets per muscle/week.');
-        } else {
-            add('• <strong>Focus:</strong> Balanced fitness.');
-            add('• <strong>Split:</strong> Strength 3× + cardio 2× + flexibility 1×.');
-            add('• <strong>Lifts:</strong> Progressive overload on compound lifts.');
-            add('• <strong>Cardio:</strong> 150 min/week moderate.');
-        }
-        add('');
-        add('💡 <strong>Progressive overload:</strong> Add weight or reps weekly. Track everything. Rest 48–72 hrs per muscle.');
-        add('');
-        add('⚠️ Consult a fitness professional for personalized advice.');
-        return lines.join('\n');
-    }
-
-    /* -------- RECOMPOSITION -------- */
-    if (msg.match(/recomp|change|transform|composition|body fat/)) {
-        add('🔄 <strong>Body Recomposition Strategy for ' + st + '</strong>');
-        add('');
-        add('• <strong>Goal:</strong> Lose fat + gain muscle simultaneously.');
-        add('• <strong>Calories:</strong> Maintenance or slight deficit (200–300 kcal below).');
-        add('• <strong>Protein:</strong> 1.6–2.2 g/kg bodyweight (veg +15%).');
-        if (isEndo) add('• <strong>Your type:</strong> Recomp works great — you build strength fast. Prioritize protein + strength training.');
-        else if (isEcto) add('• <strong>Your type:</strong> Lean bulk may be better than recomp — you need surplus to gain.');
-        else add('• <strong>Your type:</strong> Recomp is ideal — you respond well to training.');
-        add('• <strong>Training:</strong> Strength 3–4×/week, progressive overload.');
-        add('• <strong>Cardio:</strong> 2–3×/week (HIIT or brisk walk).');
-        add('• <strong>Sleep:</strong> 7–9 hrs. Recovery is when muscle grows.');
-        add('');
-        add('⚠️ Consult a fitness professional for personalized advice.');
-        return lines.join('\n');
-    }
-
-    /* -------- CARDIO -------- */
-    if (msg.match(/cardio|running|walk|hiit|aerobic/)) {
-        add('🏃 <strong>Cardio Recommendations for ' + st + '</strong>');
-        add('');
-        if (isEndo) {
-            add('• <strong>Type:</strong> HIIT + brisk walks.');
-            add('• <strong>Frequency:</strong> HIIT 2–3×/week (20 min), daily walks.');
-            add('• <strong>Steps:</strong> 8,000–10,000/day.');
-            add('• <strong>Caution:</strong> High-impact cardio (running) may stress joints if overweight — start with cycling/swimming.');
-        } else if (isEcto) {
-            add('• <strong>Type:</strong> Low-intensity (walk, light cycling).');
-            add('• <strong>Frequency:</strong> 1–2×/week only — don\'t burn your surplus!');
-            add('• <strong>Caution:</strong> Excessive cardio will slow muscle gain.');
-        } else {
-            add('• <strong>Type:</strong> Moderate (cycling, swimming, jogging).');
-            add('• <strong>Frequency:</strong> 2–3×/week (30–40 min).');
-            add('• <strong>Steps:</strong> 7,000–10,000/day.');
-        }
-        add('');
-        add('💡 <strong>Combine:</strong> Cardio + strength = best body composition.');
-        add('');
-        add('⚠️ Consult a fitness professional for personalized advice.');
-        return lines.join('\n');
-    }
-
-    /* -------- TIMELINE -------- */
-    if (msg.match(/timeline|how long|results|weeks|months/)) {
-        add('⏰ <strong>Realistic Results Timeline for ' + st + '</strong>');
-        add('');
-        if (isEndo) {
-            add('• <strong>2–4 weeks:</strong> Energy boost, better sleep, visible puffiness loss.');
-            add('• <strong>1–3 months:</strong> 3–5 kg fat loss, strength gains.');
-            add('• <strong>3–6 months:</strong> Visible muscle definition, 5–8 kg fat loss.');
-            add('• <strong>6–12 months:</strong> Significant body recomposition.');
-        } else if (isEcto) {
-            add('• <strong>2–4 weeks:</strong> Appetite improves, energy up.');
-            add('• <strong>1–3 months:</strong> 2–4 kg weight gain.');
-            add('• <strong>3–6 months:</strong> Visible muscle definition.');
-            add('• <strong>6–12 months:</strong> 4–8 kg lean mass (if consistent).');
-        } else {
-            add('• <strong>2–4 weeks:</strong> Energy boost, mood up.');
-            add('• <strong>1–3 months:</strong> Strength gains, body composition improving.');
-            add('• <strong>3–6 months:</strong> Visible muscle definition.');
-            add('• <strong>6–12 months:</strong> Significant transformation.');
-        }
-        add('');
-        add('💡 <strong>Consistency beats intensity.</strong> Track weekly, not daily.');
-        add('');
-        add('⚠️ Consult a fitness professional for personalized advice.');
-        return lines.join('\n');
-    }
-
-    /* -------- SUPPLEMENTS -------- */
-    if (msg.match(/supplement|creatine|protein powder|whey|vitamin/)) {
-        add('💊 <strong>Supplements — Evidence-Based for ' + st + '</strong>');
-        add('');
-        add('• <strong>Creatine monohydrate:</strong> 3–5 g/day — works for all somatotypes. Safe, cheap, proven.');
-        add('• <strong>Protein powder:</strong> Only if you can\'t hit protein target from food.');
-        if (isIndia) add('• <strong>Indian tip:</strong> Soya chunks (₹120/kg), paneer, dal, curd — cheaper than whey for protein.');
-        add('• <strong>Vitamin D3:</strong> Common deficiency in India — check levels, supplement if needed.');
-        add('• <strong>Omega-3:</strong> Fish oil or flax seeds — reduces inflammation.');
-        add('• <strong>Multivitamin:</strong> Optional insurance if diet is poor.');
-        add('• <strong>B12:</strong> Essential for vegans.');
-        add('');
-        add('💡 <strong>Prioritize:</strong> Food > sleep > training > supplements.');
-        add('');
-        add('⚠️ Consult a doctor/dietitian before starting supplements.');
-        return lines.join('\n');
-    }
-
-    /* -------- DEFAULT -------- */
-    add('🧬 <strong>Body Type AI Coach</strong>');
-    add('');
-    add('• Your somatotype: <strong>' + st + '</strong>');
-    add('• Scores: Endo ' + bodyResult.endo.toFixed(1) + ' / Meso ' + bodyResult.meso.toFixed(1) + ' / Ecto ' + bodyResult.ecto.toFixed(1));
-    add('• Region: ' + (isIndia ? '🇮🇳 India' : '🌍 International'));
-    add('');
-    add('I can help with:');
-    add('• 🥗 Diet plan — ask "diet plan"');
-    add('• 🏋️ Workout — ask "workout"');
-    add('• 🔄 Recomposition — ask "recomp"');
-    add('• 🏃 Cardio — ask "cardio"');
-    add('• ⏰ Timeline — ask "timeline"');
-    add('• 💊 Supplements — ask "supplements"');
-    add('');
-    add('⚠️ Consult a fitness professional for personalized advice.');
-    return lines.join('\n');
-}
-
 async function sendAIMessage(prefilled){
     if (isAIProcessing) return;
     var input = document.getElementById('aiChatInput');
-    var message = prefilled || (input ? input.value.trim() : '');
-    if (!message) return;
+    var msg = prefilled || (input ? input.value.trim() : '');
+    if (!msg) return;
 
     isAIProcessing = true;
-    addChatMessage(message, 'user');
+    addChatMessage(msg, 'user');
     if (input && !prefilled) input.value = '';
     showTyping();
 
-    setTimeout(function(){
+    var r = bodyResult;
+    var context = '[Body Type Profile: ' + (currentRegion === 'india' ? 'India (ICMR diet context)' : 'International (Western diet context)') + ']\n';
+    if (r) {
+        context += 'Somatotype: ' + r.somaType + ' (confidence: ' + r.confidence.label + ')\n';
+        context += 'Scores: Endomorphy ' + r.endo.toFixed(1) + '/7, Mesomorphy ' + r.meso.toFixed(1) + '/7, Ectomorphy ' + r.ecto.toFixed(1) + '/7\n';
+    } else {
+        context += 'Note: User has not analyzed their body type yet. Answer generally and prompt them to run the analyzer for personalized advice.\n';
+    }
+    var contextMessage = context + 'Question: ' + msg;
+
+    aiConversationHistory.push({ role: 'user', content: contextMessage });
+    var trimmed = aiConversationHistory.slice(-10);
+
+    try {
+        var response = await fetch(WORKER_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messages: trimmed })
+        });
+        if (!response.ok) throw new Error('Worker HTTP ' + response.status);
+        var data = await response.json();
+        var reply = data && data.choices && data.choices[0] && data.choices[0].message
+            ? data.choices[0].message.content
+            : "Sorry, koi jawab nahi mila. Kripya dobara try karein.";
+
+        aiConversationHistory.push({ role: 'assistant', content: reply });
         hideTyping();
-        var reply = generateSomatoReply(message);
         addChatMessage(reply, 'bot');
+    } catch(e) {
+        hideTyping();
+        aiConversationHistory.pop();
+        console.error('AI Error:', e);
+        addChatMessage('⚠️ <strong>Connection Error</strong><br>AI coach se connect nahi ho pa raha. Please try again.', 'bot');
+    } finally {
         isAIProcessing = false;
-    }, 500 + Math.random() * 400);
+    }
 }
 
 document.querySelectorAll('.ai-suggestion-chip').forEach(function(chip){
