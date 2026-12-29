@@ -129,7 +129,6 @@ body { font-family: 'Inter', sans-serif; background: linear-gradient(145deg, #f0
 body.dark { background: linear-gradient(145deg, #0f172a, #1e293b); }
 .container { max-width: 1400px; margin: 0 auto; }
 
-/* Right padding leaves space for global prefs widget at top-right */
 .international-bar { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; margin-bottom: 20px; padding: 10px 240px 10px 0; border-bottom: 1px solid var(--border); }
 .international-bar select { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text); font-size: 0.85rem; font-family: inherit; cursor: pointer; }
 .controls-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -290,25 +289,11 @@ footer a:hover { text-decoration: underline; }
 }
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 
@@ -674,6 +659,8 @@ var currentLang = 'en';
 var lifeData = null;
 var currentMode = 'quick';
 var lifeHistory = JSON.parse(localStorage.getItem('lifeExpHistory') || '[]');
+var aiConversationHistory = [];
+var WORKER_URL = "https://health-chat.cscneolikhurd.workers.dev/";
 
 /* ==============================================
    REGION MAPPING (page ↔ HealthCalc)
@@ -698,14 +685,14 @@ function escapeHTML(str) {
    THEME + LANGUAGE
    ============================================== */
 function initTheme() {
-  var s = localStorage.getItem('healthcalc_theme') || 'light';
+  var s = localStorage.getItem('hc_theme') || 'light';
   document.body.classList.toggle('dark', s === 'dark');
   document.querySelectorAll('.theme-option').forEach(function(b) {
     b.classList.toggle('active', b.dataset.theme === s);
   });
 }
 function setTheme(t) {
-  localStorage.setItem('healthcalc_theme', t);
+  localStorage.setItem('hc_theme', t);
   document.body.classList.toggle('dark', t === 'dark');
   document.querySelectorAll('.theme-option').forEach(function(b) {
     b.classList.toggle('active', b.dataset.theme === t);
@@ -747,7 +734,6 @@ function setMode(mode) {
   updateUI();
 }
 
-/* User explicitly changes country → save + sync widget */
 function onCountrySelect(country) {
   setCountry(country, false);
   localStorage.setItem('life_country', country);
@@ -761,7 +747,6 @@ function setCountry(country, skipSync) {
   } else {
     indiaBox.classList.remove('show');
   }
-  // Sync with global prefs widget
   if (!skipSync && window.HealthCalc) {
     HealthCalc.setRegion(regionToHealthCalc(country));
   }
@@ -790,17 +775,14 @@ function updateUI() {
   if (height < 100 || height > 250) height = 165;
   if (weight < 20 || weight > 300) weight = 70;
 
-  // Update value badges
   document.getElementById('ageVal').textContent = age;
   document.getElementById('exVal').textContent = exercise;
   document.getElementById('dietVal').textContent = diet + '/5';
   document.getElementById('sleepVal').textContent = sleep;
 
-  // Base life expectancy
   var base = baseData[country] || 77.0;
   if (gender === 'female') base += femaleAdvantage[country] || 4.0;
 
-  // Remaining years from current age
   var remaining;
   if (age < base) {
     remaining = base - age;
@@ -808,11 +790,9 @@ function updateUI() {
     remaining = Math.max(3, 8 - (age - base) * 0.1);
   }
 
-  // Factor breakdown
   var factors = [];
   var modifier = 0;
 
-  // BMI (Asian cutoffs for India)
   var bmi = weight / Math.pow(height / 100, 2);
   var bmiMod = 0;
   if (country === 'IND') {
@@ -829,14 +809,12 @@ function updateUI() {
   modifier += bmiMod;
   factors.push({ label: 'BMI (' + bmi.toFixed(1) + ')', value: bmiMod });
 
-  // Smoking
   var smokeMod = 0;
   if (smoking === 2) smokeMod = -8.0;
   else if (smoking === 1) smokeMod = -2.0;
   modifier += smokeMod;
   if (smokeMod !== 0) factors.push({ label: 'Smoking', value: smokeMod });
 
-  // Alcohol
   var alcMod = 0;
   if (alcohol === 0) alcMod = +0.3;
   else if (alcohol === 1) alcMod = +0.3;
@@ -845,7 +823,6 @@ function updateUI() {
   modifier += alcMod;
   factors.push({ label: 'Alcohol', value: alcMod });
 
-  // Exercise
   var exMod = 0;
   if (exercise < 30) exMod = -3.0;
   else if (exercise < 60) exMod = -1.0;
@@ -855,12 +832,10 @@ function updateUI() {
   modifier += exMod;
   factors.push({ label: 'Exercise', value: exMod });
 
-  // Diet
   var dietMod = (diet - 3) * 0.9;
   modifier += dietMod;
   factors.push({ label: 'Diet quality', value: dietMod });
 
-  // Sleep
   var sleepMod = 0;
   if (sleep < 5.5) sleepMod = -3.0;
   else if (sleep < 6.5) sleepMod = -1.5;
@@ -869,7 +844,6 @@ function updateUI() {
   modifier += sleepMod;
   factors.push({ label: 'Sleep', value: sleepMod });
 
-  // AQI (India only)
   if (country === 'IND') {
     var aqiMod = 0;
     if (aqi === 0) aqiMod = +0.3;
@@ -881,7 +855,6 @@ function updateUI() {
     if (aqiMod !== 0) factors.push({ label: 'Air pollution (AQI)', value: aqiMod });
   }
 
-  // Deep mode adjustments
   if (isDeepMode) {
     var hr = parseInt(document.getElementById('restingHr').value) || 72;
     var hrMod = 0;
@@ -941,11 +914,9 @@ function updateUI() {
     if (chronicMod !== 0) factors.push({ label: 'Chronic condition', value: chronicMod });
   }
 
-  // Calculate lifespan
   var lifespan = age + remaining + modifier;
   lifespan = Math.min(110, Math.max(45, lifespan));
 
-  // Healthspan
   var healthRatio;
   if (modifier < -5) healthRatio = 0.75;
   else if (modifier < -2) healthRatio = 0.82;
@@ -955,7 +926,6 @@ function updateUI() {
 
   var healthspan = lifespan * healthRatio;
 
-  // Display
   document.getElementById('lifespanDisplay').textContent = lifespan.toFixed(1);
   document.getElementById('healthspanNum').textContent = healthspan.toFixed(1);
   document.getElementById('lifespanNum').textContent = lifespan.toFixed(1);
@@ -966,7 +936,6 @@ function updateUI() {
   else subText = 'Survivorship-adjusted for age ' + age;
   document.getElementById('subInfo').textContent = subText;
 
-  // Gap message
   var gap = (lifespan - healthspan).toFixed(1);
   var gapText;
   if (gap < 6) gapText = '🎉 You may spend only ' + gap + ' years in poor health — excellent!';
@@ -974,7 +943,6 @@ function updateUI() {
   else gapText = '⚠️ You may spend ' + gap + ' years in poor health — focus on healthspan habits.';
   document.getElementById('gapText').textContent = gapText;
 
-  // Severe warning
   var severeEl = document.getElementById('severeWarning');
   if (lifespan < base - 10) {
     severeEl.classList.add('show');
@@ -982,7 +950,6 @@ function updateUI() {
     severeEl.classList.remove('show');
   }
 
-  // Country compare
   var baseCountry = baseData[country] || 77.0;
   if (gender === 'female') baseCountry += femaleAdvantage[country] || 4.0;
   var diff = lifespan - baseCountry;
@@ -991,7 +958,6 @@ function updateUI() {
   youEl.textContent = (diff > 0 ? '+' : '') + diff.toFixed(1) + ' yrs';
   youEl.className = diff > 0 ? 'you-better' : (diff < 0 ? 'you-worse' : '');
 
-  // Breakdown display
   factors.sort(function(a, b){ return b.value - a.value; });
   var breakdownHtml = '';
   factors.forEach(function(f) {
@@ -1005,7 +971,6 @@ function updateUI() {
   }
   document.getElementById('breakdownItems').innerHTML = breakdownHtml;
 
-  // Actions
   var actions = [];
   if (smoking === 2) actions.push('🚭 Quit smoking → +7–10 years');
   if (country === 'IND' && aqi >= 3) actions.push('🌫️ Reduce AQI exposure (purifier, N95, avoid morning walks) → +2–5 years');
@@ -1038,9 +1003,6 @@ function updateUI() {
   saveToHistory();
 }
 
-/* ==============================================
-   EVENT LISTENERS
-   ============================================== */
 ['age', 'gender', 'height', 'weight', 'smoking', 'alcohol', 'exercise', 'diet', 'sleep', 'restingHr', 'bpSystolic', 'cholesterol', 'glucose', 'stress', 'mental', 'social', 'chronic', 'aqi'].forEach(function(id) {
   var el = document.getElementById(id);
   if (el) {
@@ -1059,9 +1021,6 @@ function updateUI() {
   }
 });
 
-/* ==============================================
-   RESET
-   ============================================== */
 function resetAll() {
   if (!confirm('Reset all fields to defaults?')) return;
   document.getElementById('age').value = 35;
@@ -1082,7 +1041,6 @@ function resetAll() {
   document.getElementById('social').value = 7;
   document.getElementById('chronic').value = 'none';
   document.getElementById('aqi').value = '2';
-  // Reset country to derived default (from locale) if no explicit choice
   if (localStorage.getItem('life_country')) {
     setCountry(localStorage.getItem('life_country'), true);
   } else if (window.HealthCalc) {
@@ -1092,11 +1050,9 @@ function resetAll() {
   }
   document.getElementById('aiChatMessages').innerHTML =
     '<div class="ai-message-bot"><strong>Chat reset. 👋</strong><br>Adjust your profile above, then ask me about longevity, AQI, diabetes prevention, or Indian foods.</div>';
+  aiConversationHistory = [];
 }
 
-/* ==============================================
-   EXPORT + SHARE
-   ============================================== */
 function exportPDF() {
   if (!lifeData) { alert('Please adjust your profile first.'); return; }
   window.print();
@@ -1123,9 +1079,6 @@ async function shareResult() {
   }
 }
 
-/* ==============================================
-   HISTORY
-   ============================================== */
 function saveToHistory() {
   if (!lifeData) return;
   var now = new Date();
@@ -1172,7 +1125,7 @@ function clearHistory() {
 }
 
 /* ==============================================
-   AI CHAT (XSS-safe)
+   AI CHAT — Connected to Cloudflare Worker + Groq
    ============================================== */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
@@ -1196,34 +1149,12 @@ function hideTyping() { var t = document.getElementById('aiTyping'); if (t) t.re
 
 function getLifeContext() {
   if (!lifeData) return '[User is on Life Expectancy Calculator — no calculation yet. Country: ' + document.getElementById('country').value + ']';
-  var ctx = '[LONGEVITY PROFILE — ' + (lifeData.country === 'IND' ? 'Indian context' : 'International') + ']\n';
-  ctx += '- Current age: ' + lifeData.age + '\n';
-  ctx += '- Gender: ' + lifeData.gender + '\n';
-  ctx += '- Country: ' + lifeData.country + '\n';
-  ctx += '- Estimated lifespan: ' + lifeData.lifespan.toFixed(1) + ' years\n';
-  ctx += '- Estimated healthspan: ' + lifeData.healthspan.toFixed(1) + ' years\n';
-  ctx += '- Health gap: ' + lifeData.gap + ' years in poor health\n';
-  ctx += '- BMI: ' + lifeData.bmi.toFixed(1) + (lifeData.country === 'IND' ? ' (Asian cutoffs)' : '') + '\n';
-  ctx += '- Smoking: ' + ['Never','Former','Current'][lifeData.smoking] + '\n';
-  ctx += '- Alcohol: ' + ['None','Light','Moderate','Heavy'][lifeData.alcohol] + '\n';
-  ctx += '- Exercise: ' + lifeData.exercise + ' min/week\n';
-  ctx += '- Diet quality: ' + lifeData.diet + '/5\n';
-  ctx += '- Sleep: ' + lifeData.sleep + ' hrs/night\n';
-  if (lifeData.country === 'IND') {
-    ctx += '- AQI level: ' + ['Good','Moderate','Poor','Very Poor','Severe'][lifeData.aqi] + '\n';
-  }
-  if (lifeData.factors && lifeData.factors.length) {
-    var negs = lifeData.factors.filter(function(f){ return f.value < -0.5; });
-    if (negs.length) {
-      ctx += '- Top negative factors: ' + negs.map(function(f){ return f.label + ' (' + f.value.toFixed(1) + ' yrs)'; }).join(', ') + '\n';
-    }
-  }
-  if (lifeData.country === 'IND') {
-    ctx += '\n- IMPORTANT: User is in India. Context: India life expectancy 70.8 (SRS 2018-22). Top killers: air pollution (7M+ deaths/year, loses 8-10 yrs in Delhi), diabetes (101M diabetics, onset 10 yrs earlier), TB (highest in world), anemia (57% women), maternal mortality, road accidents. Use Asian BMI (18.5-22.9 healthy). Indian longevity foods: millets (ragi, bajra, jowar), dal + rice combining, curd, amla, haldi + kali mirch, ghee in moderation. Yoga/pranayama (BP + stress).\n';
-  }
-  if (lifeData.gap > 10) {
-    ctx += '- WARNING: Health gap >10 years. Focus on healthspan habits to compress morbidity.\n';
-  }
+  var ctx = '[Longevity Profile: ' + (lifeData.country === 'IND' ? 'India' : lifeData.country) + ']\n';
+  ctx += 'Age: ' + lifeData.age + ', Gender: ' + lifeData.gender + ', BMI: ' + lifeData.bmi.toFixed(1) + '\n';
+  ctx += 'Lifespan: ' + lifeData.lifespan.toFixed(1) + ' yrs, Healthspan: ' + lifeData.healthspan.toFixed(1) + ' yrs, Gap: ' + lifeData.gap + ' yrs\n';
+  ctx += 'Smoking: ' + ['Never','Former','Current'][lifeData.smoking] + ', Alcohol: ' + ['None','Light','Moderate','Heavy'][lifeData.alcohol] + '\n';
+  ctx += 'Exercise: ' + lifeData.exercise + ' min/wk, Diet: ' + lifeData.diet + '/5, Sleep: ' + lifeData.sleep + ' hrs\n';
+  if (lifeData.country === 'IND') ctx += 'AQI: ' + ['Good','Moderate','Poor','Very Poor','Severe'][lifeData.aqi] + '\n';
   return ctx;
 }
 
@@ -1239,34 +1170,31 @@ async function sendAIMessage(prefilled) {
   showTyping();
 
   var context = getLifeContext();
-  var fullPrompt = "You are an expert Longevity & Healthy Aging AI Coach for HealthCalc.in.\n\n" +
-    "Provide evidence-based, structured longevity advice in bullet points.\n" +
-    "Reference the user's lifespan, healthspan, and factor breakdown when relevant.\n" +
-    (lifeData && lifeData.country === 'IND'
-      ? "Use Indian context: AQI pollution, diabetes onset 10 yrs earlier, TB, anemia, millets (ragi/bajra/jowar), dal+rice, curd, amla, haldi+kali mirch, yoga/pranayama. Asian BMI cutoffs. Reference ICMR/SRS.\n"
-      : "Use international context.\n") +
-    "Include specific quantities when suggesting foods.\n" +
-    "Emphasize healthspan (quality years) not just lifespan.\n" +
-    "Keep responses under 200 words. Use **bold** for key facts.\n" +
-    "Never diagnose. Always end with: '⚠️ Consult a healthcare professional for medical advice.'\n\n" +
-    context + "\n\n[USER QUESTION]\n" + msg;
+  var contextMessage = context + '\nQuestion: ' + msg;
+
+  aiConversationHistory.push({ role: 'user', content: contextMessage });
+  var trimmed = aiConversationHistory.slice(-10);
 
   try {
-    var response = await fetch('/api/chat', {
+    var response = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
+      body: JSON.stringify({ messages: trimmed })
     });
-    if (!response.ok) throw new Error('HTTP ' + response.status);
+    if (!response.ok) throw new Error('Worker HTTP ' + response.status);
     var data = await response.json();
+    var reply = data && data.choices && data.choices[0] && data.choices[0].message
+      ? data.choices[0].message.content
+      : "Sorry, koi jawab nahi mila. Kripya dobara try karein.";
+
+    aiConversationHistory.push({ role: 'assistant', content: reply });
     hideTyping();
-    if (data && data.reply && data.reply.trim()) addChatMessage(data.reply, 'bot');
-    else if (data && data.message && data.message.trim()) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
+    addChatMessage(reply, 'bot');
   } catch(e) {
     hideTyping();
+    aiConversationHistory.pop();
     console.error('AI Error:', e);
-    addChatMessage('⏳ <strong>Connection Error</strong><br>AI coach se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: quit smoking (+7-10 yrs), reduce AQI exposure, 150+ min exercise/week, 7-9 hrs sleep, Indian diet (millets, dal, curd), manage BMI 18.5-22.9.<br><br>⚠️ Consult a doctor.', 'bot');
+    addChatMessage('⏳ <strong>Connection Error</strong><br>AI coach se connect nahi ho pa raha. Please try again.', 'bot');
   } finally {
     isAIProcessing = false;
   }
@@ -1280,7 +1208,6 @@ document.getElementById('aiSendBtn').addEventListener('click', function() { send
 /* ==============================================
    INIT — synced with HealthCalc
    ============================================== */
-// 1. Country: saved preference → HealthCalc locale → 'USA' fallback
 if (localStorage.getItem('life_country')) {
   setCountry(localStorage.getItem('life_country'), true);
 } else if (window.HealthCalc) {
@@ -1289,7 +1216,6 @@ if (localStorage.getItem('life_country')) {
   setCountry('USA', true);
 }
 
-// 2. Sync on widget changes (only if user hasn't manually chosen)
 window.addEventListener('healthcalc:prefsChanged', function(e) {
   if (e.detail.guideline) {
     var targetCountry = healthCalcToRegion(e.detail.guideline);
@@ -1299,7 +1225,6 @@ window.addEventListener('healthcalc:prefsChanged', function(e) {
   }
 });
 
-// 3. Render
 renderHistory();
 updateUI();
 </script>
