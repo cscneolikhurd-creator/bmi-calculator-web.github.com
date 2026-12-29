@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#fa709a">
 
 <title>Metabolic Age Calculator 2026: India (ICMR + Asian BMI + Thyroid) + International | AI Coach | HealthCalc</title>
-<meta name="description" content="Free Metabolic Age Calculator with India-specific context (Asian BMI, thyroid, PCOS, diabetes, Indian foods, yoga/surya namaskar). Mifflin-St Jeor + Katch-McArdle BMR, metabolic health score, +95% confidence range, AI metabolism coach, bilingual EN/HI.">
+<meta name="description" content="Free Metabolic Age Calculator with India-specific context (Asian BMI, thyroid, PCOS, diabetes, Indian foods, yoga/surya namaskar). Mifflin-St Jeor + Katch-McArdle BMR, metabolic health score, ±10% confidence range, AI metabolism coach, 5 languages (EN/HI/ES/FR/AR).">
 <meta name="keywords" content="metabolic age calculator india, bmr calculator india, asian bmi metabolic, thyroid bmr, pcos metabolism, indian metabolism, surya namaskar metabolism, millet metabolism, metabolic health india">
 <meta name="author" content="HealthCalc">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -16,6 +16,9 @@
 <link rel="alternate" hreflang="en" href="https://healthcalc.in/metabolic-age.html">
 <link rel="alternate" hreflang="en-in" href="https://healthcalc.in/metabolic-age.html">
 <link rel="alternate" hreflang="hi-in" href="https://healthcalc.in/metabolic-age.html">
+<link rel="alternate" hreflang="es" href="https://healthcalc.in/metabolic-age.html">
+<link rel="alternate" hreflang="fr" href="https://healthcalc.in/metabolic-age.html">
+<link rel="alternate" hreflang="ar" href="https://healthcalc.in/metabolic-age.html">
 <link rel="alternate" hreflang="x-default" href="https://healthcalc.in/metabolic-age.html">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +26,7 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
 <meta property="og:title" content="Metabolic Age Calculator | India (Thyroid + Asian BMI) + International">
-<meta property="og:description" content="India-specific: thyroid, PCOS, Asian BMI, Indian foods, yoga. BMR + metabolic health score, AI coach.">
+<meta property="og:description" content="India-specific: thyroid, PCOS, Asian BMI, Indian foods, yoga. BMR + metabolic health score, 5 languages, AI coach.">
 <meta property="og:url" content="https://healthcalc.in/metabolic-age.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://healthcalc.in/assets/metabolic-age-og.jpg">
@@ -52,7 +55,7 @@
       "browserRequirements": "Requires JavaScript",
       "description": "Metabolic age calculator with India-specific context (Asian BMI, thyroid, PCOS, diabetes) and Mifflin-St Jeor + Katch-McArdle BMR formulas.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "es", "fr", "ar"],
       "featureList": [
         "Mifflin-St Jeor BMR",
         "Katch-McArdle BMR (needs body fat %)",
@@ -61,9 +64,9 @@
         "Thyroid warning",
         "PCOS context",
         "Diabetes context",
-        "95% confidence range",
+        "±10% confidence range",
         "AI metabolism coach",
-        "Bilingual English / Hindi"
+        "5 languages (EN/HI/ES/FR/AR)"
       ],
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.6", "ratingCount": "1087" }
     },
@@ -73,7 +76,7 @@
       "url": "https://healthcalc.in/metabolic-age.html",
       "name": "Metabolic Age Calculator - India & International",
       "description": "Calculate metabolic age with India-specific Asian BMI and thyroid context.",
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "es", "fr", "ar"],
       "isPartOf": { "@type": "WebSite", "@id": "https://healthcalc.in/#website", "url": "https://healthcalc.in", "name": "HealthCalc" },
       "about": { "@type": "MedicalCondition", "name": "Metabolic Health" },
       "audience": { "@type": "PeopleAudience", "audienceType": "Adults" },
@@ -108,6 +111,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="global.css">
 
 <style>
 :root {
@@ -128,17 +132,19 @@ body.dark {
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: 'Inter', sans-serif; background: var(--bg-gradient); min-height: 100vh; padding: 20px; color: var(--text); transition: all 0.3s; }
+body.lang-ar { font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif; }
+body.lang-ar .top-nav, body.lang-ar .international-bar { direction: rtl; }
 .container { max-width: 950px; margin: 0 auto; }
 
-.top-nav { background: rgba(255,255,255,0.9); padding: 12px 20px; border-radius: 100px; margin-bottom: 20px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; position: sticky; top: 16px; z-index: 1000; backdrop-filter: blur(12px); }
+.top-nav { background: rgba(255,255,255,0.9); padding: 12px 240px 12px 20px; border-radius: 100px; margin-bottom: 20px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; position: sticky; top: 16px; z-index: 1000; backdrop-filter: blur(12px); }
 body.dark .top-nav { background: rgba(30,41,59,0.9); }
 .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
 .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 12px; padding: 8px 14px; border-radius: 50px; transition: all 0.3s; white-space: nowrap; }
 .nav-links a:hover, .nav-links a.active { background: var(--primary); color: white; }
 .nav-tools { display: flex; gap: 8px; align-items: center; }
 .theme-btn { background: var(--card-bg); border: 1px solid var(--border); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 16px; color: var(--text); display: flex; align-items: center; justify-content: center; }
-.lang-toggle { display: flex; gap: 4px; }
-.lang-btn { padding: 6px 12px; border: 1px solid var(--border); border-radius: 50px; font-size: 12px; font-weight: 700; cursor: pointer; background: var(--card-bg); color: var(--text-muted); transition: all 0.2s; font-family: inherit; }
+.lang-toggle { display: flex; gap: 3px; flex-wrap: wrap; }
+.lang-btn { padding: 5px 9px; border: 1px solid var(--border); border-radius: 50px; font-size: 11px; font-weight: 700; cursor: pointer; background: var(--card-bg); color: var(--text-muted); transition: all 0.2s; font-family: inherit; }
 .lang-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
 .hero { text-align: center; margin-bottom: 20px; }
@@ -281,28 +287,23 @@ body.dark .info-panel { background: #4a1f38; color: #fbcfe8; }
 footer { text-align: center; margin-top: 20px; font-size: 11px; color: rgba(255,255,255,0.85); padding: 16px 0; }
 footer a { color: white; }
 
-@media(max-width: 600px) { .ai-chat-messages { height: 190px; } .age-circle { width: 90px; height: 90px; } .age-circle .value { font-size: 22px; } .top-nav { padding: 10px 14px; } }
+@media(max-width: 768px) {
+  .top-nav { padding: 12px 140px 12px 14px; }
+  .ai-chat-messages { height: 190px; }
+  .age-circle { width: 90px; height: 90px; }
+  .age-circle .value { font-size: 22px; }
+  .lang-btn { padding: 4px 8px; font-size: 10px; }
+}
+@media(max-width: 480px) {
+  .top-nav { padding: 10px 120px 10px 14px; }
+}
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 <div class="container">
@@ -315,9 +316,12 @@ footer a { color: white; }
       <a href="metabolic-age.html" class="active"><i class="fas fa-bolt"></i> Metabolic Age</a>
     </div>
     <div class="nav-tools">
-      <div class="lang-toggle">
+      <div class="lang-toggle" id="langToggle">
         <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
         <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिं</button>
+        <button class="lang-btn" data-lang="es" onclick="setLanguage('es')">ES</button>
+        <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+        <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">عر</button>
       </div>
       <button class="theme-btn" id="themeToggleBtn" aria-label="Toggle theme"><i class="fas fa-moon" id="themeIcon"></i></button>
     </div>
@@ -328,21 +332,21 @@ footer a { color: white; }
     <h1>Metabolic Age Calculator</h1>
     <p id="heroSubtitle">Compare your metabolism with BMR analysis. <strong>India-specific</strong>: Asian BMI, thyroid warning, PCOS context, Indian foods (millets, dal), yoga/surya namaskar + AI metabolism coach.</p>
     <div class="badges">
-      <span class="badge"><i class="fas fa-flag"></i> India + International</span>
-      <span class="badge"><i class="fas fa-flask"></i> Mifflin + Katch-McArdle</span>
-      <span class="badge"><i class="fas fa-chart-line"></i> BMR Analysis</span>
+      <span class="badge"><i class="fas fa-flag"></i> <span id="badge1">India + International</span></span>
+      <span class="badge"><i class="fas fa-flask"></i> <span id="badge2">Mifflin + Katch-McArdle</span></span>
+      <span class="badge"><i class="fas fa-chart-line"></i> <span id="badge3">BMR Analysis</span></span>
       <span class="badge"><i class="fas fa-robot"></i> AI Coach</span>
-      <span class="badge"><i class="fas fa-lock"></i> 100% Private</span>
+      <span class="badge"><i class="fas fa-lock"></i> <span id="badge4">100% Private</span></span>
     </div>
   </div>
 
   <div class="privacy-badge">
-    <i class="fas fa-lock"></i> All calculations run in your browser. Data never leaves your device.
+    <i class="fas fa-lock"></i> <span id="privacyText">All calculations run in your browser. Data never leaves your device.</span>
   </div>
 
   <div class="international-bar">
     <div class="region-selector">
-      <label for="region"><i class="fas fa-globe-asia"></i> Region:</label>
+      <label for="region"><i class="fas fa-globe-asia"></i> <span id="regionLabel">Region:</span></label>
       <select id="region" onchange="setRegion(this.value)">
         <option value="india" selected>🇮🇳 India (Asian BMI, thyroid, PCOS)</option>
         <option value="international">🌍 International (Western BMI)</option>
@@ -352,17 +356,17 @@ footer a { color: white; }
 
   <div class="card">
     <div class="unit-toggle">
-      <button class="unit-btn active" data-unit="metric" onclick="setUnit('metric')">🌏 Metric (kg/cm)</button>
-      <button class="unit-btn" data-unit="imperial" onclick="setUnit('imperial')">🌎 Imperial (lbs/in)</button>
+      <button class="unit-btn active" data-unit="metric" onclick="setUnit('metric')">🌏 <span id="metricLabel">Metric (kg/cm)</span></button>
+      <button class="unit-btn" data-unit="imperial" onclick="setUnit('imperial')">🌎 <span id="imperialLabel">Imperial (lbs/in)</span></button>
     </div>
 
     <div class="row-2">
       <div class="form-group">
-        <label for="age"><i class="fas fa-calendar-alt"></i> Age (18–100)</label>
+        <label for="age"><i class="fas fa-calendar-alt"></i> <span id="ageLabel">Age (18–100)</span></label>
         <input type="number" id="age" value="35" min="18" max="100">
       </div>
       <div class="form-group">
-        <label for="gender"><i class="fas fa-venus-mars"></i> Gender</label>
+        <label for="gender"><i class="fas fa-venus-mars"></i> <span id="genderLabel">Gender</span></label>
         <select id="gender">
           <option value="male">Male</option>
           <option value="female" selected>Female</option>
@@ -373,11 +377,11 @@ footer a { color: white; }
     <div id="metricFields">
       <div class="row-2">
         <div class="form-group">
-          <label for="weightKg"><i class="fas fa-weight-scale"></i> Weight (kg)</label>
+          <label for="weightKg"><i class="fas fa-weight-scale"></i> <span id="weightLabel">Weight (kg)</span></label>
           <input type="number" id="weightKg" value="70" step="0.1" min="20" max="300">
         </div>
         <div class="form-group">
-          <label for="heightCm"><i class="fas fa-arrows-up-down"></i> Height (cm)</label>
+          <label for="heightCm"><i class="fas fa-arrows-up-down"></i> <span id="heightLabel">Height (cm)</span></label>
           <input type="number" id="heightCm" value="170" step="0.1" min="100" max="250">
         </div>
       </div>
@@ -385,18 +389,18 @@ footer a { color: white; }
     <div id="imperialFields" style="display:none">
       <div class="row-2">
         <div class="form-group">
-          <label for="weightLbs"><i class="fas fa-weight-scale"></i> Weight (lbs)</label>
+          <label for="weightLbs"><i class="fas fa-weight-scale"></i> <span id="weightLabelImp">Weight (lbs)</span></label>
           <input type="number" id="weightLbs" value="154" step="0.1" min="44" max="660">
         </div>
         <div class="form-group">
-          <label for="heightIn"><i class="fas fa-arrows-up-down"></i> Height (inches)</label>
+          <label for="heightIn"><i class="fas fa-arrows-up-down"></i> <span id="heightLabelImp">Height (inches)</span></label>
           <input type="number" id="heightIn" value="67" step="0.1" min="39" max="98">
         </div>
       </div>
     </div>
 
     <div class="form-group">
-      <label for="activity"><i class="fas fa-running"></i> Activity Level</label>
+      <label for="activity"><i class="fas fa-running"></i> <span id="activityLabel">Activity Level</span></label>
       <select id="activity">
         <option value="1.2">Sedentary (desk job, little exercise)</option>
         <option value="1.375" selected>Lightly active (1–3 days/week)</option>
@@ -409,12 +413,12 @@ footer a { color: white; }
 
     <div class="row-2">
       <div class="form-group">
-        <label for="bodyFat"><i class="fas fa-percentage"></i> Body Fat % (optional, for Katch-McArdle)</label>
+        <label for="bodyFat"><i class="fas fa-percentage"></i> <span id="bfLabel">Body Fat % (optional, for Katch-McArdle)</span></label>
         <input type="number" id="bodyFat" placeholder="e.g., 22" min="3" max="60" step="0.1">
         <div class="input-hint">Use Body Fat Calculator if unsure. Better BMR accuracy for athletes/obese.</div>
       </div>
       <div class="form-group">
-        <label for="formula"><i class="fas fa-flask"></i> BMR Formula</label>
+        <label for="formula"><i class="fas fa-flask"></i> <span id="formulaLabel">BMR Formula</span></label>
         <select id="formula">
           <option value="mifflin" selected>Mifflin-St Jeor (default)</option>
           <option value="katch">Katch-McArdle (needs body fat %)</option>
@@ -424,7 +428,7 @@ footer a { color: white; }
     </div>
 
     <div class="form-group">
-      <label for="thyroid"><i class="fas fa-shield-halved"></i> Thyroid Status</label>
+      <label for="thyroid"><i class="fas fa-shield-halved"></i> <span id="thyroidLabel">Thyroid Status</span></label>
       <select id="thyroid" onchange="onThyroidChange()">
         <option value="normal" selected>Normal / Unknown</option>
         <option value="hypo_untreated">Hypothyroidism (untreated)</option>
@@ -435,7 +439,7 @@ footer a { color: white; }
     </div>
 
     <div class="form-group" id="pcosGroup">
-      <label for="pcos"><i class="fas fa-venus"></i> PCOS / PCOD</label>
+      <label for="pcos"><i class="fas fa-venus"></i> <span id="pcosLabel">PCOS / PCOD</span></label>
       <select id="pcos">
         <option value="no" selected>No / Not applicable</option>
         <option value="yes">Yes, diagnosed with PCOS/PCOD</option>
@@ -445,49 +449,41 @@ footer a { color: white; }
     </div>
 
     <button class="btn-primary" id="calcBtn" onclick="calculateMetabolicAge(true)">
-      <i class="fas fa-calculator"></i> Calculate Metabolic Age
+      <i class="fas fa-calculator"></i> <span id="calcBtnText">Calculate Metabolic Age</span>
     </button>
 
     <div class="btn-group">
-      <button class="btn-outline" onclick="resetAll()"><i class="fas fa-redo"></i> Reset</button>
-      <button class="btn-outline" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> PDF</button>
-      <button class="btn-outline btn-share" onclick="shareResult()"><i class="fas fa-share-alt"></i> Share</button>
+      <button class="btn-outline" onclick="resetAll()"><i class="fas fa-redo"></i> <span id="resetText">Reset</span></button>
+      <button class="btn-outline" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> <span id="exportText">PDF</span></button>
+      <button class="btn-outline btn-share" onclick="shareResult()"><i class="fas fa-share-alt"></i> <span id="shareText">Share</span></button>
     </div>
 
     <div class="age-comparison">
       <div class="age-circle">
-        <div class="age-label-small">YOUR AGE</div>
+        <div class="age-label-small" id="actualAgeLabel">YOUR AGE</div>
         <div class="value" id="actualAge">—</div>
       </div>
       <div class="vs">VS</div>
       <div class="age-circle meta">
-        <div class="age-label-small">METABOLIC AGE</div>
+        <div class="age-label-small" id="metaAgeLabel">METABOLIC AGE</div>
         <div class="value" id="metaAge" aria-live="polite">—</div>
       </div>
     </div>
 
-    <div class="severe-warning" id="severeWarning">
-      🚨 <strong>Consult a doctor:</strong> Your metabolic age is significantly higher than your actual age. Consider getting <strong>TSH, HbA1c, lipid profile, and Vitamin D</strong> tested. India has high rates of undiagnosed thyroid disease and diabetes. Do not ignore this.
-    </div>
-
-    <div class="thyroid-warning" id="thyroidWarning">
-      ⚠️ <strong>Thyroid note:</strong> Hypothyroidism can lower BMR by 15–40%, making your metabolic age appear older than actual. If you have thyroid disease, BMR formulas will underestimate your metabolism. Consult an endocrinologist and take medication as prescribed.
-    </div>
-
-    <div class="pcos-warning" id="pcosWarning">
-      🌸 <strong>PCOS context:</strong> PCOS affects 1 in 5 Indian women and is linked to insulin resistance which impairs metabolism. Strength training + low-GI diet (millets, dal) + weight management (5–10% loss) significantly improve metabolic health. If prescribed, metformin helps.
-    </div>
+    <div class="severe-warning" id="severeWarning"></div>
+    <div class="thyroid-warning" id="thyroidWarning"></div>
+    <div class="pcos-warning" id="pcosWarning"></div>
 
     <div class="health-score">
       <div class="score-value" id="healthScore">--</div>
-      <div style="font-size:11px;color:var(--text-muted);font-weight:600;">METABOLIC HEALTH SCORE</div>
+      <div style="font-size:11px;color:var(--text-muted);font-weight:600;" id="scoreTitle">METABOLIC HEALTH SCORE</div>
       <div class="score-bar"><div class="score-fill" id="scoreFill" style="width:0%"></div></div>
       <div class="score-category" id="scoreCategory">—</div>
       <div id="scoreMessage" style="font-size:12px;margin-top:8px;color:var(--text-muted);">—</div>
     </div>
 
     <div class="bmr-box">
-      <div style="font-size:12px;color:var(--text-muted);font-weight:600;">YOUR BMR</div>
+      <div style="font-size:12px;color:var(--text-muted);font-weight:600;" id="bmrTitle">YOUR BMR</div>
       <div class="bmr-value" id="bmrValue">—</div>
       <div class="bmr-sub" id="bmrPercent">—</div>
       <div class="bmr-range" id="bmrRange">—</div>
@@ -509,12 +505,12 @@ footer a { color: white; }
     </div>
 
     <div style="margin:12px 0;">
-      <h4 style="font-size:13px;margin-bottom:8px;color:var(--text);"><i class="fas fa-lightbulb" style="color:var(--primary);"></i> Improvement Plan</h4>
+      <h4 style="font-size:13px;margin-bottom:8px;color:var(--text);"><i class="fas fa-lightbulb" style="color:var(--primary);"></i> <span id="planHeading">Improvement Plan</span></h4>
       <div id="planList"></div>
     </div>
 
     <div class="india-tip" id="indiaTip" style="display:block;">
-      <h4><i class="fas fa-flag"></i> Indian Metabolism Boosters</h4>
+      <h4><i class="fas fa-flag"></i> <span id="indiaTipHeading">Indian Metabolism Boosters</span></h4>
       <ul id="indiaTips">
         <li><strong>Millets (bajra, jowar, ragi)</strong> — low-GI carbs, better metabolic profile than white rice</li>
         <li><strong>Dal + rice combining</strong> — complete protein, supports muscle (millets better than white rice)</li>
@@ -532,7 +528,7 @@ footer a { color: white; }
 
     <div class="ai-chat-panel">
       <div class="ai-chat-header">
-        <span>⚡ Metabolism AI Coach</span>
+        <span id="aiHeaderText">⚡ Metabolism AI Coach</span>
         <span class="ai-chat-status">🟢 Online</span>
       </div>
       <div class="ai-chat-messages" id="aiChatMessages" role="log">
@@ -554,7 +550,7 @@ footer a { color: white; }
 
     <div style="margin-top:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <h4 style="font-size:13px; font-weight:800;"><i class="fas fa-history" style="color:var(--primary);"></i> History</h4>
+        <h4 style="font-size:13px; font-weight:800;"><i class="fas fa-history" style="color:var(--primary);"></i> <span id="historyTitle">History</span></h4>
         <button onclick="clearHistory()" style="background:none; border:1px solid var(--primary); color:var(--primary); padding:4px 12px; border-radius:6px; cursor:pointer; font-size:11px; font-weight:600;">Clear</button>
       </div>
       <div id="historyList"><p style="color:var(--text-muted); text-align:center; font-size:12px;">No calculations yet.</p></div>
@@ -625,6 +621,7 @@ footer a { color: white; }
   <p><strong>Last reviewed:</strong> January 2026 | <strong>Reviewed by:</strong> HealthCalc Medical Review Team</p>
 </section>
 
+<script src="global.js"></script>
 <script>
 /* ============================================
    GLOBAL STATE
@@ -635,6 +632,17 @@ var currentRegion = 'india';
 var currentLang = 'en';
 var metabolicData = null;
 var metabolicHistory = JSON.parse(localStorage.getItem('metabolicAgeHistory') || '[]');
+var aiConversationHistory = [];
+var WORKER_URL = "https://health-chat.cscneolikhurd.workers.dev/";
+
+var SYSTEM_PROMPT = "You are an expert Metabolism & Metabolic Health AI Coach for HealthCalc.in. " +
+    "Provide evidence-based, structured advice in bullet points. " +
+    "Reference the user's BMR, metabolic age, BMI, and health score when relevant. " +
+    "When user is in India: use Indian context — Asian BMI cutoffs (18.5-22.9 normal, 23-24.9 overweight, ≥25 obese), thyroid warning (1 in 10 Indians), PCOS (1 in 5 Indian women), Indian foods (millets, dal, ghee, curd), surya namaskar, yoga, strength training. Reference ICMR guidelines. " +
+    "When user is international: use Western context. " +
+    "Include specific quantities when suggesting foods. " +
+    "Keep responses under 200 words. Use **bold** for key numbers. " +
+    "Never diagnose. Always end with: '⚠️ Consult an endocrinologist/doctor for personalized medical advice.'";
 
 /* ============================================
    HELPERS
@@ -644,44 +652,152 @@ function escapeHTML(str) {
 }
 
 /* ============================================
-   THEME + LANGUAGE + REGION
+   THEME + LANGUAGE + REGION — synced with global widget
    ============================================ */
+function applyTheme(t) {
+  document.body.classList.toggle('dark', t === 'dark');
+  var icon = document.getElementById('themeIcon');
+  if (icon) icon.className = t === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  try { localStorage.setItem('hc_theme', t); localStorage.setItem('healthcalc_theme', t); } catch(e) {}
+}
 function initTheme() {
-  var s = localStorage.getItem('hc_theme') || 'light';
-  document.body.classList.toggle('dark', s === 'dark');
-  document.getElementById('themeIcon').className = s === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  var s = localStorage.getItem('hc_theme') || localStorage.getItem('healthcalc_theme') || 'light';
+  applyTheme(s);
 }
 function toggleTheme() {
   var isDark = document.body.classList.contains('dark');
-  var newTheme = isDark ? 'light' : 'dark';
-  localStorage.setItem('hc_theme', newTheme);
-  document.body.classList.toggle('dark', !isDark);
-  document.getElementById('themeIcon').className = !isDark ? 'fas fa-sun' : 'fas fa-moon';
+  applyTheme(isDark ? 'light' : 'dark');
 }
 document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
 initTheme();
+
+/* ============================================
+   5-LANGUAGE TRANSLATIONS (EN / HI / ES / FR / AR)
+   ============================================ */
+var TRANSLATIONS = {
+  en: {
+    heroSubtitle: 'Compare your metabolism with BMR analysis. <strong>India-specific</strong>: Asian BMI, thyroid warning, PCOS context, Indian foods (millets, dal), yoga/surya namaskar + AI metabolism coach.',
+    badge1: 'India + International', badge2: 'Mifflin + Katch-McArdle', badge3: 'BMR Analysis', badge4: '100% Private',
+    privacyText: 'All calculations run in your browser. Data never leaves your device.',
+    regionLabel: 'Region:', metricLabel: 'Metric (kg/cm)', imperialLabel: 'Imperial (lbs/in)',
+    ageLabel: 'Age (18–100)', genderLabel: 'Gender', weightLabel: 'Weight (kg)', heightLabel: 'Height (cm)',
+    weightLabelImp: 'Weight (lbs)', heightLabelImp: 'Height (inches)',
+    activityLabel: 'Activity Level', bfLabel: 'Body Fat % (optional, for Katch-McArdle)',
+    formulaLabel: 'BMR Formula', thyroidLabel: 'Thyroid Status', pcosLabel: 'PCOS / PCOD',
+    calcBtnText: 'Calculate Metabolic Age', resetText: 'Reset', exportText: 'PDF', shareText: 'Share',
+    actualAgeLabel: 'YOUR AGE', metaAgeLabel: 'METABOLIC AGE',
+    scoreTitle: 'METABOLIC HEALTH SCORE', bmrTitle: 'YOUR BMR',
+    planHeading: 'Improvement Plan', indiaTipHeading: 'Indian Metabolism Boosters',
+    aiHeaderText: '⚡ Metabolism AI Coach', historyTitle: 'History',
+    severeWarning: '🚨 <strong>Consult a doctor:</strong> Your metabolic age is significantly higher than your actual age. Consider getting <strong>TSH, HbA1c, lipid profile, and Vitamin D</strong> tested. India has high rates of undiagnosed thyroid disease and diabetes. Do not ignore this.',
+    thyroidWarning: '⚠️ <strong>Thyroid note:</strong> Hypothyroidism can lower BMR by 15–40%, making your metabolic age appear older than actual. If you have thyroid disease, BMR formulas will underestimate your metabolism. Consult an endocrinologist and take medication as prescribed.',
+    pcosWarning: '🌸 <strong>PCOS context:</strong> PCOS affects 1 in 5 Indian women and is linked to insulin resistance which impairs metabolism. Strength training + low-GI diet (millets, dal) + weight management (5–10% loss) significantly improve metabolic health. If prescribed, metformin helps.'
+  },
+  hi: {
+    heroSubtitle: 'अपने मेटाबॉलिज़्म की तुलना BMR विश्लेषण से करें। <strong>भारत-विशिष्ट</strong>: एशियन BMI, थायरॉइड चेतावनी, PCOS संदर्भ, भारतीय आहार (मिलेट, दाल), योग/सूर्य नमस्कार + AI मेटाबॉलिज़्म कोच।',
+    badge1: 'भारत + अंतर्राष्ट्रीय', badge2: 'Mifflin + Katch-McArdle', badge3: 'BMR विश्लेषण', badge4: '100% निजी',
+    privacyText: 'सभी गणनाएँ ब्राउज़र में। डेटा सुरक्षित।',
+    regionLabel: 'क्षेत्र:', metricLabel: 'मीट्रिक (कि.ग्रा./से.मी.)', imperialLabel: 'इम्पीरियल (पाउंड/इंच)',
+    ageLabel: 'आयु (18–100)', genderLabel: 'लिंग', weightLabel: 'वजन (कि.ग्रा.)', heightLabel: 'ऊंचाई (से.मी.)',
+    weightLabelImp: 'वजन (पाउंड)', heightLabelImp: 'ऊंचाई (इंच)',
+    activityLabel: 'गतिविधि स्तर', bfLabel: 'बॉडी फैट % (वैकल्पिक, Katch-McArdle के लिए)',
+    formulaLabel: 'BMR सूत्र', thyroidLabel: 'थायरॉइड स्थिति', pcosLabel: 'PCOS / PCOD',
+    calcBtnText: 'मेटाबॉलिक आयु कैलकुलेट करें', resetText: 'रीसेट', exportText: 'PDF', shareText: 'शेयर',
+    actualAgeLabel: 'आपकी आयु', metaAgeLabel: 'मेटाबॉलिक आयु',
+    scoreTitle: 'मेटाबॉलिक स्वास्थ्य स्कोर', bmrTitle: 'आपका BMR',
+    planHeading: 'सुधार योजना', indiaTipHeading: 'भारतीय मेटाबॉलिज़्म बूस्टर',
+    aiHeaderText: '⚡ मेटाबॉलिज़्म AI कोच', historyTitle: 'इतिहास',
+    severeWarning: '🚨 <strong>डॉक्टर से मिलें:</strong> आपकी मेटाबॉलिक आयु आपकी वास्तविक आयु से बहुत अधिक है। <strong>TSH, HbA1c, लिपिड प्रोफ़ाइल, और विटामिन D</strong> की जाँच करवाएं। भारत में थायरॉइड और डायबिटीज़ का उच्च अनुपात है।',
+    thyroidWarning: '⚠️ <strong>थायरॉइड नोट:</strong> हाइपोथायरॉइडिज़्म BMR को 15–40% तक कम कर सकता है। थायरॉइड रोग में BMR सूत्र आपके मेटाबॉलिज़्म को कम आंकेंगे। एंडोक्रिनोलॉजिस्ट से मिलें और दवा लें।',
+    pcosWarning: '🌸 <strong>PCOS संदर्भ:</strong> भारत में 5 में से 1 महिला को PCOS है और यह इंसुलिन प्रतिरोध से जुड़ा है। स्ट्रेंथ ट्रेनिंग + लो-GI आहार (मिलेट, दाल) + वजन प्रबंधन (5–10% कमी) मदद करते हैं।'
+  },
+  es: {
+    heroSubtitle: 'Compara tu metabolismo con análisis de BMR. <strong>Específico para India</strong>: IMC asiático, advertencia de tiroides, contexto de SOP, alimentos indios (mijo, dal), yoga/surya namaskar + entrenador IA de metabolismo.',
+    badge1: 'India + Internacional', badge2: 'Mifflin + Katch-McArdle', badge3: 'Análisis BMR', badge4: '100% Privado',
+    privacyText: 'Todos los cálculos se ejecutan en tu navegador. Los datos nunca salen de tu dispositivo.',
+    regionLabel: 'Región:', metricLabel: 'Métrico (kg/cm)', imperialLabel: 'Imperial (lbs/in)',
+    ageLabel: 'Edad (18–100)', genderLabel: 'Género', weightLabel: 'Peso (kg)', heightLabel: 'Altura (cm)',
+    weightLabelImp: 'Peso (lbs)', heightLabelImp: 'Altura (pulgadas)',
+    activityLabel: 'Nivel de actividad', bfLabel: '% Grasa corporal (opcional, para Katch-McArdle)',
+    formulaLabel: 'Fórmula BMR', thyroidLabel: 'Estado de tiroides', pcosLabel: 'SOP / SOPQ',
+    calcBtnText: 'Calcular edad metabólica', resetText: 'Reiniciar', exportText: 'PDF', shareText: 'Compartir',
+    actualAgeLabel: 'TU EDAD', metaAgeLabel: 'EDAD METABÓLICA',
+    scoreTitle: 'PUNTUACIÓN DE SALUD METABÓLICA', bmrTitle: 'TU BMR',
+    planHeading: 'Plan de mejora', indiaTipHeading: 'Potenciadores metabólicos indios',
+    aiHeaderText: '⚡ Entrenador IA de Metabolismo', historyTitle: 'Historial',
+    severeWarning: '🚨 <strong>Consulta a un médico:</strong> Tu edad metabólica es significativamente mayor que tu edad real. Considera hacerte <strong>TSH, HbA1c, perfil lipídico y vitamina D</strong>. La India tiene altas tasas de enfermedades tiroideas y diabetes no diagnosticadas.',
+    thyroidWarning: '⚠️ <strong>Nota de tiroides:</strong> El hipotiroidismo puede reducir el BMR en 15–40%. Si tienes enfermedad tiroidea, las fórmulas de BMR subestimarán tu metabolismo. Consulta a un endocrinólogo.',
+    pcosWarning: '🌸 <strong>Contexto de SOP:</strong> El SOP afecta a 1 de cada 5 mujeres indias y está relacionado con resistencia a la insulina. Entrenamiento de fuerza + dieta baja en IG (mijo, dal) + control de peso (5–10%) ayudan.'
+  },
+  fr: {
+    heroSubtitle: 'Comparez votre métabolisme avec une analyse du BMR. <strong>Spécifique à l\'Inde</strong> : IMC asiatique, alerte thyroïde, contexte SOP, aliments indiens (millet, dal), yoga/surya namaskar + coach IA métabolique.',
+    badge1: 'Inde + International', badge2: 'Mifflin + Katch-McArdle', badge3: 'Analyse BMR', badge4: '100% Privé',
+    privacyText: 'Tous les calculs s\'exécutent dans votre navigateur. Les données ne quittent jamais votre appareil.',
+    regionLabel: 'Région :', metricLabel: 'Métrique (kg/cm)', imperialLabel: 'Impérial (lbs/in)',
+    ageLabel: 'Âge (18–100)', genderLabel: 'Genre', weightLabel: 'Poids (kg)', heightLabel: 'Taille (cm)',
+    weightLabelImp: 'Poids (lbs)', heightLabelImp: 'Taille (pouces)',
+    activityLabel: 'Niveau d\'activité', bfLabel: '% Graisse corporelle (optionnel, pour Katch-McArdle)',
+    formulaLabel: 'Formule BMR', thyroidLabel: 'État de la thyroïde', pcosLabel: 'SOPK / OPK',
+    calcBtnText: 'Calculer l\'âge métabolique', resetText: 'Réinitialiser', exportText: 'PDF', shareText: 'Partager',
+    actualAgeLabel: 'VOTRE ÂGE', metaAgeLabel: 'ÂGE MÉTABOLIQUE',
+    scoreTitle: 'SCORE DE SANTÉ MÉTABOLIQUE', bmrTitle: 'VOTRE BMR',
+    planHeading: 'Plan d\'amélioration', indiaTipHeading: 'Boosters métaboliques indiens',
+    aiHeaderText: '⚡ Coach IA Métabolisme', historyTitle: 'Historique',
+    severeWarning: '🚨 <strong>Consultez un médecin :</strong> Votre âge métabolique est nettement supérieur à votre âge réel. Envisagez des tests <strong>TSH, HbA1c, bilan lipidique et vitamine D</strong>. L\'Inde a des taux élevés de maladies thyroïdiennes et de diabète non diagnostiqués.',
+    thyroidWarning: '⚠️ <strong>Note thyroïde :</strong> L\'hypothyroïdie peut réduire le BMR de 15–40%. Si vous avez une maladie thyroïdienne, les formules BMR sous-estimeront votre métabolisme. Consultez un endocrinologue.',
+    pcosWarning: '🌸 <strong>Contexte SOPK :</strong> Le SOPK touche 1 femme indienne sur 5 et est lié à la résistance à l\'insuline. Entraînement en force + régime à faible IG (millet, dal) + gestion du poids (5–10%) aident.'
+  },
+  ar: {
+    heroSubtitle: 'قارن عملية الأيض لديك مع تحليل معدل الأيض الأساسي. <strong>خاص بالهند</strong>: مؤشر كتلة الجسم الآسيوي، تحذير الغدة الدرقية، سياق متلازمة المبيض المتعدد الكيسات، الأطعمة الهندية (الدخن، الدال)، اليوجا/سوريا ناماسكار + مدرب الذكاء الاصطناعي الأيضي.',
+    badge1: 'الهند + دولي', badge2: 'Mifflin + Katch-McArdle', badge3: 'تحليل BMR', badge4: '100% خاص',
+    privacyText: 'جميع الحسابات تتم في متصفحك. البيانات لا تغادر جهازك أبداً.',
+    regionLabel: 'المنطقة:', metricLabel: 'متري (كجم/سم)', imperialLabel: 'إمبراطوري (رطل/بوصة)',
+    ageLabel: 'العمر (18–100)', genderLabel: 'الجنس', weightLabel: 'الوزن (كجم)', heightLabel: 'الطول (سم)',
+    weightLabelImp: 'الوزن (رطل)', heightLabelImp: 'الطول (بوصة)',
+    activityLabel: 'مستوى النشاط', bfLabel: 'نسبة الدهون (اختياري، لـ Katch-McArdle)',
+    formulaLabel: 'صيغة BMR', thyroidLabel: 'حالة الغدة الدرقية', pcosLabel: 'متلازمة المبيض المتعدد الكيسات',
+    calcBtnText: 'احسب العمر الأيضي', resetText: 'إعادة تعيين', exportText: 'PDF', shareText: 'مشاركة',
+    actualAgeLabel: 'عمرك', metaAgeLabel: 'العمر الأيضي',
+    scoreTitle: 'درجة الصحة الأيضية', bmrTitle: 'معدل الأيض الأساسي الخاص بك',
+    planHeading: 'خطة التحسين', indiaTipHeading: 'معززات الأيض الهندية',
+    aiHeaderText: '⚡ مدرب الأيض AI', historyTitle: 'السجل',
+    severeWarning: '🚨 <strong>استشر طبيباً:</strong> عمرك الأيضي أعلى بكثير من عمرك الفعلي. فكر في إجراء اختبارات <strong>TSH، HbA1c، ملف الدهون، وفيتامين D</strong>. الهند لديها معدلات عالية من أمراض الغدة الدرقية والسكري غير المشخصة.',
+    thyroidWarning: '⚠️ <strong>ملاحظة الغدة الدرقية:</strong> قصور الغدة الدرقية يمكن أن يخفض BMR بنسبة 15–40%. إذا كنت تعاني من مرض في الغدة الدرقية، فإن صيغ BMR ستقلل من تقدير عملية الأيض. استشر طبيب الغدد الصماء.',
+    pcosWarning: '🌸 <strong>سياق PCOS:</strong> تصيب متلازمة المبيض المتعدد الكيسات 1 من كل 5 نساء هنديات وترتبط بمقاومة الأنسولين. تدريب القوة + نظام غذائي منخفض المؤشر الجلايسيمي (الدخن، الدال) + إدارة الوزن (5–10%) تساعد.'
+  }
+};
 
 function setLanguage(lang) {
   currentLang = lang;
   document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
   document.body.classList.toggle('lang-hi', lang === 'hi');
-  localStorage.setItem('metabolic_lang', lang);
-  var subtitle = document.getElementById('heroSubtitle');
-  if (lang === 'hi') {
-    subtitle.innerHTML = 'अपने मेटाबॉलिज़्म की तुलना BMR विश्लेषण से करें। <strong>भारत-विशिष्ट</strong>: एशियन BMI, थायरॉइड चेतावनी, PCOS संदर्भ, भारतीय आहार (मिलेट, दाल), योग/सूर्य नमस्कार + AI मेटाबॉलिज़्म कोच।';
-  } else {
-    subtitle.innerHTML = 'Compare your metabolism with BMR analysis. <strong>India-specific</strong>: Asian BMI, thyroid warning, PCOS context, Indian foods (millets, dal), yoga/surya namaskar + AI metabolism coach.';
-  }
+  document.body.classList.toggle('lang-ar', lang === 'ar');
+  document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  try { localStorage.setItem('metabolic_lang', lang); } catch(e) {}
+
+  var t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+  var ids = ['heroSubtitle','badge1','badge2','badge3','badge4','privacyText','regionLabel','metricLabel','imperialLabel','ageLabel','genderLabel','weightLabel','heightLabel','weightLabelImp','heightLabelImp','activityLabel','bfLabel','formulaLabel','thyroidLabel','pcosLabel','calcBtnText','resetText','exportText','shareText','actualAgeLabel','metaAgeLabel','scoreTitle','bmrTitle','planHeading','indiaTipHeading','aiHeaderText','historyTitle'];
+  ids.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el && t[id]) el.innerHTML = t[id];
+  });
+  document.getElementById('severeWarning').innerHTML = t.severeWarning;
+  document.getElementById('thyroidWarning').innerHTML = t.thyroidWarning;
+  document.getElementById('pcosWarning').innerHTML = t.pcosWarning;
+
+  // Update BMI label + India tip visibility
+  document.getElementById('bmiLabel').textContent = currentRegion === 'india' ? 'BMI (Asian)' : 'BMI';
+  document.getElementById('indiaTip').style.display = currentRegion === 'india' ? 'block' : 'none';
 }
-if (localStorage.getItem('metabolic_lang') === 'hi') setLanguage('hi');
+if (localStorage.getItem('metabolic_lang')) setLanguage(localStorage.getItem('metabolic_lang'));
 
 function setRegion(region) {
   currentRegion = region;
   document.getElementById('region').value = region;
-  localStorage.setItem('metabolic_region', region);
+  try { localStorage.setItem('metabolic_region', region); } catch(e) {}
   document.getElementById('bmiLabel').textContent = region === 'india' ? 'BMI (Asian)' : 'BMI';
   document.getElementById('indiaTip').style.display = region === 'india' ? 'block' : 'none';
-  document.getElementById('pcosGroup').style.display = (region === 'india' && document.getElementById('gender').value === 'female') ? 'block' : (document.getElementById('gender').value === 'female' ? 'block' : 'none');
+  document.getElementById('pcosGroup').style.display = document.getElementById('gender').value === 'female' ? 'block' : 'none';
   if (metabolicData) calculateMetabolicAge(false);
 }
 document.getElementById('region').addEventListener('change', function(e){ setRegion(e.target.value); });
@@ -693,14 +809,13 @@ function onThyroidChange() {
   if (metabolicData) calculateMetabolicAge(false);
 }
 
-/* Show/hide PCOS group based on gender */
 document.getElementById('gender').addEventListener('change', function() {
   document.getElementById('pcosGroup').style.display = this.value === 'female' ? 'block' : 'none';
   if (metabolicData) calculateMetabolicAge(false);
 });
 
 /* ============================================
-   UNIT SWITCH (FIXED: clean logic)
+   UNIT SWITCH
    ============================================ */
 function setUnit(unit) {
   var wantMetric = unit === 'metric';
@@ -735,7 +850,7 @@ function calcBMR(gender, weight, height, age, bodyFatPct) {
 
   if (formula === 'katch') {
     if (!bodyFatPct || bodyFatPct <= 0 || bodyFatPct >= 60) {
-      formula = 'mifflin'; // Fallback
+      formula = 'mifflin';
     } else {
       var lbm = weight * (1 - bodyFatPct / 100);
       return { bmr: 370 + (21.6 * lbm), formula: 'katch' };
@@ -748,7 +863,6 @@ function calcBMR(gender, weight, height, age, bodyFatPct) {
     return { bmr: bmr, formula: 'harris' };
   }
 
-  // Mifflin (default)
   if (gender === 'male') bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
   else bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
   return { bmr: bmr, formula: 'mifflin' };
@@ -762,7 +876,7 @@ function calculateMetabolicAge(fromButton) {
     var btn = document.getElementById('calcBtn');
     btn.disabled = true;
     var orig = btn.innerHTML;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Calculating...';
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + (currentLang === 'hi' ? 'गणना...' : currentLang === 'es' ? 'Calculando...' : currentLang === 'fr' ? 'Calcul...' : currentLang === 'ar' ? 'جاري الحساب...' : 'Calculating...');
     setTimeout(function(){ btn.disabled = false; btn.innerHTML = orig; }, 350);
   }
 
@@ -790,19 +904,14 @@ function calculateMetabolicAge(fromButton) {
     return;
   }
 
-  // BMR calculation
   var bmrResult = calcBMR(gender, weight, height, age, bodyFatPct);
   var bmr = bmrResult.bmr;
 
-  // ✅ Thyroid adjustment (medically accurate)
-  if (thyroid === 'hypo_untreated') bmr *= 0.75; // 25% reduction
-  else if (thyroid === 'hyper') bmr *= 1.10; // 10% increase
-  // hypothyroid on medication: assume normalized BMR
+  if (thyroid === 'hypo_untreated') bmr *= 0.75;
+  else if (thyroid === 'hyper') bmr *= 1.10;
 
-  // ✅ PCOS context (documented reduction due to insulin resistance)
-  if (gender === 'female' && pcos === 'yes') bmr *= 0.95; // 5% reduction
+  if (gender === 'female' && pcos === 'yes') bmr *= 0.95;
 
-  // Reference population averages (NHANES-based)
   var avgHeightCm, avgWeightKg;
   if (gender === 'male') {
     avgHeightCm = age < 30 ? 177 : age < 40 ? 176 : age < 50 ? 175 : age < 60 ? 174 : age < 70 ? 173 : 172;
@@ -815,35 +924,27 @@ function calculateMetabolicAge(fromButton) {
 
   var bmrPercent = Math.round((bmr / avgBMR) * 100);
 
-  // ✅ Metabolic age estimation (improved: ±0.4 yrs per 1% BMR diff)
   var metabolicAge = age;
   var diff = bmrPercent - 100;
-  if (diff > 0) {
-    metabolicAge = age - Math.round(diff * 0.4);
-  } else if (diff < 0) {
-    metabolicAge = age + Math.round(Math.abs(diff) * 0.4);
-  }
+  if (diff > 0) metabolicAge = age - Math.round(diff * 0.4);
+  else if (diff < 0) metabolicAge = age + Math.round(Math.abs(diff) * 0.4);
 
-  // BMI (region-aware cutoffs)
   var bmi = weight / Math.pow(height / 100, 2);
   var bmiCutoffs = currentRegion === 'india'
     ? { under: 18.5, normal: 22.9, over: 24.9, obese: 25 }
     : { under: 18.5, normal: 24.9, over: 29.9, obese: 30 };
 
-  // BMI adjustment
   if (bmi > bmiCutoffs.obese) metabolicAge += 3;
   else if (bmi > bmiCutoffs.over) metabolicAge += 2;
   else if (bmi > bmiCutoffs.normal) metabolicAge += 1;
-  else if (bmi < bmiCutoffs.under) metabolicAge += 2; // underweight is metabolically risky too
+  else if (bmi < bmiCutoffs.under) metabolicAge += 2;
 
-  // Activity adjustment
   if (activity >= 1.725) metabolicAge -= 3;
   else if (activity >= 1.55) metabolicAge -= 1;
   else if (activity <= 1.2) metabolicAge += 2;
 
   metabolicAge = Math.max(15, Math.min(100, Math.round(metabolicAge)));
 
-  // Health score
   var healthScore = 75;
   healthScore += Math.min(20, Math.max(-20, (age - metabolicAge) * 2));
   if (bmi >= bmiCutoffs.under && bmi <= bmiCutoffs.normal) healthScore += 10;
@@ -853,23 +954,11 @@ function calculateMetabolicAge(fromButton) {
   if (bmrPercent >= 105) healthScore += 5;
   healthScore = Math.max(0, Math.min(100, Math.round(healthScore)));
 
-  // BMR category
-  var bmrCategory;
-  if (bmrPercent >= 110) bmrCategory = 'Excellent';
-  else if (bmrPercent >= 100) bmrCategory = 'Above Avg';
-  else if (bmrPercent >= 90) bmrCategory = 'Average';
-  else bmrCategory = 'Below Avg';
-
   var tdee = Math.round(bmr * activity);
-
-  // BMR ±10% range
   var bmrLow = Math.round(bmr * 0.90);
   var bmrHigh = Math.round(bmr * 1.10);
-
-  // Protein target
   var proteinG = Math.round(weight * 1.6);
 
-  // Display
   document.getElementById('actualAge').textContent = age;
   document.getElementById('metaAge').textContent = metabolicAge;
   document.getElementById('healthScore').textContent = healthScore;
@@ -884,7 +973,6 @@ function calculateMetabolicAge(fromButton) {
   document.getElementById('tdeeValue').textContent = tdee.toLocaleString();
   document.getElementById('proteinPerKg').textContent = proteinG + 'g';
 
-  // Score category
   var scoreCatText, scoreMsg;
   if (healthScore >= 80) { scoreCatText = 'Excellent'; scoreMsg = '🎉 Your metabolic health is outstanding!'; }
   else if (healthScore >= 60) { scoreCatText = 'Good'; scoreMsg = '✅ Your metabolic health is above average.'; }
@@ -893,13 +981,9 @@ function calculateMetabolicAge(fromButton) {
   document.getElementById('scoreCategory').textContent = scoreCatText;
   document.getElementById('scoreMessage').textContent = scoreMsg;
 
-  // Severe warning
   document.getElementById('severeWarning').classList.toggle('show', metabolicAge - age >= 10);
-
-  // PCOS warning
   document.getElementById('pcosWarning').classList.toggle('show', gender === 'female' && pcos === 'yes');
 
-  // Improvement plan
   var plans = [];
   if (metabolicAge > age + 5) {
     plans.push({icon: '🚨', title: 'Medical Check', desc: 'Get TSH, HbA1c, Vitamin D tested — India-specific priorities'});
@@ -968,6 +1052,7 @@ function resetAll() {
   calculateMetabolicAge(false);
   document.getElementById('aiChatMessages').innerHTML =
     '<div class="ai-message-bot"><strong>Chat reset. 👋</strong><br>Calculate your metabolic age above, then ask me about thyroid, PCOS, millets, or metabolism boosters.</div>';
+  aiConversationHistory = [];
 }
 
 function exportPDF() {
@@ -1015,7 +1100,7 @@ function saveToHistory() {
     gender: metabolicData.gender
   });
   if (metabolicHistory.length > 20) metabolicHistory = metabolicHistory.slice(0, 20);
-  localStorage.setItem('metabolicAgeHistory', JSON.stringify(metabolicHistory));
+  try { localStorage.setItem('metabolicAgeHistory', JSON.stringify(metabolicHistory)); } catch(e) {}
   renderHistory();
 }
 
@@ -1027,7 +1112,7 @@ function renderHistory() {
   }
   list.innerHTML = metabolicHistory.slice(0, 8).map(function(e) {
     var d = new Date(e.date);
-    var dateStr = d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' });
+    var dateStr = d.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : currentLang === 'ar' ? 'ar-EG' : currentLang, { month: 'short', day: 'numeric' });
     var flag = e.region === 'india' ? '🇮🇳' : '🌍';
     return '<div class="history-item">' +
       '<div><div style="font-weight:600;">Metabolic ' + e.metabolicAge + ' vs Actual ' + e.age + '</div>' +
@@ -1038,15 +1123,15 @@ function renderHistory() {
 }
 
 function clearHistory() {
-  if (confirm('Clear all history?')) {
+  if (confirm(currentLang === 'hi' ? 'सारा इतिहास साफ़ करें?' : currentLang === 'es' ? '¿Borrar todo el historial?' : currentLang === 'fr' ? 'Effacer tout l\'historique ?' : currentLang === 'ar' ? 'مسح كل السجل؟' : 'Clear all history?')) {
     metabolicHistory = [];
-    localStorage.removeItem('metabolicAgeHistory');
+    try { localStorage.removeItem('metabolicAgeHistory'); } catch(e) {}
     renderHistory();
   }
 }
 
 /* ============================================
-   AI CHAT (XSS-safe)
+   AI CHAT — Connected to Cloudflare Worker + Groq
    ============================================ */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
@@ -1105,34 +1190,32 @@ async function sendAIMessage(prefilled) {
   if (input && !prefilled) input.value = '';
   showTyping();
 
-  var context = getMetabolicContext();
-  var fullPrompt = "You are an expert Metabolism & Metabolic Health AI Coach for HealthCalc.in.\n\n" +
-    "Provide evidence-based, structured advice in bullet points.\n" +
-    "Reference the user's BMR and metabolic age when relevant.\n" +
-    (currentRegion === 'india'
-      ? "Use Indian context: Asian BMI cutoffs, thyroid warning (1 in 10), PCOS context, Indian foods (millets, dal, ghee, curd), surya namaskar, yoga, strength training. Reference ICMR guidelines.\n"
-      : "Use international context.\n") +
-    "Include specific quantities when suggesting foods.\n" +
-    "Keep responses under 200 words. Use **bold** for key numbers.\n" +
-    "Never diagnose. Always end with: '⚠️ Consult an endocrinologist/doctor for personalized medical advice.'\n\n" +
-    context + "\n\n[USER QUESTION]\n" + msg;
+  var contextMessage = getMetabolicContext() + '\n\n[USER QUESTION]\n' + msg;
+
+  aiConversationHistory.push({ role: 'user', content: contextMessage });
+  var trimmed = aiConversationHistory.slice(-10);
+  var messagesPayload = [{ role: 'system', content: SYSTEM_PROMPT }].concat(trimmed);
 
   try {
-    var res = await fetch('/api/chat', {
+    var response = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
+      body: JSON.stringify({ messages: messagesPayload })
     });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    var data = await res.json();
+    if (!response.ok) throw new Error('Worker HTTP ' + response.status);
+    var data = await response.json();
+    var reply = data && data.choices && data.choices[0] && data.choices[0].message
+      ? data.choices[0].message.content
+      : "Sorry, koi jawab nahi mila. Kripya dobara try karein.";
+
+    aiConversationHistory.push({ role: 'assistant', content: reply });
     hideTyping();
-    if (data && data.reply && data.reply.trim()) addChatMessage(data.reply, 'bot');
-    else if (data && data.message && data.message.trim()) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
+    addChatMessage(reply, 'bot');
   } catch(e) {
     hideTyping();
+    aiConversationHistory.pop();
     console.error('AI Error:', e);
-    addChatMessage('⚡ <strong>Connection Error</strong><br>AI coach se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: strength train 2-3x/week, eat 1.6-2.2g protein/kg, sleep 7-9 hrs, use millets instead of white rice, get TSH/HbA1c/Vitamin D tested.<br><br>⚠️ Consult an endocrinologist if you suspect thyroid issues.', 'bot');
+    addChatMessage('⚡ **Connection Error** — AI coach se connect nahi ho pa raha. Please try again.\n\n💡 Meanwhile: strength train 2-3x/week, eat 1.6-2.2g protein/kg, sleep 7-9 hrs, use millets instead of white rice, get TSH/HbA1c/Vitamin D tested.\n\n⚠️ Consult an endocrinologist if you suspect thyroid issues.', 'bot');
   } finally {
     isAIProcessing = false;
   }
