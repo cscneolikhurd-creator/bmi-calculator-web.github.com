@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#2c5364">
 
 <title>VO2 Max Calculator 2026: India (ICMR) + International | Cardio Fitness | AI Coach | HealthCalc</title>
-<meta name="description" content="Free VO2 Max calculator with India (ICMR, South Asian norms, yoga, heat adjustment) + International (ACSM) context. Resting HR + Rockport 1-Mile Walk methods, real ACSM percentiles, manual HRmax option, bilingual English/Hindi, AI fitness coach.">
+<meta name="description" content="Free VO2 Max calculator with India (ICMR, South Asian norms, yoga, heat adjustment) + International (ACSM) context. Resting HR + Rockport 1-Mile Walk methods, real ACSM percentiles, manual HRmax option, AI fitness coach.">
 <meta name="keywords" content="vo2 max calculator india, indian vo2 max norms, south asian cardio fitness, rockport walk test india, yoga cardio, kabaddi fitness, ICMR fitness, ACSM vo2 max, cardio age calculator">
 <meta name="author" content="HealthCalc">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://healthcalc.in/vo2max-calculator.html">
 
 <link rel="alternate" hreflang="en" href="https://healthcalc.in/vo2max-calculator.html">
@@ -52,7 +52,7 @@
       "browserRequirements": "Requires JavaScript",
       "description": "VO2 Max calculator with India (ICMR, South Asian norms) and International (ACSM) context, Resting HR and Rockport 1-Mile Walk methods, manual HRmax, and AI fitness coaching.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "bn", "ta", "te"],
       "featureList": [
         "Resting HR method (Uth-Sørensen)",
         "Rockport 1-Mile Walk Test",
@@ -74,7 +74,7 @@
       "url": "https://healthcalc.in/vo2max-calculator.html",
       "name": "VO2 Max Calculator - India & International",
       "description": "Estimate VO2 Max from resting heart rate or 1-mile walk test with India and international context.",
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "bn", "ta", "te"],
       "isPartOf": { "@type": "WebSite", "@id": "https://healthcalc.in/#website", "url": "https://healthcalc.in", "name": "HealthCalc" },
       "about": { "@type": "MedicalCondition", "name": "Cardiovascular Fitness" },
       "audience": { "@type": "PeopleAudience", "audienceType": "Adults" },
@@ -109,6 +109,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="global.css">
 
 <style>
 :root {
@@ -139,7 +140,7 @@ body.dark .top-nav { background: rgba(30,41,59,0.9); }
 .nav-tools { display: flex; gap: 8px; align-items: center; }
 .theme-toggle-btn { background: var(--card-bg); border: 1px solid var(--border); width: 40px; height: 40px; border-radius: 50%; color: var(--text); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
 .lang-toggle { display: flex; gap: 4px; }
-.lang-btn { padding: 6px 12px; border: 1px solid var(--border); border-radius: 50px; font-size: 12px; font-weight: 700; cursor: pointer; background: var(--card-bg); color: var(--text-muted); transition: all 0.2s; font-family: inherit; }
+.lang-btn { padding: 6px 10px; border: 1px solid var(--border); border-radius: 50px; font-size: 11px; font-weight: 700; cursor: pointer; background: var(--card-bg); color: var(--text-muted); transition: all 0.2s; font-family: inherit; }
 .lang-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
 .health-note { background: rgba(255,255,255,0.15); color: white; padding: 8px 16px; border-radius: 40px; font-size: 0.8rem; display: inline-block; margin-bottom: 15px; backdrop-filter: blur(4px); }
@@ -178,6 +179,8 @@ input:focus, select:focus { outline: none; border-color: var(--primary); box-sha
 .input-hint { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
 .hint-hi { display: none; font-size: 11px; color: var(--primary); margin-top: 3px; font-style: italic; }
 body.lang-hi .hint-hi { display: block; }
+body.lang-bn .hint-bn, body.lang-ta .hint-ta, body.lang-te .hint-te { display: block; }
+.hint-bn, .hint-ta, .hint-te { display: none; font-size: 11px; color: var(--primary); margin-top: 3px; font-style: italic; }
 
 .advanced-box { background: var(--gray-50); border-radius: 12px; padding: 14px; margin: 12px 0; }
 body.dark .advanced-box { background: #0f172a; }
@@ -240,6 +243,7 @@ body.dark .ai-suggestion-chip { background: #334155; color: #cbd5e1; }
 .ai-chat-input:focus { border-color: var(--primary); }
 .ai-chat-send-btn { width: 34px; height: 34px; border-radius: 50%; background: var(--primary); color: white; border: none; cursor: pointer; font-size: 14px; flex-shrink: 0; transition: all 0.2s; }
 .ai-chat-send-btn:hover { background: var(--primary-dark); transform: scale(1.05); }
+.ai-chat-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .ai-chat-disclaimer { padding: 5px 10px; background: var(--gray-50); border-top: 1px solid var(--border); text-align: center; font-size: 9px; color: var(--text-muted); }
 
 .history-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 12px; flex-wrap: wrap; gap: 6px; }
@@ -268,9 +272,14 @@ footer a { color: white; text-decoration: none; }
 
 @keyframes messageSlideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @media(max-width: 600px) { .ai-chat-messages { height: 200px; } h1 { font-size: 20px; } .vo2-value { font-size: 34px; } .top-nav { padding: 10px 14px; } }
+
+@media print {
+  .top-nav, .ai-chat-panel, .btn-group, .international-bar, .privacy-badge, footer, button, .interlinks, .health-note { display: none !important; }
+  body { background: white; color: black; padding: 0; }
+  .card { box-shadow: none; border: 1px solid #ccc; }
+}
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -278,17 +287,13 @@ footer a { color: white; text-decoration: none; }
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0d6efd">
 
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HealthCalc">
 <meta property="og:image" content="https://healthcalc.in/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-
-<!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 <div class="container">
@@ -304,6 +309,9 @@ footer a { color: white; text-decoration: none; }
       <div class="lang-toggle">
         <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
         <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिं</button>
+        <button class="lang-btn" data-lang="bn" onclick="setLanguage('bn')">বাং</button>
+        <button class="lang-btn" data-lang="ta" onclick="setLanguage('ta')">த</button>
+        <button class="lang-btn" data-lang="te" onclick="setLanguage('te')">తె</button>
       </div>
       <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle theme">
         <i class="fas fa-moon" id="themeIcon"></i>
@@ -323,7 +331,7 @@ footer a { color: white; text-decoration: none; }
 
   <div class="international-bar">
     <div class="region-selector">
-      <label for="region"><i class="fas fa-globe-asia"></i> Region / Norms:</label>
+      <label for="region"><i class="fas fa-globe-asia"></i> <span id="regionLabel">Region / Norms:</span></label>
       <select id="region" onchange="setRegion(this.value)">
         <option value="india" selected>🇮🇳 India (South Asian norms, ICMR)</option>
         <option value="international">🌍 International (ACSM)</option>
@@ -369,6 +377,9 @@ footer a { color: white; text-decoration: none; }
         <input type="number" id="restingHR" value="70" min="30" max="120">
         <div class="input-hint">Measure first thing in the morning. Normal: 60-100; athletes: 40-60.</div>
         <div class="hint-hi">सुबह उठकर तुरंत मापें, बिस्तर से उठने से पहले।</div>
+        <div class="hint-bn">সকালে ঘুম থেকে উঠে সাথে সাথে মাপুন।</div>
+        <div class="hint-ta">காலையில் எழுந்ததும் உடனே அளவிடவும்.</div>
+        <div class="hint-te">ఉదయం నిద్రలేచిన వెంటనే కొలవండి.</div>
       </div>
 
       <div class="form-group">
@@ -590,6 +601,7 @@ footer a { color: white; text-decoration: none; }
   <p><strong>Last reviewed:</strong> January 2026 | <strong>Reviewed by:</strong> HealthCalc Medical Review Team</p>
 </section>
 
+<script src="global.js"></script>
 <script>
 /* ==============================================
    GLOBAL STATE
@@ -600,6 +612,12 @@ var currentRegion = 'india';
 var currentLang = 'en';
 var vo2Data = null;
 var vo2History = JSON.parse(localStorage.getItem('vo2History') || '[]');
+var aiConversationHistory = [];
+
+/* ==============================================
+   AI WORKER CONFIG
+   ============================================== */
+var WORKER_URL = 'https://health-chat.cscneolikhurd.workers.dev/';
 
 /* ==============================================
    HELPERS
@@ -609,16 +627,17 @@ function escapeHTML(str) {
 }
 
 /* ==============================================
-   THEME
+   THEME (sync with global.js)
    ============================================== */
 function initTheme() {
-  var s = localStorage.getItem('healthcalc_theme') || 'dark';
+  var s = localStorage.getItem('hc_theme') || localStorage.getItem('healthcalc_theme') || 'dark';
   document.body.classList.toggle('dark', s === 'dark');
   document.getElementById('themeIcon').className = s === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
 }
 function toggleTheme() {
   var isDark = document.body.classList.contains('dark');
   var newTheme = isDark ? 'light' : 'dark';
+  localStorage.setItem('hc_theme', newTheme);
   localStorage.setItem('healthcalc_theme', newTheme);
   document.body.classList.toggle('dark', !isDark);
   document.getElementById('themeIcon').className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
@@ -627,39 +646,77 @@ document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme)
 initTheme();
 
 /* ==============================================
-   LANGUAGE + REGION
+   LANGUAGE (5 languages: EN, HI, BN, TA, TE)
    ============================================== */
 function setLanguage(lang) {
   currentLang = lang;
   document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
-  document.body.classList.toggle('lang-hi', lang === 'hi');
+  document.body.classList.remove('lang-hi','lang-bn','lang-ta','lang-te');
+  if (lang !== 'en') document.body.classList.add('lang-' + lang);
   localStorage.setItem('vo2_lang', lang);
+  localStorage.setItem('hc_lang', lang);
+
   var sub = document.getElementById('heroSubtitle');
+  var healthNote = document.getElementById('healthNote');
+  var calcBtnText = document.getElementById('calcBtnText');
+  var resultLabel = document.getElementById('resultLabel');
+  var resetText = document.getElementById('resetText');
+  var exportText = document.getElementById('exportText');
+  var shareText = document.getElementById('shareText');
+  var historyTitle = document.getElementById('historyTitle');
+  var clearText = document.getElementById('clearText');
+  var noHistoryText = document.getElementById('noHistoryText');
+  var regionLabel = document.getElementById('regionLabel');
+
   if (lang === 'hi') {
     sub.textContent = 'भारत (दक्षिण एशियाई मानदंड, ICMR) + अंतर्राष्ट्रीय (ACSM)। योग/सूर्य नमस्कार Zone 2 कार्डियो। गर्मी/नमी समायोजित।';
-    document.getElementById('healthNote').textContent = '❤️ ACSM + ICMR दिशानिर्देश — आयु, लिंग, क्षेत्र के अनुसार VO₂ मानदंड';
-    document.getElementById('calcBtnText').textContent = 'VO₂ मैक्स कैलकुलेट करें';
-    document.getElementById('resetText').textContent = 'रीसेट';
-    document.getElementById('exportText').textContent = 'निर्यात';
-    document.getElementById('shareText').textContent = 'शेयर';
-    document.getElementById('historyTitle').textContent = 'इतिहास';
-    document.getElementById('clearText').textContent = 'साफ़ करें';
-    document.getElementById('noHistoryText').textContent = 'अभी तक कोई गणना नहीं।';
-    document.getElementById('resultLabel').textContent = 'आपका अनुमानित VO₂ मैक्स';
+    healthNote.textContent = '❤️ ACSM + ICMR दिशानिर्देश — आयु, लिंग, क्षेत्र के अनुसार VO₂ मानदंड';
+    calcBtnText.textContent = 'VO₂ मैक्स कैलकुलेट करें';
+    resultLabel.textContent = 'आपका अनुमानित VO₂ मैक्स';
+    resetText.textContent = 'रीसेट'; exportText.textContent = 'निर्यात'; shareText.textContent = 'शेयर';
+    historyTitle.textContent = 'इतिहास'; clearText.textContent = 'साफ़ करें';
+    noHistoryText.textContent = 'अभी तक कोई गणना नहीं।';
+    regionLabel.textContent = 'क्षेत्र / मानदंड:';
+  } else if (lang === 'bn') {
+    sub.textContent = 'ভারত (দক্ষিণ এশীয় নিয়ম, ICMR) + আন্তর্জাতিক (ACSM)। যোগ/সূর্য নমস্কার Zone 2 কার্ডিও। গরম/আর্দ্রতা সমন্বিত।';
+    healthNote.textContent = '❤️ ACSM + ICMR নির্দেশিকা — বয়স, লিঙ্গ, অঞ্চল অনুযায়ী VO₂ নিয়ম';
+    calcBtnText.textContent = 'VO₂ ম্যাক্স গণনা করুন';
+    resultLabel.textContent = 'আপনার আনুমানিক VO₂ ম্যাক্স';
+    resetText.textContent = 'রিসেট'; exportText.textContent = 'রপ্তানি'; shareText.textContent = 'শেয়ার';
+    historyTitle.textContent = 'ইতিহাস'; clearText.textContent = 'মুছুন';
+    noHistoryText.textContent = 'এখনো কোনো গণনা নেই।';
+    regionLabel.textContent = 'অঞ্চল / নিয়ম:';
+  } else if (lang === 'ta') {
+    sub.textContent = 'இந்தியா (தென் ஆசிய விதிகள், ICMR) + சர்வதேச (ACSM). யோகா/சூரிய நமஸ்காரம் Zone 2 கார்டியோ. வெப்பம்/ஈரப்பதம் சரிசெய்யப்பட்டது.';
+    healthNote.textContent = '❤️ ACSM + ICMR வழிகாட்டுதல்கள் — வயது, பாலினம், பிராந்தியம் அடிப்படையில் VO₂ விதிகள்';
+    calcBtnText.textContent = 'VO₂ மேக்ஸ் கணக்கிடுங்கள்';
+    resultLabel.textContent = 'உங்கள் மதிப்பிடப்பட்ட VO₂ மேக்ஸ்';
+    resetText.textContent = 'மீட்டமை'; exportText.textContent = 'ஏற்றுமதி'; shareText.textContent = 'பகிர்';
+    historyTitle.textContent = 'வரலாறு'; clearText.textContent = 'அழி';
+    noHistoryText.textContent = 'இன்னும் கணக்கீடுகள் இல்லை.';
+    regionLabel.textContent = 'பிராந்தியம் / விதிகள்:';
+  } else if (lang === 'te') {
+    sub.textContent = 'భారతదేశం (దక్షిణ ఆసియా నియమాలు, ICMR) + అంతర్జాతీయ (ACSM). యోగా/సూర్య నమస్కారం Zone 2 కార్డియో. వేడి/తేమ సర్దుబాటు.';
+    healthNote.textContent = '❤️ ACSM + ICMR మార్గదర్శకాలు — వయస్సు, లింగం, ప్రాంతం ఆధారంగా VO₂ నియమాలు';
+    calcBtnText.textContent = 'VO₂ మ్యాక్స్ లెక్కించండి';
+    resultLabel.textContent = 'మీ అంచనా VO₂ మ్యాక్స్';
+    resetText.textContent = 'రీసెట్'; exportText.textContent = 'ఎగుమతి'; shareText.textContent = 'షేర్';
+    historyTitle.textContent = 'చరిత్ర'; clearText.textContent = 'తొలగించు';
+    noHistoryText.textContent = 'ఇంకా లెక్కలు లేవు.';
+    regionLabel.textContent = 'ప్రాంతం / నియమాలు:';
   } else {
     sub.textContent = 'India (South Asian norms, ICMR) + International (ACSM). Yoga/Surya Namaskar count as Zone 2 cardio. Heat/humidity adjusted.';
-    document.getElementById('healthNote').textContent = '❤️ ACSM + ICMR guidelines — VO₂ max norms by age, gender, and region';
-    document.getElementById('calcBtnText').textContent = 'Calculate VO₂ Max';
-    document.getElementById('resetText').textContent = 'Reset';
-    document.getElementById('exportText').textContent = 'Export';
-    document.getElementById('shareText').textContent = 'Share';
-    document.getElementById('historyTitle').textContent = 'History';
-    document.getElementById('clearText').textContent = 'Clear';
-    document.getElementById('noHistoryText').textContent = 'No calculations yet.';
-    document.getElementById('resultLabel').textContent = 'YOUR ESTIMATED VO₂ MAX';
+    healthNote.textContent = '❤️ ACSM + ICMR guidelines — VO₂ max norms by age, gender, and region';
+    calcBtnText.textContent = 'Calculate VO₂ Max';
+    resultLabel.textContent = 'YOUR ESTIMATED VO₂ MAX';
+    resetText.textContent = 'Reset'; exportText.textContent = 'Export'; shareText.textContent = 'Share';
+    historyTitle.textContent = 'History'; clearText.textContent = 'Clear';
+    noHistoryText.textContent = 'No calculations yet.';
+    regionLabel.textContent = 'Region / Norms:';
   }
 }
-if (localStorage.getItem('vo2_lang') === 'hi') setLanguage('hi');
+var savedLang = localStorage.getItem('vo2_lang') || localStorage.getItem('hc_lang');
+if (savedLang && ['en','hi','bn','ta','te'].indexOf(savedLang) !== -1) setLanguage(savedLang);
 
 function setRegion(region) {
   currentRegion = region;
@@ -687,12 +744,9 @@ function toggleManualHRmax() {
 
 /* ==============================================
    FITNESS NORMS (region-aware)
-   Data source: ACSM 11th ed. for international; ~10-12% lower for Indian.
    ============================================== */
 function getFitnessNorms(gender, age, region) {
   var indianAdj = (region === 'india') ? 0.90 : 1.0;
-
-  // ACSM-style baseline for age 30-39, then adjust by age decade
   var baseline;
   if (gender === 'male') {
     if (age < 30) baseline = { poor: 38, fair: 44, avg: 50, good: 56, excellent: 60 };
@@ -707,46 +761,39 @@ function getFitnessNorms(gender, age, region) {
     else if (age < 60) baseline = { poor: 24, fair: 29, avg: 35, good: 41, excellent: 45 };
     else baseline = { poor: 22, fair: 27, avg: 32, good: 38, excellent: 42 };
   }
-
   var adj = {};
-  Object.keys(baseline).forEach(function(k) {
-    adj[k] = Math.round(baseline[k] * indianAdj * 10) / 10;
-  });
+  Object.keys(baseline).forEach(function(k) { adj[k] = Math.round(baseline[k] * indianAdj * 10) / 10; });
   return adj;
 }
 
 function getFitnessLevel(vo2, gender, age, region) {
   var n = getFitnessNorms(gender, age, region);
-  if (vo2 < n.poor) return { label: currentLang === 'hi' ? '🔴 खराब' : '🔴 Poor', cls: 'poor' };
-  if (vo2 < n.fair) return { label: currentLang === 'hi' ? '🟠 ठीक' : '🟠 Fair', cls: 'fair' };
-  if (vo2 < n.avg) return { label: currentLang === 'hi' ? '🟡 औसत' : '🟡 Average', cls: 'avg' };
-  if (vo2 < n.good) return { label: currentLang === 'hi' ? '🟢 अच्छा' : '🟢 Good', cls: 'good' };
-  if (vo2 < n.excellent) return { label: currentLang === 'hi' ? '💪 उत्कृष्ट' : '💪 Excellent', cls: 'excellent' };
-  return { label: currentLang === 'hi' ? '🏆 श्रेष्ठ' : '🏆 Superior', cls: 'superior' };
+  if (vo2 < n.poor) return { label: currentLang === 'hi' ? '🔴 खराब' : currentLang === 'bn' ? '🔴 খারাপ' : currentLang === 'ta' ? '🔴 மோசம்' : currentLang === 'te' ? '🔴 చెడు' : '🔴 Poor', cls: 'poor' };
+  if (vo2 < n.fair) return { label: currentLang === 'hi' ? '🟠 ठीक' : currentLang === 'bn' ? '🟠 মোটামুটি' : currentLang === 'ta' ? '🟠 சராசரிக்கு கீழ்' : currentLang === 'te' ? '🟠 సాధారణం కంటే తక్కువ' : '🟠 Fair', cls: 'fair' };
+  if (vo2 < n.avg) return { label: currentLang === 'hi' ? '🟡 औसत' : currentLang === 'bn' ? '🟡 গড়' : currentLang === 'ta' ? '🟡 சராசரி' : currentLang === 'te' ? '🟡 సగటు' : '🟡 Average', cls: 'avg' };
+  if (vo2 < n.good) return { label: currentLang === 'hi' ? '🟢 अच्छा' : currentLang === 'bn' ? '🟢 ভালো' : currentLang === 'ta' ? '🟢 நல்லது' : currentLang === 'te' ? '🟢 మంచి' : '🟢 Good', cls: 'good' };
+  if (vo2 < n.excellent) return { label: currentLang === 'hi' ? '💪 उत्कृष्ट' : currentLang === 'bn' ? '💪 চমৎকার' : currentLang === 'ta' ? '💪 சிறப்பு' : currentLang === 'te' ? '💪 అద్భుతం' : '💪 Excellent', cls: 'excellent' };
+  return { label: currentLang === 'hi' ? '🏆 श्रेष्ठ' : currentLang === 'bn' ? '🏆 শ্রেষ্ঠ' : currentLang === 'ta' ? '🏆 சிறந்த' : currentLang === 'te' ? '🏆 అత్యుత్తమ' : '🏆 Superior', cls: 'superior' };
 }
 
 function getPercentile(vo2, gender, age, region) {
   var n = getFitnessNorms(gender, age, region);
-  if (vo2 >= n.excellent) return currentLang === 'hi' ? 'शीर्ष 5%' : 'Top 5%';
-  if (vo2 >= n.good) return currentLang === 'hi' ? 'शीर्ष 25%' : 'Top 25%';
-  if (vo2 >= n.avg) return currentLang === 'hi' ? '50-75%' : '50–75%';
-  if (vo2 >= n.fair) return currentLang === 'hi' ? '25-50%' : '25–50%';
-  return currentLang === 'hi' ? 'निचला 25%' : 'Bottom 25%';
+  if (vo2 >= n.excellent) return currentLang === 'hi' ? 'शीर्ष 5%' : currentLang === 'bn' ? 'শীর্ষ 5%' : currentLang === 'ta' ? 'முதல் 5%' : currentLang === 'te' ? 'టాప్ 5%' : 'Top 5%';
+  if (vo2 >= n.good) return currentLang === 'hi' ? 'शीर्ष 25%' : currentLang === 'bn' ? 'শীর্ষ 25%' : currentLang === 'ta' ? 'முதல் 25%' : currentLang === 'te' ? 'టాప్ 25%' : 'Top 25%';
+  if (vo2 >= n.avg) return '50–75%';
+  if (vo2 >= n.fair) return '25–50%';
+  return currentLang === 'hi' ? 'निचला 25%' : currentLang === 'bn' ? 'নিচের 25%' : currentLang === 'ta' ? 'கீழ் 25%' : currentLang === 'te' ? 'దిగువ 25%' : 'Bottom 25%';
 }
 
-/* ==============================================
-   CARDIO AGE (age at which this VO2 is "average")
-   ============================================== */
 function estimateCardioAge(vo2, gender, region) {
   var ageGroups = [25, 35, 45, 55, 65, 75];
   var indianAdj = (region === 'india') ? 0.90 : 1.0;
-  // Estimate: for each age, what's the avg VO2?
   for (var i = 0; i < ageGroups.length; i++) {
-    var norms = getFitnessNorms(gender, ageGroups[i], 'international'); // base
+    var norms = getFitnessNorms(gender, ageGroups[i], 'international');
     var avgVO2 = norms.avg * indianAdj;
     if (vo2 >= avgVO2) return ageGroups[i];
   }
-  return currentLang === 'hi' ? '75+' : '75+';
+  return '75+';
 }
 
 /* ==============================================
@@ -762,7 +809,6 @@ function calculateVO2(fromButton) {
   }
 
   var vo2 = 0, gender, age, hrMax;
-
   if (currentMethod === 'resting') {
     gender = document.getElementById('genderRest').value;
     age = parseFloat(document.getElementById('ageRest').value);
@@ -773,15 +819,10 @@ function calculateVO2(fromButton) {
     if (isNaN(age) || age < 18 || age > 80) { clearResults(); return; }
     if (isNaN(hr) || hr < 30 || hr > 120) { clearResults(); return; }
 
-    // HRmax: manual if provided, else Tanaka
     hrMax = (!isNaN(manualHR) && manualHR > 100 && manualHR < 230) ? manualHR : (208 - 0.7 * age);
-
-    // Uth-Sørensen (2004)
     var hrRatio = hrMax / hr;
     var actMod = { sedentary: 0.85, light: 0.93, moderate: 1.0, active: 1.08, very: 1.15 };
     vo2 = 15 * hrRatio * (actMod[activity] || 1.0);
-
-    // Age warn box
     document.getElementById('ageWarnBox').style.display = 'none';
   } else {
     gender = document.getElementById('genderWalk').value;
@@ -797,26 +838,19 @@ function calculateVO2(fromButton) {
     if (isNaN(hrWalk) || hrWalk < 60 || hrWalk > 200) { clearResults(); return; }
 
     hrMax = 208 - 0.7 * age;
-
-    // Rockport formula (uses weight in POUNDS)
     var weightLbs = weightUnit === 'lbs' ? weight : weight * 2.20462;
     var genderVal = (gender === 'male') ? 1 : 0;
     vo2 = 132.853 - (0.0769 * weightLbs) - (0.3877 * age) + (6.315 * genderVal) - (3.2649 * time) - (0.1565 * hrWalk);
-
-    // Age warn box for Rockport (validated 18-69)
     document.getElementById('ageWarnBox').style.display = (age < 18 || age > 69) ? 'block' : 'none';
   }
 
-  // Sanity clamp
   vo2 = Math.min(85, Math.max(18, Math.round(vo2 * 10) / 10));
 
-  // Display
   document.getElementById('vo2Number').innerHTML = vo2 + ' <span class="vo2-unit">mL/kg/min</span>';
   var lvl = getFitnessLevel(vo2, gender, age, currentRegion);
   document.getElementById('fitnessCategory').innerHTML = lvl.label;
   document.getElementById('percentileInfo').innerHTML = '📊 ' + getPercentile(vo2, gender, age, currentRegion) + ' · Age ' + Math.round(age) + ' · ' + (currentRegion === 'india' ? 'Indian' : 'International') + ' norms';
 
-  // Extra metrics
   var met = Math.round((vo2 / 3.5) * 10) / 10;
   var cardioAge = estimateCardioAge(vo2, gender, currentRegion);
   document.getElementById('hrMaxValue').textContent = Math.round(hrMax);
@@ -824,7 +858,6 @@ function calculateVO2(fromButton) {
   document.getElementById('cardioAge').textContent = (typeof cardioAge === 'number') ? cardioAge + 'y' : cardioAge;
   document.getElementById('metricsGrid').style.display = 'grid';
 
-  // Range chart position
   var norms = getFitnessNorms(gender, age, currentRegion);
   var rangeMin = norms.poor * 0.7;
   var rangeMax = norms.excellent * 1.3;
@@ -832,7 +865,6 @@ function calculateVO2(fromButton) {
   document.getElementById('rangeMarker').style.left = pct + '%';
   document.getElementById('rangeChart').style.display = 'block';
 
-  // ✅ FIXED: Build vo2Data fresh (don't accumulate stale data)
   vo2Data = {
     vo2: vo2, gender: gender, age: age, met: met,
     cardioAge: cardioAge, hrMax: Math.round(hrMax),
@@ -923,7 +955,7 @@ function renderHistory() {
   }
   list.innerHTML = vo2History.slice(0, 8).map(function(e) {
     var d = new Date(e.date);
-    var dateStr = d.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : 'en-IN', { month: 'short', day: 'numeric' });
+    var dateStr = d.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : currentLang === 'bn' ? 'bn-IN' : currentLang === 'ta' ? 'ta-IN' : currentLang === 'te' ? 'te-IN' : 'en-IN', { month: 'short', day: 'numeric' });
     var flag = e.region === 'india' ? '🇮🇳' : '🌍';
     return '<div class="history-item">' +
       '<div><div style="font-weight:600;">' + flag + ' VO₂ ' + e.vo2 + ' mL/kg/min</div>' +
@@ -959,9 +991,10 @@ function resetAll() {
   document.getElementById('manualHRmaxToggle').checked = false;
   document.getElementById('manualHRmaxBox').style.display = 'none';
   document.getElementById('manualHRmax').value = '';
-  calculateVO2(false);
+  aiConversationHistory = [];
   document.getElementById('aiChatMessages').innerHTML =
     '<div class="ai-message-bot"><strong>Chat reset. 👋</strong><br>' + (currentLang === 'hi' ? 'कैलकुलेट करें, फिर पूछें।' : 'Calculate, then ask.') + '</div>';
+  calculateVO2(false);
 }
 
 function exportPDF() {
@@ -981,15 +1014,12 @@ async function shareResult() {
     'Calculated on HealthCalc.in';
 
   if (navigator.share) {
-    try { await navigator.share({ title: 'My VO2 Max', text: text, url: window.location.href }); }
-    catch(e) {}
+    try { await navigator.share({ title: 'My VO2 Max', text: text, url: window.location.href }); } catch(e) {}
   } else {
     try {
       await navigator.clipboard.writeText(text + ' ' + window.location.href);
       alert('✅ Copied!');
-    } catch(e) {
-      prompt('Copy this result:', text + ' ' + window.location.href);
-    }
+    } catch(e) { prompt('Copy this result:', text + ' ' + window.location.href); }
   }
 }
 
@@ -1006,7 +1036,7 @@ async function shareResult() {
 });
 
 /* ==============================================
-   AI CHAT (XSS-safe + India-aware + fresh context)
+   AI CHAT — REAL WORKER INTEGRATION
    ============================================== */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
@@ -1017,11 +1047,12 @@ function addChatMessage(text, sender) {
   md.appendChild(div);
   md.scrollTop = md.scrollHeight;
 }
+
 function showTyping() {
   var md = document.getElementById('aiChatMessages');
   var d = document.createElement('div');
   d.id = 'aiTyping'; d.className = 'ai-message-bot';
-  d.textContent = 'AI thinking...';
+  d.innerHTML = '<span style="opacity:0.7;">🫁 AI thinking...</span>';
   md.appendChild(d);
   md.scrollTop = md.scrollHeight;
 }
@@ -1048,46 +1079,70 @@ function getVO2Context() {
   return ctx;
 }
 
+var SYSTEM_PROMPT_VO2 = "You are an expert Cardio Fitness & Endurance Training AI for HealthCalc.in.\n\n" +
+  "Follow ACSM 11th ed. and ICMR 2024 guidelines.\n" +
+  "Provide evidence-based, structured training advice in bullet points.\n" +
+  "Reference the user's actual VO2 Max and fitness level.\n" +
+  "Use Indian context: yoga/Surya Namaskar, cricket, kabaddi, badminton, heat/humidity, South Asian VO2 norms (~10% lower).\n" +
+  "Include specific workout plans (frequency, intensity, duration) with Indian-sports examples when relevant.\n" +
+  "Keep responses under 200 words. Use **bold** for key numbers.\n" +
+  "Never diagnose. For heart conditions, recommend physician.\n" +
+  "Always end with: '⚠️ Consult a fitness professional for personalized training.'";
+
 async function sendAIMessage(prefilled) {
   if (isAIProcessing) return;
   var input = document.getElementById('aiChatInput');
   var msg = prefilled || (input ? input.value.trim() : '');
   if (!msg) return;
+
   isAIProcessing = true;
+  var sendBtn = document.getElementById('aiSendBtn');
+  if (sendBtn) sendBtn.disabled = true;
+
   addChatMessage(msg, 'user');
   if (input && !prefilled) input.value = '';
   showTyping();
 
   var context = getVO2Context();
-  var fullPrompt = "You are an expert Cardio Fitness & Endurance Training AI for HealthCalc.in.\n\n" +
-    "Follow ACSM 11th ed. and ICMR 2024 guidelines.\n" +
-    "Provide evidence-based, structured training advice in bullet points.\n" +
-    "Reference the user's actual VO2 Max and fitness level.\n" +
-    (currentRegion === 'india' ? "Use Indian context: yoga/Surya Namaskar, cricket, kabaddi, badminton, heat/humidity, South Asian VO2 norms (~10% lower).\n" : "") +
-    "Include specific workout plans (frequency, intensity, duration) with Indian-sports examples when relevant.\n" +
-    "Keep responses under 200 words. Use **bold** for key numbers.\n" +
-    "Never diagnose. For heart conditions, recommend physician.\n" +
-    "Always end with: '⚠️ Consult a fitness professional for personalized training.'\n\n" +
-    context + "\n\n[USER QUESTION]\n" + msg;
+  var messages = [
+    { role: 'system', content: SYSTEM_PROMPT_VO2 },
+    { role: 'system', content: context }
+  ];
+  aiConversationHistory.forEach(function(m) { messages.push(m); });
+  messages.push({ role: 'user', content: msg });
 
   try {
-    var res = await fetch('/api/chat', {
+    var res = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
+      body: JSON.stringify({ messages: messages })
     });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     var data = await res.json();
+    var reply = '';
+    if (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) {
+      reply = data.choices[0].message.content;
+    } else if (data && data.reply) {
+      reply = data.reply;
+    } else if (data && data.message) {
+      reply = data.message;
+    }
     hideTyping();
-    if (data && data.reply && data.reply.trim()) addChatMessage(data.reply, 'bot');
-    else if (data && data.message && data.message.trim()) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
+    if (reply && reply.trim()) {
+      addChatMessage(reply, 'bot');
+      aiConversationHistory.push({ role: 'user', content: msg });
+      aiConversationHistory.push({ role: 'assistant', content: reply });
+      if (aiConversationHistory.length > 20) aiConversationHistory = aiConversationHistory.slice(-20);
+    } else {
+      throw new Error('Invalid response');
+    }
   } catch(e) {
     hideTyping();
     console.error('AI Error:', e);
     addChatMessage('🫁 <strong>Connection Error</strong><br>AI coach se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: HIIT 2×/week, Zone 2 4×/week (brisk walking or fast Surya Namaskar), tempo run 1×/week. Train at 5-7 AM in summer.<br><br>⚠️ Consult a fitness professional.', 'bot');
   } finally {
     isAIProcessing = false;
+    if (sendBtn) sendBtn.disabled = false;
   }
 }
 
