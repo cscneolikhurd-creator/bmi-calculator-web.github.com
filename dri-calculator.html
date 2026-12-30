@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#059669">
 
 <title>DRI Calculator 2026: ICMR India + USDA/NHS | 25+ Nutrients | AI Coach | HealthCalc</title>
-<meta name="description" content="Free DRI calculator with India (ICMR-NIN 2020) + International (USDA/NHS) guidelines. Personalized daily targets for 25+ vitamins and minerals, Indian food sources (palak, ragi, dal, paneer, amla), deficiency risk flags (Vitamin D, Iron, B12), UL toxicity warnings, trimester-aware, and AI nutrition coach.">
+<meta name="description" content="Free DRI calculator with India (ICMR-NIN 2020) + International (USDA/NHS) guidelines. Personalized daily targets for 25+ vitamins and minerals, Indian food sources (palak, ragi, dal, paneer, amla), deficiency risk flags (Vitamin D, Iron, B12), UL toxicity warnings, trimester-aware, 5 languages (EN/HI/ES/FR/AR), and AI nutrition coach.">
 <meta name="keywords" content="DRI calculator, ICMR RDA, ICMR-NIN 2020, Indian RDA, daily recommended intake India, vitamins and minerals, iron deficiency India, vitamin D India, B12 vegetarian, anemia India, RDA calculator">
 <meta name="author" content="HealthCalc">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -16,6 +16,9 @@
 <link rel="alternate" hreflang="en" href="https://healthcalc.in/dri-calculator.html">
 <link rel="alternate" hreflang="en-in" href="https://healthcalc.in/dri-calculator.html">
 <link rel="alternate" hreflang="hi-in" href="https://healthcalc.in/dri-calculator.html">
+<link rel="alternate" hreflang="es" href="https://healthcalc.in/dri-calculator.html">
+<link rel="alternate" hreflang="fr" href="https://healthcalc.in/dri-calculator.html">
+<link rel="alternate" hreflang="ar" href="https://healthcalc.in/dri-calculator.html">
 <link rel="alternate" hreflang="x-default" href="https://healthcalc.in/dri-calculator.html">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +26,7 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
 <meta property="og:title" content="DRI Calculator | India (ICMR) + International (USDA/NHS)">
-<meta property="og:description" content="ICMR + USDA DRI values, Indian food sources, deficiency flags, UL warnings, AI coach.">
+<meta property="og:description" content="ICMR + USDA DRI values, Indian food sources, deficiency flags, UL warnings, 5 languages, AI coach.">
 <meta property="og:url" content="https://healthcalc.in/dri-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HealthCalc">
@@ -52,7 +55,7 @@
       "browserRequirements": "Requires JavaScript",
       "description": "DRI calculator using ICMR-NIN 2020 (India) and USDA/IOM/NHS (International) guidelines for 25+ vitamins and minerals with Indian food sources and deficiency risk flags.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "es", "fr", "ar"],
       "featureList": [
         "ICMR-NIN 2020 (India) DRI values",
         "USDA/IOM/NHS (International) DRI values",
@@ -62,7 +65,7 @@
         "Trimester-specific adjustments",
         "Age-specific values (adolescent / adult / elderly)",
         "AI nutrition coach",
-        "Bilingual English / Hindi",
+        "5 languages (EN/HI/ES/FR/AR)",
         "Progress history"
       ],
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.7", "ratingCount": "1243" }
@@ -73,7 +76,7 @@
       "url": "https://healthcalc.in/dri-calculator.html",
       "name": "DRI Calculator - ICMR (India) & USDA/NHS (International)",
       "description": "Calculate Daily Recommended Intake using ICMR-NIN 2020 (India) and USDA/NHS (International) with Indian food sources and deficiency risk.",
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "es", "fr", "ar"],
       "isPartOf": { "@type": "WebSite", "@id": "https://healthcalc.in/#website", "url": "https://healthcalc.in", "name": "HealthCalc" },
       "about": { "@type": "MedicalCondition", "name": "Nutritional Requirements" },
       "audience": { "@type": "PeopleAudience", "audienceType": "Adults" },
@@ -128,6 +131,8 @@ body.dark{
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Inter',sans-serif;background:var(--gradient-bg);min-height:100vh;padding:20px;color:var(--text);transition:background 0.3s,color 0.3s}
+body.lang-ar{font-family:'Inter','Segoe UI',Tahoma,sans-serif}
+body.lang-ar .top-nav,body.lang-ar .international-bar{direction:rtl}
 .container{max-width:1150px;margin:0 auto}
 
 /* Right padding leaves space for global prefs widget at top-right */
@@ -138,8 +143,8 @@ body.dark .top-nav{background:rgba(30,41,59,0.9)}
 .nav-links a:hover,.nav-links a.active{background:var(--primary);color:white}
 .nav-tools{display:flex;gap:8px;align-items:center}
 .theme-btn{background:var(--surface);border:1px solid var(--border);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:16px;color:var(--text);display:flex;align-items:center;justify-content:center}
-.lang-toggle{display:flex;gap:4px}
-.lang-btn{padding:6px 12px;border:1px solid var(--border);border-radius:50px;font-size:12px;font-weight:700;cursor:pointer;background:var(--surface);color:var(--text-muted);transition:all 0.2s;font-family:inherit}
+.lang-toggle{display:flex;gap:3px;flex-wrap:wrap}
+.lang-btn{padding:5px 9px;border:1px solid var(--border);border-radius:50px;font-size:11px;font-weight:700;cursor:pointer;background:var(--surface);color:var(--text-muted);transition:all 0.2s;font-family:inherit}
 .lang-btn.active{background:var(--primary);color:white;border-color:var(--primary)}
 
 .hero{text-align:center;margin-bottom:25px}
@@ -268,6 +273,7 @@ footer a{color:var(--primary);text-decoration:none}
 
 @media(max-width: 768px){
   .top-nav{padding:10px 140px 10px 14px}
+  .lang-btn{padding:4px 8px;font-size:10px}
 }
 @media(max-width:600px){
   .ai-chat-messages{height:160px}
@@ -279,25 +285,11 @@ footer a{color:var(--primary);text-decoration:none}
 }
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 
@@ -309,9 +301,12 @@ footer a{color:var(--primary);text-decoration:none}
       <a href="dri-calculator.html" class="active"><i class="fas fa-apple-whole"></i> DRI</a>
     </div>
     <div class="nav-tools">
-      <div class="lang-toggle">
+      <div class="lang-toggle" id="langToggle">
         <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
         <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिं</button>
+        <button class="lang-btn" data-lang="es" onclick="setLanguage('es')">ES</button>
+        <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+        <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">عر</button>
       </div>
       <button class="theme-btn" id="themeToggleBtn" aria-label="Toggle theme"><i class="fas fa-moon" id="themeIcon"></i></button>
     </div>
@@ -324,21 +319,21 @@ footer a{color:var(--primary);text-decoration:none}
     <div class="badges">
       <span class="badge">🇮🇳 ICMR-NIN 2020</span>
       <span class="badge">🌍 USDA/NHS</span>
-      <span class="badge">🍛 Indian Food Sources</span>
-      <span class="badge">⚠️ Deficiency Flags</span>
+      <span class="badge" id="badge3">🍛 Indian Food Sources</span>
+      <span class="badge" id="badge4">⚠️ Deficiency Flags</span>
       <span class="badge">🤖 AI Coach</span>
-      <span class="badge">🔒 100% Private</span>
+      <span class="badge">🔒 <span id="badge6">100% Private</span></span>
     </div>
   </div>
 
   <div class="card">
     <div class="privacy-badge">
-      <i class="fas fa-lock"></i> All calculations run in your browser. Data never leaves your device.
+      <i class="fas fa-lock"></i> <span id="privacyText">All calculations run in your browser. Data never leaves your device.</span>
     </div>
 
     <div class="international-bar">
       <div class="region-selector">
-        <label for="region"><i class="fas fa-globe-asia"></i> Guidelines:</label>
+        <label for="region"><i class="fas fa-globe-asia"></i> <span id="regionLabel">Guidelines:</span></label>
         <select id="region" onchange="onRegionSelect(this.value)">
           <option value="india">🇮🇳 India (ICMR-NIN 2020)</option>
           <option value="international" selected>🌍 International (USDA/IOM/NHS)</option>
@@ -346,22 +341,22 @@ footer a{color:var(--primary);text-decoration:none}
       </div>
     </div>
 
-    <div class="card-title"><i class="fas fa-clipboard-list"></i> Your Profile</div>
+    <div class="card-title"><i class="fas fa-clipboard-list"></i> <span id="profileTitle">Your Profile</span></div>
 
     <div class="form-row">
       <div class="form-group">
-        <label for="gender"><i class="fas fa-venus-mars"></i> Gender</label>
+        <label for="gender"><i class="fas fa-venus-mars"></i> <span id="genderLabel">Gender</span></label>
         <select id="gender">
           <option value="male">Male</option>
           <option value="female">Female</option>
         </select>
       </div>
       <div class="form-group">
-        <label for="age"><i class="fas fa-calendar-alt"></i> Age (years)</label>
+        <label for="age"><i class="fas fa-calendar-alt"></i> <span id="ageLabel">Age (years)</span></label>
         <input type="number" id="age" value="30" min="1" max="120">
       </div>
       <div class="form-group">
-        <label for="lifeStage"><i class="fas fa-heart"></i> Life Stage</label>
+        <label for="lifeStage"><i class="fas fa-heart"></i> <span id="lifeStageLabel">Life Stage</span></label>
         <select id="lifeStage">
           <option value="normal">Standard Adult</option>
           <option value="adolescent">Adolescent (14-18)</option>
@@ -373,7 +368,7 @@ footer a{color:var(--primary);text-decoration:none}
         </select>
       </div>
       <div class="form-group">
-        <label for="diet"><i class="fas fa-leaf"></i> Diet Type</label>
+        <label for="diet"><i class="fas fa-leaf"></i> <span id="dietLabel">Diet Type</span></label>
         <select id="diet">
           <option value="omnivore">Omnivore</option>
           <option value="vegetarian">Vegetarian</option>
@@ -383,21 +378,21 @@ footer a{color:var(--primary);text-decoration:none}
       </div>
     </div>
 
-    <button class="btn-primary" id="calcBtn" onclick="displayDRI(true)"><i class="fas fa-calculator"></i> Calculate My Nutrient Needs</button>
+    <button class="btn-primary" id="calcBtn" onclick="displayDRI(true)"><i class="fas fa-calculator"></i> <span id="calcBtnText">Calculate My Nutrient Needs</span></button>
 
     <div class="btn-group">
-      <button class="btn-outline" id="resetBtn" onclick="resetAll()"><i class="fas fa-redo"></i> Reset</button>
-      <button class="btn-outline" id="exportBtn" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> Export</button>
-      <button class="btn-outline btn-share" id="shareBtn" onclick="shareResult()"><i class="fas fa-share-alt"></i> Share</button>
+      <button class="btn-outline" id="resetBtn" onclick="resetAll()"><i class="fas fa-redo"></i> <span id="resetText">Reset</span></button>
+      <button class="btn-outline" id="exportBtn" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> <span id="exportText">Export</span></button>
+      <button class="btn-outline btn-share" id="shareBtn" onclick="shareResult()"><i class="fas fa-share-alt"></i> <span id="shareText">Share</span></button>
     </div>
 
     <div class="summary-cards" style="margin-top:20px;">
-      <div class="summary-card"><div class="value" id="calciumValue" aria-live="polite">--</div><div class="label">Calcium (mg/day)</div></div>
-      <div class="summary-card"><div class="value" id="ironValue">--</div><div class="label">Iron (mg/day)</div></div>
-      <div class="summary-card"><div class="value" id="vitaminCValue">--</div><div class="label">Vitamin C (mg/day)</div></div>
-      <div class="summary-card"><div class="value" id="vitaminDValue">--</div><div class="label">Vitamin D (IU/day)</div></div>
-      <div class="summary-card"><div class="value" id="folateValue">--</div><div class="label">Folate (mcg/day)</div></div>
-      <div class="summary-card"><div class="value" id="b12Value">--</div><div class="label">B12 (mcg/day)</div></div>
+      <div class="summary-card"><div class="value" id="calciumValue" aria-live="polite">--</div><div class="label" id="calciumLabel">Calcium (mg/day)</div></div>
+      <div class="summary-card"><div class="value" id="ironValue">--</div><div class="label" id="ironLabel">Iron (mg/day)</div></div>
+      <div class="summary-card"><div class="value" id="vitaminCValue">--</div><div class="label" id="vitaminCLabel">Vitamin C (mg/day)</div></div>
+      <div class="summary-card"><div class="value" id="vitaminDValue">--</div><div class="label" id="vitaminDLabel">Vitamin D (IU/day)</div></div>
+      <div class="summary-card"><div class="value" id="folateValue">--</div><div class="label" id="folateLabel">Folate (mcg/day)</div></div>
+      <div class="summary-card"><div class="value" id="b12Value">--</div><div class="label" id="b12Label">B12 (mcg/day)</div></div>
     </div>
 
     <div class="search-box">
@@ -406,19 +401,19 @@ footer a{color:var(--primary);text-decoration:none}
         <input type="text" id="searchNutrient" placeholder="Search nutrients... (e.g., calcium, iron, zinc)" oninput="onSearchChange()" aria-label="Search nutrients">
         <button class="clear-search" id="clearSearchBtn" onclick="clearSearch()" aria-label="Clear search"><i class="fas fa-times"></i></button>
       </div>
-      <button class="filter-btn" id="filterDefBtn" onclick="toggleDeficiencyFilter()"><i class="fas fa-exclamation-triangle"></i> Deficiency Only</button>
+      <button class="filter-btn" id="filterDefBtn" onclick="toggleDeficiencyFilter()"><i class="fas fa-exclamation-triangle"></i> <span id="filterText">Deficiency Only</span></button>
     </div>
 
     <div class="nutrient-table">
       <table>
-        <thead><tr><th>Nutrient</th><th>Daily Target</th><th>Unit</th><th>Food Sources</th><th>Risk</th></tr></thead>
+        <thead><tr><th id="thNutrient">Nutrient</th><th id="thTarget">Daily Target</th><th id="thUnit">Unit</th><th id="thFood">Food Sources</th><th id="thRisk">Risk</th></tr></thead>
         <tbody id="driBody"></tbody>
       </table>
     </div>
 
     <div class="ai-chat-panel">
       <div class="ai-chat-header">
-        <span>🥗 Nutrition AI Assistant</span>
+        <span id="aiHeaderText">🥗 Nutrition AI Assistant</span>
         <span style="font-size:9px;opacity:0.9;background:rgba(16,185,129,0.2);padding:2px 8px;border-radius:20px;">🟢 Online</span>
       </div>
       <div class="ai-chat-messages" id="aiChatMessages" role="log">
@@ -435,12 +430,12 @@ footer a{color:var(--primary);text-decoration:none}
         <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Ask about nutrition..." aria-label="Ask a nutrition question" onkeypress="if(event.key==='Enter')sendAIMessage()">
         <button class="ai-chat-send-btn" id="aiSendBtn" onclick="sendAIMessage()" aria-label="Send">➤</button>
       </div>
-      <div class="ai-chat-disclaimer">⚠️ Educational only. Consult a registered dietitian.</div>
+      <div class="ai-chat-disclaimer" id="aiDisclaimer">⚠️ Educational only. Consult a registered dietitian.</div>
     </div>
 
     <div class="card" style="margin-top:20px; padding:16px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <h4 style="font-size:14px; font-weight:800;"><i class="fas fa-history" style="color:var(--primary);"></i> History</h4>
+        <h4 style="font-size:14px; font-weight:800;"><i class="fas fa-history" style="color:var(--primary);"></i> <span id="historyTitle">History</span></h4>
         <button onclick="clearHistory()" style="background:none; border:1px solid var(--primary); color:var(--primary); padding:4px 12px; border-radius:6px; cursor:pointer; font-size:11px; font-weight:600;">Clear</button>
       </div>
       <div id="historyList"><p style="color:var(--text-muted); text-align:center; font-size:12px;">No calculations yet.</p></div>
@@ -523,6 +518,19 @@ var currentLang = 'en';
 var currentRegion = 'international';
 var filterDeficiencyOnly = false;
 var driHistory = JSON.parse(localStorage.getItem('driHistory') || '[]');
+var aiConversationHistory = [];
+var WORKER_URL = "https://health-chat.cscneolikhurd.workers.dev/";
+
+var SYSTEM_PROMPT = "You are an expert Nutrition AI Assistant for HealthCalc.in. " +
+    "Follow ICMR-NIN 2020 (India) and USDA/IOM/NHS (International) guidelines. " +
+    "Provide structured, evidence-based nutrition advice in bullet points. " +
+    "Reference the user's actual DRI targets. " +
+    "When user is in India: prefer Indian food sources (palak, ragi, gur/jaggery, amla, til/sesame, dal, paneer, curd, bajra, dates, lotus stem). Mention India-specific deficiency prevalence: Vitamin D (70-90%), anemia in women (57%), B12 for vegetarians/vegans. " +
+    "When user is international: use USDA/NHS food sources and context. " +
+    "Warn about UL (Upper Limit) toxicity for fat-soluble vitamins (A, D, E, K) and minerals (iron, zinc, selenium) if user asks about high-dose supplements. " +
+    "Never diagnose deficiencies — recommend blood tests. " +
+    "Keep responses under 200 words. Use **bold** for key facts. " +
+    "Always end with: '⚠️ Consult a registered dietitian for personalized nutrition. Get tested before high-dose supplements.'";
 
 /* ==============================================
    REGION MAPPING (page ↔ HealthCalc)
@@ -535,7 +543,7 @@ function healthCalcToRegion(r) {
 }
 
 /* ==============================================
-   NUTRIENT DATABASE (with India overrides + Indian food sources)
+   NUTRIENT DATABASE
    ============================================== */
 var NUTRIENT_DB = {
   'Vitamin A': {
@@ -774,9 +782,6 @@ var NUTRIENT_DB = {
   }
 };
 
-/* ==============================================
-   PREGNANCY ADJUSTMENTS
-   ============================================== */
 var PREGNANCY_ADJ = {
   'Folate': { t1: 500, t2: 500, t3: 500 },
   'Iron': { t1: 27, t2: 27, t3: 27 },
@@ -788,10 +793,109 @@ var PREGNANCY_ADJ = {
 };
 
 /* ==============================================
+   5-LANGUAGE TRANSLATIONS (EN / HI / ES / FR / AR)
+   ============================================== */
+var TRANSLATIONS = {
+  en: {
+    heroSubtitle: 'Daily Recommended Intake for 25+ nutrients. India (ICMR-NIN 2020) + International (USDA/NHS) guidelines with Indian food sources and deficiency risk flags.',
+    badge3: '🍛 Indian Food Sources', badge4: '⚠️ Deficiency Flags', badge6: '100% Private',
+    privacyText: 'All calculations run in your browser. Data never leaves your device.',
+    regionLabel: 'Guidelines:', profileTitle: 'Your Profile',
+    genderLabel: 'Gender', ageLabel: 'Age (years)', lifeStageLabel: 'Life Stage', dietLabel: 'Diet Type',
+    calcBtnText: 'Calculate My Nutrient Needs', resetText: 'Reset', exportText: 'Export', shareText: 'Share',
+    calciumLabel: 'Calcium (mg/day)', ironLabel: 'Iron (mg/day)', vitaminCLabel: 'Vitamin C (mg/day)',
+    vitaminDLabel: 'Vitamin D (IU/day)', folateLabel: 'Folate (mcg/day)', b12Label: 'B12 (mcg/day)',
+    filterText: 'Deficiency Only',
+    thNutrient: 'Nutrient', thTarget: 'Daily Target', thUnit: 'Unit', thFood: 'Food Sources', thRisk: 'Risk',
+    aiHeaderText: '🥗 Nutrition AI Assistant', historyTitle: 'History',
+    aiDisclaimer: '⚠️ Educational only. Consult a registered dietitian.'
+  },
+  hi: {
+    heroSubtitle: '25+ पोषक तत्वों के लिए दैनिक अनुशंसित सेवन। भारत (ICMR-NIN 2020) + अंतर्राष्ट्रीय (USDA/NHS) दिशानिर्देश, भारतीय खाद्य स्रोत और कमी के जोखिम।',
+    badge3: '🍛 भारतीय खाद्य स्रोत', badge4: '⚠️ कमी के संकेत', badge6: '100% निजी',
+    privacyText: 'सभी गणनाएँ ब्राउज़र में। डेटा सुरक्षित।',
+    regionLabel: 'दिशानिर्देश:', profileTitle: 'आपकी प्रोफ़ाइल',
+    genderLabel: 'लिंग', ageLabel: 'आयु (वर्ष)', lifeStageLabel: 'जीवन चरण', dietLabel: 'आहार प्रकार',
+    calcBtnText: 'मेरी पोषक आवश्यकता कैलकुलेट करें', resetText: 'रीसेट', exportText: 'निर्यात', shareText: 'शेयर',
+    calciumLabel: 'कैल्शियम (मिग्रा/दिन)', ironLabel: 'आयरन (मिग्रा/दिन)', vitaminCLabel: 'विटामिन C (मिग्रा/दिन)',
+    vitaminDLabel: 'विटामिन D (IU/दिन)', folateLabel: 'फोलेट (माइक्रोग्राम/दिन)', b12Label: 'B12 (माइक्रोग्राम/दिन)',
+    filterText: 'केवल कमी',
+    thNutrient: 'पोषक तत्व', thTarget: 'दैनिक लक्ष्य', thUnit: 'इकाई', thFood: 'खाद्य स्रोत', thRisk: 'जोखिम',
+    aiHeaderText: '🥗 पोषण AI सहायक', historyTitle: 'इतिहास',
+    aiDisclaimer: '⚠️ केवल शैक्षिक। पंजीकृत आहार विशेषज्ञ से परामर्श करें।'
+  },
+  es: {
+    heroSubtitle: 'Ingesta Diaria Recomendada para 25+ nutrientes. Guías de India (ICMR-NIN 2020) + Internacional (USDA/NHS) con fuentes de alimentos indios y banderas de riesgo de deficiencia.',
+    badge3: '🍛 Fuentes de alimentos indios', badge4: '⚠️ Banderas de deficiencia', badge6: '100% Privado',
+    privacyText: 'Todos los cálculos se ejecutan en tu navegador. Los datos nunca salen de tu dispositivo.',
+    regionLabel: 'Directrices:', profileTitle: 'Tu perfil',
+    genderLabel: 'Género', ageLabel: 'Edad (años)', lifeStageLabel: 'Etapa de vida', dietLabel: 'Tipo de dieta',
+    calcBtnText: 'Calcular mis necesidades de nutrientes', resetText: 'Reiniciar', exportText: 'Exportar', shareText: 'Compartir',
+    calciumLabel: 'Calcio (mg/día)', ironLabel: 'Hierro (mg/día)', vitaminCLabel: 'Vitamina C (mg/día)',
+    vitaminDLabel: 'Vitamina D (UI/día)', folateLabel: 'Folato (mcg/día)', b12Label: 'B12 (mcg/día)',
+    filterText: 'Solo deficiencia',
+    thNutrient: 'Nutriente', thTarget: 'Objetivo diario', thUnit: 'Unidad', thFood: 'Fuentes de alimentos', thRisk: 'Riesgo',
+    aiHeaderText: '🥗 Asistente IA de Nutrición', historyTitle: 'Historial',
+    aiDisclaimer: '⚠️ Solo educativo. Consulte a un dietista registrado.'
+  },
+  fr: {
+    heroSubtitle: 'Apport Journalier Recommandé pour 25+ nutriments. Directives Inde (ICMR-NIN 2020) + International (USDA/NHS) avec sources alimentaires indiennes et indicateurs de risque de carence.',
+    badge3: '🍛 Sources alimentaires indiennes', badge4: '⚠️ Indicateurs de carence', badge6: '100% Privé',
+    privacyText: 'Tous les calculs s\'exécutent dans votre navigateur. Les données ne quittent jamais votre appareil.',
+    regionLabel: 'Directives :', profileTitle: 'Votre profil',
+    genderLabel: 'Genre', ageLabel: 'Âge (années)', lifeStageLabel: 'Étape de vie', dietLabel: 'Type de régime',
+    calcBtnText: 'Calculer mes besoins en nutriments', resetText: 'Réinitialiser', exportText: 'Exporter', shareText: 'Partager',
+    calciumLabel: 'Calcium (mg/jour)', ironLabel: 'Fer (mg/jour)', vitaminCLabel: 'Vitamine C (mg/jour)',
+    vitaminDLabel: 'Vitamine D (UI/jour)', folateLabel: 'Folate (mcg/jour)', b12Label: 'B12 (mcg/jour)',
+    filterText: 'Carence uniquement',
+    thNutrient: 'Nutriment', thTarget: 'Objectif quotidien', thUnit: 'Unité', thFood: 'Sources alimentaires', thRisk: 'Risque',
+    aiHeaderText: '🥗 Assistant IA Nutrition', historyTitle: 'Historique',
+    aiDisclaimer: '⚠️ Éducatif uniquement. Consultez un diététicien enregistré.'
+  },
+  ar: {
+    heroSubtitle: 'المدخول اليومي الموصى به لأكثر من 25 مادة مغذية. إرشادات الهند (ICMR-NIN 2020) + الدولية (USDA/NHS) مع مصادر الطعام الهندية وعلامات خطر النقص.',
+    badge3: '🍛 مصادر الطعام الهندية', badge4: '⚠️ علامات النقص', badge6: '100% خاص',
+    privacyText: 'جميع الحسابات تتم في متصفحك. البيانات لا تغادر جهازك أبداً.',
+    regionLabel: 'الإرشادات:', profileTitle: 'ملفك الشخصي',
+    genderLabel: 'الجنس', ageLabel: 'العمر (سنوات)', lifeStageLabel: 'مرحلة الحياة', dietLabel: 'نوع النظام الغذائي',
+    calcBtnText: 'احسب احتياجاتي الغذائية', resetText: 'إعادة تعيين', exportText: 'تصدير', shareText: 'مشاركة',
+    calciumLabel: 'كالسيوم (مجم/يوم)', ironLabel: 'حديد (مجم/يوم)', vitaminCLabel: 'فيتامين C (مجم/يوم)',
+    vitaminDLabel: 'فيتامين D (وحدة دولية/يوم)', folateLabel: 'فولات (ميكروغرام/يوم)', b12Label: 'B12 (ميكروغرام/يوم)',
+    filterText: 'نقص فقط',
+    thNutrient: 'المادة المغذية', thTarget: 'الهدف اليومي', thUnit: 'الوحدة', thFood: 'مصادر الطعام', thRisk: 'الخطر',
+    aiHeaderText: '🥗 مساعد التغذية AI', historyTitle: 'السجل',
+    aiDisclaimer: '⚠️ تعليمي فقط. استشر اختصاصي تغذية مسجل.'
+  }
+};
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
+  document.body.classList.toggle('lang-hi', lang === 'hi');
+  document.body.classList.toggle('lang-ar', lang === 'ar');
+  document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  try { localStorage.setItem('dri_lang', lang); } catch(e) {}
+
+  var t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+  var ids = ['heroSubtitle','badge3','badge4','badge6','privacyText','regionLabel','profileTitle','genderLabel','ageLabel','lifeStageLabel','dietLabel','calcBtnText','resetText','exportText','shareText','calciumLabel','ironLabel','vitaminCLabel','vitaminDLabel','folateLabel','b12Label','filterText','thNutrient','thTarget','thUnit','thFood','thRisk','aiHeaderText','historyTitle','aiDisclaimer'];
+  ids.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el && t[id]) el.innerHTML = t[id];
+  });
+
+  if (currentDRI) displayDRI(false);
+  renderHistory();
+}
+if (localStorage.getItem('dri_lang')) setLanguage(localStorage.getItem('dri_lang'));
+
+/* ==============================================
    HELPERS
    ============================================== */
 function escapeHTML(str) {
   return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function formatDate(date) {
+  return new Date(date).toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : currentLang === 'ar' ? 'ar-EG' : currentLang, { month: 'short', day: 'numeric' });
 }
 
 function getValue(item, gender, region) {
@@ -808,7 +912,7 @@ function getFoodSources(item, region, diet) {
 }
 
 /* ==============================================
-   DEFICIENCY RISK (region-aware, India-specific)
+   DEFICIENCY RISK
    ============================================== */
 function getDeficiencyRisk(nutrient, gender, age, lifeStage, diet, region) {
   var risks = [];
@@ -843,14 +947,13 @@ function getDeficiencyRisk(nutrient, gender, age, lifeStage, diet, region) {
    ============================================== */
 function onRegionSelect(region) {
   setRegion(region, false);
-  localStorage.setItem('dri_region', region);
+  try { localStorage.setItem('dri_region', region); } catch(e) {}
 }
 
 function setRegion(region, skipSync) {
   currentRegion = region;
   document.getElementById('region').value = region;
 
-  // Sync with global widget
   if (!skipSync && window.HealthCalc) {
     HealthCalc.setRegion(regionToHealthCalc(region));
   }
@@ -866,7 +969,7 @@ function displayDRI(fromButton) {
     var btn = document.getElementById('calcBtn');
     btn.disabled = true;
     var orig = btn.innerHTML;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Calculating...';
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + (currentLang === 'hi' ? 'गणना...' : currentLang === 'es' ? 'Calculando...' : currentLang === 'fr' ? 'Calcul...' : currentLang === 'ar' ? 'جاري الحساب...' : 'Calculating...');
     setTimeout(function() {
       btn.disabled = false;
       btn.innerHTML = orig;
@@ -1021,10 +1124,10 @@ function resetAll() {
   document.getElementById('clearSearchBtn').classList.remove('visible');
   filterDeficiencyOnly = false;
   document.getElementById('filterDefBtn').classList.remove('active');
-  // Keep region as derived (don't force India)
   displayDRI(false);
   document.getElementById('aiChatMessages').innerHTML =
     '<div class="ai-message-bot"><strong>Chat reset. 👋</strong><br>Calculate your DRI above, then ask me about Indian food sources, deficiency risks, or supplements.</div>';
+  aiConversationHistory = [];
 }
 
 /* ==============================================
@@ -1050,7 +1153,7 @@ function saveToHistory() {
     b12: currentDRI.values['Vitamin B12'].value
   });
   if (driHistory.length > 20) driHistory = driHistory.slice(0, 20);
-  localStorage.setItem('driHistory', JSON.stringify(driHistory));
+  try { localStorage.setItem('driHistory', JSON.stringify(driHistory)); } catch(e) {}
   renderHistory();
 }
 
@@ -1061,8 +1164,7 @@ function renderHistory() {
     return;
   }
   list.innerHTML = driHistory.slice(0, 10).map(function(e) {
-    var d = new Date(e.date);
-    var dateStr = d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' });
+    var dateStr = formatDate(e.date);
     var regionFlag = e.region === 'india' ? '🇮🇳' : '🌍';
     return '<div class="history-item">' +
       '<div><div style="font-weight:600;">' + regionFlag + ' ' + e.gender + ' · ' + e.age + 'y · ' + e.diet + '</div>' +
@@ -1072,9 +1174,9 @@ function renderHistory() {
   }).join('');
 }
 function clearHistory() {
-  if (confirm('Clear all DRI history?')) {
+  if (confirm(currentLang === 'hi' ? 'सारा इतिहास साफ़ करें?' : currentLang === 'es' ? '¿Borrar todo el historial?' : currentLang === 'fr' ? 'Effacer tout l\'historique ?' : currentLang === 'ar' ? 'مسح كل السجل؟' : 'Clear all DRI history?')) {
     driHistory = [];
-    localStorage.removeItem('driHistory');
+    try { localStorage.removeItem('driHistory'); } catch(e) {}
     renderHistory();
   }
 }
@@ -1112,39 +1214,27 @@ async function shareResult() {
 }
 
 /* ==============================================
-   LANGUAGE + THEME
+   THEME — synced with global widget
    ============================================== */
-function setLanguage(lang) {
-  currentLang = lang;
-  document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
-  document.body.classList.toggle('lang-hi', lang === 'hi');
-  localStorage.setItem('dri_lang', lang);
-  var subtitle = document.getElementById('heroSubtitle');
-  if (lang === 'hi') {
-    subtitle.textContent = '25+ पोषक तत्वों के लिए दैनिक अनुशंसित सेवन। भारत (ICMR-NIN 2020) + अंतर्राष्ट्रीय (USDA/NHS) दिशानिर्देश, भारतीय खाद्य स्रोत और कमी के जोखिम।';
-  } else {
-    subtitle.textContent = 'Daily Recommended Intake for 25+ nutrients. India (ICMR-NIN 2020) + International (USDA/NHS) guidelines with Indian food sources and deficiency risk flags.';
-  }
+function applyTheme(t) {
+  document.body.classList.toggle('dark', t === 'dark');
+  var icon = document.getElementById('themeIcon');
+  if (icon) icon.className = t === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  try { localStorage.setItem('hc_theme', t); localStorage.setItem('healthcalc_theme', t); } catch(e) {}
 }
-if (localStorage.getItem('dri_lang') === 'hi') setLanguage('hi');
-
 function initTheme() {
-  var s = localStorage.getItem('hc_theme') || 'light';
-  document.body.classList.toggle('dark', s === 'dark');
-  document.getElementById('themeIcon').className = s === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  var s = localStorage.getItem('hc_theme') || localStorage.getItem('healthcalc_theme') || 'light';
+  applyTheme(s);
 }
 function toggleTheme() {
   var isDark = document.body.classList.contains('dark');
-  var newTheme = isDark ? 'light' : 'dark';
-  localStorage.setItem('hc_theme', newTheme);
-  document.body.classList.toggle('dark', !isDark);
-  document.getElementById('themeIcon').className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  applyTheme(isDark ? 'light' : 'dark');
 }
 document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
 initTheme();
 
 /* ==============================================
-   AI CHAT (XSS-safe, rich context)
+   AI CHAT — Connected to Cloudflare Worker + Groq
    ============================================== */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
@@ -1201,34 +1291,31 @@ async function sendAIMessage(prefilled) {
   if (input && !prefilled) input.value = '';
   showTyping();
 
-  var context = getNutritionContext();
-  var fullPrompt = "You are an expert Nutrition AI Assistant for HealthCalc.in.\n\n" +
-    "Follow ICMR-NIN 2020 (India) and USDA/IOM/NHS (International) guidelines.\n" +
-    "Provide structured, evidence-based nutrition advice in bullet points.\n" +
-    "Reference the user's actual DRI targets.\n" +
-    "Include specific food examples (Indian foods when region=India).\n" +
-    "Warn about UL (Upper Limit) toxicity for fat-soluble vitamins (A, D, E, K) and minerals (iron, zinc, selenium) if user asks about high-dose supplements.\n" +
-    "Never diagnose deficiencies — recommend blood tests.\n" +
-    "Keep responses under 200 words. Use **bold** for key facts.\n" +
-    "Always end with: '⚠️ Consult a registered dietitian for personalized nutrition. Get tested before high-dose supplements.'\n\n" +
-    context + "\n\n[USER QUESTION]\n" + msg;
+  var contextMessage = getNutritionContext() + '\n\n[USER QUESTION]\n' + msg;
+  aiConversationHistory.push({ role: 'user', content: contextMessage });
+  var trimmed = aiConversationHistory.slice(-10);
+  var messagesPayload = [{ role: 'system', content: SYSTEM_PROMPT }].concat(trimmed);
 
   try {
-    var res = await fetch('/api/chat', {
+    var res = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
+      body: JSON.stringify({ messages: messagesPayload })
     });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
+    if (!res.ok) throw new Error('Worker HTTP ' + res.status);
     var data = await res.json();
+    var reply = data && data.choices && data.choices[0] && data.choices[0].message
+      ? data.choices[0].message.content
+      : "Sorry, koi jawab nahi mila. Kripya dobara try karein.";
+
+    aiConversationHistory.push({ role: 'assistant', content: reply });
     hideTyping();
-    if (data && data.reply && data.reply.trim()) addChatMessage(data.reply, 'bot');
-    else if (data && data.message && data.message.trim()) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
+    addChatMessage(reply, 'bot');
   } catch(e) {
     hideTyping();
+    aiConversationHistory.pop();
     console.error('AI Error:', e);
-    addChatMessage('🥗 <strong>Connection Error</strong><br>AI assistant se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: pair iron with vitamin C (amla/lemon), get calcium from ragi/dairy/sesame, B12 from dairy/fortified foods (or supplement if vegan), and sunlight for Vitamin D.<br><br>⚠️ Consult a registered dietitian.', 'bot');
+    addChatMessage('🥗 **Connection Error** — AI assistant se connect nahi ho pa raha. Please try again.\n\n💡 Meanwhile: pair iron with vitamin C (amla/lemon), get calcium from ragi/dairy/sesame, B12 from dairy/fortified foods (or supplement if vegan), and sunlight for Vitamin D.\n\n⚠️ Consult a registered dietitian.', 'bot');
   } finally {
     isAIProcessing = false;
   }
@@ -1242,7 +1329,6 @@ document.getElementById('aiSendBtn').addEventListener('click', function() { send
 /* ==============================================
    INIT — synced with HealthCalc
    ============================================== */
-// 1. Region: saved preference → HealthCalc locale → 'international' fallback
 if (localStorage.getItem('dri_region')) {
   setRegion(localStorage.getItem('dri_region'), true);
 } else if (window.HealthCalc) {
@@ -1251,7 +1337,6 @@ if (localStorage.getItem('dri_region')) {
   setRegion('international', true);
 }
 
-// 2. Sync on widget changes (only if user hasn't manually chosen)
 window.addEventListener('healthcalc:prefsChanged', function(e) {
   if (e.detail.guideline) {
     var targetRegion = healthCalcToRegion(e.detail.guideline);
@@ -1261,7 +1346,6 @@ window.addEventListener('healthcalc:prefsChanged', function(e) {
   }
 });
 
-// 3. Render
 renderHistory();
 displayDRI(false);
 </script>
