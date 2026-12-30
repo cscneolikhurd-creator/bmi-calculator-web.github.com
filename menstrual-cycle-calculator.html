@@ -7,15 +7,18 @@
 <meta name="theme-color" content="#f43f5e">
 
 <title>Menstrual Cycle Calculator 2026: India (FOGSI + PCOS + Ayurvedic) + International | AI Coach | HealthCalc</title>
-<meta name="description" content="Free menstrual cycle calculator with India-specific context (FOGSI guidelines, PCOS/PCOD flag, Ayurvedic care — jeera water, ajwain, methi, til, ghee). PMS predictor, fertility window, ovulation tracker, severe symptom warnings, contraception context, bilingual EN/HI.">
+<meta name="description" content="Free menstrual cycle calculator with India-specific context (FOGSI guidelines, PCOS/PCOD flag, Ayurvedic care — jeera water, ajwain, methi, til, ghee). PMS predictor, fertility window, ovulation tracker, severe symptom warnings, contraception context, 5-language support.">
 <meta name="keywords" content="menstrual cycle calculator india, period tracker india, pcos calculator, fogsi guidelines, ayurvedic period care, jeera water periods, ajwain cramps, methi periods, ovulation calculator india, fertility window india, hindi period tracker">
 <meta name="author" content="HealthCalc">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://healthcalc.in/menstrual-cycle-calculator.html">
 
 <link rel="alternate" hreflang="en" href="https://healthcalc.in/menstrual-cycle-calculator.html">
 <link rel="alternate" hreflang="en-in" href="https://healthcalc.in/menstrual-cycle-calculator.html">
 <link rel="alternate" hreflang="hi-in" href="https://healthcalc.in/menstrual-cycle-calculator.html">
+<link rel="alternate" hreflang="bn-in" href="https://healthcalc.in/menstrual-cycle-calculator.html">
+<link rel="alternate" hreflang="ta-in" href="https://healthcalc.in/menstrual-cycle-calculator.html">
+<link rel="alternate" hreflang="te-in" href="https://healthcalc.in/menstrual-cycle-calculator.html">
 <link rel="alternate" hreflang="x-default" href="https://healthcalc.in/menstrual-cycle-calculator.html">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +55,7 @@
       "browserRequirements": "Requires JavaScript",
       "description": "Menstrual cycle calculator with India-specific context (FOGSI, PCOS/PCOD flag, Ayurvedic care) and international guidelines. PMS predictor, fertility window, ovulation tracker.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "bn", "ta", "te"],
       "featureList": [
         "Period prediction",
         "Ovulation calculator",
@@ -64,7 +67,7 @@
         "Contraception context",
         "3-month cycle forecast",
         "AI women's health assistant",
-        "Bilingual English / Hindi"
+        "5-language UI"
       ],
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "ratingCount": "1850" }
     },
@@ -74,7 +77,7 @@
       "url": "https://healthcalc.in/menstrual-cycle-calculator.html",
       "name": "Menstrual Cycle Calculator - Period & Ovulation Tracker",
       "description": "Track menstrual cycles with India-specific PCOS and Ayurvedic care context.",
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "bn", "ta", "te"],
       "isPartOf": { "@type": "WebSite", "@id": "https://healthcalc.in/#website", "url": "https://healthcalc.in", "name": "HealthCalc" },
       "about": { "@type": "MedicalCondition", "name": "Menstruation" },
       "audience": { "@type": "PeopleAudience", "audienceType": "Women of reproductive age" },
@@ -109,6 +112,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="global.css">
 
 <style>
 :root {
@@ -138,7 +142,7 @@ body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Robo
 .international-bar select { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--gray-200); background: var(--card-bg); color: var(--text); font-size: 0.85rem; font-family: inherit; cursor: pointer; }
 .controls-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .lang-toggle { display: flex; gap: 4px; }
-.lang-btn { padding: 6px 12px; border-radius: 20px; border: 1px solid var(--gray-200); background: transparent; color: var(--text); cursor: pointer; font-size: 12px; font-weight: 700; font-family: inherit; }
+.lang-btn { padding: 6px 10px; border-radius: 20px; border: 1px solid var(--gray-200); background: transparent; color: var(--text); cursor: pointer; font-size: 11px; font-weight: 700; font-family: inherit; }
 .lang-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 .theme-toggle { display: flex; gap: 6px; }
 .theme-option { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--gray-200); background: transparent; color: var(--text); cursor: pointer; font-size: 0.85rem; transition: all 0.2s; font-family: inherit; }
@@ -181,8 +185,8 @@ body.dark .severe-warning { background: #450a0a; color: #fca5a5; border-color: #
 .input-group input:focus, .input-group select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(244,63,94,0.1); }
 .date-input { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; }
 .input-hint { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
-.hint-hi { display: none; font-size: 11px; color: var(--primary); margin-top: 3px; font-style: italic; }
-body.lang-hi .hint-hi { display: block; }
+.hint-hi, .hint-bn, .hint-ta, .hint-te { display: none; font-size: 11px; color: var(--primary); margin-top: 3px; font-style: italic; }
+body.lang-hi .hint-hi, body.lang-bn .hint-bn, body.lang-ta .hint-ta, body.lang-te .hint-te { display: block; }
 .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media(max-width: 500px) { .row-2 { grid-template-columns: 1fr; } }
 
@@ -279,6 +283,7 @@ details[open] summary::before { transform: rotate(90deg); }
 .ai-chat-input:focus { border-color: var(--primary); }
 .ai-chat-send-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--primary); color: white; border: none; cursor: pointer; font-size: 14px; flex-shrink: 0; }
 .ai-chat-send-btn:hover { background: var(--primary-dark); transform: scale(1.05); }
+.ai-chat-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .ai-chat-disclaimer { padding: 6px 12px; background: var(--gray-50); border-top: 1px solid var(--gray-200); text-align: center; font-size: 10px; color: var(--text-muted); }
 
 .faq-section { margin: 24px; background: var(--gray-50); border-radius: 20px; padding: 24px; }
@@ -299,43 +304,38 @@ details[open] summary::before { transform: rotate(90deg); }
 .footer p { font-size: 11px; }
 
 @media (max-width: 600px) { .ai-chat-messages { height: 200px; } .input-card, .results-card { padding: 16px; } .container { border-radius: 20px; } }
+
+@media print {
+  .international-bar, .ai-chat-panel, .btn-group, .privacy-badge, footer, button, .header .badge-container { display: none !important; }
+  body { background: white; color: black; padding: 0; }
+  .container { box-shadow: none; }
+}
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 
 <div class="container">
   <div class="international-bar">
     <select id="countrySelect" aria-label="Select country" onchange="onCountryChange()">
-      <option value="in" selected>🇮🇳 India (FOGSI)</option>
-      <option value="us">🇺🇸 United States (ACOG)</option>
-      <option value="uk">🇬🇧 United Kingdom (NHS/NICE)</option>
-      <option value="ca">🇨🇦 Canada (SOGC)</option>
-      <option value="au">🇦🇺 Australia (RANZCOG)</option>
+      <option value="in" selected data-i18n="c_in">🇮🇳 India (FOGSI)</option>
+      <option value="us" data-i18n="c_us">🇺🇸 United States (ACOG)</option>
+      <option value="uk" data-i18n="c_uk">🇬🇧 United Kingdom (NHS/NICE)</option>
+      <option value="ca" data-i18n="c_ca">🇨🇦 Canada (SOGC)</option>
+      <option value="au" data-i18n="c_au">🇦🇺 Australia (RANZCOG)</option>
     </select>
     <div class="controls-right">
       <div class="lang-toggle">
         <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
         <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिं</button>
+        <button class="lang-btn" data-lang="bn" onclick="setLanguage('bn')">বাং</button>
+        <button class="lang-btn" data-lang="ta" onclick="setLanguage('ta')">த</button>
+        <button class="lang-btn" data-lang="te" onclick="setLanguage('te')">తె</button>
       </div>
       <div class="theme-toggle">
         <button class="theme-option active" data-theme="light" aria-label="Light mode">☀️</button>
@@ -344,64 +344,67 @@ details[open] summary::before { transform: rotate(90deg); }
     </div>
   </div>
 
-  <div id="healthAuthorityNote" class="health-authority-note">
+  <div id="healthAuthorityNote" class="health-authority-note" data-i18n="auth_note">
     🌸 Based on FOGSI guidelines (India) — Regular cycle tracking for women's health awareness
   </div>
 
   <div class="privacy-badge">
-    <i class="fas fa-lock"></i> All calculations run in your browser. Your cycle data never leaves your device.
+    <i class="fas fa-lock"></i> <span data-i18n="priv_text">All calculations run in your browser. Your cycle data never leaves your device.</span>
   </div>
 
   <div class="breadcrumb">
-    <a href="/">Home</a> <span style="margin: 0 6px;">›</span>
-    <a href="/#womens-health">Women's Health</a> <span style="margin: 0 6px;">›</span>
-    <strong>Menstrual Cycle Calculator</strong>
+    <a href="/" data-i18n="bc_home">Home</a> <span style="margin: 0 6px;">›</span>
+    <a href="/#womens-health" data-i18n="bc_women">Women's Health</a> <span style="margin: 0 6px;">›</span>
+    <strong data-i18n="bc_current">Menstrual Cycle Calculator</strong>
   </div>
 
   <div class="header">
-    <h1>🌸 Menstrual Cycle Calculator <span>India + International</span></h1>
-    <p id="heroSubtitle">PMS Predictor · Fertility Window · Ovulation Tracker · <strong>PCOS/PCOD risk flag</strong> · <strong>Ayurvedic period care</strong> (jeera, ajwain, methi, til, ghee) · Bilingual EN/HI</p>
+    <h1>🌸 <span data-i18n="hero_title">Menstrual Cycle Calculator</span> <span data-i18n="hero_badge">India + International</span></h1>
+    <p id="heroSubtitle" data-i18n="hero_subtitle">PMS Predictor · Fertility Window · Ovulation Tracker · <strong>PCOS/PCOD risk flag</strong> · <strong>Ayurvedic period care</strong> (jeera, ajwain, methi, til, ghee) · Bilingual EN/HI</p>
     <div class="badge-container">
-      <span class="badge"><i class="fas fa-flag"></i> India + International</span>
-      <span class="badge"><i class="fas fa-chart-line"></i> PMS Predictor</span>
-      <span class="badge"><i class="fas fa-leaf"></i> Ayurvedic Care</span>
-      <span class="badge"><i class="fas fa-baby-carriage"></i> Fertility Window</span>
-      <span class="badge"><i class="fas fa-lock"></i> 100% Private</span>
+      <span class="badge"><i class="fas fa-flag"></i> <span data-i18n="b_region">India + International</span></span>
+      <span class="badge"><i class="fas fa-chart-line"></i> <span data-i18n="b_pms">PMS Predictor</span></span>
+      <span class="badge"><i class="fas fa-leaf"></i> <span data-i18n="b_ayur">Ayurvedic Care</span></span>
+      <span class="badge"><i class="fas fa-baby-carriage"></i> <span data-i18n="b_fert">Fertility Window</span></span>
+      <span class="badge"><i class="fas fa-lock"></i> <span data-i18n="b_priv">100% Private</span></span>
     </div>
   </div>
 
   <div class="main">
     <div class="input-card">
-      <h2><i class="fas fa-pen-alt"></i> Your Cycle Details</h2>
+      <h2><i class="fas fa-pen-alt"></i> <span data-i18n="sec_input">Your Cycle Details</span></h2>
 
-      <div class="safety-alert">
+      <div class="safety-alert" data-i18n="safety_alert">
         ⚠️ <strong>Not for contraception.</strong> Calendar-based methods have 12–24% failure rate. Use proper birth control (condoms, pill, IUD, implant) and consult a gynecologist.
       </div>
 
-      <div class="severe-warning" id="severeWarning">
+      <div class="severe-warning" id="severeWarning" data-i18n="severe_warn">
         🚨 <strong>Urgent medical attention recommended:</strong> You've flagged severe symptoms (heavy bleeding, severe pain, clots). In India, visit nearest government hospital or call <strong>108</strong>. Do not wait — get evaluated by a gynecologist.
       </div>
 
       <div class="row-2">
         <div class="input-group">
-          <label for="age"><i class="fas fa-user"></i> Age</label>
+          <label for="age"><i class="fas fa-user"></i> <span data-i18n="lbl_age">Age</span></label>
           <input type="number" id="age" value="28" min="12" max="60" onchange="calculateCycle()">
           <div class="hint-hi">उम्र 12-60 के बीच।</div>
+          <div class="hint-bn">বয়স 12-60 এর মধ্যে।</div>
+          <div class="hint-ta">வயது 12-60 இடையில்.</div>
+          <div class="hint-te">వయస్సు 12-60 మధ్య.</div>
         </div>
         <div class="input-group">
-          <label for="lifeStage"><i class="fas fa-venus"></i> Life Stage</label>
+          <label for="lifeStage"><i class="fas fa-venus"></i> <span data-i18n="lbl_lifestage">Life Stage</span></label>
           <select id="lifeStage" onchange="calculateCycle()">
-            <option value="regular" selected>Regular cycles</option>
-            <option value="teen">Teen (12-17)</option>
-            <option value="postpartum">Postpartum / breastfeeding</option>
-            <option value="perimenopause">Perimenopause (45-52)</option>
-            <option value="on_pill">On hormonal contraceptive pill</option>
+            <option value="regular" selected data-i18n="ls_regular">Regular cycles</option>
+            <option value="teen" data-i18n="ls_teen">Teen (12-17)</option>
+            <option value="postpartum" data-i18n="ls_post">Postpartum / breastfeeding</option>
+            <option value="perimenopause" data-i18n="ls_peri">Perimenopause (45-52)</option>
+            <option value="on_pill" data-i18n="ls_pill">On hormonal contraceptive pill</option>
           </select>
         </div>
       </div>
 
       <div class="input-group">
-        <label for="lastMonth"><i class="fas fa-calendar-alt"></i> Last Period Start Date</label>
+        <label for="lastMonth"><i class="fas fa-calendar-alt"></i> <span data-i18n="lbl_lastperiod">Last Period Start Date</span></label>
         <div class="date-input">
           <select id="lastMonth" aria-label="Month" onchange="calculateCycle()"></select>
           <select id="lastDay" aria-label="Day" onchange="calculateCycle()"></select>
@@ -411,94 +414,94 @@ details[open] summary::before { transform: rotate(90deg); }
 
       <div class="row-2">
         <div class="input-group">
-          <label for="cycleLength"><i class="fas fa-chart-line"></i> Cycle Length (days)</label>
+          <label for="cycleLength"><i class="fas fa-chart-line"></i> <span data-i18n="lbl_cl">Cycle Length (days)</span></label>
           <input type="number" id="cycleLength" value="28" min="21" max="45" step="1" onchange="calculateCycle()">
-          <div class="input-hint">21–35 normal</div>
+          <div class="input-hint" data-i18n="cl_hint">21–35 normal</div>
         </div>
         <div class="input-group">
-          <label for="periodLength"><i class="fas fa-droplet"></i> Period Duration (days)</label>
+          <label for="periodLength"><i class="fas fa-droplet"></i> <span data-i18n="lbl_pl">Period Duration (days)</span></label>
           <input type="number" id="periodLength" value="5" min="2" max="10" step="1" onchange="calculateCycle()">
         </div>
       </div>
 
-      <div class="ayurveda-note">
+      <div class="ayurveda-note" data-i18n="ayur_note">
         <i class="fas fa-leaf"></i> <strong>Ayurveda:</strong> During periods, balance Vata dosha with warm foods (khichdi, soups), avoid cold/raw foods, and rest. Jeera, ajwain, and hing water help with cramps.
       </div>
 
-      <h3 style="margin: 14px 0 10px; font-size: 14px; color: var(--text);"><i class="fas fa-notes-medical"></i> Common Symptoms</h3>
+      <h3 style="margin: 14px 0 10px; font-size: 14px; color: var(--text);"><i class="fas fa-notes-medical"></i> <span data-i18n="sym_title">Common Symptoms</span></h3>
       <div class="symptom-grid">
-        <label class="symptom-item"><input type="checkbox" class="symptom" value="bloating" onchange="calculateCycle()"> 😖 Bloating</label>
-        <label class="symptom-item"><input type="checkbox" class="symptom" value="headache" onchange="calculateCycle()"> 🤕 Headache</label>
-        <label class="symptom-item"><input type="checkbox" class="symptom" value="cramps" onchange="calculateCycle()"> 😣 Cramps</label>
-        <label class="symptom-item"><input type="checkbox" class="symptom" value="fatigue" onchange="calculateCycle()"> 😴 Fatigue</label>
-        <label class="symptom-item"><input type="checkbox" class="symptom" value="mood" onchange="calculateCycle()"> 🎭 Mood swings</label>
-        <label class="symptom-item"><input type="checkbox" class="symptom" value="cravings" onchange="calculateCycle()"> 🍫 Cravings</label>
-        <label class="symptom-item"><input type="checkbox" class="symptom" value="acne" onchange="calculateCycle()"> 🔴 Acne</label>
-        <label class="symptom-item"><input type="checkbox" class="symptom" value="tender" onchange="calculateCycle()"> 😫 Breast tenderness</label>
-        <label class="symptom-item"><input type="checkbox" class="symptom" value="heavy" onchange="calculateCycle()"> 🩸 Heavy bleeding</label>
-        <label class="symptom-item"><input type="checkbox" class="symptom" value="severe_pain" onchange="calculateCycle()"> 🚨 Severe pain</label>
-        <label class="symptom-item"><input type="checkbox" class="symptom" value="facial_hair" onchange="calculateCycle()"> 🧔 Excess facial hair</label>
-        <label class="symptom-item"><input type="checkbox" class="symptom" value="irregular" onchange="calculateCycle()"> 🔄 Very irregular</label>
+        <label class="symptom-item"><input type="checkbox" class="symptom" value="bloating" onchange="calculateCycle()"> <span data-i18n="sy_bloating">😖 Bloating</span></label>
+        <label class="symptom-item"><input type="checkbox" class="symptom" value="headache" onchange="calculateCycle()"> <span data-i18n="sy_headache">🤕 Headache</span></label>
+        <label class="symptom-item"><input type="checkbox" class="symptom" value="cramps" onchange="calculateCycle()"> <span data-i18n="sy_cramps">😣 Cramps</span></label>
+        <label class="symptom-item"><input type="checkbox" class="symptom" value="fatigue" onchange="calculateCycle()"> <span data-i18n="sy_fatigue">😴 Fatigue</span></label>
+        <label class="symptom-item"><input type="checkbox" class="symptom" value="mood" onchange="calculateCycle()"> <span data-i18n="sy_mood">🎭 Mood swings</span></label>
+        <label class="symptom-item"><input type="checkbox" class="symptom" value="cravings" onchange="calculateCycle()"> <span data-i18n="sy_cravings">🍫 Cravings</span></label>
+        <label class="symptom-item"><input type="checkbox" class="symptom" value="acne" onchange="calculateCycle()"> <span data-i18n="sy_acne">🔴 Acne</span></label>
+        <label class="symptom-item"><input type="checkbox" class="symptom" value="tender" onchange="calculateCycle()"> <span data-i18n="sy_tender">😫 Breast tenderness</span></label>
+        <label class="symptom-item"><input type="checkbox" class="symptom" value="heavy" onchange="calculateCycle()"> <span data-i18n="sy_heavy">🩸 Heavy bleeding</span></label>
+        <label class="symptom-item"><input type="checkbox" class="symptom" value="severe_pain" onchange="calculateCycle()"> <span data-i18n="sy_severe">🚨 Severe pain</span></label>
+        <label class="symptom-item"><input type="checkbox" class="symptom" value="facial_hair" onchange="calculateCycle()"> <span data-i18n="sy_hair">🧔 Excess facial hair</span></label>
+        <label class="symptom-item"><input type="checkbox" class="symptom" value="irregular" onchange="calculateCycle()"> <span data-i18n="sy_irreg">🔄 Very irregular</span></label>
       </div>
 
       <button class="calc-btn" id="calcBtn" onclick="calculateCycle(true)">
-        <i class="fas fa-calculator"></i> Calculate My Cycle
+        <i class="fas fa-calculator"></i> <span data-i18n="btn_calc">Calculate My Cycle</span>
       </button>
 
       <div class="btn-group">
-        <button class="reset-btn" onclick="resetAll()"><i class="fas fa-undo"></i> Reset</button>
-        <button class="reset-btn" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> PDF</button>
-        <button class="reset-btn btn-share" onclick="shareResult()"><i class="fas fa-share-alt"></i> Share</button>
+        <button class="reset-btn" onclick="resetAll()"><i class="fas fa-undo"></i> <span data-i18n="btn_reset">Reset</span></button>
+        <button class="reset-btn" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> <span data-i18n="btn_pdf">PDF</span></button>
+        <button class="reset-btn btn-share" onclick="shareResult()"><i class="fas fa-share-alt"></i> <span data-i18n="btn_share">Share</span></button>
       </div>
     </div>
 
     <div class="results-card" id="results">
-      <h2><i class="fas fa-chart-bar"></i> Your Cycle Forecast</h2>
+      <h2><i class="fas fa-chart-bar"></i> <span data-i18n="sec_forecast">Your Cycle Forecast</span></h2>
 
       <div class="next-period">
         <div class="period-date" id="nextPeriod" aria-live="polite">—</div>
-        <div class="period-label">Next Period Start</div>
+        <div class="period-label" data-i18n="lbl_nextperiod">Next Period Start</div>
       </div>
 
       <div class="countdown">
         <div class="countdown-item">
           <div class="countdown-number" id="daysUntil">—</div>
-          <div class="countdown-label">Days Until</div>
+          <div class="countdown-label" data-i18n="cd_days">Days Until</div>
         </div>
         <div class="countdown-item">
           <div class="countdown-number" id="cycleDay">—</div>
-          <div class="countdown-label">Cycle Day</div>
+          <div class="countdown-label" data-i18n="cd_day">Cycle Day</div>
         </div>
         <div class="countdown-item">
           <div class="countdown-number" id="phase" style="font-size:14px;">—</div>
-          <div class="countdown-label">Phase</div>
+          <div class="countdown-label" data-i18n="cd_phase">Phase</div>
         </div>
       </div>
 
-      <div class="pcos-warning" id="pcosWarning">
+      <div class="pcos-warning" id="pcosWarning" data-i18n="pcos_warn">
         <strong>🩺 PCOS/PCOD risk flagged:</strong> You've reported irregular cycles + acne/facial hair — key signs of PCOS (1 in 5 Indian women). Ask your gynecologist for: <strong>LH, FSH, testosterone, AMH, fasting insulin + pelvic ultrasound</strong>. Early diagnosis is manageable with lifestyle + medication.
       </div>
 
-      <div class="india-practices-box" id="indiaPractices">
+      <div class="india-practices-box" id="indiaPractices" data-i18n="india_practices">
         <strong>🇮🇳 Indian Period Practices (Cultural + Safe):</strong><br>
         ✅ <strong>Do:</strong> Warm foods (khichdi, dal, soups), jeera/ajwain/saunf water, haldi doodh, til oil massage on abdomen, rest, gentle walking, iron-rich foods (palak, gur, dates, rajma).<br>
         🚫 <strong>Avoid:</strong> Cold/raw foods (in moderation), excessive caffeine, intense exercise during heavy flow, skipping meals.<br>
         ❌ <strong>Myths to drop:</strong> Don't avoid bathing, don't avoid cooking/temples (unscientific taboos), don't use unclean cloth (use clean pads/menstrual cup).
       </div>
 
-      <h3 style="margin: 16px 0 10px; font-size: 14px; color: var(--text);"><i class="fas fa-calendar-alt"></i> This Month</h3>
+      <h3 style="margin: 16px 0 10px; font-size: 14px; color: var(--text);"><i class="fas fa-calendar-alt"></i> <span data-i18n="cal_title">This Month</span></h3>
       <div class="calendar-grid" id="calendar"></div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; font-size:11px; margin-top:8px;">
-        <span>🩸 Period</span>
-        <span style="color:#4ade80;">🟢 Fertile</span>
-        <span style="color:#fbbf24;">🟡 Ovulation</span>
-        <span style="color:#c084fc;">🟣 PMS</span>
+        <span data-i18n="lg_period">🩸 Period</span>
+        <span style="color:#4ade80;" data-i18n="lg_fertile">🟢 Fertile</span>
+        <span style="color:#fbbf24;" data-i18n="lg_ovu">🟡 Ovulation</span>
+        <span style="color:#c084fc;" data-i18n="lg_pms">🟣 PMS</span>
       </div>
 
       <div class="fertility-window">
-        <h3 style="margin-bottom: 10px; color: var(--text); font-size: 14px;"><i class="fas fa-baby-carriage"></i> Fertility Window</h3>
+        <h3 style="margin-bottom: 10px; color: var(--text); font-size: 14px;"><i class="fas fa-baby-carriage"></i> <span data-i18n="fert_title">Fertility Window</span></h3>
         <div style="display: flex; justify-content: space-between; font-size: 12px; flex-wrap:wrap; gap:6px;">
-          <span>Fertile Window:</span>
+          <span data-i18n="fert_window">Fertile Window:</span>
           <strong id="fertileRange">—</strong>
         </div>
         <div class="fertility-bar"><div class="fertility-fill" id="fertilityFill" style="width: 0%"></div></div>
@@ -506,51 +509,42 @@ details[open] summary::before { transform: rotate(90deg); }
       </div>
 
       <div class="ayurveda-tips-card">
-        <h4><i class="fas fa-leaf"></i> 🌿 Ayurvedic Period Care (Evidence-Based)</h4>
+        <h4><i class="fas fa-leaf"></i> <span data-i18n="ayur_tips_title">🌿 Ayurvedic Period Care (Evidence-Based)</span></h4>
         <ul id="tipsList">
-          <li><i class="fas fa-check-circle"></i> <strong>Jeera water</strong> — anti-spasmodic, reduces cramps</li>
-          <li><i class="fas fa-check-circle"></i> <strong>Ajwain water</strong> — relieves bloating and gas</li>
-          <li><i class="fas fa-check-circle"></i> <strong>Saunf (fennel) tea</strong> — reduces bloating, mild estrogenic</li>
-          <li><i class="fas fa-check-circle"></i> <strong>Haldi doodh + kali mirch</strong> — anti-inflammatory</li>
-          <li><i class="fas fa-check-circle"></i> <strong>Til oil massage</strong> on lower abdomen — warming</li>
+          <li><i class="fas fa-check-circle"></i> <span data-i18n="tip_jeera"><strong>Jeera water</strong> — anti-spasmodic, reduces cramps</span></li>
+          <li><i class="fas fa-check-circle"></i> <span data-i18n="tip_ajwain"><strong>Ajwain water</strong> — relieves bloating and gas</span></li>
+          <li><i class="fas fa-check-circle"></i> <span data-i18n="tip_saunf"><strong>Saunf (fennel) tea</strong> — reduces bloating, mild estrogenic</span></li>
+          <li><i class="fas fa-check-circle"></i> <span data-i18n="tip_haldi"><strong>Haldi doodh + kali mirch</strong> — anti-inflammatory</span></li>
+          <li><i class="fas fa-check-circle"></i> <span data-i18n="tip_til"><strong>Til oil massage</strong> on lower abdomen — warming</span></li>
         </ul>
       </div>
 
       <div class="pms-predictor">
-        <h3><i class="fas fa-notes-medical"></i> PMS Symptom Predictor</h3>
-        <p style="font-size: 12px;">Likely window: <strong id="pmsDays">—</strong></p>
+        <h3><i class="fas fa-notes-medical"></i> <span data-i18n="pms_title">PMS Symptom Predictor</span></h3>
+        <p style="font-size: 12px;"><span data-i18n="pms_window">Likely window:</span> <strong id="pmsDays">—</strong></p>
         <div class="pms-symptoms" id="predictedSymptoms"></div>
       </div>
 
       <details>
-        <summary>View 3-Month Forecast</summary>
+        <summary data-i18n="forecast_title">View 3-Month Forecast</summary>
         <div id="forecast" class="forecast-grid"></div>
       </details>
 
       <details open>
-        <summary>Your Cycle History</summary>
-        <div id="historyList"><p style="color:var(--text-muted); text-align:center; font-size:12px;">No history yet.</p></div>
+        <summary data-i18n="history_title">Your Cycle History</summary>
+        <div id="historyList"><p style="color:var(--text-muted); text-align:center; font-size:12px;" data-i18n="no_hist">No history yet.</p></div>
       </details>
 
       <div class="ai-chat-panel" id="aiChatPanel">
         <div class="ai-chat-header">
           <div style="display:flex; align-items:center; gap:8px;">
             <span>🌸</span>
-            <span>Women's Health AI</span>
+            <span data-i18n="ai_title">Women's Health AI</span>
           </div>
-          <span class="ai-chat-status" style="font-size:10px; background:rgba(16,185,129,0.2); padding:2px 8px; border-radius:20px;">🟢 Online</span>
+          <span class="ai-chat-status" style="font-size:10px; background:rgba(16,185,129,0.2); padding:2px 8px; border-radius:20px;">🟢 <span data-i18n="ai_online">Online</span></span>
         </div>
         <div class="ai-chat-messages" id="aiChatMessages" role="log">
-          <div class="ai-message-bot">
-            <strong>Namaste! 👋</strong><br><br>
-            I'm your Women's Health AI — trained on Indian (FOGSI) + international guidelines. Ask me about:
-            <br>• Period cramps and Ayurvedic relief
-            <br>• PCOS symptoms and testing
-            <br>• Fertility window and ovulation
-            <br>• Irregular cycle causes
-            <br>• Severe symptom when to worry
-            <br><br>Calculate your cycle above first.
-          </div>
+          <div class="ai-message-bot" id="aiWelcome"><strong>Namaste! 👋</strong><br><br>I'm your Women's Health AI — trained on Indian (FOGSI) + international guidelines. Ask me about period cramps and Ayurvedic relief, PCOS symptoms and testing, fertility window and ovulation, irregular cycle causes, or severe symptoms — when to worry.<br><br>Calculate your cycle above first.</div>
         </div>
         <div class="ai-chat-suggestions">
           <span class="ai-suggestion-chip" data-msg="How to relieve period cramps using Ayurvedic home remedies?">🌸 Cramps relief</span>
@@ -563,7 +557,7 @@ details[open] summary::before { transform: rotate(90deg); }
           <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Ask about your cycle..." aria-label="Ask a question" onkeypress="if(event.key==='Enter')sendAIMessage()">
           <button class="ai-chat-send-btn" id="aiSendBtn" onclick="sendAIMessage()" aria-label="Send">➤</button>
         </div>
-        <div class="ai-chat-disclaimer">
+        <div class="ai-chat-disclaimer" data-i18n="ai_disc">
           ⚠️ Educational only. Consult a gynecologist for medical advice.
         </div>
       </div>
@@ -571,65 +565,66 @@ details[open] summary::before { transform: rotate(90deg); }
   </div>
 
   <div class="faq-section">
-    <h2>❓ Frequently Asked Questions</h2>
+    <h2 data-i18n="faq_title">❓ Frequently Asked Questions</h2>
     <div class="faq-grid">
       <div class="faq-item">
-        <div class="faq-question">What are the best Ayurvedic remedies for period pain?</div>
-        <div class="faq-answer">Evidence-supported Indian remedies: <strong>jeera (cumin) water</strong> — anti-spasmodic; <strong>ajwain (carom seeds)</strong> — relieves cramping; <strong>saunf (fennel) tea</strong> — reduces bloating; <strong>methi seeds</strong> — may reduce cramps; <strong>haldi doodh with black pepper</strong> — anti-inflammatory; <strong>til oil massage</strong> on lower abdomen. Use as supportive, not replacement for medical care.</div>
+        <div class="faq-question" data-i18n="faq_q1">What are the best Ayurvedic remedies for period pain?</div>
+        <div class="faq-answer" data-i18n="faq_a1">Evidence-supported Indian remedies: <strong>jeera (cumin) water</strong> — anti-spasmodic; <strong>ajwain (carom seeds)</strong> — relieves cramping; <strong>saunf (fennel) tea</strong> — reduces bloating; <strong>methi seeds</strong> — may reduce cramps; <strong>haldi doodh with black pepper</strong> — anti-inflammatory; <strong>til oil massage</strong> on lower abdomen. Use as supportive, not replacement for medical care.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question">How common is PCOS in India?</div>
-        <div class="faq-answer">PCOS/PCOD affects <strong>1 in 5 Indian women</strong> — 2-3x higher than Western populations. Signs: irregular periods, acne, excess facial hair, weight gain, difficulty conceiving. Diagnosis needs Rotterdam criteria (2 of 3): irregular ovulation, high androgens, polycystic ovaries. Ask for <strong>LH, FSH, testosterone, AMH + pelvic ultrasound</strong>.</div>
+        <div class="faq-question" data-i18n="faq_q2">How common is PCOS in India?</div>
+        <div class="faq-answer" data-i18n="faq_a2">PCOS/PCOD affects <strong>1 in 5 Indian women</strong> — 2-3x higher than Western populations. Signs: irregular periods, acne, excess facial hair, weight gain, difficulty conceiving. Diagnosis needs Rotterdam criteria (2 of 3): irregular ovulation, high androgens, polycystic ovaries. Ask for <strong>LH, FSH, testosterone, AMH + pelvic ultrasound</strong>.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question">How is ovulation calculated?</div>
-        <div class="faq-answer">Ovulation typically occurs <strong>14 days before your next period</strong>. For a 28-day cycle, ovulation is on day 14. Calendar-based prediction has ±2-3 day accuracy — use <strong>basal body temperature (BBT)</strong> or <strong>ovulation predictor kits (OPK)</strong> for better precision.</div>
+        <div class="faq-question" data-i18n="faq_q3">How is ovulation calculated?</div>
+        <div class="faq-answer" data-i18n="faq_a3">Ovulation typically occurs <strong>14 days before your next period</strong>. For a 28-day cycle, ovulation is on day 14. Calendar-based prediction has ±2-3 day accuracy — use <strong>basal body temperature (BBT)</strong> or <strong>ovulation predictor kits (OPK)</strong> for better precision.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question">Why is my period late or irregular?</div>
-        <div class="faq-answer">Common causes: <strong>stress, weight changes, PCOS, thyroid disorders</strong> (hypothyroidism is common in India), excessive exercise, medications (contraceptive pill changes, emergency contraception), recent travel, perimenopause (45+), postpartum. If cycles are <strong>consistently <21 or >35 days</strong>, or vary >9 days, consult a gynecologist.</div>
+        <div class="faq-question" data-i18n="faq_q4">Why is my period late or irregular?</div>
+        <div class="faq-answer" data-i18n="faq_a4">Common causes: <strong>stress, weight changes, PCOS, thyroid disorders</strong> (hypothyroidism is common in India), excessive exercise, medications (contraceptive pill changes, emergency contraception), recent travel, perimenopause (45+), postpartum. If cycles are <strong>consistently &lt;21 or &gt;35 days</strong>, or vary &gt;9 days, consult a gynecologist.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question">When should I see a doctor for severe symptoms?</div>
-        <div class="faq-answer">Seek urgent medical care for: (1) Soaking 1 pad/tampon every 1-2 hours, (2) Bleeding >7 days, (3) Blood clots larger than a rupee coin, (4) Severe pain not relieved by OTC painkillers, (5) Fainting or dizziness, (6) Fever with pelvic pain, (7) Missed periods for 3+ months (not pregnant), (8) Sudden severe pelvic pain. <strong>India: call 108</strong> for ambulance or visit nearest government hospital.</div>
+        <div class="faq-question" data-i18n="faq_q5">When should I see a doctor for severe symptoms?</div>
+        <div class="faq-answer" data-i18n="faq_a5">Seek urgent medical care for: (1) Soaking 1 pad/tampon every 1-2 hours, (2) Bleeding &gt;7 days, (3) Blood clots larger than a rupee coin, (4) Severe pain not relieved by OTC painkillers, (5) Fainting or dizziness, (6) Fever with pelvic pain, (7) Missed periods for 3+ months (not pregnant), (8) Sudden severe pelvic pain. <strong>India: call 108</strong> for ambulance or visit nearest government hospital.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question">How does the contraceptive pill affect my cycle?</div>
-        <div class="faq-answer">The combined oral contraceptive pill makes withdrawal bleeding predictable, but it's <strong>NOT a real period</strong> — ovulation is suppressed. Progestin-only pills, IUDs, and implants can cause irregular spotting or amenorrhea. <strong>Our calculator works best for natural cycles</strong> — if on hormonal contraception, talk to your gynecologist about expected bleeding patterns.</div>
+        <div class="faq-question" data-i18n="faq_q6">How does the contraceptive pill affect my cycle?</div>
+        <div class="faq-answer" data-i18n="faq_a6">The combined oral contraceptive pill makes withdrawal bleeding predictable, but it's <strong>NOT a real period</strong> — ovulation is suppressed. Progestin-only pills, IUDs, and implants can cause irregular spotting or amenorrhea. <strong>Our calculator works best for natural cycles</strong> — if on hormonal contraception, talk to your gynecologist about expected bleeding patterns.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question">What cycle length is normal?</div>
-        <div class="faq-answer">Normal cycle length is <strong>21-35 days</strong> (28 average). Variations of 7-9 days per year are normal. Persistent irregularity or cycles outside this range warrant medical evaluation, especially for PCOS or thyroid concerns.</div>
+        <div class="faq-question" data-i18n="faq_q7">What cycle length is normal?</div>
+        <div class="faq-answer" data-i18n="faq_a7">Normal cycle length is <strong>21-35 days</strong> (28 average). Variations of 7-9 days per year are normal. Persistent irregularity or cycles outside this range warrant medical evaluation, especially for PCOS or thyroid concerns.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question">Can I use this for contraception?</div>
-        <div class="faq-answer"><strong>NO.</strong> This tool is for cycle awareness only. Calendar-based methods have <strong>12-24% typical-use failure rate</strong> — many unintended pregnancies. Use proper contraception (condoms, pill, IUD, implant) and consult a gynecologist. Fertility awareness methods require BBT tracking + cervical mucus + strict discipline.</div>
+        <div class="faq-question" data-i18n="faq_q8">Can I use this for contraception?</div>
+        <div class="faq-answer" data-i18n="faq_a8"><strong>NO.</strong> This tool is for cycle awareness only. Calendar-based methods have <strong>12-24% typical-use failure rate</strong> — many unintended pregnancies. Use proper contraception (condoms, pill, IUD, implant) and consult a gynecologist. Fertility awareness methods require BBT tracking + cervical mucus + strict discipline.</div>
       </div>
     </div>
   </div>
 </div>
 
 <section class="medical-disclaimer">
-  <h3><i class="fas fa-triangle-exclamation" style="color:#f59e0b;"></i> Medical Disclaimer</h3>
-  <p>This menstrual cycle calculator is for <strong>educational and informational purposes only</strong>. Cycle predictions are estimates based on the calendar method — they do not account for irregular cycles, PCOS, thyroid conditions, perimenopause, postpartum changes, or hormonal contraception.</p>
-  <p>This tool is <strong>not a substitute</strong> for professional medical advice, contraception, or diagnosis. <strong>Do not use this tracker as birth control.</strong> For family planning or irregular cycle concerns, consult a gynecologist or reproductive health specialist.</p>
-  <p><strong>Seek urgent medical care</strong> if you experience: heavy bleeding (soaking 1 pad/hour), bleeding >7 days, blood clots larger than a rupee coin, severe pain not relieved by OTC medication, fainting, or fever with pelvic pain. In India: call <strong>108</strong> or visit nearest government hospital.</p>
-  <p>Ayurvedic remedies are presented as supportive options — not replacements for medical treatment. Do not delay evidence-based medical care in favor of traditional remedies.</p>
+  <h3><i class="fas fa-triangle-exclamation" style="color:#f59e0b;"></i> <span data-i18n="disc_title">Medical Disclaimer</span></h3>
+  <p data-i18n="disc_1">This menstrual cycle calculator is for <strong>educational and informational purposes only</strong>. Cycle predictions are estimates based on the calendar method — they do not account for irregular cycles, PCOS, thyroid conditions, perimenopause, postpartum changes, or hormonal contraception.</p>
+  <p data-i18n="disc_2">This tool is <strong>not a substitute</strong> for professional medical advice, contraception, or diagnosis. <strong>Do not use this tracker as birth control.</strong> For family planning or irregular cycle concerns, consult a gynecologist or reproductive health specialist.</p>
+  <p data-i18n="disc_3"><strong>Seek urgent medical care</strong> if you experience: heavy bleeding (soaking 1 pad/hour), bleeding &gt;7 days, blood clots larger than a rupee coin, severe pain not relieved by OTC medication, fainting, or fever with pelvic pain. In India: call <strong>108</strong> or visit nearest government hospital.</p>
+  <p data-i18n="disc_4">Ayurvedic remedies are presented as supportive options — not replacements for medical treatment. Do not delay evidence-based medical care in favor of traditional remedies.</p>
   <p><strong>Sources:</strong> FOGSI (Federation of Obstetric and Gynaecological Societies of India) Guidelines. | ACOG Menstrual Cycle Guidelines. | NHS Periods Information. | CDC Reproductive Health. | Wilcox AJ et al. (1995) NEJM. | Charaka Samhita, Sushruta Samhita (Ayurvedic texts). | ICMR PCOS Guidelines.</p>
   <p><strong>Last reviewed:</strong> January 2026 | <strong>Reviewed by:</strong> HealthCalc Medical Review Team</p>
 </section>
 
 <div class="footer">
   <div class="footer-links">
-    <a href="privacy-policy.html">Privacy Policy</a>
-    <a href="terms-of-service.html">Terms of Service</a>
-    <a href="contact.html">Contact</a>
-    <a href="index.html">All Health Tools</a>
+    <a href="privacy-policy.html" data-i18n="f_priv">Privacy Policy</a>
+    <a href="terms-of-service.html" data-i18n="f_terms">Terms of Service</a>
+    <a href="contact.html" data-i18n="f_contact">Contact</a>
+    <a href="index.html" data-i18n="f_all">All Health Tools</a>
   </div>
-  <p>⭐ Trusted by women worldwide | <a href="/">More Tools →</a></p>
-  <p style="font-size: 11px; margin-top: 8px;">⚠️ Not for contraception. Consult a doctor for medical advice. 100% private browser-based calculations.</p>
+  <p>⭐ <span data-i18n="f_trusted">Trusted by women worldwide</span> | <a href="/">More Tools →</a></p>
+  <p style="font-size: 11px; margin-top: 8px;" data-i18n="f_note">⚠️ Not for contraception. Consult a doctor for medical advice. 100% private browser-based calculations.</p>
 </div>
 
+<script src="global.js"></script>
 <script>
 /* ============================================
    GLOBAL STATE
@@ -639,6 +634,8 @@ var currentCountry = 'in';
 var currentLang = 'en';
 var currentMedData = null;
 var cycleHistory = JSON.parse(localStorage.getItem('menstrualHistory') || '[]');
+var aiConversationHistory = [];
+var WORKER_URL = 'https://health-chat.cscneolikhurd.workers.dev/';
 
 /* ============================================
    HELPERS
@@ -658,15 +655,370 @@ var countryGuidelines = {
   au: { authority: 'RANZCOG', name: 'Australia', locale: 'en-AU' }
 };
 
+function countryToHealthCalc(c) {
+  var map = { 'in':'IN', 'us':'US', 'uk':'UK', 'ca':'CA', 'au':'AU' };
+  return map[c] || 'IN';
+}
+function healthCalcToCountry(r) {
+  var map = { 'IN':'in', 'US':'us', 'UK':'uk', 'CA':'ca', 'AU':'au', 'EU':'in' };
+  return map[r] || 'in';
+}
+
 /* ============================================
-   THEME + LANGUAGE + REGION
+   TRANSLATIONS — 5 LANGUAGES
+   ============================================ */
+var I18N = {
+  en: {
+    c_in:'🇮🇳 India (FOGSI)', c_us:'🇺🇸 United States (ACOG)', c_uk:'🇬🇧 United Kingdom (NHS/NICE)', c_ca:'🇨🇦 Canada (SOGC)', c_au:'🇦🇺 Australia (RANZCOG)',
+    auth_note:'🌸 Based on FOGSI guidelines (India) — Regular cycle tracking for women\'s health awareness',
+    priv_text:'All calculations run in your browser. Your cycle data never leaves your device.',
+    bc_home:'Home', bc_women:'Women\'s Health', bc_current:'Menstrual Cycle Calculator',
+    hero_title:'Menstrual Cycle Calculator', hero_badge:'India + International',
+    hero_subtitle:'PMS Predictor · Fertility Window · Ovulation Tracker · <strong>PCOS/PCOD risk flag</strong> · <strong>Ayurvedic period care</strong> (jeera, ajwain, methi, til, ghee) · Bilingual EN/HI',
+    b_region:'India + International', b_pms:'PMS Predictor', b_ayur:'Ayurvedic Care', b_fert:'Fertility Window', b_priv:'100% Private',
+    sec_input:'Your Cycle Details',
+    safety_alert:'⚠️ <strong>Not for contraception.</strong> Calendar-based methods have 12–24% failure rate. Use proper birth control (condoms, pill, IUD, implant) and consult a gynecologist.',
+    severe_warn:'🚨 <strong>Urgent medical attention recommended:</strong> You\'ve flagged severe symptoms (heavy bleeding, severe pain, clots). In India, visit nearest government hospital or call <strong>108</strong>. Do not wait — get evaluated by a gynecologist.',
+    lbl_age:'Age', lbl_lifestage:'Life Stage',
+    ls_regular:'Regular cycles', ls_teen:'Teen (12-17)', ls_post:'Postpartum / breastfeeding', ls_peri:'Perimenopause (45-52)', ls_pill:'On hormonal contraceptive pill',
+    lbl_lastperiod:'Last Period Start Date', lbl_cl:'Cycle Length (days)', cl_hint:'21–35 normal', lbl_pl:'Period Duration (days)',
+    ayur_note:'<i class="fas fa-leaf"></i> <strong>Ayurveda:</strong> During periods, balance Vata dosha with warm foods (khichdi, soups), avoid cold/raw foods, and rest. Jeera, ajwain, and hing water help with cramps.',
+    sym_title:'Common Symptoms',
+    sy_bloating:'😖 Bloating', sy_headache:'🤕 Headache', sy_cramps:'😣 Cramps', sy_fatigue:'😴 Fatigue', sy_mood:'🎭 Mood swings', sy_cravings:'🍫 Cravings', sy_acne:'🔴 Acne', sy_tender:'😫 Breast tenderness', sy_heavy:'🩸 Heavy bleeding', sy_severe:'🚨 Severe pain', sy_hair:'🧔 Excess facial hair', sy_irreg:'🔄 Very irregular',
+    btn_calc:'Calculate My Cycle', btn_reset:'Reset', btn_pdf:'PDF', btn_share:'Share',
+    sec_forecast:'Your Cycle Forecast', lbl_nextperiod:'Next Period Start',
+    cd_days:'Days Until', cd_day:'Cycle Day', cd_phase:'Phase',
+    pcos_warn:'<strong>🩺 PCOS/PCOD risk flagged:</strong> You\'ve reported irregular cycles + acne/facial hair — key signs of PCOS (1 in 5 Indian women). Ask your gynecologist for: <strong>LH, FSH, testosterone, AMH, fasting insulin + pelvic ultrasound</strong>. Early diagnosis is manageable with lifestyle + medication.',
+    india_practices:'<strong>🇮🇳 Indian Period Practices (Cultural + Safe):</strong><br>✅ <strong>Do:</strong> Warm foods (khichdi, dal, soups), jeera/ajwain/saunf water, haldi doodh, til oil massage on abdomen, rest, gentle walking, iron-rich foods (palak, gur, dates, rajma).<br>🚫 <strong>Avoid:</strong> Cold/raw foods (in moderation), excessive caffeine, intense exercise during heavy flow, skipping meals.<br>❌ <strong>Myths to drop:</strong> Don\'t avoid bathing, don\'t avoid cooking/temples (unscientific taboos), don\'t use unclean cloth (use clean pads/menstrual cup).',
+    cal_title:'This Month', lg_period:'🩸 Period', lg_fertile:'🟢 Fertile', lg_ovu:'🟡 Ovulation', lg_pms:'🟣 PMS',
+    fert_title:'Fertility Window', fert_window:'Fertile Window:',
+    ayur_tips_title:'🌿 Ayurvedic Period Care (Evidence-Based)',
+    tip_jeera:'<strong>Jeera water</strong> — anti-spasmodic, reduces cramps',
+    tip_ajwain:'<strong>Ajwain water</strong> — relieves bloating and gas',
+    tip_saunf:'<strong>Saunf (fennel) tea</strong> — reduces bloating, mild estrogenic',
+    tip_haldi:'<strong>Haldi doodh + kali mirch</strong> — anti-inflammatory',
+    tip_til:'<strong>Til oil massage</strong> on lower abdomen — warming',
+    pms_title:'PMS Symptom Predictor', pms_window:'Likely window:',
+    forecast_title:'View 3-Month Forecast', history_title:'Your Cycle History', no_hist:'No history yet.',
+    ai_title:'Women\'s Health AI', ai_online:'Online',
+    ai_welcome:'<strong>Namaste! 👋</strong><br><br>I\'m your Women\'s Health AI — trained on Indian (FOGSI) + international guidelines. Ask me about period cramps and Ayurvedic relief, PCOS symptoms and testing, fertility window and ovulation, irregular cycle causes, or severe symptoms — when to worry.<br><br>Calculate your cycle above first.',
+    ai_disc:'⚠️ Educational only. Consult a gynecologist for medical advice.',
+    faq_title:'❓ Frequently Asked Questions',
+    faq_q1:'What are the best Ayurvedic remedies for period pain?',
+    faq_a1:'Evidence-supported Indian remedies: <strong>jeera (cumin) water</strong> — anti-spasmodic; <strong>ajwain (carom seeds)</strong> — relieves cramping; <strong>saunf (fennel) tea</strong> — reduces bloating; <strong>methi seeds</strong> — may reduce cramps; <strong>haldi doodh with black pepper</strong> — anti-inflammatory; <strong>til oil massage</strong> on lower abdomen. Use as supportive, not replacement for medical care.',
+    faq_q2:'How common is PCOS in India?',
+    faq_a2:'PCOS/PCOD affects <strong>1 in 5 Indian women</strong> — 2-3x higher than Western populations. Signs: irregular periods, acne, excess facial hair, weight gain, difficulty conceiving. Diagnosis needs Rotterdam criteria (2 of 3): irregular ovulation, high androgens, polycystic ovaries. Ask for <strong>LH, FSH, testosterone, AMH + pelvic ultrasound</strong>.',
+    faq_q3:'How is ovulation calculated?',
+    faq_a3:'Ovulation typically occurs <strong>14 days before your next period</strong>. For a 28-day cycle, ovulation is on day 14. Calendar-based prediction has ±2-3 day accuracy — use <strong>basal body temperature (BBT)</strong> or <strong>ovulation predictor kits (OPK)</strong> for better precision.',
+    faq_q4:'Why is my period late or irregular?',
+    faq_a4:'Common causes: <strong>stress, weight changes, PCOS, thyroid disorders</strong> (hypothyroidism is common in India), excessive exercise, medications (contraceptive pill changes, emergency contraception), recent travel, perimenopause (45+), postpartum. If cycles are <strong>consistently &lt;21 or &gt;35 days</strong>, or vary &gt;9 days, consult a gynecologist.',
+    faq_q5:'When should I see a doctor for severe symptoms?',
+    faq_a5:'Seek urgent medical care for: (1) Soaking 1 pad/tampon every 1-2 hours, (2) Bleeding &gt;7 days, (3) Blood clots larger than a rupee coin, (4) Severe pain not relieved by OTC painkillers, (5) Fainting or dizziness, (6) Fever with pelvic pain, (7) Missed periods for 3+ months (not pregnant), (8) Sudden severe pelvic pain. <strong>India: call 108</strong> for ambulance or visit nearest government hospital.',
+    faq_q6:'How does the contraceptive pill affect my cycle?',
+    faq_a6:'The combined oral contraceptive pill makes withdrawal bleeding predictable, but it\'s <strong>NOT a real period</strong> — ovulation is suppressed. Progestin-only pills, IUDs, and implants can cause irregular spotting or amenorrhea. <strong>Our calculator works best for natural cycles</strong> — if on hormonal contraception, talk to your gynecologist about expected bleeding patterns.',
+    faq_q7:'What cycle length is normal?',
+    faq_a7:'Normal cycle length is <strong>21-35 days</strong> (28 average). Variations of 7-9 days per year are normal. Persistent irregularity or cycles outside this range warrant medical evaluation, especially for PCOS or thyroid concerns.',
+    faq_q8:'Can I use this for contraception?',
+    faq_a8:'<strong>NO.</strong> This tool is for cycle awareness only. Calendar-based methods have <strong>12-24% typical-use failure rate</strong> — many unintended pregnancies. Use proper contraception (condoms, pill, IUD, implant) and consult a gynecologist. Fertility awareness methods require BBT tracking + cervical mucus + strict discipline.',
+    disc_title:'Medical Disclaimer',
+    disc_1:'This menstrual cycle calculator is for <strong>educational and informational purposes only</strong>. Cycle predictions are estimates based on the calendar method — they do not account for irregular cycles, PCOS, thyroid conditions, perimenopause, postpartum changes, or hormonal contraception.',
+    disc_2:'This tool is <strong>not a substitute</strong> for professional medical advice, contraception, or diagnosis. <strong>Do not use this tracker as birth control.</strong> For family planning or irregular cycle concerns, consult a gynecologist or reproductive health specialist.',
+    disc_3:'<strong>Seek urgent medical care</strong> if you experience: heavy bleeding (soaking 1 pad/hour), bleeding &gt;7 days, blood clots larger than a rupee coin, severe pain not relieved by OTC medication, fainting, or fever with pelvic pain. In India: call <strong>108</strong> or visit nearest government hospital.',
+    disc_4:'Ayurvedic remedies are presented as supportive options — not replacements for medical treatment. Do not delay evidence-based medical care in favor of traditional remedies.',
+    f_priv:'Privacy Policy', f_terms:'Terms of Service', f_contact:'Contact', f_all:'All Health Tools',
+    f_trusted:'Trusted by women worldwide', f_note:'⚠️ Not for contraception. Consult a doctor for medical advice. 100% private browser-based calculations.',
+    // Dynamic strings
+    phase_menstrual:'Menstrual 🩸', phase_follicular:'Follicular 🌱', phase_ovulation:'Ovulation 🥚', phase_luteal:'Luteal 💛', phase_pms:'PMS 🟣',
+    days_until_today:'Today',
+    fertility_advice_prefix:'⚡ Ovulation on',
+    fertility_advice_suffix:'of cycle). For higher precision: track BBT or use ovulation predictor kits (OPK).',
+    pms_window_format:'Days',
+    forecast_cycle:'Cycle'
+  },
+  hi: {
+    c_in:'🇮🇳 भारत (FOGSI)', c_us:'🇺🇸 संयुक्त राज्य (ACOG)', c_uk:'🇬🇧 यूनाइटेड किंगडम (NHS/NICE)', c_ca:'🇨🇦 कनाडा (SOGC)', c_au:'🇦🇺 ऑस्ट्रेलिया (RANZCOG)',
+    auth_note:'🌸 FOGSI दिशानिर्देश (भारत) पर आधारित — महिला स्वास्थ्य जागरूकता के लिए नियमित चक्र ट्रैकिंग',
+    priv_text:'सभी गणनाएँ आपके ब्राउज़र में चलती हैं। आपका चक्र डेटा कभी आपका डिवाइस नहीं छोड़ता।',
+    bc_home:'होम', bc_women:'महिला स्वास्थ्य', bc_current:'मासिक धर्म चक्र कैलकुलेटर',
+    hero_title:'मासिक धर्म चक्र कैलकुलेटर', hero_badge:'भारत + अंतर्राष्ट्रीय',
+    hero_subtitle:'PMS पूर्वानुमान · प्रजनन अवधि · ओव्यूलेशन ट्रैकर · <strong>PCOS/PCOD जोखिम</strong> · <strong>आयुर्वेदिक देखभाल</strong> (जीरा, अजवाइन, मेथी, तिल, घी) · EN/HI',
+    b_region:'भारत + अंतर्राष्ट्रीय', b_pms:'PMS पूर्वानुमान', b_ayur:'आयुर्वेदिक देखभाल', b_fert:'प्रजनन अवधि', b_priv:'100% निजी',
+    sec_input:'आपके चक्र विवरण',
+    safety_alert:'⚠️ <strong>गर्भनिरोधक के लिए नहीं।</strong> कैलेंडर-आधारित तरीकों की 12–24% विफलता दर है। उचित गर्भनिरोधक (कंडोम, गोली, IUD, इम्प्लांट) का उपयोग करें और स्त्री रोग विशेषज्ञ से परामर्श करें।',
+    severe_warn:'🚨 <strong>तत्काल चिकित्सीय ध्यान की सिफारिश:</strong> आपने गंभीर लक्षण (भारी रक्तस्राव, गंभीर दर्द, थक्के) बताए हैं। भारत में, निकटतम सरकारी अस्पताल जाएं या <strong>108</strong> पर कॉल करें। प्रतीक्षा न करें — स्त्री रोग विशेषज्ञ से जाँच कराएं।',
+    lbl_age:'आयु', lbl_lifestage:'जीवन चरण',
+    ls_regular:'नियमित चक्र', ls_teen:'किशोर (12-17)', ls_post:'प्रसवोत्तर / स्तनपान', ls_peri:'पेरिमेनोपॉज़ (45-52)', ls_pill:'हार्मोनल गर्भनिरोधक गोली पर',
+    lbl_lastperiod:'अंतिम मासिक धर्म प्रारंभ तिथि', lbl_cl:'चक्र लंबाई (दिन)', cl_hint:'21–35 सामान्य', lbl_pl:'मासिक धर्म अवधि (दिन)',
+    ayur_note:'<i class="fas fa-leaf"></i> <strong>आयुर्वेद:</strong> मासिक धर्म के दौरान, गर्म खाद्य (खिचड़ी, सूप) के साथ वात दोष संतुलित करें, ठंडे/कच्चे खाद्य से बचें और आराम करें। जीरा, अजवाइन और हींग का पानी ऐंठन में मदद करता है।',
+    sym_title:'सामान्य लक्षण',
+    sy_bloating:'😖 पेट फूलना', sy_headache:'🤕 सिरदर्द', sy_cramps:'😣 ऐंठन', sy_fatigue:'😴 थकान', sy_mood:'🎭 मनोदशा में बदलाव', sy_cravings:'🍫 क्रेविंग', sy_acne:'🔴 मुँहासे', sy_tender:'😫 स्तन कोमलता', sy_heavy:'🩸 भारी रक्तस्राव', sy_severe:'🚨 गंभीर दर्द', sy_hair:'🧔 अतिरिक्त चेहरे के बाल', sy_irreg:'🔄 बहुत अनियमित',
+    btn_calc:'मेरा चक्र कैलकुलेट करें', btn_reset:'रीसेट', btn_pdf:'PDF', btn_share:'शेयर',
+    sec_forecast:'आपका चक्र पूर्वानुमान', lbl_nextperiod:'अगला मासिक धर्म प्रारंभ',
+    cd_days:'दिन शेष', cd_day:'चक्र दिन', cd_phase:'चरण',
+    pcos_warn:'<strong>🩺 PCOS/PCOD जोखिम चिह्नित:</strong> आपने अनियमित चक्र + मुँहासे/चेहरे के बाल बताए — PCOS के मुख्य संकेत (5 में से 1 भारतीय महिला)। अपने स्त्री रोग विशेषज्ञ से पूछें: <strong>LH, FSH, टेस्टोस्टेरोन, AMH, फास्टिंग इंसुलिन + पेल्विक अल्ट्रासाउंड</strong>। जीवनशैली + दवा से प्रबंधन संभव है।',
+    india_practices:'<strong>🇮🇳 भारतीय मासिक धर्म प्रथाएँ (सांस्कृतिक + सुरक्षित):</strong><br>✅ <strong>करें:</strong> गर्म खाद्य (खिचड़ी, दाल, सूप), जीरा/अजवाइन/सौंफ का पानी, हल्दी दूध, पेट पर तिल तेल मालिश, आराम, हल्की सैर, आयरन-युक्त खाद्य (पालक, गुड़, खजूर, राजमा)।<br>🚫 <strong>बचें:</strong> ठंडे/कच्चे खाद्य (मध्यम), अत्यधिक कैफीन, भारी प्रवाह के दौरान तीव्र व्यायाम, भोजन छोड़ना।<br>❌ <strong>मिथक छोड़ें:</strong> स्नान न टालें, खाना बनाने/मंदिर जाने से न बचें (अवैज्ञानिक वर्जनाएं), गंदे कपड़े का उपयोग न करें (साफ पैड/मेंस्ट्रुअल कप का उपयोग करें)।',
+    cal_title:'इस माह', lg_period:'🩸 मासिक धर्म', lg_fertile:'🟢 प्रजनन', lg_ovu:'🟡 ओव्यूलेशन', lg_pms:'🟣 PMS',
+    fert_title:'प्रजनन अवधि', fert_window:'प्रजनन अवधि:',
+    ayur_tips_title:'🌿 आयुर्वेदिक मासिक धर्म देखभाल (साक्ष्य-आधारित)',
+    tip_jeera:'<strong>जीरा पानी</strong> — एंटी-स्पैज़्मोडिक, ऐंठन कम करता है',
+    tip_ajwain:'<strong>अजवाइन पानी</strong> — पेट फूलना और गैस से राहत',
+    tip_saunf:'<strong>सौंफ की चाय</strong> — पेट फूलना कम करती है, हल्की एस्ट्रोजेनिक',
+    tip_haldi:'<strong>हल्दी दूध + काली मिर्च</strong> — एंटी-इंफ्लेमेटरी',
+    tip_til:'<strong>तिल तेल मालिश</strong> निचले पेट पर — गर्माहट',
+    pms_title:'PMS लक्षण पूर्वानुमान', pms_window:'संभावित अवधि:',
+    forecast_title:'3-माह पूर्वानुमान देखें', history_title:'आपका चक्र इतिहास', no_hist:'अभी तक कोई इतिहास नहीं।',
+    ai_title:'महिला स्वास्थ्य AI', ai_online:'ऑनलाइन',
+    ai_welcome:'<strong>नमस्ते! 👋</strong><br><br>मैं आपकी महिला स्वास्थ्य AI हूँ — भारतीय (FOGSI) + अंतर्राष्ट्रीय दिशानिर्देशों पर प्रशिक्षित। मासिक धर्म ऐंठन और आयुर्वेदिक राहत, PCOS लक्षण और परीक्षण, प्रजनन अवधि और ओव्यूलेशन, अनियमित चक्र के कारण, या गंभीर लक्षण — कब चिंता करें, के बारे में पूछें।<br><br>पहले ऊपर अपना चक्र कैलकुलेट करें।',
+    ai_disc:'⚠️ केवल शैक्षिक। चिकित्सीय सलाह के लिए स्त्री रोग विशेषज्ञ से परामर्श करें।',
+    faq_title:'❓ अक्सर पूछे जाने वाले प्रश्न',
+    faq_q1:'मासिक धर्म दर्द के लिए सर्वोत्तम आयुर्वेदिक उपचार क्या हैं?',
+    faq_a1:'साक्ष्य-समर्थित भारतीय उपचार: <strong>जीरा पानी</strong> — एंटी-स्पैज़्मोडिक; <strong>अजवाइन</strong> — ऐंठन से राहत; <strong>सौंफ की चाय</strong> — पेट फूलना कम करती है; <strong>मेथी के बीज</strong> — ऐंठन कम कर सकते हैं; <strong>हल्दी दूध + काली मिर्च</strong> — एंटी-इंफ्लेमेटरी; <strong>तिल तेल मालिश</strong> निचले पेट पर। सहायक के रूप में उपयोग करें, चिकित्सा देखभाल का विकल्प नहीं।',
+    faq_q2:'भारत में PCOS कितना सामान्य है?',
+    faq_a2:'PCOS/PCOD <strong>5 में से 1 भारतीय महिला</strong> को प्रभावित करता है — पश्चिमी आबादी से 2-3 गुना अधिक। संकेत: अनियमित मासिक धर्म, मुँहासे, अतिरिक्त चेहरे के बाल, वजन बढ़ना, गर्भधारण में कठिनाई। निदान के लिए रॉटरडैम मानदंड (2 में से 2): अनियमित ओव्यूलेशन, उच्च एंड्रोजन, पॉलीसिस्टिक अंडाशय। <strong>LH, FSH, टेस्टोस्टेरोन, AMH + पेल्विक अल्ट्रासाउंड</strong> मांगें।',
+    faq_q3:'ओव्यूलेशन कैसे कैलकुलेट होता है?',
+    faq_a3:'ओव्यूलेशन आमतौर पर <strong>अगले मासिक धर्म से 14 दिन पहले</strong> होता है। 28-दिन के चक्र के लिए, ओव्यूलेशन दिन 14 पर है। कैलेंडर-आधारित पूर्वानुमान में ±2-3 दिन की सटीकता है — बेहतर परिशुद्धता के लिए <strong>बेसल बॉडी टेम्परेचर (BBT)</strong> या <strong>ओव्यूलेशन प्रेडिक्टर किट (OPK)</strong> का उपयोग करें।',
+    faq_q4:'मेरा मासिक धर्म देर से या अनियमित क्यों है?',
+    faq_a4:'सामान्य कारण: <strong>तनाव, वजन परिवर्तन, PCOS, थायरॉइड विकार</strong> (हाइपोथायरॉइडिज़्म भारत में सामान्य है), अत्यधिक व्यायाम, दवाएं (गर्भनिरोधक गोली परिवर्तन, आपातकालीन गर्भनिरोधक), हाल की यात्रा, पेरिमेनोपॉज़ (45+), प्रसवोत्तर। यदि चक्र <strong>लगातार &lt;21 या &gt;35 दिन</strong> हैं, या &gt;9 दिन भिन्न होते हैं, तो स्त्री रोग विशेषज्ञ से परामर्श करें।',
+    faq_q5:'गंभीर लक्षणों के लिए डॉक्टर को कब देखना चाहिए?',
+    faq_a5:'तत्काल चिकित्सीय देखभाल लें: (1) हर 1-2 घंटे में 1 पैड/टैम्पोन भिगोना, (2) &gt;7 दिन रक्तस्राव, (3) रुपये के सिक्के से बड़े रक्त के थक्के, (4) OTC दर्द निवारक से राहत न मिलने वाला गंभीर दर्द, (5) बेहोशी या चक्कर, (6) पेल्विक दर्द के साथ बुखार, (7) 3+ महीने मासिक धर्म न आना (गर्भवती नहीं), (8) अचानक गंभीर पेल्विक दर्द। <strong>भारत: एम्बुलेंस के लिए 108 पर कॉल करें</strong> या निकटतम सरकारी अस्पताल जाएं।',
+    faq_q6:'गर्भनिरोधक गोली मेरे चक्र को कैसे प्रभावित करती है?',
+    faq_a6:'संयुक्त मौखिक गर्भनिरोधक गोली वापसी रक्तस्राव को पूर्वानुमेय बनाती है, लेकिन यह <strong>वास्तविक मासिक धर्म नहीं है</strong> — ओव्यूलेशन दबा दिया जाता है। प्रोजेस्टिन-ओनली गोलियाँ, IUD और इम्प्लांट अनियमित स्पॉटिंग या एमेनोरिया का कारण बन सकते हैं। <strong>हमारा कैलकुलेटर प्राकृतिक चक्रों के लिए सबसे अच्छा काम करता है</strong> — यदि हार्मोनल गर्भनिरोधक पर हैं, तो अपने स्त्री रोग विशेषज्ञ से अपेक्षित रक्तस्राव पैटर्न के बारे में बात करें।',
+    faq_q7:'कौन सी चक्र लंबाई सामान्य है?',
+    faq_a7:'सामान्य चक्र लंबाई <strong>21-35 दिन</strong> है (28 औसत)। प्रति वर्ष 7-9 दिन की भिन्नता सामान्य है। लगातार अनियमितता या इस सीमा के बाहर के चक्र चिकित्सीय मूल्यांकन के लायक हैं, विशेष रूप से PCOS या थायरॉइड चिंताओं के लिए।',
+    faq_q8:'क्या मैं इसे गर्भनिरोधक के लिए उपयोग कर सकता हूँ?',
+    faq_a8:'<strong>नहीं।</strong> यह उपकरण केवल चक्र जागरूकता के लिए है। कैलेंडर-आधारित तरीकों की <strong>12-24% विशिष्ट-उपयोग विफलता दर</strong> है — कई अनचाहे गर्भधारण। उचित गर्भनिरोधक (कंडोम, गोली, IUD, इम्प्लांट) का उपयोग करें और स्त्री रोग विशेषज्ञ से परामर्श करें। फर्टिलिटी अवेयरनेस तरीकों के लिए BBT ट्रैकिंग + सर्वाइकल म्यूकस + सख्त अनुशासन की आवश्यकता होती है।',
+    disc_title:'चिकित्सीय अस्वीकरण',
+    disc_1:'यह मासिक धर्म चक्र कैलकुलेटर <strong>केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए</strong> है। चक्र पूर्वानुमान कैलेंडर विधि पर आधारित अनुमान हैं — वे अनियमित चक्रों, PCOS, थायरॉइड स्थितियों, पेरिमेनोपॉज़, प्रसवोत्तर परिवर्तनों, या हार्मोनल गर्भनिरोधक को ध्यान में नहीं रखते।',
+    disc_2:'यह उपकरण पेशेवर चिकित्सीय सलाह, गर्भनिरोधक, या निदान का <strong>विकल्प नहीं</strong> है। <strong>इस ट्रैकर को गर्भनिरोधक के रूप में उपयोग न करें।</strong> परिवार नियोजन या अनियमित चक्र चिंताओं के लिए, स्त्री रोग विशेषज्ञ या प्रजनन स्वास्थ्य विशेषज्ञ से परामर्श करें।',
+    disc_3:'<strong>तत्काल चिकित्सीय देखभाल लें</strong> यदि आप अनुभव करें: भारी रक्तस्राव (1 पैड/घंटा भिगोना), &gt;7 दिन रक्तस्राव, रुपये के सिक्के से बड़े रक्त के थक्के, OTC दवा से राहत न मिलने वाला गंभीर दर्द, बेहोशी, या पेल्विक दर्द के साथ बुखार। भारत: <strong>108</strong> पर कॉल करें या निकटतम सरकारी अस्पताल जाएं।',
+    disc_4:'आयुर्वेदिक उपचार सहायक विकल्पों के रूप में प्रस्तुत किए गए हैं — चिकित्सा उपचार के प्रतिस्थापन नहीं। पारंपरिक उपचारों के पक्ष में साक्ष्य-आधारित चिकित्सीय देखभाल में देरी न करें।',
+    f_priv:'गोपनीयता नीति', f_terms:'सेवा की शर्तें', f_contact:'संपर्क', f_all:'सभी स्वास्थ्य उपकरण',
+    f_trusted:'दुनिया भर की महिलाओं द्वारा भरोसा', f_note:'⚠️ गर्भनिरोधक के लिए नहीं। चिकित्सीय सलाह के लिए डॉक्टर से परामर्श करें। 100% निजी ब्राउज़र-आधारित गणनाएँ।',
+    phase_menstrual:'मासिक धर्म 🩸', phase_follicular:'फॉलिकुलर 🌱', phase_ovulation:'ओव्यूलेशन 🥚', phase_luteal:'ल्यूटियल 💛', phase_pms:'PMS 🟣',
+    days_until_today:'आज',
+    fertility_advice_prefix:'⚡ ओव्यूलेशन',
+    fertility_advice_suffix:'चक्र का)। अधिक परिशुद्धता के लिए: BBT ट्रैक करें या ओव्यूलेशन प्रेडिक्टर किट (OPK) का उपयोग करें।',
+    pms_window_format:'दिन',
+    forecast_cycle:'चक्र'
+  },
+  bn: {
+    c_in:'🇮🇳 ভারত (FOGSI)', c_us:'🇺🇸 যুক্তরাষ্ট্র (ACOG)', c_uk:'🇬🇧 যুক্তরাজ্য (NHS/NICE)', c_ca:'🇨🇦 কানাডা (SOGC)', c_au:'🇦🇺 অস্ট্রেলিয়া (RANZCOG)',
+    auth_note:'🌸 FOGSI নির্দেশিকা (ভারত) এর উপর ভিত্তি করে — মহিলাদের স্বাস্থ্য সচেতনতার জন্য নিয়মিত চক্র ট্র্যাকিং',
+    priv_text:'সব গণনা আপনার ব্রাউজারে চলে। আপনার চক্র ডেটা কখনও আপনার ডিভাইস ছেড়ে যায় না।',
+    bc_home:'হোম', bc_women:'মহিলাদের স্বাস্থ্য', bc_current:'মাসিক চক্র ক্যালকুলেটর',
+    hero_title:'মাসিক চক্র ক্যালকুলেটর', hero_badge:'ভারত + আন্তর্জাতিক',
+    hero_subtitle:'PMS পূর্বাভাস · উর্বরতা জানালা · ওভুলেশন ট্র্যাকার · <strong>PCOS/PCOD ঝুঁকি</strong> · <strong>আয়ুর্বেদিক যত্ন</strong> (জিরা, জোয়ান, মেথি, তিল, ঘি) · EN/HI',
+    b_region:'ভারত + আন্তর্জাতিক', b_pms:'PMS পূর্বাভাস', b_ayur:'আয়ুর্বেদিক যত্ন', b_fert:'উর্বরতা জানালা', b_priv:'১০০% ব্যক্তিগত',
+    sec_input:'আপনার চক্রের বিবরণ',
+    safety_alert:'⚠️ <strong>গর্ভনিরোধকের জন্য নয়।</strong> ক্যালেন্ডার-ভিত্তিক পদ্ধতিতে 12–24% ব্যর্থতার হার। সঠিক জন্মনিয়ন্ত্রণ (কনডম, পিল, IUD, ইমপ্ল্যান্ট) ব্যবহার করুন এবং গাইনোকোলজিস্টের সাথে পরামর্শ করুন।',
+    severe_warn:'🚨 <strong>জরুরি চিকিৎসা মনোযোগ সুপারিশ:</strong> আপনি গুরুতর উপসর্গ (ভারী রক্তপাত, গুরুতর ব্যথা, জমাট) রিপোর্ট করেছেন। ভারতে, নিকটতম সরকারি হাসপাতালে যান বা <strong>108</strong> কল করুন। অপেক্ষা করবেন না — গাইনোকোলজিস্টের মূল্যায়ন নিন।',
+    lbl_age:'বয়স', lbl_lifestage:'জীবন পর্যায়',
+    ls_regular:'নিয়মিত চক্র', ls_teen:'কিশোরী (12-17)', ls_post:'প্রসবোত্তর / স্তন্যদান', ls_peri:'পেরিমেনোপজ (45-52)', ls_pill:'হরমোনাল গর্ভনিরোধক পিলে',
+    lbl_lastperiod:'শেষ মাসিকের শুরুর তারিখ', lbl_cl:'চক্রের দৈর্ঘ্য (দিন)', cl_hint:'21–35 স্বাভাবিক', lbl_pl:'মাসিকের সময়কাল (দিন)',
+    ayur_note:'<i class="fas fa-leaf"></i> <strong>আয়ুর্বেদ:</strong> মাসিকের সময়, উষ্ণ খাবার (খিচুড়ি, স্যুপ) দিয়ে বাত দোষের ভারসাম্য বজায় রাখুন, ঠান্ডা/কাঁচা খাবার এড়িয়ে চলুন এবং বিশ্রাম নিন। জিরা, জোয়ান এবং হিং জল খিঁচুনিতে সাহায্য করে।',
+    sym_title:'সাধারণ উপসর্গ',
+    sy_bloating:'😖 পেট ফোলা', sy_headache:'🤕 মাথাব্যথা', sy_cramps:'😣 খিঁচুনি', sy_fatigue:'😴 ক্লান্তি', sy_mood:'🎭 মেজাজ পরিবর্তন', sy_cravings:'🍫 ক্রেভিং', sy_acne:'🔴 ব্রণ', sy_tender:'😫 স্তনের কোমলতা', sy_heavy:'🩸 ভারী রক্তপাত', sy_severe:'🚨 গুরুতর ব্যথা', sy_hair:'🧔 অতিরিক্ত মুখের লোম', sy_irreg:'🔄 খুব অনিয়মিত',
+    btn_calc:'আমার চক্র গণনা করুন', btn_reset:'রিসেট', btn_pdf:'PDF', btn_share:'শেয়ার',
+    sec_forecast:'আপনার চক্রের পূর্বাভাস', lbl_nextperiod:'পরবর্তী মাসিক শুরুর তারিখ',
+    cd_days:'দিন বাকি', cd_day:'চক্রের দিন', cd_phase:'পর্যায়',
+    pcos_warn:'<strong>🩺 PCOS/PCOD ঝুঁকি চিহ্নিত:</strong> আপনি অনিয়মিত চক্র + ব্রণ/মুখের লোম রিপোর্ট করেছেন — PCOS এর প্রধান লক্ষণ (৫ জন ভারতীয় মহিলার মধ্যে ১ জন)। আপনার গাইনোকোলজিস্টকে জিজ্ঞাসা করুন: <strong>LH, FSH, টেস্টোস্টেরন, AMH, ফাস্টিং ইনসুলিন + পেলভিক আল্ট্রাসাউন্ড</strong>। জীবনধারা + ওষুধ দিয়ে ব্যবস্থাপনা সম্ভব।',
+    india_practices:'<strong>🇮🇳 ভারতীয় মাসিক অনুশীলন (সাংস্কৃতিক + নিরাপদ):</strong><br>✅ <strong>করুন:</strong> উষ্ণ খাবার (খিচুড়ি, ডাল, স্যুপ), জিরা/জোয়ান/মৌরি জল, হলুদ দুধ, পেটে তিল তেল মালিশ, বিশ্রাম, হালকা হাঁটা, আয়রন-সমৃদ্ধ খাবার (পালং, গুড়, খেজুর, রাজমা)।<br>🚫 <strong>এড়িয়ে চলুন:</strong> ঠান্ডা/কাঁচা খাবার (মধ্যম), অতিরিক্ত ক্যাফেইন, ভারী প্রবাহের সময় তীব্র ব্যায়াম, খাবার এড়িয়ে যাওয়া।<br>❌ <strong>কুসংস্কার ছাড়ুন:</strong> স্নান এড়াবেন না, রান্না/মন্দির এড়াবেন না (অবৈজ্ঞানিক নিষেধাজ্ঞা), অপরিষ্কার কাপড় ব্যবহার করবেন না (পরিষ্কার প্যাড/মেনস্ট্রুয়াল কাপ ব্যবহার করুন)।',
+    cal_title:'এই মাস', lg_period:'🩸 মাসিক', lg_fertile:'🟢 উর্বর', lg_ovu:'🟡 ওভুলেশন', lg_pms:'🟣 PMS',
+    fert_title:'উর্বরতা জানালা', fert_window:'উর্বরতা জানালা:',
+    ayur_tips_title:'🌿 আয়ুর্বেদিক মাসিক যত্ন (প্রমাণ-ভিত্তিক)',
+    tip_jeera:'<strong>জিরা জল</strong> — অ্যান্টি-স্প্যাজমোডিক, খিঁচুনি কমায়',
+    tip_ajwain:'<strong>জোয়ান জল</strong> — পেট ফোলা এবং গ্যাস থেকে মুক্তি',
+    tip_saunf:'<strong>মৌরি (মৌরি) চা</strong> — পেট ফোলা কমায়, হালকা ইস্ট্রোজেনিক',
+    tip_haldi:'<strong>হলুদ দুধ + কালো মরিচ</strong> — অ্যান্টি-ইনফ্ল্যামেটরি',
+    tip_til:'<strong>তিল তেল মালিশ</strong> নিচের পেটে — উষ্ণতা',
+    pms_title:'PMS উপসর্গ পূর্বাভাস', pms_window:'সম্ভাব্য জানালা:',
+    forecast_title:'3-মাসের পূর্বাভাস দেখুন', history_title:'আপনার চক্রের ইতিহাস', no_hist:'এখনও কোনো ইতিহাস নেই।',
+    ai_title:'মহিলা স্বাস্থ্য AI', ai_online:'অনলাইন',
+    ai_welcome:'<strong>নমস্কার! 👋</strong><br><br>আমি আপনার মহিলা স্বাস্থ্য AI — ভারতীয় (FOGSI) + আন্তর্জাতিক নির্দেশিকায় প্রশিক্ষিত। মাসিক খিঁচুনি এবং আয়ুর্বেদিক ত্রাণ, PCOS উপসর্গ এবং পরীক্ষা, উর্বরতা জানালা এবং ওভুলেশন, অনিয়মিত চক্রের কারণ, বা গুরুতর উপসর্গ — কখন চিন্তা করবেন সে সম্পর্কে জিজ্ঞাসা করুন।<br><br>প্রথমে উপরে আপনার চক্র গণনা করুন।',
+    ai_disc:'⚠️ শুধুমাত্র শিক্ষামূলক। চিকিৎসা পরামর্শের জন্য গাইনোকোলজিস্টের সাথে পরামর্শ করুন।',
+    faq_title:'❓ সাধারণ প্রশ্নোত্তর',
+    faq_q1:'মাসিক ব্যথার জন্য সেরা আয়ুর্বেদিক প্রতিকার কী?',
+    faq_a1:'প্রমাণ-সমর্থিত ভারতীয় প্রতিকার: <strong>জিরা জল</strong> — অ্যান্টি-স্প্যাজমোডিক; <strong>জোয়ান</strong> — খিঁচুনি থেকে মুক্তি; <strong>মৌরি চা</strong> — পেট ফোলা কমায়; <strong>মেথি বীজ</strong> — খিঁচুনি কমাতে পারে; <strong>হলুদ দুধ + কালো মরিচ</strong> — অ্যান্টি-ইনফ্ল্যামেটরি; <strong>তিল তেল মালিশ</strong> নিচের পেটে। সহায়ক হিসেবে ব্যবহার করুন, চিকিৎসা যত্নের বিকল্প নয়।',
+    faq_q2:'ভারতে PCOS কতটা সাধারণ?',
+    faq_a2:'PCOS/PCOD <strong>৫ জন ভারতীয় মহিলার মধ্যে ১ জনকে</strong> প্রভাবিত করে — পশ্চিমা জনগণের চেয়ে 2-3 গুণ বেশি। লক্ষণ: অনিয়মিত মাসিক, ব্রণ, অতিরিক্ত মুখের লোম, ওজন বৃদ্ধি, গর্ভধারণে অসুবিধা। রোগ নির্ণয়ের জন্য রটারডাম মানদণ্ড (2 এর মধ্যে 2): অনিয়মিত ওভুলেশন, উচ্চ অ্যান্ড্রোজেন, পলিসিস্টিক ডিম্বাশয়। <strong>LH, FSH, টেস্টোস্টেরন, AMH + পেলভিক আল্ট্রাসাউন্ড</strong> চান।',
+    faq_q3:'ওভুলেশন কীভাবে গণনা করা হয়?',
+    faq_a3:'ওভুলেশন সাধারণত <strong>পরবর্তী মাসিকের 14 দিন আগে</strong> ঘটে। 28-দিনের চক্রের জন্য, ওভুলেশন দিন 14 এ। ক্যালেন্ডার-ভিত্তিক পূর্বাভাসে ±2-3 দিনের নির্ভুলতা রয়েছে — আরও সুনির্দিষ্টতার জন্য <strong>বেসাল বডি টেম্পারেচার (BBT)</strong> বা <strong>ওভুলেশন প্রেডিক্টর কিট (OPK)</strong> ব্যবহার করুন।',
+    faq_q4:'আমার মাসিক দেরিতে বা অনিয়মিত কেন?',
+    faq_a4:'সাধারণ কারণ: <strong>স্ট্রেস, ওজন পরিবর্তন, PCOS, থাইরয়েড ব্যাধি</strong> (হাইপোথাইরয়েডিজম ভারতে সাধারণ), অতিরিক্ত ব্যায়াম, ওষুধ (গর্ভনিরোধক পিল পরিবর্তন, জরুরি গর্ভনিরোধক), সাম্প্রতিক ভ্রমণ, পেরিমেনোপজ (45+), প্রসবোত্তর। যদি চক্র <strong>ধারাবাহিকভাবে &lt;21 বা &gt;35 দিন</strong> হয়, বা &gt;9 দিন পরিবর্তিত হয়, গাইনোকোলজিস্টের সাথে পরামর্শ করুন।',
+    faq_q5:'গুরুতর উপসর্গের জন্য কখন ডাক্তার দেখাবেন?',
+    faq_a5:'জরুরি চিকিৎসা যত্ন নিন: (1) প্রতি 1-2 ঘন্টায় 1 প্যাড/ট্যাম্পন ভিজানো, (2) &gt;7 দিন রক্তপাত, (3) এক টাকার কয়েনের চেয়ে বড় রক্তের জমাট, (4) OTC ব্যথানাশক থেকে মুক্তি না পাওয়া গুরুতর ব্যথা, (5) অজ্ঞান বা মাথা ঘোরা, (6) পেলভিক ব্যথার সাথে জ্বর, (7) 3+ মাস মাসিক না হওয়া (গর্ভবতী নন), (8) হঠাৎ গুরুতর পেলভিক ব্যথা। <strong>ভারত: অ্যাম্বুলেন্সের জন্য 108 কল করুন</strong> বা নিকটতম সরকারি হাসপাতালে যান।',
+    faq_q6:'গর্ভনিরোধক পিল আমার চক্রকে কীভাবে প্রভাবিত করে?',
+    faq_a6:'কম্বাইন্ড ওরাল কন্ট্রাসেপ্টিভ পিল প্রত্যাহার রক্তপাতকে পূর্বানুমেয় করে, কিন্তু এটি <strong>প্রকৃত মাসিক নয়</strong> — ওভুলেশন দমন করা হয়। প্রোজেস্টিন-ওনলি পিল, IUD এবং ইমপ্ল্যান্ট অনিয়মিত স্পটিং বা অ্যামেনোরিয়া সৃষ্টি করতে পারে। <strong>আমাদের ক্যালকুলেটর প্রাকৃতিক চক্রের জন্য সবচেয়ে ভালো কাজ করে</strong> — যদি হরমোনাল গর্ভনিরোধকে থাকেন, গাইনোকোলজিস্টের সাথে প্রত্যাশিত রক্তপাতের ধরন সম্পর্কে কথা বলুন।',
+    faq_q7:'কোন চক্রের দৈর্ঘ্য স্বাভাবিক?',
+    faq_a7:'স্বাভাবিক চক্রের দৈর্ঘ্য <strong>21-35 দিন</strong> (28 গড়)। প্রতি বছর 7-9 দিনের পরিবর্তন স্বাভাবিক। ধারাবাহিক অনিয়ম বা এই সীমার বাইরে চক্র চিকিৎসা মূল্যায়নের দাবি রাখে, বিশেষত PCOS বা থাইরয়েড উদ্বেগের জন্য।',
+    faq_q8:'আমি কি এটি গর্ভনিরোধকের জন্য ব্যবহার করতে পারি?',
+    faq_a8:'<strong>না।</strong> এই টুল শুধুমাত্র চক্র সচেতনতার জন্য। ক্যালেন্ডার-ভিত্তিক পদ্ধতিতে <strong>12-24% সাধারণ-ব্যবহারের ব্যর্থতার হার</strong> — অনেক অনাকাঙ্ক্ষিত গর্ভধারণ। সঠিক গর্ভনিরোধক (কনডম, পিল, IUD, ইমপ্ল্যান্ট) ব্যবহার করুন এবং গাইনোকোলজিস্টের সাথে পরামর্শ করুন। ফার্টিলিটি অ্যাওয়ারনেস পদ্ধতির জন্য BBT ট্র্যাকিং + সার্ভিকাল মিউকাস + কঠোর শৃঙ্খলা প্রয়োজন।',
+    disc_title:'চিকিৎসা দাবিত্যাগ',
+    disc_1:'এই মাসিক চক্র ক্যালকুলেটর <strong>শুধুমাত্র শিক্ষামূলক এবং তথ্যমূলক উদ্দেশ্যে</strong>। চক্রের পূর্বাভাস ক্যালেন্ডার পদ্ধতির উপর ভিত্তি করে অনুমান — তারা অনিয়মিত চক্র, PCOS, থাইরয়েড অবস্থা, পেরিমেনোপজ, প্রসবোত্তর পরিবর্তন বা হরমোনাল গর্ভনিরোধক বিবেচনা করে না।',
+    disc_2:'এই টুল পেশাদার চিকিৎসা পরামর্শ, গর্ভনিরোধক বা রোগ নির্ণয়ের <strong>বিকল্প নয়</strong>। <strong>এই ট্র্যাকারকে জন্মনিয়ন্ত্রণ হিসেবে ব্যবহার করবেন না।</strong> পরিবার পরিকল্পনা বা অনিয়মিত চক্রের উদ্বেগের জন্য, গাইনোকোলজিস্ট বা প্রজনন স্বাস্থ্য বিশেষজ্ঞের সাথে পরামর্শ করুন।',
+    disc_3:'<strong>জরুরি চিকিৎসা যত্ন নিন</strong> যদি আপনি অনুভব করেন: ভারী রক্তপাত (1 প্যাড/ঘন্টা ভিজানো), &gt;7 দিন রক্তপাত, এক টাকার কয়েনের চেয়ে বড় রক্তের জমাট, OTC ওষুধ থেকে মুক্তি না পাওয়া গুরুতর ব্যথা, অজ্ঞান হওয়া, বা পেলভিক ব্যথার সাথে জ্বর। ভারত: <strong>108</strong> কল করুন বা নিকটতম সরকারি হাসপাতালে যান।',
+    disc_4:'আয়ুর্বেদিক প্রতিকার সহায়ক বিকল্প হিসেবে উপস্থাপন করা হয়েছে — চিকিৎসা চিকিৎসার প্রতিস্থাপন নয়। ঐতিহ্যবাহী প্রতিকারের পক্ষে প্রমাণ-ভিত্তিক চিকিৎসা যত্নে বিলম্ব করবেন না।',
+    f_priv:'গোপনীয়তা নীতি', f_terms:'পরিষেবার শর্তাবলী', f_contact:'যোগাযোগ', f_all:'সমস্ত স্বাস্থ্য সরঞ্জাম',
+    f_trusted:'বিশ্বব্যাপী মহিলাদের দ্বারা বিশ্বস্ত', f_note:'⚠️ গর্ভনিরোধকের জন্য নয়। চিকিৎসা পরামর্শের জন্য ডাক্তারের সাথে পরামর্শ করুন। ১০০% ব্যক্তিগত ব্রাউজার-ভিত্তিক গণনা।',
+    phase_menstrual:'মাসিক 🩸', phase_follicular:'ফলিকুলার 🌱', phase_ovulation:'ওভুলেশন 🥚', phase_luteal:'লুটিয়াল 💛', phase_pms:'PMS 🟣',
+    days_until_today:'আজ',
+    fertility_advice_prefix:'⚡ ওভুলেশন',
+    fertility_advice_suffix:'চক্রের)। আরও নির্ভুলতার জন্য: BBT ট্র্যাক করুন বা ওভুলেশন প্রেডিক্টর কিট (OPK) ব্যবহার করুন।',
+    pms_window_format:'দিন',
+    forecast_cycle:'চক্র'
+  },
+  ta: {
+    c_in:'🇮🇳 இந்தியா (FOGSI)', c_us:'🇺🇸 அமெரிக்கா (ACOG)', c_uk:'🇬🇧 UK (NHS/NICE)', c_ca:'🇨🇦 கனடா (SOGC)', c_au:'🇦🇺 ஆஸ்திரேலியா (RANZCOG)',
+    auth_note:'🌸 FOGSI வழிகாட்டுதல்கள் (இந்தியா) அடிப்படையில் — பெண்கள் ஆரோக்கிய விழிப்புணர்வுக்கான வழக்கமான சுழற்சி கண்காணிப்பு',
+    priv_text:'அனைத்து கணக்கீடுகளும் உங்கள் உலாவியில் இயங்குகின்றன. உங்கள் சுழற்சி தரவு உங்கள் சாதனத்தை விட்டு வெளியேறாது.',
+    bc_home:'முகப்பு', bc_women:'பெண்கள் ஆரோக்கியம்', bc_current:'மாதவிடாய் சுழற்சி கால்குலேட்டர்',
+    hero_title:'மாதவிடாய் சுழற்சி கால்குலேட்டர்', hero_badge:'இந்தியா + சர்வதேசம்',
+    hero_subtitle:'PMS முன்னறிவிப்பு · கருவுறுதல் சாளரம் · அண்டவிடுப்பு டிராக்கர் · <strong>PCOS/PCOD ஆபத்து</strong> · <strong>ஆயுர்வேத பராமரிப்பு</strong> (ஜீரகம், ஓமம், வெந்தயம், எள், நெய்) · EN/HI',
+    b_region:'இந்தியா + சர்வதேசம்', b_pms:'PMS முன்னறிவிப்பு', b_ayur:'ஆயுர்வேத பராமரிப்பு', b_fert:'கருவுறுதல் சாளரம்', b_priv:'100% தனிப்பட்டது',
+    sec_input:'உங்கள் சுழற்சி விவரங்கள்',
+    safety_alert:'⚠️ <strong>கருத்தடைக்கு அல்ல.</strong> நாட்காட்டி அடிப்படையிலான முறைகளில் 12–24% தோல்வி விகிதம் உள்ளது. சரியான கருத்தடை (ஆணுறை, மாத்திரை, IUD, இம்பிளான்ட்) பயன்படுத்தி மகப்பேறு மருத்துவரை அணுகவும்.',
+    severe_warn:'🚨 <strong>அவசர மருத்துவ கவனம் பரிந்துரைக்கப்படுகிறது:</strong> நீங்கள் கடுமையான அறிகுறிகளை (அதிக இரத்தப்போக்கு, கடுமையான வலி, உறைவுகள்) தெரிவித்துள்ளீர்கள். இந்தியாவில், அருகிலுள்ள அரசு மருத்துவமனைக்குச் செல்லவும் அல்லது <strong>108</strong> ஐ அழைக்கவும். காத்திருக்க வேண்டாம் — மகப்பேறு மருத்துவரால் மதிப்பீடு செய்யவும்.',
+    lbl_age:'வயது', lbl_lifestage:'வாழ்க்கை நிலை',
+    ls_regular:'வழக்கமான சுழற்சிகள்', ls_teen:'பதின்வயதினர் (12-17)', ls_post:'பிரசவத்திற்குப் பிறகு / தாய்ப்பால்', ls_peri:'பெரிமெனோபாஸ் (45-52)', ls_pill:'ஹார்மோன் கருத்தடை மாத்திரையில்',
+    lbl_lastperiod:'கடைசி மாதவிடாய் தொடக்க தேதி', lbl_cl:'சுழற்சி நீளம் (நாட்கள்)', cl_hint:'21–35 சாதாரணம்', lbl_pl:'மாதவிடாய் காலம் (நாட்கள்)',
+    ayur_note:'<i class="fas fa-leaf"></i> <strong>ஆயுர்வேதம்:</strong> மாதவிடாயின் போது, சூடான உணவுகள் (கிச்சடி, சூப்) மூலம் வாத தோஷத்தை சமநிலைப்படுத்தவும், குளிர்ந்த/பச்சை உணவுகளைத் தவிர்க்கவும், ஓய்வெடுக்கவும். ஜீரகம், ஓமம் மற்றும் பெருங்காய நீர் பிடிப்புகளுக்கு உதவுகிறது.',
+    sym_title:'பொதுவான அறிகுறிகள்',
+    sy_bloating:'😖 வயிறு உப்புசம்', sy_headache:'🤕 தலைவலி', sy_cramps:'😣 பிடிப்புகள்', sy_fatigue:'😴 சோர்வு', sy_mood:'🎭 மனநிலை மாற்றங்கள்', sy_cravings:'🍫 விருப்பங்கள்', sy_acne:'🔴 முகப்பரு', sy_tender:'😫 மார்பு மென்மை', sy_heavy:'🩸 அதிக இரத்தப்போக்கு', sy_severe:'🚨 கடுமையான வலி', sy_hair:'🧔 அதிக முக ரோமம்', sy_irreg:'🔄 மிகவும் ஒழுங்கற்றது',
+    btn_calc:'என் சுழற்சியைக் கணக்கிடுங்கள்', btn_reset:'மீட்டமை', btn_pdf:'PDF', btn_share:'பகிர்',
+    sec_forecast:'உங்கள் சுழற்சி முன்னறிவிப்பு', lbl_nextperiod:'அடுத்த மாதவிடாய் தொடக்கம்',
+    cd_days:'நாட்கள் மீதம்', cd_day:'சுழற்சி நாள்', cd_phase:'கட்டம்',
+    pcos_warn:'<strong>🩺 PCOS/PCOD ஆபத்து குறிக்கப்பட்டது:</strong> நீங்கள் ஒழுங்கற்ற சுழற்சிகள் + முகப்பரு/முக ரோமம் தெரிவித்துள்ளீர்கள் — PCOS இன் முக்கிய அறிகுறிகள் (5 இந்திய பெண்களில் 1). உங்கள் மகப்பேறு மருத்துவரிடம் கேளுங்கள்: <strong>LH, FSH, டெஸ்டோஸ்டிரோன், AMH, ஃபாஸ்டிங் இன்சுலின் + பেল்விக் அல்ட்ராசவுண்ட்</strong>. வாழ்க்கை முறை + மருந்து மூலம் நிர்வகிக்க முடியும்.',
+    india_practices:'<strong>🇮🇳 இந்திய மாதவிடாய் நடைமுறைகள் (கலாச்சார + பாதுகாப்பான):</strong><br>✅ <strong>செய்யுங்கள்:</strong> சூடான உணவுகள் (கிச்சடி, பருப்பு, சூப்கள்), ஜீரகம்/ஓமம்/பெருஞ்சீரக நீர், மஞ்சள் பால், வயிற்றில் எள் எண்ணெய் மசாஜ், ஓய்வு, லேசான நடை, இரும்புச்சத்து உணவுகள் (பசலை, வெல்லம், பேரீச்சை, ராஜ்மா).<br>🚫 <strong>தவிர்க்கவும்:</strong> குளிர்ந்த/பச்சை உணவுகள் (மிதமாக), அதிக கஃபைன், அதிக இரத்தப்போக்கின் போது தீவிர உடற்பயிற்சி, உணவைத் தவிர்ப்பது.<br>❌ <strong>கட்டுக்கதைகளை விடுங்கள்:</strong> குளிக்காமல் இருக்க வேண்டாம், சமையல்/கோயில் தவிர்க்க வேண்டாம் (அறிவியல் அற்ற தடைகள்), அசுத்தமான துணியைப் பயன்படுத்த வேண்டாம் (சுத்தமான பேட்/மென்ஸ்ட்ரூவல் கப் பயன்படுத்தவும்).',
+    cal_title:'இந்த மாதம்', lg_period:'🩸 மாதவிடாய்', lg_fertile:'🟢 கருவுறுதல்', lg_ovu:'🟡 அண்டவிடுப்பு', lg_pms:'🟣 PMS',
+    fert_title:'கருவுறுதல் சாளரம்', fert_window:'கருவுறுதல் சாளரம்:',
+    ayur_tips_title:'🌿 ஆயுர்வேத மாதவிடாய் பராமரிப்பு (ஆதாரம் சார்ந்த)',
+    tip_jeera:'<strong>ஜீரக நீர்</strong> — ஆன்டி-ஸ்பாஸ்மோடிக், பிடிப்புகளைக் குறைக்கிறது',
+    tip_ajwain:'<strong>ஓம நீர்</strong> — வயிறு உப்புசம் மற்றும் வாயுவைக் குறைக்கிறது',
+    tip_saunf:'<strong>பெருஞ்சீரக தேநீர்</strong> — வயிறு உப்புசத்தைக் குறைக்கிறது, லேசான ஈஸ்ட்ரோஜெனிக்',
+    tip_haldi:'<strong>மஞ்சள் பால் + கருமிளகு</strong> — ஆன்டி-இன்ஃபிளமேட்டரி',
+    tip_til:'<strong>எள் எண்ணெய் மசாஜ்</strong> கீழ் வயிற்றில் — வெப்பமூட்டும்',
+    pms_title:'PMS அறிகுறி முன்னறிவிப்பு', pms_window:'சாத்தியமான சாளரம்:',
+    forecast_title:'3-மாத முன்னறிவிப்பைப் பார்க்கவும்', history_title:'உங்கள் சுழற்சி வரலாறு', no_hist:'இன்னும் வரலாறு இல்லை.',
+    ai_title:'பெண்கள் ஆரோக்கிய AI', ai_online:'ஆன்லைன்',
+    ai_welcome:'<strong>வணக்கம்! 👋</strong><br><br>நான் உங்கள் பெண்கள் ஆரோக்கிய AI — இந்திய (FOGSI) + சர்வதேச வழிகாட்டுதல்களில் பயிற்சி பெற்றவர். மாதவிடாய் பிடிப்புகள் மற்றும் ஆயுர்வேத நிவாரணம், PCOS அறிகுறிகள் மற்றும் பரிசோதனை, கருவுறுதல் சாளரம் மற்றும் அண்டவிடுப்பு, ஒழுங்கற்ற சுழற்சி காரணங்கள், அல்லது கடுமையான அறிகுறிகள் — எப்போது கவலைப்பட வேண்டும் என்பதைப் பற்றி கேளுங்கள்.<br><br>முதலில் மேலே உங்கள் சுழற்சியைக் கணக்கிடுங்கள்.',
+    ai_disc:'⚠️ கல்வி நோக்கத்திற்கு மட்டும். மருத்துவ ஆலோசனைக்கு மகப்பேறு மருத்துவரை அணுகவும்.',
+    faq_title:'❓ அடிக்கடி கேட்கப்படும் கேள்விகள்',
+    faq_q1:'மாதவிடாய் வலிக்கு சிறந்த ஆயுர்வேத வைத்தியம் எது?',
+    faq_a1:'ஆதாரம்-ஆதரவு இந்திய வைத்தியம்: <strong>ஜீரக நீர்</strong> — ஆன்டி-ஸ்பாஸ்மோடிக்; <strong>ஓமம்</strong> — பிடிப்புகளிலிருந்து நிவாரணம்; <strong>பெருஞ்சீரக தேநீர்</strong> — வயிறு உப்புசத்தைக் குறைக்கிறது; <strong>வெந்தய விதைகள்</strong> — பிடிப்புகளைக் குறைக்கலாம்; <strong>மஞ்சள் பால் + கருமிளகு</strong> — ஆன்டி-இன்ஃபிளமேட்டரி; <strong>எள் எண்ணெய் மசாஜ்</strong> கீழ் வயிற்றில். ஆதரவாகப் பயன்படுத்தவும், மருத்துவ பராமரிப்புக்கு மாற்றாக அல்ல.',
+    faq_q2:'இந்தியாவில் PCOS எவ்வளவு பொதுவானது?',
+    faq_a2:'PCOS/PCOD <strong>5 இந்திய பெண்களில் 1 பேரை</strong> பாதிக்கிறது — மேற்கத்திய மக்களை விட 2-3 மடங்கு அதிகம். அறிகுறிகள்: ஒழுங்கற்ற மாதவிடாய், முகப்பரு, அதிக முக ரோமம், எடை அதிகரிப்பு, கருத்தரிப்பதில் சிரமம். நோய் கண்டறிதலுக்கு ராட்டர்டாம் அளவுகோல்கள் (3 இல் 2): ஒழுங்கற்ற அண்டவிடுப்பு, அதிக ஆண்ட்ரோஜன்கள், பாலிசிஸ்டிக் கருப்பைகள். <strong>LH, FSH, டெஸ்டோஸ்டிரோன், AMH + பেল்விக் அல்ட்ராசவுண்ட்</strong> கேளுங்கள்.',
+    faq_q3:'அண்டவிடுப்பு எவ்வாறு கணக்கிடப்படுகிறது?',
+    faq_a3:'அண்டவிடுப்பு பொதுவாக <strong>அடுத்த மாதவிடாய்க்கு 14 நாட்களுக்கு முன்</strong> நிகழ்கிறது. 28-நாள் சுழற்சிக்கு, அண்டவிடுப்பு நாள் 14 இல் உள்ளது. நாட்காட்டி அடிப்படையிலான முன்னறிவிப்பில் ±2-3 நாள் துல்லியம் உள்ளது — சிறந்த துல்லியத்திற்கு <strong>பேசல் பாடி டெம்பரேச்சர் (BBT)</strong> அல்லது <strong>அண்டவிடுப்பு ப்ரெடிக்டர் கிட் (OPK)</strong> பயன்படுத்தவும்.',
+    faq_q4:'என் மாதவிடாய் தாமதமாக அல்லது ஒழுங்கற்றதாக இருப்பது ஏன்?',
+    faq_a4:'பொதுவான காரணங்கள்: <strong>மன அழுத்தம், எடை மாற்றங்கள், PCOS, தைராய்டு கோளாறுகள்</strong> (ஹைபோதைராய்டிசம் இந்தியாவில் பொதுவானது), அதிக உடற்பயிற்சி, மருந்துகள் (கருத்தடை மாத்திரை மாற்றங்கள், அவசர கருத்தடை), சமீபத்திய பயணம், பெரிமெனோபாஸ் (45+), பிரசவத்திற்குப் பிறகு. சுழற்சிகள் <strong>தொடர்ந்து &lt;21 அல்லது &gt;35 நாட்கள்</strong> இருந்தால், அல்லது &gt;9 நாட்கள் மாறினால், மகப்பேறு மருத்துவரை அணுகவும்.',
+    faq_q5:'கடுமையான அறிகுறிகளுக்கு எப்போது மருத்துவரைப் பார்க்க வேண்டும்?',
+    faq_a5:'அவசர மருத்துவ பராமரிப்பை நாடுங்கள்: (1) ஒவ்வொரு 1-2 மணி நேரத்திற்கும் 1 பேட்/டேம்பன் நனைப்பது, (2) &gt;7 நாட்கள் இரத்தப்போக்கு, (3) ஒரு ரூபாய் நாணயத்தை விட பெரிய இரத்த உறைவுகள், (4) OTC வலி நிவாரணிகளால் நிவாரணம் பெறாத கடுமையான வலி, (5) மயக்கம் அல்லது தலைச்சுற்றல், (6) பেল்விக் வலியுடன் காய்ச்சல், (7) 3+ மாதங்கள் மாதவிடாய் இல்லை (கர்ப்பமாக இல்லை), (8) திடீர் கடுமையான பেল்விக் வலி. <strong>இந்தியா: ஆம்புலன்ஸுக்கு 108 ஐ அழைக்கவும்</strong> அல்லது அருகிலுள்ள அரசு மருத்துவமனைக்குச் செல்லவும்.',
+    faq_q6:'கருத்தடை மாத்திரை என் சுழற்சியை எவ்வாறு பாதிக்கிறது?',
+    faq_a6:'கூட்டு வாய்வழி கருத்தடை மாத்திரை திரும்பப் பெறுதல் இரத்தப்போக்கை கணிக்கக்கூடியதாக்குகிறது, ஆனால் இது <strong>உண்மையான மாதவிடாய் அல்ல</strong> — அண்டவிடுப்பு அடக்கப்படுகிறது. புரோஜெஸ்டின்-மட்டும் மாத்திரைகள், IUDகள் மற்றும் இம்பிளான்ட்கள் ஒழுங்கற்ற ஸ்பாட்டிங் அல்லது அமெனோரியாவை ஏற்படுத்தலாம். <strong>எங்கள் கால்குலேட்டர் இயற்கை சுழற்சிகளுக்கு சிறந்தது</strong> — ஹார்மோன் கருத்தடையில் இருந்தால், எதிர்பார்க்கப்படும் இரத்தப்போக்கு முறைகள் பற்றி உங்கள் மகப்பேறு மருத்துவரிடம் பேசுங்கள்.',
+    faq_q7:'எந்த சுழற்சி நீளம் சாதாரணமானது?',
+    faq_a7:'சாதாரண சுழற்சி நீளம் <strong>21-35 நாட்கள்</strong> (28 சராசரி). ஆண்டுக்கு 7-9 நாட்கள் மாறுபாடு சாதாரணமானது. தொடர்ச்சியான ஒழுங்கின்மை அல்லது இந்த வரம்பிற்கு வெளியே உள்ள சுழற்சிகள் மருத்துவ மதிப்பீட்டுக்கு உரியவை, குறிப்பாக PCOS அல்லது தைராய்டு கவலைகளுக்கு.',
+    faq_q8:'கருத்தடைக்கு இதைப் பயன்படுத்தலாமா?',
+    faq_a8:'<strong>இல்லை.</strong> இந்தக் கருவி சுழற்சி விழிப்புணர்வுக்கு மட்டுமே. நாட்காட்டி அடிப்படையிலான முறைகளில் <strong>12-24% வழக்கமான-பயன்பாட்டு தோல்வி விகிதம்</strong> உள்ளது — பல திட்டமிடப்படாத கர்ப்பங்கள். சரியான கருத்தடை (ஆணுறை, மாத்திரை, IUD, இம்பிளான்ட்) பயன்படுத்தி மகப்பேறு மருத்துவரை அணுகவும். கருவுறுதல் விழிப்புணர்வு முறைகளுக்கு BBT கண்காணிப்பு + கருப்பை கழிவு + கடுமையான ஒழுக்கம் தேவை.',
+    disc_title:'மருத்துவ மறுப்பு',
+    disc_1:'இந்த மாதவிடாய் சுழற்சி கால்குலேட்டர் <strong>கல்வி மற்றும் தகவல் நோக்கங்களுக்கு மட்டுமே</strong>. சுழற்சி முன்னறிவிப்புகள் நாட்காட்டி முறையின் அடிப்படையில் மதிப்பீடுகள் — அவை ஒழுங்கற்ற சுழற்சிகள், PCOS, தைராய்டு நிலைகள், பெரிமெனோபாஸ், பிரசவத்திற்குப் பிறகு மாற்றங்கள் அல்லது ஹார்மோன் கருத்தடையை கணக்கில் எடுத்துக்கொள்ளாது.',
+    disc_2:'இந்தக் கருவி தொழில்முறை மருத்துவ ஆலோசனை, கருத்தடை அல்லது நோய் கண்டறிதலுக்கு <strong>மாற்றாக அல்ல</strong>. <strong>இந்த டிராக்கரை பிறப்பு கட்டுப்பாடாகப் பயன்படுத்த வேண்டாம்.</strong> குடும்ப திட்டமிடல் அல்லது ஒழுங்கற்ற சுழற்சி கவலைகளுக்கு, மகப்பேறு மருத்துவர் அல்லது இனப்பெருக்க ஆரோக்கிய நிபுணரை அணுகவும்.',
+    disc_3:'<strong>அவசர மருத்துவ பராமரிப்பை நாடுங்கள்</strong> நீங்கள் அனுபவித்தால்: அதிக இரத்தப்போக்கு (1 பேட்/மணி நேரம் நனைப்பது), &gt;7 நாட்கள் இரத்தப்போக்கு, ஒரு ரூபாய் நாணயத்தை விட பெரிய இரத்த உறைவுகள், OTC மருந்தால் நிவாரணம் பெறாத கடுமையான வலி, மயக்கம், அல்லது பেল்விக் வலியுடன் காய்ச்சல். இந்தியா: <strong>108</strong> ஐ அழைக்கவும் அல்லது அருகிலுள்ள அரசு மருத்துவமனைக்குச் செல்லவும்.',
+    disc_4:'ஆயுர்வேத வைத்தியம் ஆதரவு விருப்பங்களாக வழங்கப்படுகிறது — மருத்துவ சிகிச்சைக்கு மாற்றாக அல்ல. பாரம்பரிய வைத்தியத்திற்கு ஆதரவாக ஆதாரம் சார்ந்த மருத்துவ பராமரிப்பில் தாமதம் செய்ய வேண்டாம்.',
+    f_priv:'தனியுரிமைக் கொள்கை', f_terms:'சேவை விதிமுறைகள்', f_contact:'தொடர்பு', f_all:'அனைத்து சுகாதார கருவிகள்',
+    f_trusted:'உலகெங்கிலும் உள்ள பெண்களால் நம்பப்படுகிறது', f_note:'⚠️ கருத்தடைக்கு அல்ல. மருத்துவ ஆலோசனைக்கு மருத்துவரை அணுகவும். 100% தனிப்பட்ட உலாவி அடிப்படையிலான கணக்கீடுகள்.',
+    phase_menstrual:'மாதவிடாய் 🩸', phase_follicular:'ஃபாலிகுலர் 🌱', phase_ovulation:'அண்டவிடுப்பு 🥚', phase_luteal:'லூட்டியல் 💛', phase_pms:'PMS 🟣',
+    days_until_today:'இன்று',
+    fertility_advice_prefix:'⚡ அண்டவிடுப்பு',
+    fertility_advice_suffix:'சுழற்சியின்). சிறந்த துல்லியத்திற்கு: BBT ஐக் கண்காணிக்கவும் அல்லது அண்டவிடுப்பு ப்ரெடிக்டர் கிட் (OPK) பயன்படுத்தவும்.',
+    pms_window_format:'நாட்கள்',
+    forecast_cycle:'சுழற்சி'
+  },
+  te: {
+    c_in:'🇮🇳 భారతదేశం (FOGSI)', c_us:'🇺🇸 యునైటెడ్ స్టేట్స్ (ACOG)', c_uk:'🇬🇧 UK (NHS/NICE)', c_ca:'🇨🇦 కెనడా (SOGC)', c_au:'🇦🇺 ఆస్ట్రేలియా (RANZCOG)',
+    auth_note:'🌸 FOGSI మార్గదర్శకాల (భారతదేశం) ఆధారంగా — మహిళల ఆరోగ్య అవగాహన కోసం క్రమమైన చక్ర ట్రాకింగ్',
+    priv_text:'అన్ని గణనలు మీ బ్రౌజర్‌లో నడుస్తాయి. మీ చక్ర డేటా మీ పరికరాన్ని ఎప్పుడూ వదిలిపోదు.',
+    bc_home:'హోమ్', bc_women:'మహిళల ఆరోగ్యం', bc_current:'ఋతుచక్ర కాలిక్యులేటర్',
+    hero_title:'ఋతుచక్ర కాలిక్యులేటర్', hero_badge:'భారతదేశం + అంతర్జాతీయ',
+    hero_subtitle:'PMS అంచనా · సంతానోత్పత్తి విండో · అండోత్సర్గ ట్రాకర్ · <strong>PCOS/PCOD ప్రమాదం</strong> · <strong>ఆయుర్వేద సంరక్షణ</strong> (జీలకర్ర, వాము, మెంతులు, నువ్వులు, నెయ్యి) · EN/HI',
+    b_region:'భారతదేశం + అంతర్జాతీయ', b_pms:'PMS అంచనా', b_ayur:'ఆయుర్వేద సంరక్షణ', b_fert:'సంతానోత్పత్తి విండో', b_priv:'100% ప్రైవేట్',
+    sec_input:'మీ చక్ర వివరాలు',
+    safety_alert:'⚠️ <strong>గర్భనిరోధకం కోసం కాదు.</strong> క్యాలెండర్ ఆధారిత పద్ధతులకు 12–24% వైఫల్య రేటు ఉంది. సరైన గర్భనిరోధకం (కండోమ్, మాత్ర, IUD, ఇంప్లాంట్) ఉపయోగించి గైనకాలజిస్ట్‌ను సంప్రదించండి.',
+    severe_warn:'🚨 <strong>అత్యవసర వైద్య శ్రద్ధ సిఫార్సు చేయబడింది:</strong> మీరు తీవ్ర లక్షణాలను (అధిక రక్తస్రావం, తీవ్ర నొప్పి, గడ్డలు) నివేదించారు. భారతదేశంలో, సమీప ప్రభుత్వ ఆసుపత్రికి వెళ్లండి లేదా <strong>108</strong> కి కాల్ చేయండి. వేచి ఉండకండి — గైనకాలజిస్ట్ ద్వారా పరీక్షించుకోండి.',
+    lbl_age:'వయస్సు', lbl_lifestage:'జీవిత దశ',
+    ls_regular:'క్రమమైన చక్రాలు', ls_teen:'కౌమార (12-17)', ls_post:'ప్రసవానంతరం / తల్లిపాలు', ls_peri:'పెరిమెనోపాజ్ (45-52)', ls_pill:'హార్మోన్ గర్భనిరోధక మాత్రపై',
+    lbl_lastperiod:'చివరి రుతుస్రావం ప్రారంభ తేదీ', lbl_cl:'చక్ర పొడవు (రోజులు)', cl_hint:'21–35 సాధారణం', lbl_pl:'రుతుస్రావం వ్యవధి (రోజులు)',
+    ayur_note:'<i class="fas fa-leaf"></i> <strong>ఆయుర్వేదం:</strong> రుతుస్రావం సమయంలో, వేడి ఆహారాలు (ఖిచ్డీ, సూప్‌లు) తో వాత దోషాన్ని సమతుల్యం చేయండి, చల్లని/ముడి ఆహారాలను నివారించండి మరియు విశ్రాంతి తీసుకోండి. జీలకర్ర, వాము మరియు ఇంగువ నీరు నొప్పులకు సహాయపడతాయి.',
+    sym_title:'సాధారణ లక్షణాలు',
+    sy_bloating:'😖 కడుపు ఉబ్బరం', sy_headache:'🤕 తలనొప్పి', sy_cramps:'😣 నొప్పులు', sy_fatigue:'😴 అలసట', sy_mood:'🎭 మూడ్ మార్పులు', sy_cravings:'🍫 కోరికలు', sy_acne:'🔴 ముఖ మొటిమలు', sy_tender:'😫 రొమ్ము సున్నితత్వం', sy_heavy:'🩸 అధిక రక్తస్రావం', sy_severe:'🚨 తీవ్ర నొప్పి', sy_hair:'🧔 అధిక ముఖ వెంట్రుకలు', sy_irreg:'🔄 చాలా అస్థిరం',
+    btn_calc:'నా చక్రాన్ని లెక్కించండి', btn_reset:'రీసెట్', btn_pdf:'PDF', btn_share:'షేర్',
+    sec_forecast:'మీ చక్ర అంచనా', lbl_nextperiod:'తదుపరి రుతుస్రావం ప్రారంభం',
+    cd_days:'రోజులు మిగిలాయి', cd_day:'చక్ర రోజు', cd_phase:'దశ',
+    pcos_warn:'<strong>🩺 PCOS/PCOD ప్రమాదం గుర్తించబడింది:</strong> మీరు అస్థిర చక్రాలు + మొటిమలు/ముఖ వెంట్రుకలు నివేదించారు — PCOS యొక్క ప్రధాన సంకేతాలు (5 భారతీయ మహిళల్లో 1). మీ గైనకాలజిస్ట్‌ను అడగండి: <strong>LH, FSH, టెస్టోస్టెరాన్, AMH, ఫాస్టింగ్ ఇన్సులిన్ + పెల్విక్ అల్ట్రాసౌండ్</strong>. జీవనశైలి + మందుతో నిర్వహించవచ్చు.',
+    india_practices:'<strong>🇮🇳 భారతీయ రుతుస్రావ ఆచారాలు (సాంస్కృతిక + సురక్షితం):</strong><br>✅ <strong>చేయండి:</strong> వేడి ఆహారాలు (ఖిచ్డీ, పప్పు, సూప్‌లు), జీలకర్ర/వాము/సోంపు నీరు, పసుపు పాలు, కడుపుపై నువ్వుల నూనె మసాజ్, విశ్రాంతి, తేలికపాటి నడక, ఇనుము సమృద్ధ ఆహారాలు (పాలకూర, బెల్లం, ఖర్జూరం, రాజ్మా).<br>🚫 <strong>నివారించండి:</strong> చల్లని/ముడి ఆహారాలు (మితంగా), అధిక కెఫిన్, అధిక రక్తస్రావం సమయంలో తీవ్ర వ్యాయామం, భోజనం దాటవేయడం.<br>❌ <strong>అపోహలను వదలండి:</strong> స్నానం చేయకుండా ఉండవద్దు, వంట/గుడి నివారించవద్దు (అశాస్త్రీయ నిషేధాలు), అశుద్ధ గుడ్డను ఉపయోగించవద్దు (శుభ్రమైన ప్యాడ్/మెన్‌స్ట్రువల్ కప్ ఉపయోగించండి).',
+    cal_title:'ఈ నెల', lg_period:'🩸 రుతుస్రావం', lg_fertile:'🟢 సంతానోత్పత్తి', lg_ovu:'🟡 అండోత్సర్గం', lg_pms:'🟣 PMS',
+    fert_title:'సంతానోత్పత్తి విండో', fert_window:'సంతానోత్పత్తి విండో:',
+    ayur_tips_title:'🌿 ఆయుర్వేద రుతుస్రావ సంరక్షణ (ఆధారిత)',
+    tip_jeera:'<strong>జీలకర్ర నీరు</strong> — యాంటీ-స్పాజ్మోడిక్, నొప్పులను తగ్గిస్తుంది',
+    tip_ajwain:'<strong>వాము నీరు</strong> — కడుపు ఉబ్బరం మరియు గ్యాస్ నుండి ఉపశమనం',
+    tip_saunf:'<strong>సోంపు టీ</strong> — కడుపు ఉబ్బరాన్ని తగ్గిస్తుంది, తేలికపాటి ఈస్ట్రోజెనిక్',
+    tip_haldi:'<strong>పసుపు పాలు + నల్ల మిరియాలు</strong> — యాంటీ-ఇన్ఫ్లమేటరీ',
+    tip_til:'<strong>నువ్వుల నూనె మసాజ్</strong> కింది కడుపుపై — వేడి',
+    pms_title:'PMS లక్షణ అంచనా', pms_window:'సంభావ్య విండో:',
+    forecast_title:'3-నెలల అంచనాను చూడండి', history_title:'మీ చక్ర చరిత్ర', no_hist:'ఇంకా చరిత్ర లేదు.',
+    ai_title:'మహిళల ఆరోగ్య AI', ai_online:'ఆన్‌లైన్',
+    ai_welcome:'<strong>నమస్కారం! 👋</strong><br><br>నేను మీ మహిళల ఆరోగ్య AI — భారతీయ (FOGSI) + అంతర్జాతీయ మార్గదర్శకాలపై శిక్షణ పొందాను. రుతుస్రావ నొప్పులు మరియు ఆయుర్వేద ఉపశమనం, PCOS లక్షణాలు మరియు పరీక్ష, సంతానోత్పత్తి విండో మరియు అండోత్సర్గం, అస్థిర చక్ర కారణాలు, లేదా తీవ్ర లక్షణాలు — ఎప్పుడు ఆందోళన చెందాలి అనే దాని గురించి అడగండి.<br><br>మొదట పైన మీ చక్రాన్ని లెక్కించండి.',
+    ai_disc:'⚠️ విద్యా ప్రయోజనాల కోసం మాత్రమే. వైద్య సలహా కోసం గైనకాలజిస్ట్‌ను సంప్రదించండి.',
+    faq_title:'❓ తరచుగా అడిగే ప్రశ్నలు',
+    faq_q1:'రుతుస్రావ నొప్పులకు ఉత్తమ ఆయుర్వేద నివారణ ఏమిటి?',
+    faq_a1:'ఆధారం-మద్దతు భారతీయ నివారణ: <strong>జీలకర్ర నీరు</strong> — యాంటీ-స్పాజ్మోడిక్; <strong>వాము</strong> — నొప్పుల నుండి ఉపశమనం; <strong>సోంపు టీ</strong> — కడుపు ఉబ్బరాన్ని తగ్గిస్తుంది; <strong>మెంతుల విత్తనాలు</strong> — నొప్పులను తగ్గించవచ్చు; <strong>పసుపు పాలు + నల్ల మిరియాలు</strong> — యాంటీ-ఇన్ఫ్లమేటరీ; <strong>నువ్వుల నూనె మసాజ్</strong> కింది కడుపుపై. మద్దతుగా ఉపయోగించండి, వైద్య సంరక్షణకు ప్రత్యామ్నాయం కాదు.',
+    faq_q2:'భారతదేశంలో PCOS ఎంత సాధారణం?',
+    faq_a2:'PCOS/PCOD <strong>5 భారతీయ మహిళల్లో 1 ని</strong> ప్రభావితం చేస్తుంది — పాశ్చాత్య జనాభా కంటే 2-3 రెట్లు ఎక్కువ. లక్షణాలు: అస్థిర రుతుస్రావం, మొటిమలు, అధిక ముఖ వెంట్రుకలు, బరువు పెరుగుదల, గర్భధారణలో ఇబ్బంది. రోగ నిర్ధారణకు రాటర్‌డామ్ ప్రమాణాలు (3 లో 2): అస్థిర అండోత్సర్గం, అధిక ఆండ్రోజెన్‌లు, పాలిసిస్టిక్ అండాశయాలు. <strong>LH, FSH, టెస్టోస్టెరాన్, AMH + పెల్విక్ అల్ట్రాసౌండ్</strong> అడగండి.',
+    faq_q3:'అండోత్సర్గం ఎలా లెక్కించబడుతుంది?',
+    faq_a3:'అండోత్సర్గం సాధారణంగా <strong>తదుపరి రుతుస్రావానికి 14 రోజుల ముందు</strong> సంభవిస్తుంది. 28-రోజుల చక్రానికి, అండోత్సర్గం రోజు 14 లో ఉంటుంది. క్యాలెండర్ ఆధారిత అంచనాకు ±2-3 రోజుల ఖచ్చితత్వం ఉంది — మెరుగైన ఖచ్చితత్వం కోసం <strong>బేసల్ బాడీ టెంపరేచర్ (BBT)</strong> లేదా <strong>అండోత్సర్గ ప్రెడిక్టర్ కిట్ (OPK)</strong> ఉపయోగించండి.',
+    faq_q4:'నా రుతుస్రావం ఆలస్యంగా లేదా అస్థిరంగా ఉండటం ఎందుకు?',
+    faq_a4:'సాధారణ కారణాలు: <strong>ఒత్తిడి, బరువు మార్పులు, PCOS, థైరాయిడ్ రుగ్మతలు</strong> (హైపోథైరాయిడిజం భారతదేశంలో సాధారణం), అధిక వ్యాయామం, మందులు (గర్భనిరోధక మాత్ర మార్పులు, అత్యవసర గర్భనిరోధకం), ఇటీవలి ప్రయాణం, పెరిమెనోపాజ్ (45+), ప్రసవానంతరం. చక్రాలు <strong>నిరంతరం &lt;21 లేదా &gt;35 రోజులు</strong> ఉంటే, లేదా &gt;9 రోజులు మారితే, గైనకాలజిస్ట్‌ను సంప్రదించండి.',
+    faq_q5:'తీవ్ర లక్షణాలకు ఎప్పుడు వైద్యుడిని చూడాలి?',
+    faq_a5:'అత్యవసర వైద్య సంరక్షణను పొందండి: (1) ప్రతి 1-2 గంటలకు 1 ప్యాడ్/టాంపన్ నానడం, (2) &gt;7 రోజులు రక్తస్రావం, (3) రూపాయి నాణేన్ని మించిన రక్త గడ్డలు, (4) OTC నొప్పి నివారణలతో ఉపశమనం లేని తీవ్ర నొప్పి, (5) స్పృహ కోల్పోవడం లేదా తల తిరగడం, (6) పెల్విక్ నొప్పితో జ్వరం, (7) 3+ నెలలు రుతుస్రావం లేకపోవడం (గర్భవతి కాదు), (8) అకస్మాత్తుగా తీవ్ర పెల్విక్ నొప్పి. <strong>భారతదేశం: అంబులెన్స్ కోసం 108 కి కాల్ చేయండి</strong> లేదా సమీప ప్రభుత్వ ఆసుపత్రికి వెళ్లండి.',
+    faq_q6:'గర్భనిరోధక మాత్ర నా చక్రాన్ని ఎలా ప్రభావితం చేస్తుంది?',
+    faq_a6:'కాంబైన్డ్ ఓరల్ కాంట్రాసెప్టివ్ మాత్ర ఉపసంహరణ రక్తస్రావాన్ని ఊహించదగినదిగా చేస్తుంది, కానీ ఇది <strong>నిజమైన రుతుస్రావం కాదు</strong> — అండోత్సర్గం అణచివేయబడుతుంది. ప్రోజెస్టిన్-ఒన్లీ మాత్రలు, IUDలు మరియు ఇంప్లాంట్‌లు అస్థిర స్పాటింగ్ లేదా అమెనోరియాను కలిగించవచ్చు. <strong>మా కాలిక్యులేటర్ సహజ చక్రాలకు ఉత్తమంగా పనిచేస్తుంది</strong> — హార్మోన్ గర్భనిరోధకంపై ఉంటే, ఆశించిన రక్తస్రావ నమూనాల గురించి మీ గైనకాలజిస్ట్‌తో మాట్లాడండి.',
+    faq_q7:'ఏ చక్ర పొడవు సాధారణం?',
+    faq_a7:'సాధారణ చక్ర పొడవు <strong>21-35 రోజులు</strong> (28 సగటు). సంవత్సరానికి 7-9 రోజుల వైవిధ్యం సాధారణం. నిరంతర అస్థిరత లేదా ఈ పరిధి వెలుపల చక్రాలు వైద్య మూల్యాంకనానికి అర్హత కలిగి ఉంటాయి, ముఖ్యంగా PCOS లేదా థైరాయిడ్ ఆందోళనలకు.',
+    faq_q8:'గర్భనిరోధకం కోసం దీనిని ఉపయోగించవచ్చా?',
+    faq_a8:'<strong>లేదు.</strong> ఈ సాధనం చక్ర అవగాహన కోసం మాత్రమే. క్యాలెండర్ ఆధారిత పద్ధతులకు <strong>12-24% సాధారణ-వినియోగ వైఫల్య రేటు</strong> ఉంది — అనేక అనుద్దేశిత గర్భధారణలు. సరైన గర్భనిరోధకం (కండోమ్, మాత్ర, IUD, ఇంప్లాంట్) ఉపయోగించి గైనకాలజిస్ట్‌ను సంప్రదించండి. ఫెర్టిలిటీ అవేర్‌నెస్ పద్ధతులకు BBT ట్రాకింగ్ + సర్వైకల్ మ్యూకస్ + కఠినమైన క్రమశిక్షణ అవసరం.',
+    disc_title:'వైద్య నిరాకరణ',
+    disc_1:'ఈ ఋతుచక్ర కాలిక్యులేటర్ <strong>విద్యా మరియు సమాచార ప్రయోజనాల కోసం మాత్రమే</strong>. చక్ర అంచనాలు క్యాలెండర్ పద్ధతి ఆధారంగా అంచనాలు — అవి అస్థిర చక్రాలు, PCOS, థైరాయిడ్ పరిస్థితులు, పెరిమెనోపాజ్, ప్రసవానంతర మార్పులు లేదా హార్మోన్ గర్భనిరోధకాన్ని పరిగణించవు.',
+    disc_2:'ఈ సాధనం వృత్తిపరమైన వైద్య సలహా, గర్భనిరోధకం లేదా రోగ నిర్ధారణకు <strong>ప్రత్యామ్నాయం కాదు</strong>. <strong>ఈ ట్రాకర్‌ను జనన నియంత్రణగా ఉపయోగించవద్దు.</strong> కుటుంబ నియంత్రణ లేదా అస్థిర చక్ర ఆందోళనల కోసం, గైనకాలజిస్ట్ లేదా ప్రత్యుత్పత్తి ఆరోగ్య నిపుణుడిని సంప్రదించండి.',
+    disc_3:'<strong>అత్యవసర వైద్య సంరక్షణను పొందండి</strong> మీరు అనుభవిస్తే: అధిక రక్తస్రావం (1 ప్యాడ్/గంట నానడం), &gt;7 రోజులు రక్తస్రావం, రూపాయి నాణేన్ని మించిన రక్త గడ్డలు, OTC మందుతో ఉపశమనం లేని తీవ్ర నొప్పి, స్పృహ కోల్పోవడం, లేదా పెల్విక్ నొప్పితో జ్వరం. భారతదేశం: <strong>108</strong> కి కాల్ చేయండి లేదా సమీప ప్రభుత్వ ఆసుపత్రికి వెళ్లండి.',
+    disc_4:'ఆయుర్వేద నివారణలు మద్దతు ఎంపికలుగా ప్రదర్శించబడ్డాయి — వైద్య చికిత్సకు ప్రత్యామ్నాయాలు కాదు. సాంప్రదాయ నివారణల పక్షాన ఆధారం ఆధారిత వైద్య సంరక్షణలో ఆలస్యం చేయవద్దు.',
+    f_priv:'గోప్యతా విధానం', f_terms:'సేవా నిబంధనలు', f_contact:'సంప్రదించండి', f_all:'అన్ని ఆరోగ్య సాధనాలు',
+    f_trusted:'ప్రపంచవ్యాప్తంగా మహిళలచే విశ్వసించబడింది', f_note:'⚠️ గర్భనిరోధకం కోసం కాదు. వైద్య సలహా కోసం వైద్యుడిని సంప్రదించండి. 100% ప్రైవేట్ బ్రౌజర్ ఆధారిత గణనలు.',
+    phase_menstrual:'రుతుస్రావం 🩸', phase_follicular:'ఫాలిక్యులర్ 🌱', phase_ovulation:'అండోత్సర్గం 🥚', phase_luteal:'లూటియల్ 💛', phase_pms:'PMS 🟣',
+    days_until_today:'ఈరోజు',
+    fertility_advice_prefix:'⚡ అండోత్సర్గం',
+    fertility_advice_suffix:'చక్రం యొక్క). మెరుగైన ఖచ్చితత్వం కోసం: BBT ను ట్రాక్ చేయండి లేదా అండోత్సర్గ ప్రెడిక్టర్ కిట్ (OPK) ఉపయోగించండి.',
+    pms_window_format:'రోజులు',
+    forecast_cycle:'చక్రం'
+  }
+};
+
+function applyTranslations(lang) {
+  var t = I18N[lang] || I18N.en;
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+}
+
+/* ============================================
+   THEME
    ============================================ */
 function initTheme() {
-  var s = localStorage.getItem('healthcalc_theme') || 'light';
+  var s = localStorage.getItem('hc_theme') || localStorage.getItem('healthcalc_theme') || 'light';
   document.body.classList.toggle('dark', s === 'dark');
   document.querySelectorAll('.theme-option').forEach(function(b){ b.classList.toggle('active', b.dataset.theme === s); });
 }
 function setTheme(t) {
+  localStorage.setItem('hc_theme', t);
   localStorage.setItem('healthcalc_theme', t);
   document.body.classList.toggle('dark', t === 'dark');
   document.querySelectorAll('.theme-option').forEach(function(b){ b.classList.toggle('active', b.dataset.theme === t); });
@@ -676,39 +1028,78 @@ document.querySelectorAll('.theme-option').forEach(function(b){
 });
 initTheme();
 
+/* ============================================
+   LANGUAGE
+   ============================================ */
 function setLanguage(lang) {
+  if (['en','hi','bn','ta','te'].indexOf(lang) === -1) lang = 'en';
   currentLang = lang;
   document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
-  document.body.classList.toggle('lang-hi', lang === 'hi');
+  document.body.classList.remove('lang-hi','lang-bn','lang-ta','lang-te');
+  if (lang !== 'en') document.body.classList.add('lang-' + lang);
+  document.documentElement.lang = lang;
   localStorage.setItem('menstrual_lang', lang);
-  var subtitle = document.getElementById('heroSubtitle');
-  if (lang === 'hi') {
-    subtitle.innerHTML = 'PMS पूर्वानुमान · प्रजनन अवधि · ओव्यूलेशन ट्रैकर · <strong>PCOS/PCOD जोखिम</strong> · <strong>आयुर्वेदिक देखभाल</strong> (जीरा, अजवाइन, मेथी, तिल, घी) · EN/HI';
+
+  if (window.HealthCalc && typeof HealthCalc.setLanguage === 'function') {
+    HealthCalc.setLanguage(lang);
   } else {
-    subtitle.innerHTML = 'PMS Predictor · Fertility Window · Ovulation Tracker · <strong>PCOS/PCOD risk flag</strong> · <strong>Ayurvedic period care</strong> (jeera, ajwain, methi, til, ghee) · Bilingual EN/HI';
+    localStorage.setItem('hc_lang_v1', lang);
+  }
+
+  applyTranslations(lang);
+  updateAuthorityNote();
+  if (currentMedData) {
+    calculateCycle();
+  } else {
+    renderHistory();
+  }
+  updateWelcome();
+}
+
+function updateWelcome() {
+  var t = I18N[currentLang] || I18N.en;
+  var w = document.getElementById('aiWelcome');
+  if (w && !document.getElementById('aiChatMessages').querySelector('.ai-message-user')) {
+    w.innerHTML = t.ai_welcome;
   }
 }
-if (localStorage.getItem('menstrual_lang') === 'hi') setLanguage('hi');
 
+function updateAuthorityNote() {
+  var g = countryGuidelines[currentCountry];
+  var prefix = currentLang === 'hi' ? '🌸 ' + g.authority + ' दिशानिर्देश (भारत) पर आधारित — महिला स्वास्थ्य जागरूकता के लिए नियमित चक्र ट्रैकिंग'
+    : currentLang === 'bn' ? '🌸 ' + g.authority + ' নির্দেশিকা (ভারত) এর উপর ভিত্তি করে — মহিলাদের স্বাস্থ্য সচেতনতার জন্য নিয়মিত চক্র ট্র্যাকিং'
+    : currentLang === 'ta' ? '🌸 ' + g.authority + ' வழிகாட்டுதல்கள் (இந்தியா) அடிப்படையில் — பெண்கள் ஆரோக்கிய விழிப்புணர்வுக்கான வழக்கமான சுழற்சி கண்காணிப்பு'
+    : currentLang === 'te' ? '🌸 ' + g.authority + ' మార్గదర్శకాల (భారతదేశం) ఆధారంగా — మహిళల ఆరోగ్య అవగాహన కోసం క్రమమైన చక్ర ట్రాకింగ్'
+    : '🌸 Based on ' + g.authority + ' guidelines (' + g.name + ') — Regular cycle tracking for women\'s health awareness';
+  document.getElementById('healthAuthorityNote').innerHTML = prefix;
+}
+
+/* ============================================
+   COUNTRY SYNC
+   ============================================ */
 function onCountryChange() {
   currentCountry = document.getElementById('countrySelect').value;
   localStorage.setItem('menstrual_country', currentCountry);
-  var g = countryGuidelines[currentCountry];
-  document.getElementById('healthAuthorityNote').innerHTML =
-    '🌸 Based on ' + g.authority + ' guidelines (' + g.name + ') — Regular cycle tracking for women\'s health awareness';
-  // Show India practices box
-  var practices = document.getElementById('indiaPractices');
-  practices.classList.toggle('show', currentCountry === 'in');
+  updateAuthorityNote();
+  document.getElementById('indiaPractices').classList.toggle('show', currentCountry === 'in');
+  if (window.HealthCalc && typeof HealthCalc.setRegion === 'function') {
+    HealthCalc.setRegion(countryToHealthCalc(currentCountry));
+  }
   calculateCycle();
 }
-if (localStorage.getItem('menstrual_country')) {
-  currentCountry = localStorage.getItem('menstrual_country');
-  document.getElementById('countrySelect').value = currentCountry;
-} else {
-  currentCountry = 'in';
-  document.getElementById('countrySelect').value = 'in';
-}
-document.getElementById('indiaPractices').classList.toggle('show', currentCountry === 'in');
+
+window.addEventListener('healthcalc:prefsChanged', function(e) {
+  if (e.detail && e.detail.guideline) {
+    var targetCountry = healthCalcToCountry(e.detail.guideline);
+    if (targetCountry !== currentCountry && !localStorage.getItem('menstrual_country')) {
+      currentCountry = targetCountry;
+      document.getElementById('countrySelect').value = targetCountry;
+      updateAuthorityNote();
+      document.getElementById('indiaPractices').classList.toggle('show', targetCountry === 'in');
+      calculateCycle();
+    }
+  }
+});
 
 /* ============================================
    POPULATE DATE SELECTS
@@ -740,7 +1131,6 @@ function populateDates() {
     o.textContent = i;
     y.appendChild(o);
   }
-  // Set to 7 days ago
   var weekAgo = new Date();
   weekAgo.setDate(weekAgo.getDate() - 7);
   m.value = weekAgo.getMonth() + 1;
@@ -752,11 +1142,12 @@ function populateDates() {
    MAIN CALCULATION
    ============================================ */
 function calculateCycle(fromButton) {
+  var t = I18N[currentLang] || I18N.en;
   if (fromButton) {
     var btn = document.getElementById('calcBtn');
     btn.disabled = true;
     var orig = btn.innerHTML;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Calculating...';
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + (currentLang === 'hi' ? 'गणना...' : currentLang === 'bn' ? 'গণনা...' : currentLang === 'ta' ? 'கணக்கிடுகிறது...' : currentLang === 'te' ? 'లెక్కిస్తోంది...' : 'Calculating...');
     setTimeout(function(){ btn.disabled = false; btn.innerHTML = orig; }, 300);
   }
 
@@ -767,7 +1158,6 @@ function calculateCycle(fromButton) {
   var periodLength = parseInt(document.getElementById('periodLength').value) || 5;
   var age = parseInt(document.getElementById('age').value) || 28;
   var lifeStage = document.getElementById('lifeStage').value;
-
   var symptoms = Array.from(document.querySelectorAll('.symptom:checked')).map(function(s){ return s.value; });
 
   var lastPeriod = new Date(lastYear, lastMonth - 1, lastDay);
@@ -806,13 +1196,12 @@ function calculateCycle(fromButton) {
   var fertileEndDate = new Date(currentCycleStart);
   fertileEndDate.setDate(currentCycleStart.getDate() + fertileEndDay - 1);
 
-  // ✅ Improved phase logic
   var phase;
-  if (currentCycleDay <= periodLength) phase = 'Menstrual 🩸';
-  else if (currentCycleDay < fertileStartDay) phase = 'Follicular 🌱';
-  else if (currentCycleDay >= ovulationDay && currentCycleDay <= ovulationDay + 1) phase = 'Ovulation 🥚';
-  else if (currentCycleDay >= pmsStartDay) phase = 'PMS 🟣';
-  else phase = 'Luteal 💛';
+  if (currentCycleDay <= periodLength) phase = t.phase_menstrual;
+  else if (currentCycleDay < fertileStartDay) phase = t.phase_follicular;
+  else if (currentCycleDay >= ovulationDay && currentCycleDay <= ovulationDay + 1) phase = t.phase_ovulation;
+  else if (currentCycleDay >= pmsStartDay) phase = t.phase_pms;
+  else phase = t.phase_luteal;
 
   var g = countryGuidelines[currentCountry];
   var locale = g.locale;
@@ -820,7 +1209,7 @@ function calculateCycle(fromButton) {
   document.getElementById('nextPeriod').textContent = nextPeriod.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' });
 
   var daysUntil = Math.ceil((nextPeriod - today) / (1000 * 60 * 60 * 24));
-  document.getElementById('daysUntil').textContent = daysUntil > 0 ? daysUntil : 'Today';
+  document.getElementById('daysUntil').textContent = daysUntil > 0 ? daysUntil : t.days_until_today;
   document.getElementById('cycleDay').textContent = currentCycleDay;
   document.getElementById('phase').textContent = phase;
 
@@ -829,8 +1218,8 @@ function calculateCycle(fromButton) {
     fertileEndDate.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
 
   document.getElementById('fertilityAdvice').innerHTML =
-    '⚡ Ovulation on <strong>' + ovulationDate.toLocaleDateString(locale, { month: 'short', day: 'numeric' }) +
-    '</strong> (Day ' + ovulationDay + ' of cycle). For higher precision: track BBT or use ovulation predictor kits (OPK).';
+    t.fertility_advice_prefix + ' <strong>' + ovulationDate.toLocaleDateString(locale, { month: 'short', day: 'numeric' }) +
+    '</strong> (Day ' + ovulationDay + ' ' + t.fertility_advice_suffix;
 
   var fertilityPercent = 0;
   if (currentCycleDay < fertileStartDay) {
@@ -844,7 +1233,6 @@ function calculateCycle(fromButton) {
   fillEl.style.width = Math.min(100, fertilityPercent) + '%';
   fillEl.textContent = fertilityPercent >= 30 ? Math.round(fertilityPercent) + '%' : '';
 
-  // Calendar (✅ Fixed: cDay wrap-around)
   var calendar = document.getElementById('calendar');
   calendar.innerHTML = '';
   ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(function(d) {
@@ -860,7 +1248,6 @@ function calculateCycle(fromButton) {
   for (var d = 1; d <= daysInMonth; d++) {
     var cellDate = new Date(today.getFullYear(), today.getMonth(), d);
     var cellDaysFromCycleStart = Math.floor((cellDate - currentCycleStart) / (1000 * 60 * 60 * 24));
-    // ✅ Fixed: handle month wrap-around with modulo
     var cDay = ((cellDaysFromCycleStart % cycleLength) + cycleLength) % cycleLength + 1;
 
     var cls = 'calendar-day';
@@ -874,16 +1261,14 @@ function calculateCycle(fromButton) {
     calendar.innerHTML += '<div class="' + cls + '">' + d + '</div>';
   }
 
-  // ✅ PMS window with proper logic
-  document.getElementById('pmsDays').textContent = 'Days ' + pmsStartDay + '–' + cycleLength + ' of cycle (or 7-10 days before period)';
+  document.getElementById('pmsDays').textContent = t.pms_window_format + ' ' + pmsStartDay + '–' + cycleLength + ' ' + t.fertility_advice_suffix.replace(/.*?\)/, '');
 
-  // ✅ Symptoms — phase + age + user-aware
   var symptomEmoji = {
-    bloating: '😖 Bloating', headache: '🤕 Headache', cramps: '😣 Cramps',
-    fatigue: '😴 Fatigue', mood: '🎭 Mood swings', cravings: '🍫 Cravings',
-    acne: '🔴 Acne', tender: '😫 Breast tenderness',
-    heavy: '🩸 Heavy bleeding', severe_pain: '🚨 Severe pain',
-    facial_hair: '🧔 Excess hair', irregular: '🔄 Irregular'
+    bloating: t.sy_bloating, headache: t.sy_headache, cramps: t.sy_cramps,
+    fatigue: t.sy_fatigue, mood: t.sy_mood, cravings: t.sy_cravings,
+    acne: t.sy_acne, tender: t.sy_tender,
+    heavy: t.sy_heavy, severe_pain: t.sy_severe,
+    facial_hair: t.sy_hair, irregular: t.sy_irreg
   };
 
   var predictedSet = new Set();
@@ -902,25 +1287,16 @@ function calculateCycle(fromButton) {
     return '<span class="symptom-tag' + (userSet.has(k) ? ' high' : '') + '">' + (symptomEmoji[k] || k) + '</span>';
   }).join('');
 
-  // ✅ Severe warning
   var severeEl = document.getElementById('severeWarning');
-  if (userSet.has('heavy') || userSet.has('severe_pain')) {
-    severeEl.classList.add('show');
-  } else {
-    severeEl.classList.remove('show');
-  }
+  if (userSet.has('heavy') || userSet.has('severe_pain')) severeEl.classList.add('show');
+  else severeEl.classList.remove('show');
 
-  // ✅ PCOS flag (India-specific + general)
   var pcosEl = document.getElementById('pcosWarning');
-  var irregular = userSet.has('irregular') || document.getElementById('cycleLength').value < 21 || document.getElementById('cycleLength').value > 35;
+  var irregular = userSet.has('irregular') || cycleLength < 21 || cycleLength > 35;
   var androgenic = userSet.has('acne') || userSet.has('facial_hair');
-  if (irregular && androgenic) {
-    pcosEl.classList.add('show');
-  } else {
-    pcosEl.classList.remove('show');
-  }
+  if (irregular && androgenic) pcosEl.classList.add('show');
+  else pcosEl.classList.remove('show');
 
-  // Forecast
   var forecastDiv = document.getElementById('forecast');
   forecastDiv.innerHTML = '';
   for (var i = 1; i <= 3; i++) {
@@ -930,22 +1306,19 @@ function calculateCycle(fromButton) {
     fOvu.setDate(fDate.getDate() - 14);
     forecastDiv.innerHTML +=
       '<div class="forecast-item">' +
-      '<span><strong>Cycle ' + (i + cyclesPassed) + '</strong></span>' +
+      '<span><strong>' + t.forecast_cycle + ' ' + (i + cyclesPassed) + '</strong></span>' +
       '<span><i class="fas fa-droplet" style="color:var(--primary);"></i> ' + fDate.toLocaleDateString(locale, { month: 'short', day: 'numeric' }) + '</span>' +
       '<span><i class="fas fa-egg" style="color:#fbbf24;"></i> ' + fOvu.toLocaleDateString(locale, { month: 'short', day: 'numeric' }) + '</span>' +
       '</div>';
   }
 
-  // Save state
   try {
     localStorage.setItem('menstrual_cycle_data', JSON.stringify({
       lastMonth, lastDay, lastYear, cycleLength, periodLength, age, lifeStage
     }));
   } catch(e) {}
 
-  // Save history
   saveToHistory(nextPeriod, cycleLength, phase);
-
   currentMedData = { nextPeriod, cycleLength, phase, currentCycleDay };
 }
 
@@ -969,17 +1342,19 @@ function saveToHistory(nextPeriod, cycleLength, phase) {
 }
 
 function renderHistory() {
+  var t = I18N[currentLang] || I18N.en;
   var list = document.getElementById('historyList');
   if (!cycleHistory.length) {
-    list.innerHTML = '<p style="color:var(--text-muted); text-align:center; font-size:12px;">No history yet.</p>';
+    list.innerHTML = '<p style="color:var(--text-muted); text-align:center; font-size:12px;">' + t.no_hist + '</p>';
     return;
   }
   list.innerHTML = cycleHistory.slice(0, 8).map(function(e) {
     var d = new Date(e.date);
-    var dateStr = d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' });
+    var locale = currentLang === 'hi' ? 'hi-IN' : currentLang === 'bn' ? 'bn-IN' : currentLang === 'ta' ? 'ta-IN' : currentLang === 'te' ? 'te-IN' : 'en-IN';
+    var dateStr = d.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
     return '<div class="history-item">' +
-      '<div><div style="font-weight:600;">Next period: ' + e.nextPeriod + '</div>' +
-      '<div style="font-size:10px;color:var(--text-muted);">' + dateStr + ' · ' + e.cycleLength + '-day cycle · ' + e.phase + '</div></div>' +
+      '<div><div style="font-weight:600;">' + e.nextPeriod + '</div>' +
+      '<div style="font-size:10px;color:var(--text-muted);">' + dateStr + ' · ' + e.cycleLength + ' · ' + e.phase + '</div></div>' +
       '</div>';
   }).join('');
 }
@@ -989,7 +1364,8 @@ renderHistory();
    RESET / EXPORT / SHARE
    ============================================ */
 function resetAll() {
-  if (!confirm('Reset all fields?')) return;
+  var t = I18N[currentLang] || I18N.en;
+  if (!confirm(currentLang === 'hi' ? 'सभी फ़ील्ड रीसेट करें?' : currentLang === 'bn' ? 'সব ক্ষেত্র রিসেট করবেন?' : currentLang === 'ta' ? 'அனைத்து புலங்களையும் மீட்டமைக்கவா?' : currentLang === 'te' ? 'అన్ని ఫీల్డ్‌లను రీసెట్ చేయాలా?' : 'Reset all fields?')) return;
   var weekAgo = new Date();
   weekAgo.setDate(weekAgo.getDate() - 7);
   document.getElementById('lastMonth').value = weekAgo.getMonth() + 1;
@@ -1002,9 +1378,10 @@ function resetAll() {
   document.querySelectorAll('.symptom').forEach(function(cb){ cb.checked = false; });
   document.getElementById('severeWarning').classList.remove('show');
   document.getElementById('pcosWarning').classList.remove('show');
-  calculateCycle();
+  aiConversationHistory = [];
   document.getElementById('aiChatMessages').innerHTML =
-    '<div class="ai-message-bot"><strong>Chat reset. 👋</strong><br>Calculate your cycle above, then ask me about PCOS, Ayurvedic care, fertility, or severe symptoms.</div>';
+    '<div class="ai-message-bot" id="aiWelcome">' + t.ai_welcome + '</div>';
+  calculateCycle();
 }
 
 function exportPDF() {
@@ -1025,15 +1402,13 @@ async function shareResult() {
   } else {
     try {
       await navigator.clipboard.writeText(text + ' ' + window.location.href);
-      alert('✅ Copied to clipboard!');
-    } catch(e) {
-      prompt('Copy this result:', text + ' ' + window.location.href);
-    }
+      alert('✅ Copied!');
+    } catch(e) { prompt('Copy:', text + ' ' + window.location.href); }
   }
 }
 
 /* ============================================
-   AI CHAT (XSS-safe)
+   AI CHAT — REAL WORKER
    ============================================ */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
@@ -1072,6 +1447,7 @@ function getCycleContext() {
   ctx += '- Life stage: ' + lifeStage + '\n';
   ctx += '- Next period: ' + nextPeriod + '\n';
   ctx += '- Guidelines: ' + g.authority + ' (' + g.name + ')\n';
+  ctx += '- Language: ' + currentLang + ' (respond in ' + ({en:'English',hi:'Hindi',bn:'Bengali',ta:'Tamil',te:'Telugu'}[currentLang] || 'English') + ')\n';
 
   var symptoms = Array.from(document.querySelectorAll('.symptom:checked')).map(function(s){ return s.value; });
   if (symptoms.length) ctx += '- Reported symptoms: ' + symptoms.join(', ') + '\n';
@@ -1085,6 +1461,16 @@ function getCycleContext() {
   return ctx;
 }
 
+var SYSTEM_PROMPT_MENSTRUAL = "You are an expert Women's Health & Menstrual Cycle AI Assistant for HealthCalc.in.\n\n" +
+  "Provide evidence-based, structured women's health advice in bullet points.\n" +
+  "Reference the user's cycle phase and day when relevant.\n" +
+  "Use Indian context where relevant: FOGSI guidelines, PCOS (1 in 5 Indian women), thyroid, Ayurvedic remedies (jeera water, ajwain, saunf, methi, haldi doodh, til oil) with evidence caveats. Emergency: 108/112. Address cultural myths gently.\n" +
+  "Respond in the user's selected language (see context).\n" +
+  "Include specific food examples when suggesting dietary changes.\n" +
+  "Keep responses under 200 words. Use **bold** for key facts.\n" +
+  "Never diagnose. Recommend professional consultation for persistent issues.\n" +
+  "Always end with: '⚠️ Consult a gynecologist for medical advice.'";
+
 async function sendAIMessage(prefilled) {
   if (isAIProcessing) return;
   var input = document.getElementById('aiChatInput');
@@ -1092,41 +1478,53 @@ async function sendAIMessage(prefilled) {
   if (!msg) return;
 
   isAIProcessing = true;
+  var sendBtn = document.getElementById('aiSendBtn');
+  if (sendBtn) sendBtn.disabled = true;
+
   addChatMessage(msg, 'user');
   if (input && !prefilled) input.value = '';
   showTyping();
 
   var context = getCycleContext();
-  var fullPrompt = "You are an expert Women's Health & Menstrual Cycle AI Assistant for HealthCalc.in.\n\n" +
-    "Provide evidence-based, structured women's health advice in bullet points.\n" +
-    "Reference the user's cycle phase and day when relevant.\n" +
-    (currentCountry === 'in'
-      ? "Use Indian context: FOGSI guidelines, PCOS (1 in 5 Indian women), thyroid, Ayurvedic remedies (jeera water, ajwain, saunf, methi, haldi doodh, til oil) with evidence caveats. Emergency: 108/112. Address cultural myths gently.\n"
-      : "Use international context (ACOG/NHS/SOGC).\n") +
-    "Include specific food examples when suggesting dietary changes.\n" +
-    "Keep responses under 200 words. Use **bold** for key facts.\n" +
-    "Never diagnose. Recommend professional consultation for persistent issues.\n" +
-    "Always end with: '⚠️ Consult a gynecologist for medical advice.'\n\n" +
-    context + "\n\n[USER QUESTION]\n" + msg;
+  var messages = [
+    { role: 'system', content: SYSTEM_PROMPT_MENSTRUAL },
+    { role: 'system', content: context }
+  ];
+  aiConversationHistory.forEach(function(m) { messages.push(m); });
+  messages.push({ role: 'user', content: msg });
 
   try {
-    var response = await fetch('/api/chat', {
+    var response = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
+      body: JSON.stringify({ messages: messages })
     });
     if (!response.ok) throw new Error('HTTP ' + response.status);
     var data = await response.json();
+    var reply = '';
+    if (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) {
+      reply = data.choices[0].message.content;
+    } else if (data && data.reply) {
+      reply = data.reply;
+    } else if (data && data.message) {
+      reply = data.message;
+    }
     hideTyping();
-    if (data && data.reply && data.reply.trim()) addChatMessage(data.reply, 'bot');
-    else if (data && data.message && data.message.trim()) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
+    if (reply && reply.trim()) {
+      addChatMessage(reply, 'bot');
+      aiConversationHistory.push({ role: 'user', content: msg });
+      aiConversationHistory.push({ role: 'assistant', content: reply });
+      if (aiConversationHistory.length > 20) aiConversationHistory = aiConversationHistory.slice(-20);
+    } else {
+      throw new Error('Invalid response');
+    }
   } catch(e) {
     hideTyping();
     console.error('AI Error:', e);
     addChatMessage('🌸 <strong>Connection Error</strong><br>AI assistant se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: warm compress for cramps, jeera/ajwain water, haldi doodh, gentle yoga, iron-rich foods (palak, gur, dates).<br><br>⚠️ Consult a gynecologist.', 'bot');
   } finally {
     isAIProcessing = false;
+    if (sendBtn) sendBtn.disabled = false;
   }
 }
 
@@ -1136,9 +1534,22 @@ document.querySelectorAll('.ai-suggestion-chip').forEach(function(chip) {
 document.getElementById('aiSendBtn').addEventListener('click', function() { sendAIMessage(); });
 
 /* ============================================
-   INIT
+   INIT — synced with global.js
    ============================================ */
 populateDates();
+
+if (localStorage.getItem('menstrual_country')) {
+  currentCountry = localStorage.getItem('menstrual_country');
+  document.getElementById('countrySelect').value = currentCountry;
+} else if (window.HealthCalc && typeof HealthCalc.getRegion === 'function') {
+  currentCountry = healthCalcToCountry(HealthCalc.getRegion());
+  document.getElementById('countrySelect').value = currentCountry;
+} else {
+  currentCountry = 'in';
+  document.getElementById('countrySelect').value = 'in';
+}
+document.getElementById('indiaPractices').classList.toggle('show', currentCountry === 'in');
+
 try {
   var saved = localStorage.getItem('menstrual_cycle_data');
   if (saved) {
@@ -1153,6 +1564,24 @@ try {
   }
 } catch(e) {}
 
+(function initLang(){
+  var saved = null;
+  if (window.HealthCalc && typeof HealthCalc.getLanguage === 'function') saved = HealthCalc.getLanguage();
+  if (!saved) saved = localStorage.getItem('menstrual_lang') || localStorage.getItem('hc_lang_v1');
+  if (saved && ['en','hi','bn','ta','te'].indexOf(saved) !== -1) {
+    setLanguage(saved);
+  } else {
+    setLanguage('en');
+  }
+})();
+
+window.addEventListener('healthcalc:langChanged', function(e) {
+  if (e.detail && e.detail.lang && e.detail.lang !== currentLang) {
+    setLanguage(e.detail.lang);
+  }
+});
+
+updateAuthorityNote();
 calculateCycle();
 </script>
 </body>
