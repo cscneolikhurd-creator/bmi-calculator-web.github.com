@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
@@ -7,15 +7,18 @@
 <meta name="theme-color" content="#f97316">
 
 <title>Macro Calculator 2026: India (ICMR + Indian Foods) + International | 6 Diet Protocols | AI Coach | HealthCalc</title>
-<meta name="description" content="Free macro calculator with India + International context. Indian food database (dal, paneer, roti, millets), 6 diet protocols (Balanced, High Protein, Low Carb, Keto, Mediterranean, Zone), diet-type aware (veg/egg/non-veg/vegan), Indian meal plans, protein per kg display, bilingual EN/HI, AI coach.">
+<meta name="description" content="Free macro calculator with India + International context. Indian food database (dal, paneer, roti, millets), 6 diet protocols (Balanced, High Protein, Low Carb, Keto, Mediterranean, Zone), diet-type aware (veg/egg/non-veg/vegan), Indian meal plans, protein per kg display, 5-language support, AI coach.">
 <meta name="keywords" content="macro calculator india, indian macros, protein calculator india, paneer protein, dal protein, roti carbs, millet macros, indian diet plan, vegetarian macro calculator, high protein indian diet">
 <meta name="author" content="HealthCalc">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://healthcalc.in/macro-calculator.html">
 
 <link rel="alternate" hreflang="en" href="https://healthcalc.in/macro-calculator.html">
 <link rel="alternate" hreflang="en-in" href="https://healthcalc.in/macro-calculator.html">
 <link rel="alternate" hreflang="hi-in" href="https://healthcalc.in/macro-calculator.html">
+<link rel="alternate" hreflang="bn-in" href="https://healthcalc.in/macro-calculator.html">
+<link rel="alternate" hreflang="ta-in" href="https://healthcalc.in/macro-calculator.html">
+<link rel="alternate" hreflang="te-in" href="https://healthcalc.in/macro-calculator.html">
 <link rel="alternate" hreflang="x-default" href="https://healthcalc.in/macro-calculator.html">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,7 +56,7 @@
       "browserRequirements": "Requires JavaScript",
       "description": "Macro calculator with India-specific Indian food database, 6 diet protocols, diet-type aware meal plans, and AI nutrition coaching.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "bn", "ta", "te"],
       "featureList": [
         "Mifflin-St Jeor BMR",
         "6 diet protocols",
@@ -61,7 +64,7 @@
         "Diet-type aware (veg/egg/non-veg/vegan)",
         "Indian meal plans",
         "Protein per kg display",
-        "Bilingual English / Hindi",
+        "5-language UI",
         "AI nutrition coach"
       ],
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "2143" }
@@ -72,7 +75,7 @@
       "url": "https://healthcalc.in/macro-calculator.html",
       "name": "Macro Calculator - India & International",
       "description": "Calculate precision macros with Indian food database and international protocols.",
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "bn", "ta", "te"],
       "isPartOf": { "@type": "WebSite", "@id": "https://healthcalc.in/#website", "url": "https://healthcalc.in", "name": "HealthCalc" },
       "about": { "@type": "MedicalCondition", "name": "Nutrition and Diet" },
       "audience": { "@type": "PeopleAudience", "audienceType": "Adults" },
@@ -131,7 +134,6 @@ body.dark {
 body { font-family: 'Inter', sans-serif; background: var(--bg-gradient); color: var(--text); min-height: 100vh; transition: background 0.3s, color 0.3s; }
 .container { max-width: 1250px; margin: 0 auto; padding: 20px; }
 
-/* Right padding to prevent overlap with global prefs widget */
 .top-nav { background: rgba(255,255,255,0.9); backdrop-filter: blur(20px); padding: 12px 240px 12px 22px; border-radius: 100px; margin-bottom: 20px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 16px; z-index: 1000; box-shadow: var(--shadow-sm); flex-wrap: wrap; gap: 10px; }
 body.dark .top-nav { background: rgba(30,41,59,0.9); }
 .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -141,11 +143,11 @@ body.dark .top-nav { background: rgba(30,41,59,0.9); }
 .nav-tools { display: flex; gap: 8px; align-items: center; }
 .theme-toggle-btn { background: var(--card-bg); border: 1px solid var(--border); width: 42px; height: 42px; border-radius: 50%; color: var(--text); cursor: pointer; transition: var(--transition); font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .lang-toggle { display: flex; gap: 4px; }
-.lang-btn { padding: 6px 12px; border: 1px solid var(--border); border-radius: 50px; font-size: 12px; font-weight: 700; cursor: pointer; background: var(--card-bg); color: var(--text-muted); transition: all 0.2s; font-family: inherit; }
+.lang-btn { padding: 6px 10px; border: 1px solid var(--border); border-radius: 50px; font-size: 11px; font-weight: 700; cursor: pointer; background: var(--card-bg); color: var(--text-muted); transition: all 0.2s; font-family: inherit; }
 .lang-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
 .hero { text-align: center; padding: 24px 20px 16px; }
-.hero h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 900; background: linear-gradient(135deg, #f97316, #ea580c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 10px; }
+.hero h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 900; background: linear-gradient(135deg, #f97316, #ea580c); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
 .hero p { color: var(--text-muted); font-size: 15px; max-width: 780px; margin: 0 auto; }
 .badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
 .badge { padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: 600; background: var(--card-bg); border: 1px solid var(--border); display: flex; align-items: center; gap: 5px; }
@@ -171,8 +173,8 @@ body.dark .privacy-badge { background: #052e16; color: #6ee7b7; border-color: #1
 input, select { width: 100%; padding: 12px 14px; border: 2px solid var(--border); border-radius: 12px; font-size: 14px; background: var(--card-bg); color: var(--text); outline: none; transition: var(--transition); font-weight: 500; font-family: inherit; }
 input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(249,115,22,0.1); }
 .input-hint { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
-.hint-hi { display: none; font-size: 11px; color: var(--primary); margin-top: 3px; font-style: italic; }
-body.lang-hi .hint-hi { display: block; }
+.hint-hi, .hint-bn, .hint-ta, .hint-te { display: none; font-size: 11px; color: var(--primary); margin-top: 3px; font-style: italic; }
+body.lang-hi .hint-hi, body.lang-bn .hint-bn, body.lang-ta .hint-ta, body.lang-te .hint-te { display: block; }
 
 .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media(max-width: 500px) { .row-2 { grid-template-columns: 1fr; } }
@@ -276,6 +278,7 @@ body.dark .ai-chat-header { color: #fb923c; }
 .ai-chat-input:focus { border-color: var(--primary); }
 .ai-chat-send-btn { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #f97316, #ea580c); color: white; border: none; cursor: pointer; font-size: 14px; transition: var(--transition); display: flex; align-items: center; justify-content: center; }
 .ai-chat-send-btn:hover { transform: scale(1.05); }
+.ai-chat-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .ai-suggestions { display: flex; flex-wrap: wrap; gap: 5px; padding: 8px 12px; background: var(--card-bg); border-top: 1px solid var(--border); }
 .ai-chip { background: var(--bg-gradient); padding: 5px 10px; border-radius: 15px; font-size: 10px; cursor: pointer; border: 1px solid var(--border); color: var(--text-muted); white-space: nowrap; transition: all 0.2s; }
 .ai-chip:hover { background: var(--primary); color: white; border-color: var(--primary); }
@@ -301,49 +304,47 @@ footer a { color: var(--primary); text-decoration: none; }
   .macro-grid { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
   .macro-val { font-size: 18px; }
   .cal-value { font-size: 38px; }
-  .top-nav { padding: 10px 14px; }
+  .top-nav { padding: 10px 140px 10px 14px; }
 }
 @media(max-width: 480px) {
   .macro-grid { grid-template-columns: 1fr; }
   .macro-val { font-size: 20px; }
+  .top-nav { padding: 10px 120px 10px 14px; }
+}
+
+@media print {
+  .top-nav, .ai-chat-panel, .btn-group, .international-bar, .privacy-badge, footer, button, .interlinks, .hero .badges { display: none !important; }
+  body { background: white; color: black; padding: 0; }
+  .card { box-shadow: none; border: 1px solid #ccc; }
+  .result-box { background: white !important; color: black !important; border: 2px solid #333; }
+  .cal-value { color: #f97316 !important; }
 }
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 <div class="container">
 
   <nav class="top-nav">
     <div class="nav-links">
-      <a href="index.html"><i class="fas fa-home"></i> Home</a>
-      <a href="calorie-calculator.html"><i class="fas fa-utensils"></i> TDEE</a>
-      <a href="calorie-deficit-calculator.html"><i class="fas fa-fire"></i> Deficit</a>
-      <a href="keto-calculator.html"><i class="fas fa-avocado"></i> Keto</a>
-      <a href="macro-calculator.html" class="active"><i class="fas fa-chart-pie"></i> Macros</a>
+      <a href="index.html"><i class="fas fa-home"></i> <span data-i18n="nav_home">Home</span></a>
+      <a href="calorie-calculator.html"><i class="fas fa-utensils"></i> <span data-i18n="nav_tdee">TDEE</span></a>
+      <a href="calorie-deficit-calculator.html"><i class="fas fa-fire"></i> <span data-i18n="nav_def">Deficit</span></a>
+      <a href="keto-calculator.html"><i class="fas fa-avocado"></i> <span data-i18n="nav_keto">Keto</span></a>
+      <a href="macro-calculator.html" class="active"><i class="fas fa-chart-pie"></i> <span data-i18n="nav_macros">Macros</span></a>
     </div>
     <div class="nav-tools">
       <div class="lang-toggle">
         <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
         <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिं</button>
+        <button class="lang-btn" data-lang="bn" onclick="setLanguage('bn')">বাং</button>
+        <button class="lang-btn" data-lang="ta" onclick="setLanguage('ta')">த</button>
+        <button class="lang-btn" data-lang="te" onclick="setLanguage('te')">తె</button>
       </div>
       <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle theme">
         <i class="fas fa-moon" id="themeIcon"></i>
@@ -352,27 +353,27 @@ footer a { color: var(--primary); text-decoration: none; }
   </nav>
 
   <header class="hero">
-    <h1>🎯 Macro Calculator Pro</h1>
-    <p id="heroSubtitle">Precision nutrition with <strong>Indian food database</strong> (dal, paneer, roti, millets), 6 diet protocols, diet-type aware meal plans, and AI nutrition coaching.</p>
+    <h1 data-i18n="hero_title">🎯 Macro Calculator Pro</h1>
+    <p id="heroSubtitle" data-i18n="hero_subtitle">Precision nutrition with <strong>Indian food database</strong> (dal, paneer, roti, millets), 6 diet protocols, diet-type aware meal plans, and AI nutrition coaching.</p>
     <div class="badges">
-      <span class="badge"><i class="fas fa-flag"></i> India + International</span>
-      <span class="badge"><i class="fas fa-calculator"></i> Mifflin-St Jeor</span>
-      <span class="badge"><i class="fas fa-utensils"></i> Indian Foods</span>
-      <span class="badge"><i class="fas fa-robot"></i> AI Coach</span>
-      <span class="badge"><i class="fas fa-lock"></i> 100% Private</span>
+      <span class="badge"><i class="fas fa-flag"></i> <span data-i18n="b_region">India + International</span></span>
+      <span class="badge"><i class="fas fa-calculator"></i> <span data-i18n="b_formula">Mifflin-St Jeor</span></span>
+      <span class="badge"><i class="fas fa-utensils"></i> <span data-i18n="b_food">Indian Foods</span></span>
+      <span class="badge"><i class="fas fa-robot"></i> <span data-i18n="b_ai">AI Coach</span></span>
+      <span class="badge"><i class="fas fa-lock"></i> <span data-i18n="b_priv">100% Private</span></span>
     </div>
   </header>
 
   <div class="privacy-badge">
-    <i class="fas fa-lock"></i> All calculations run in your browser. Data never leaves your device.
+    <i class="fas fa-lock"></i> <span data-i18n="priv_text">All calculations run in your browser. Data never leaves your device.</span>
   </div>
 
   <div class="international-bar">
     <div class="region-selector">
-      <label for="region"><i class="fas fa-globe-asia"></i> Region:</label>
+      <label for="region"><i class="fas fa-globe-asia"></i> <span data-i18n="lbl_region">Region:</span></label>
       <select id="region" onchange="setRegion(this.value)">
-        <option value="india">🇮🇳 India (dal, paneer, roti, millets)</option>
-        <option value="international" selected>🌍 International (Western)</option>
+        <option value="india" data-i18n="r_india">🇮🇳 India (dal, paneer, roti, millets)</option>
+        <option value="international" selected data-i18n="r_intl">🌍 International (Western)</option>
       </select>
     </div>
   </div>
@@ -380,96 +381,105 @@ footer a { color: var(--primary); text-decoration: none; }
   <main class="main-grid">
     <div>
       <div class="card">
-        <div class="card-title"><i class="fas fa-sliders-h"></i> Your Profile</div>
+        <div class="card-title"><i class="fas fa-sliders-h"></i> <span data-i18n="sec_profile">Your Profile</span></div>
 
         <div class="unit-toggle">
-          <button class="unit-btn active" data-unit="metric" onclick="switchUnit('metric')">📏 Metric</button>
-          <button class="unit-btn" data-unit="imperial" onclick="switchUnit('imperial')">📐 Imperial</button>
+          <button class="unit-btn active" data-unit="metric" onclick="switchUnit('metric')">📏 <span data-i18n="u_metric">Metric</span></button>
+          <button class="unit-btn" data-unit="imperial" onclick="switchUnit('imperial')">📐 <span data-i18n="u_imperial">Imperial</span></button>
         </div>
 
         <div class="input-group">
-          <label for="dietType"><i class="fas fa-leaf"></i> Diet Type <span style="font-size:10px;font-weight:400;color:var(--text-muted);">(essential for Indian)</span></label>
+          <label for="dietType"><i class="fas fa-leaf"></i> <span data-i18n="lbl_diet_type">Diet Type</span> <span style="font-size:10px;font-weight:400;color:var(--text-muted);" data-i18n="diet_type_note">(essential for Indian)</span></label>
           <select id="dietType" onchange="onDietTypeChange()">
-            <option value="veg" selected>🥬 Vegetarian</option>
-            <option value="egg">🥚 Eggetarian</option>
-            <option value="nonveg">🍗 Non-Vegetarian</option>
-            <option value="vegan">🌱 Vegan</option>
+            <option value="veg" selected data-i18n="dt_veg">🥬 Vegetarian</option>
+            <option value="egg" data-i18n="dt_egg">🥚 Eggetarian</option>
+            <option value="nonveg" data-i18n="dt_nonveg">🍗 Non-Vegetarian</option>
+            <option value="vegan" data-i18n="dt_vegan">🌱 Vegan</option>
           </select>
           <div class="hint-hi">शाकाहारी? पनीर, सोया चंक्स, दाल, दही।</div>
+          <div class="hint-bn">নিরামিষ? পনির, সয়া চাঙ্ক, ডাল, দই।</div>
+          <div class="hint-ta">சைவம்? பனீர், சோயா சங்க்ஸ், பருப்பு, தயிர்.</div>
+          <div class="hint-te">శాకాహారం? పనీర్, సోయా ఛంక్స్, పప్పు, పెరుగు.</div>
         </div>
 
-        <label style="font-weight:700;margin-bottom:8px;display:block;color:var(--text);font-size:13px;"><i class="fas fa-utensils" style="color:var(--primary);"></i> Diet Protocol</label>
+        <label style="font-weight:700;margin-bottom:8px;display:block;color:var(--text);font-size:13px;"><i class="fas fa-utensils" style="color:var(--primary);"></i> <span data-i18n="lbl_diet_protocol">Diet Protocol</span></label>
         <div class="diet-grid">
           <div class="diet-card selected" data-diet="balanced" onclick="selectDiet('balanced')">
             <i class="fas fa-balance-scale"></i>
-            <h4>Balanced</h4>
+            <h4 data-i18n="dc_bal">Balanced</h4>
             <p>30P / 40C / 30F</p>
           </div>
           <div class="diet-card" data-diet="high-protein" onclick="selectDiet('high-protein')">
             <i class="fas fa-dumbbell"></i>
-            <h4>High Protein</h4>
+            <h4 data-i18n="dc_hp">High Protein</h4>
             <p>40P / 30C / 30F</p>
           </div>
           <div class="diet-card" data-diet="low-carb" onclick="selectDiet('low-carb')">
             <i class="fas fa-bread-slice"></i>
-            <h4>Low Carb</h4>
+            <h4 data-i18n="dc_lc">Low Carb</h4>
             <p>35P / 25C / 40F</p>
           </div>
           <div class="diet-card" data-diet="keto" onclick="selectDiet('keto')">
             <i class="fas fa-bacon"></i>
-            <h4>Keto</h4>
+            <h4 data-i18n="dc_keto">Keto</h4>
             <p>20P / 5C / 75F</p>
           </div>
           <div class="diet-card" data-diet="mediterranean" onclick="selectDiet('mediterranean')">
             <i class="fas fa-fish"></i>
-            <h4>Mediterranean</h4>
+            <h4 data-i18n="dc_med">Mediterranean</h4>
             <p>25P / 45C / 30F</p>
           </div>
           <div class="diet-card" data-diet="zone" onclick="selectDiet('zone')">
             <i class="fas fa-clock"></i>
-            <h4>Zone</h4>
+            <h4 data-i18n="dc_zone">Zone</h4>
             <p>30P / 40C / 30F*</p>
           </div>
         </div>
 
         <div id="metric-inputs">
           <div class="input-group">
-            <label for="gender"><i class="fas fa-venus-mars"></i> Gender</label>
-            <select id="gender"><option value="male">Male</option><option value="female" selected>Female</option></select>
+            <label for="gender"><i class="fas fa-venus-mars"></i> <span data-i18n="lbl_gender">Gender</span></label>
+            <select id="gender">
+              <option value="male" data-i18n="g_male">Male</option>
+              <option value="female" selected data-i18n="g_female">Female</option>
+            </select>
           </div>
           <div class="row-2">
             <div class="input-group">
-              <label for="age"><i class="fas fa-calendar-alt"></i> Age</label>
+              <label for="age"><i class="fas fa-calendar-alt"></i> <span data-i18n="lbl_age">Age</span></label>
               <input type="number" id="age" value="30" min="15" max="100">
             </div>
             <div class="input-group">
-              <label for="weight"><i class="fas fa-weight-scale"></i> Weight (kg)</label>
+              <label for="weight"><i class="fas fa-weight-scale"></i> <span data-i18n="lbl_weight_kg">Weight (kg)</span></label>
               <input type="number" id="weight" value="65" step="0.1" min="30" max="300">
             </div>
           </div>
           <div class="input-group">
-            <label for="height"><i class="fas fa-ruler-vertical"></i> Height (cm)</label>
+            <label for="height"><i class="fas fa-ruler-vertical"></i> <span data-i18n="lbl_height_cm">Height (cm)</span></label>
             <input type="number" id="height" value="165" min="100" max="250">
           </div>
         </div>
 
         <div id="imperial-inputs" style="display:none;">
           <div class="input-group">
-            <label for="genderImp"><i class="fas fa-venus-mars"></i> Gender</label>
-            <select id="genderImp"><option value="male">Male</option><option value="female" selected>Female</option></select>
+            <label for="genderImp"><i class="fas fa-venus-mars"></i> <span data-i18n="lbl_gender">Gender</span></label>
+            <select id="genderImp">
+              <option value="male" data-i18n="g_male">Male</option>
+              <option value="female" selected data-i18n="g_female">Female</option>
+            </select>
           </div>
           <div class="row-2">
             <div class="input-group">
-              <label for="ageImp"><i class="fas fa-calendar-alt"></i> Age</label>
+              <label for="ageImp"><i class="fas fa-calendar-alt"></i> <span data-i18n="lbl_age">Age</span></label>
               <input type="number" id="ageImp" value="30" min="15" max="100">
             </div>
             <div class="input-group">
-              <label for="weightLbs"><i class="fas fa-weight-scale"></i> Weight (lbs)</label>
+              <label for="weightLbs"><i class="fas fa-weight-scale"></i> <span data-i18n="lbl_weight_lbs">Weight (lbs)</span></label>
               <input type="number" id="weightLbs" value="143" step="0.1" min="66" max="660">
             </div>
           </div>
           <div class="input-group">
-            <label><i class="fas fa-ruler-vertical"></i> Height (ft, in)</label>
+            <label><i class="fas fa-ruler-vertical"></i> <span data-i18n="lbl_height_ftin">Height (ft, in)</span></label>
             <div class="row-2">
               <input type="number" id="heightFt" value="5" placeholder="ft" min="3" max="8">
               <input type="number" id="heightIn" value="5" placeholder="in" min="0" max="11">
@@ -478,57 +488,48 @@ footer a { color: var(--primary); text-decoration: none; }
         </div>
 
         <div class="input-group">
-          <label for="activity"><i class="fas fa-person-running"></i> Activity Level</label>
+          <label for="activity"><i class="fas fa-person-running"></i> <span data-i18n="lbl_activity">Activity Level</span></label>
           <select id="activity">
-            <option value="1.2">Sedentary (little/no exercise)</option>
-            <option value="1.375">Light (1-3 days/week)</option>
-            <option value="1.55" selected>Moderate (3-5 days/week)</option>
-            <option value="1.725">Active (6-7 days/week)</option>
-            <option value="1.9">Very Active (intense daily)</option>
+            <option value="1.2" data-i18n="act_0">Sedentary (little/no exercise)</option>
+            <option value="1.375" data-i18n="act_1">Light (1-3 days/week)</option>
+            <option value="1.55" selected data-i18n="act_2">Moderate (3-5 days/week)</option>
+            <option value="1.725" data-i18n="act_3">Active (6-7 days/week)</option>
+            <option value="1.9" data-i18n="act_4">Very Active (intense daily)</option>
           </select>
         </div>
 
         <div class="input-group">
-          <label for="goal"><i class="fas fa-bullseye"></i> Goal</label>
+          <label for="goal"><i class="fas fa-bullseye"></i> <span data-i18n="lbl_goal">Goal</span></label>
           <select id="goal">
-            <option value="lose20">Aggressive Cut (−20%)</option>
-            <option value="lose10">Moderate Cut (−10%)</option>
-            <option value="maintain" selected>Maintenance</option>
-            <option value="gain10">Lean Bulk (+10%)</option>
-            <option value="gain20">Aggressive Bulk (+20%)</option>
+            <option value="lose20" data-i18n="goal_l20">Aggressive Cut (−20%)</option>
+            <option value="lose10" data-i18n="goal_l10">Moderate Cut (−10%)</option>
+            <option value="maintain" selected data-i18n="goal_main">Maintenance</option>
+            <option value="gain10" data-i18n="goal_g10">Lean Bulk (+10%)</option>
+            <option value="gain20" data-i18n="goal_g20">Aggressive Bulk (+20%)</option>
           </select>
         </div>
 
         <button class="calc-btn" id="calcBtn" onclick="calculateMacros(true)">
-          <i class="fas fa-calculator"></i> Calculate My Macros
+          <i class="fas fa-calculator"></i> <span data-i18n="btn_calc">Calculate My Macros</span>
         </button>
 
         <div class="btn-group">
-          <button class="btn-outline" onclick="resetAll()"><i class="fas fa-redo"></i> Reset</button>
-          <button class="btn-outline" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> PDF</button>
-          <button class="btn-outline btn-share" onclick="shareResult()"><i class="fas fa-share-alt"></i> Share</button>
+          <button class="btn-outline" onclick="resetAll()"><i class="fas fa-redo"></i> <span data-i18n="btn_reset">Reset</span></button>
+          <button class="btn-outline" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> <span data-i18n="btn_pdf">PDF</span></button>
+          <button class="btn-outline btn-share" onclick="shareResult()"><i class="fas fa-share-alt"></i> <span data-i18n="btn_share">Share</span></button>
         </div>
       </div>
 
       <div class="india-box" id="indiaBox" style="display:none;">
-        <h4><i class="fas fa-flag"></i> Indian Protein Sources (per 100g)</h4>
-        <ul id="indianProteinList">
-          <li><strong>Paneer:</strong> 18g protein, 3g carbs, 20g fat</li>
-          <li><strong>Soya chunks (dry):</strong> 52g protein, 33g carbs, 0.5g fat</li>
-          <li><strong>Dal (cooked, 1 cup):</strong> 9g protein, 20g carbs, 0.4g fat</li>
-          <li><strong>Rajma (cooked, 1 cup):</strong> 15g protein, 40g carbs, 0.2g fat</li>
-          <li><strong>Curd (100g):</strong> 11g protein, 4g carbs, 4g fat</li>
-          <li><strong>Eggs (1 large):</strong> 6g protein, 0.6g carbs, 5g fat</li>
-          <li><strong>Chicken breast (100g):</strong> 31g protein, 0g carbs, 3.6g fat</li>
-          <li><strong>Besan (100g):</strong> 22g protein, 58g carbs, 5g fat</li>
-        </ul>
+        <h4><i class="fas fa-flag"></i> <span data-i18n="ip_title">Indian Protein Sources (per 100g)</span></h4>
+        <ul id="indianProteinList"></ul>
       </div>
     </div>
 
     <div>
       <div class="card" id="resultsCard">
         <div class="result-box">
-          <div class="result-label">Daily Calorie Target</div>
+          <div class="result-label" data-i18n="res_label">Daily Calorie Target</div>
           <div class="cal-value" id="calResult" aria-live="polite">—</div>
           <div class="cal-sub" id="tdeeInfo">—</div>
 
@@ -543,19 +544,19 @@ footer a { color: var(--primary); text-decoration: none; }
           <div class="macro-grid">
             <div class="macro-card protein">
               <div class="macro-icon">🥩</div>
-              <div class="macro-label">Protein</div>
+              <div class="macro-label" data-i18n="m_protein">Protein</div>
               <div class="macro-val" id="proResult">—</div>
               <div class="macro-percent" id="proPercent">—</div>
             </div>
             <div class="macro-card carbs">
               <div class="macro-icon">🍞</div>
-              <div class="macro-label">Carbs</div>
+              <div class="macro-label" data-i18n="m_carbs">Carbs</div>
               <div class="macro-val" id="carbResult">—</div>
               <div class="macro-percent" id="carbPercent">—</div>
             </div>
             <div class="macro-card fats">
               <div class="macro-icon">🥑</div>
-              <div class="macro-label">Fats</div>
+              <div class="macro-label" data-i18n="m_fats">Fats</div>
               <div class="macro-val" id="fatResult">—</div>
               <div class="macro-percent" id="fatPercent">—</div>
             </div>
@@ -563,33 +564,33 @@ footer a { color: var(--primary); text-decoration: none; }
         </div>
 
         <div class="protein-metric" id="proteinMetric">
-          <span>💪 Protein per kg bodyweight:</span>
+          <span data-i18n="ppk_label">💪 Protein per kg bodyweight:</span>
           <span id="proteinPerKg">—</span>
         </div>
 
         <div class="metrics-row">
           <div class="metric-item">
             <div class="metric-value" id="proteinCals">—</div>
-            <div class="metric-label">Protein kcal</div>
+            <div class="metric-label" data-i18n="mc_pro">Protein kcal</div>
           </div>
           <div class="metric-item">
             <div class="metric-value" id="carbsCals">—</div>
-            <div class="metric-label">Carb kcal</div>
+            <div class="metric-label" data-i18n="mc_carb">Carb kcal</div>
           </div>
           <div class="metric-item">
             <div class="metric-value" id="fatsCals">—</div>
-            <div class="metric-label">Fat kcal</div>
+            <div class="metric-label" data-i18n="mc_fat">Fat kcal</div>
           </div>
           <div class="metric-item">
             <div class="metric-value" id="waterTarget">—</div>
-            <div class="metric-label">Water/day</div>
+            <div class="metric-label" data-i18n="mc_water">Water/day</div>
           </div>
         </div>
 
         <div class="tabs" style="margin-top:18px;">
-          <button class="tab active" data-tab="meals" onclick="switchTab('meals')">🍽️ Meals</button>
-          <button class="tab" data-tab="chart" onclick="switchTab('chart')">📊 Chart</button>
-          <button class="tab" data-tab="history" onclick="switchTab('history')">📋 History</button>
+          <button class="tab active" data-tab="meals" onclick="switchTab('meals')"><span data-i18n="tab_meals">🍽️ Meals</span></button>
+          <button class="tab" data-tab="chart" onclick="switchTab('chart')"><span data-i18n="tab_chart">📊 Chart</span></button>
+          <button class="tab" data-tab="history" onclick="switchTab('history')"><span data-i18n="tab_hist">📋 History</span></button>
         </div>
 
         <div id="meals-tab" class="tab-content">
@@ -604,26 +605,18 @@ footer a { color: var(--primary); text-decoration: none; }
 
         <div id="history-tab" class="tab-content" style="display:none;">
           <div id="historyList">
-            <p style="color:var(--text-muted);text-align:center;font-size:12px;">No history yet. Calculate your macros!</p>
+            <p style="color:var(--text-muted);text-align:center;font-size:12px;" data-i18n="no_hist">No history yet. Calculate your macros!</p>
           </div>
         </div>
       </div>
 
       <div class="ai-chat-panel">
         <div class="ai-chat-header">
-          <div><i class="fas fa-robot"></i> Nutrition AI Coach</div>
-          <span class="ai-chat-status">🟢 Online</span>
+          <div><i class="fas fa-robot"></i> <span data-i18n="ai_title">Nutrition AI Coach</span></div>
+          <span class="ai-chat-status">🟢 <span data-i18n="ai_online">Online</span></span>
         </div>
         <div class="ai-chat-messages" id="aiChatMessages" role="log">
-          <div class="ai-message-bot">
-            <strong>Namaste! 👋</strong><br><br>
-            I'm your Nutrition AI Coach — trained on Indian & international foods. Ask me about:
-            <br>• Paneer, dal, soya chunks for protein
-            <br>• Indian meal plans for your macros
-            <br>• Vegetarian protein targets
-            <br>• Festival eating strategies
-            <br><br>Calculate your macros above first.
-          </div>
+          <div class="ai-message-bot" id="aiWelcome"><strong>Namaste! 👋</strong><br><br>I'm your Nutrition AI Coach — trained on Indian & international foods. Ask me about paneer, dal, soya chunks for protein, Indian meal plans for your macros, vegetarian protein targets, or festival eating strategies.<br><br>Calculate your macros above first.</div>
         </div>
         <div class="ai-suggestions">
           <span class="ai-chip" data-msg="Give me a 1-day Indian vegetarian meal plan for my macros">🍛 Indian veg plan</span>
@@ -650,59 +643,59 @@ footer a { color: var(--primary); text-decoration: none; }
 </div>
 
 <section class="faq-section">
-  <h2>Frequently Asked Questions</h2>
+  <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
 
   <details>
-    <summary>How much protein do Indians need?</summary>
-    <p>For general health: <strong>0.8–1.0g/kg</strong>. For muscle gain or fat loss: <strong>1.6–2.2g/kg</strong>. Traditional Indian diets are often protein-light — for a 70kg person training, that's <strong>112–154g protein/day</strong>. Best Indian sources: paneer (18g/100g), soya chunks (52g/100g), dal (9g/cooked cup), curd (11g/100g), eggs, chicken, fish.</p>
+    <summary data-i18n="faq_q1">How much protein do Indians need?</summary>
+    <p data-i18n="faq_a1">For general health: <strong>0.8–1.0g/kg</strong>. For muscle gain or fat loss: <strong>1.6–2.2g/kg</strong>. Traditional Indian diets are often protein-light — for a 70kg person training, that's <strong>112–154g protein/day</strong>. Best Indian sources: paneer (18g/100g), soya chunks (52g/100g), dal (9g/cooked cup), curd (11g/100g), eggs, chicken, fish.</p>
   </details>
 
   <details>
-    <summary>Can vegetarians hit protein targets?</summary>
-    <p><strong>Yes, with planning.</strong> Sources: paneer (18g/100g), soya chunks (52g/100g), dal (9g/cup), rajma (13g/cup), curd (11g/100g), Greek yogurt (10g/100g), besan (22g/100g), sprouts (24g/100g). <strong>Combine dal+rice, roti+paneer, or soya+curd</strong> for complete amino acid profiles. Whey protein helps if needed.</p>
+    <summary data-i18n="faq_q2">Can vegetarians hit protein targets?</summary>
+    <p data-i18n="faq_a2"><strong>Yes, with planning.</strong> Sources: paneer (18g/100g), soya chunks (52g/100g), dal (9g/cup), rajma (13g/cup), curd (11g/100g), Greek yogurt (10g/100g), besan (22g/100g), sprouts (24g/100g). <strong>Combine dal+rice, roti+paneer, or soya+curd</strong> for complete amino acid profiles. Whey protein helps if needed.</p>
   </details>
 
   <details>
-    <summary>Which diet protocol is best for Indians?</summary>
-    <p><strong>Balanced (30/40/30)</strong> works for most. <strong>High Protein (40/30/30)</strong> is ideal for Indians doing strength training. <strong>Mediterranean (25/45/30)</strong> has strongest evidence for heart health and diabetes prevention — key for Indians with high diabetes risk. <strong>Keto</strong> is hard for vegetarians but can work for epilepsy/some metabolic conditions.</p>
+    <summary data-i18n="faq_q3">Which diet protocol is best for Indians?</summary>
+    <p data-i18n="faq_a3"><strong>Balanced (30/40/30)</strong> works for most. <strong>High Protein (40/30/30)</strong> is ideal for Indians doing strength training. <strong>Mediterranean (25/45/30)</strong> has strongest evidence for heart health and diabetes prevention — key for Indians with high diabetes risk. <strong>Keto</strong> is hard for vegetarians but can work for epilepsy/some metabolic conditions.</p>
   </details>
 
   <details>
-    <summary>What about Indian festivals and social eating?</summary>
-    <p>Festivals (Diwali, weddings) are inevitable. Plan: <strong>high-protein breakfast + lunch before the event</strong>, moderate portions of favorite dishes, skip mithai if you must choose. One day of overeating won't ruin progress — the other 6 days matter more.</p>
+    <summary data-i18n="faq_q4">What about Indian festivals and social eating?</summary>
+    <p data-i18n="faq_a4">Festivals (Diwali, weddings) are inevitable. Plan: <strong>high-protein breakfast + lunch before the event</strong>, moderate portions of favorite dishes, skip mithai if you must choose. One day of overeating won't ruin progress — the other 6 days matter more.</p>
   </details>
 
   <details>
-    <summary>Can I do Zone diet with Indian food?</summary>
-    <p>Yes. Zone is <strong>30/40/30</strong> with 40% carbs (mostly low-GI). Indian version: roti + dal + curd + sabzi (block-balanced), millet roti + paneer + salad, or rice + chicken + ghee. <strong>Prioritize low-GI carbs</strong> (millets, brown rice) over white rice/maida.</p>
+    <summary data-i18n="faq_q5">Can I do Zone diet with Indian food?</summary>
+    <p data-i18n="faq_a5">Yes. Zone is <strong>30/40/30</strong> with 40% carbs (mostly low-GI). Indian version: roti + dal + curd + sabzi (block-balanced), millet roti + paneer + salad, or rice + chicken + ghee. <strong>Prioritize low-GI carbs</strong> (millets, brown rice) over white rice/maida.</p>
   </details>
 
   <details>
-    <summary>Do I need supplements?</summary>
-    <p><strong>Food first.</strong> Consider: whey protein (if hitting 1.6g/kg is hard on Indian veg diet), B12 (strict vegans/vegetarians), Vitamin D (70–90% Indians deficient), omega-3 (if no fish), iron (menstruating vegetarian women). Consult a doctor before starting supplements.</p>
+    <summary data-i18n="faq_q6">Do I need supplements?</summary>
+    <p data-i18n="faq_a6"><strong>Food first.</strong> Consider: whey protein (if hitting 1.6g/kg is hard on Indian veg diet), B12 (strict vegans/vegetarians), Vitamin D (70–90% Indians deficient), omega-3 (if no fish), iron (menstruating vegetarian women). Consult a doctor before starting supplements.</p>
   </details>
 
   <details>
-    <summary>How accurate is the BMR formula?</summary>
-    <p>Mifflin-St Jeor is accurate within <strong>±10%</strong> for most people. Individual metabolism varies based on genetics, muscle mass, thyroid function, and medications. Adjust macros based on real-world results over 2-4 weeks.</p>
+    <summary data-i18n="faq_q7">How accurate is the BMR formula?</summary>
+    <p data-i18n="faq_a7">Mifflin-St Jeor is accurate within <strong>±10%</strong> for most people. Individual metabolism varies based on genetics, muscle mass, thyroid function, and medications. Adjust macros based on real-world results over 2-4 weeks.</p>
   </details>
 
   <details>
-    <summary>Do I need to hit my macros exactly?</summary>
-    <p>Aim for <strong>±5g on protein</strong> and ±10g on carbs/fats. Consistency over weeks matters more than daily precision. Prioritize protein first, then fill remaining calories with carbs and fats.</p>
+    <summary data-i18n="faq_q8">Do I need to hit my macros exactly?</summary>
+    <p data-i18n="faq_a8">Aim for <strong>±5g on protein</strong> and ±10g on carbs/fats. Consistency over weeks matters more than daily precision. Prioritize protein first, then fill remaining calories with carbs and fats.</p>
   </details>
 </section>
 
 <section class="medical-disclaimer">
-  <h3><i class="fas fa-triangle-exclamation" style="color:var(--warning);"></i> Medical Disclaimer</h3>
-  <p>This macro calculator is for <strong>educational and informational purposes only</strong>. Calorie and macronutrient targets are estimates based on the Mifflin-St Jeor equation and population averages. Individual needs vary based on genetics, medical conditions, medications, and activity patterns.</p>
-  <p>This tool is <strong>not a substitute</strong> for professional medical advice, registered dietitian consultation, or treatment for eating disorders, diabetes, kidney disease, or other metabolic conditions. Consult a healthcare provider before starting any new diet, especially if you are pregnant, breastfeeding, or managing a chronic illness.</p>
+  <h3><i class="fas fa-triangle-exclamation" style="color:var(--warning);"></i> <span data-i18n="disc_title">Medical Disclaimer</span></h3>
+  <p data-i18n="disc_1">This macro calculator is for <strong>educational and informational purposes only</strong>. Calorie and macronutrient targets are estimates based on the Mifflin-St Jeor equation and population averages. Individual needs vary based on genetics, medical conditions, medications, and activity patterns.</p>
+  <p data-i18n="disc_2">This tool is <strong>not a substitute</strong> for professional medical advice, registered dietitian consultation, or treatment for eating disorders, diabetes, kidney disease, or other metabolic conditions. Consult a healthcare provider before starting any new diet, especially if you are pregnant, breastfeeding, or managing a chronic illness.</p>
   <p><strong>Sources:</strong> Mifflin MD et al. (1990) Am J Clin Nutr. | ISSN Position Stand: Diets and Body Composition (2017). | Helms ER et al. (2014) JISSN. | ICMR-NIN (2024) Dietary Guidelines for Indians.</p>
   <p><strong>Last reviewed:</strong> January 2026 | <strong>Reviewed by:</strong> HealthCalc Medical Review Team</p>
 </section>
 
 <footer>
-  <p>© 2026 HealthCalc · <a href="privacy-policy.html">Privacy</a> · <a href="terms-of-service.html">Terms</a> · <a href="report-problem.html">Report Issue</a></p>
+  <p>© 2026 HealthCalc · <a href="privacy-policy.html" data-i18n="f_priv">Privacy</a> · <a href="terms-of-service.html" data-i18n="f_terms">Terms</a> · <a href="report-problem.html" data-i18n="f_report">Report Issue</a></p>
 </footer>
 
 <script src="global.js"></script>
@@ -718,6 +711,8 @@ var macroData = null;
 var macroDoughnutChart = null;
 var macroHistory = JSON.parse(localStorage.getItem('macroHistory') || '[]');
 var isAIProcessing = false;
+var aiConversationHistory = [];
+var WORKER_URL = 'https://health-chat.cscneolikhurd.workers.dev/';
 
 /* ============================================
    HELPERS
@@ -727,51 +722,394 @@ function escapeHTML(str) {
 }
 
 /* ============================================
-   THEME + LANGUAGE + REGION
+   TRANSLATIONS — 5 LANGUAGES
+   ============================================ */
+var I18N = {
+  en: {
+    nav_home:'Home', nav_tdee:'TDEE', nav_def:'Deficit', nav_keto:'Keto', nav_macros:'Macros',
+    hero_title:'🎯 Macro Calculator Pro',
+    hero_subtitle:'Precision nutrition with <strong>Indian food database</strong> (dal, paneer, roti, millets), 6 diet protocols, diet-type aware meal plans, and AI nutrition coaching.',
+    b_region:'India + International', b_formula:'Mifflin-St Jeor', b_food:'Indian Foods', b_ai:'AI Coach', b_priv:'100% Private',
+    priv_text:'All calculations run in your browser. Data never leaves your device.',
+    lbl_region:'Region:', r_india:'🇮🇳 India (dal, paneer, roti, millets)', r_intl:'🌍 International (Western)',
+    sec_profile:'Your Profile', u_metric:'Metric', u_imperial:'Imperial',
+    lbl_diet_type:'Diet Type', diet_type_note:'(essential for Indian)',
+    dt_veg:'🥬 Vegetarian', dt_egg:'🥚 Eggetarian', dt_nonveg:'🍗 Non-Vegetarian', dt_vegan:'🌱 Vegan',
+    lbl_diet_protocol:'Diet Protocol',
+    dc_bal:'Balanced', dc_hp:'High Protein', dc_lc:'Low Carb', dc_keto:'Keto', dc_med:'Mediterranean', dc_zone:'Zone',
+    lbl_gender:'Gender', g_male:'Male', g_female:'Female',
+    lbl_age:'Age', lbl_weight_kg:'Weight (kg)', lbl_height_cm:'Height (cm)', lbl_weight_lbs:'Weight (lbs)', lbl_height_ftin:'Height (ft, in)',
+    lbl_activity:'Activity Level',
+    act_0:'Sedentary (little/no exercise)', act_1:'Light (1-3 days/week)', act_2:'Moderate (3-5 days/week)', act_3:'Active (6-7 days/week)', act_4:'Very Active (intense daily)',
+    lbl_goal:'Goal',
+    goal_l20:'Aggressive Cut (−20%)', goal_l10:'Moderate Cut (−10%)', goal_main:'Maintenance', goal_g10:'Lean Bulk (+10%)', goal_g20:'Aggressive Bulk (+20%)',
+    btn_calc:'Calculate My Macros', btn_reset:'Reset', btn_pdf:'PDF', btn_share:'Share',
+    ip_title:'Indian Protein Sources (per 100g)',
+    res_label:'Daily Calorie Target', m_protein:'Protein', m_carbs:'Carbs', m_fats:'Fats',
+    ppk_label:'💪 Protein per kg bodyweight:', mc_pro:'Protein kcal', mc_carb:'Carb kcal', mc_fat:'Fat kcal', mc_water:'Water/day',
+    tab_meals:'🍽️ Meals', tab_chart:'📊 Chart', tab_hist:'📋 History',
+    no_hist:'No history yet. Calculate your macros!',
+    ai_title:'Nutrition AI Coach', ai_online:'Online',
+    ai_welcome:'<strong>Namaste! 👋</strong><br><br>I\'m your Nutrition AI Coach — trained on Indian & international foods. Ask me about paneer, dal, soya chunks for protein, Indian meal plans for your macros, vegetarian protein targets, or festival eating strategies.<br><br>Calculate your macros above first.',
+    faq_title:'Frequently Asked Questions',
+    faq_q1:'How much protein do Indians need?',
+    faq_a1:'For general health: <strong>0.8–1.0g/kg</strong>. For muscle gain or fat loss: <strong>1.6–2.2g/kg</strong>. Traditional Indian diets are often protein-light — for a 70kg person training, that\'s <strong>112–154g protein/day</strong>. Best Indian sources: paneer (18g/100g), soya chunks (52g/100g), dal (9g/cooked cup), curd (11g/100g), eggs, chicken, fish.',
+    faq_q2:'Can vegetarians hit protein targets?',
+    faq_a2:'<strong>Yes, with planning.</strong> Sources: paneer (18g/100g), soya chunks (52g/100g), dal (9g/cup), rajma (13g/cup), curd (11g/100g), Greek yogurt (10g/100g), besan (22g/100g), sprouts (24g/100g). <strong>Combine dal+rice, roti+paneer, or soya+curd</strong> for complete amino acid profiles. Whey protein helps if needed.',
+    faq_q3:'Which diet protocol is best for Indians?',
+    faq_a3:'<strong>Balanced (30/40/30)</strong> works for most. <strong>High Protein (40/30/30)</strong> is ideal for Indians doing strength training. <strong>Mediterranean (25/45/30)</strong> has strongest evidence for heart health and diabetes prevention — key for Indians with high diabetes risk. <strong>Keto</strong> is hard for vegetarians but can work for epilepsy/some metabolic conditions.',
+    faq_q4:'What about Indian festivals and social eating?',
+    faq_a4:'Festivals (Diwali, weddings) are inevitable. Plan: <strong>high-protein breakfast + lunch before the event</strong>, moderate portions of favorite dishes, skip mithai if you must choose. One day of overeating won\'t ruin progress — the other 6 days matter more.',
+    faq_q5:'Can I do Zone diet with Indian food?',
+    faq_a5:'Yes. Zone is <strong>30/40/30</strong> with 40% carbs (mostly low-GI). Indian version: roti + dal + curd + sabzi (block-balanced), millet roti + paneer + salad, or rice + chicken + ghee. <strong>Prioritize low-GI carbs</strong> (millets, brown rice) over white rice/maida.',
+    faq_q6:'Do I need supplements?',
+    faq_a6:'<strong>Food first.</strong> Consider: whey protein (if hitting 1.6g/kg is hard on Indian veg diet), B12 (strict vegans/vegetarians), Vitamin D (70–90% Indians deficient), omega-3 (if no fish), iron (menstruating vegetarian women). Consult a doctor before starting supplements.',
+    faq_q7:'How accurate is the BMR formula?',
+    faq_a7:'Mifflin-St Jeor is accurate within <strong>±10%</strong> for most people. Individual metabolism varies based on genetics, muscle mass, thyroid function, and medications. Adjust macros based on real-world results over 2-4 weeks.',
+    faq_q8:'Do I need to hit my macros exactly?',
+    faq_a8:'Aim for <strong>±5g on protein</strong> and ±10g on carbs/fats. Consistency over weeks matters more than daily precision. Prioritize protein first, then fill remaining calories with carbs and fats.',
+    disc_title:'Medical Disclaimer',
+    disc_1:'This macro calculator is for <strong>educational and informational purposes only</strong>. Calorie and macronutrient targets are estimates based on the Mifflin-St Jeor equation and population averages. Individual needs vary based on genetics, medical conditions, medications, and activity patterns.',
+    disc_2:'This tool is <strong>not a substitute</strong> for professional medical advice, registered dietitian consultation, or treatment for eating disorders, diabetes, kidney disease, or other metabolic conditions. Consult a healthcare provider before starting any new diet, especially if you are pregnant, breastfeeding, or managing a chronic illness.',
+    f_priv:'Privacy', f_terms:'Terms', f_report:'Report Issue',
+    // Indian protein list
+    ip_1:'<strong>Paneer:</strong> 18g protein, 3g carbs, 20g fat',
+    ip_2:'<strong>Soya chunks (dry):</strong> 52g protein, 33g carbs, 0.5g fat',
+    ip_3:'<strong>Dal (cooked, 1 cup):</strong> 9g protein, 20g carbs, 0.4g fat',
+    ip_4:'<strong>Rajma (cooked, 1 cup):</strong> 15g protein, 40g carbs, 0.2g fat',
+    ip_5:'<strong>Curd (100g):</strong> 11g protein, 4g carbs, 4g fat',
+    ip_6:'<strong>Eggs (1 large):</strong> 6g protein, 0.6g carbs, 5g fat',
+    ip_7:'<strong>Chicken breast (100g):</strong> 31g protein, 0g carbs, 3.6g fat',
+    ip_8:'<strong>Besan (100g):</strong> 22g protein, 58g carbs, 5g fat',
+    // Meal names
+    meal_breakfast:'🌅 Breakfast', meal_snack1:'🥤 Snack', meal_lunch:'🍽️ Lunch', meal_snack2:'🍎 Snack', meal_dinner:'🌙 Dinner',
+    kcal_label:'kcal', protein_label:'protein'
+  },
+  hi: {
+    nav_home:'होम', nav_tdee:'TDEE', nav_def:'डेफिसिट', nav_keto:'कीटो', nav_macros:'मैक्रो',
+    hero_title:'🎯 मैक्रो कैलकुलेटर प्रो',
+    hero_subtitle:'<strong>भारतीय खाद्य डेटाबेस</strong> (दाल, पनीर, रोटी, मिलेट) के साथ सटीक पोषण, 6 डाइट प्रोटोकॉल, डाइट-टाइप आधारित भोजन योजना, और AI पोषण कोच।',
+    b_region:'भारत + अंतर्राष्ट्रीय', b_formula:'मिफ्लिन-सेंट जियोर', b_food:'भारतीय खाद्य', b_ai:'AI कोच', b_priv:'100% निजी',
+    priv_text:'सभी गणनाएँ आपके ब्राउज़र में चलती हैं। डेटा कभी आपका डिवाइस नहीं छोड़ता।',
+    lbl_region:'क्षेत्र:', r_india:'🇮🇳 भारत (दाल, पनीर, रोटी, मिलेट)', r_intl:'🌍 अंतर्राष्ट्रीय (पश्चिमी)',
+    sec_profile:'आपकी प्रोफ़ाइल', u_metric:'मीट्रिक', u_imperial:'इम्पीरियल',
+    lbl_diet_type:'आहार प्रकार', diet_type_note:'(भारतीय के लिए आवश्यक)',
+    dt_veg:'🥬 शाकाहारी', dt_egg:'🥚 अंडा-शाकाहारी', dt_nonveg:'🍗 मांसाहारी', dt_vegan:'🌱 वीगन',
+    lbl_diet_protocol:'आहार प्रोटोकॉल',
+    dc_bal:'संतुलित', dc_hp:'हाई प्रोटीन', dc_lc:'लो कार्ब', dc_keto:'कीटो', dc_med:'भूमध्यसागरीय', dc_zone:'ज़ोन',
+    lbl_gender:'लिंग', g_male:'पुरुष', g_female:'महिला',
+    lbl_age:'आयु', lbl_weight_kg:'वजन (kg)', lbl_height_cm:'ऊंचाई (cm)', lbl_weight_lbs:'वजन (lbs)', lbl_height_ftin:'ऊंचाई (ft, in)',
+    lbl_activity:'गतिविधि स्तर',
+    act_0:'गतिहीन (कोई व्यायाम नहीं)', act_1:'हल्का (1-3 दिन/सप्ताह)', act_2:'मध्यम (3-5 दिन/सप्ताह)', act_3:'सक्रिय (6-7 दिन/सप्ताह)', act_4:'बहुत सक्रिय (दैनिक तीव्र)',
+    lbl_goal:'लक्ष्य',
+    goal_l20:'आक्रामक कट (−20%)', goal_l10:'मध्यम कट (−10%)', goal_main:'मेंटेनेंस', goal_g10:'लीन बल्क (+10%)', goal_g20:'आक्रामक बल्क (+20%)',
+    btn_calc:'मेरे मैक्रो कैलकुलेट करें', btn_reset:'रीसेट', btn_pdf:'PDF', btn_share:'शेयर',
+    ip_title:'भारतीय प्रोटीन स्रोत (प्रति 100g)',
+    res_label:'दैनिक कैलोरी लक्ष्य', m_protein:'प्रोटीन', m_carbs:'कार्ब्स', m_fats:'वसा',
+    ppk_label:'💪 प्रति kg शरीर भार प्रोटीन:', mc_pro:'प्रोटीन kcal', mc_carb:'कार्ब kcal', mc_fat:'वसा kcal', mc_water:'पानी/दिन',
+    tab_meals:'🍽️ भोजन', tab_chart:'📊 चार्ट', tab_hist:'📋 इतिहास',
+    no_hist:'अभी तक कोई इतिहास नहीं। अपने मैक्रो कैलकुलेट करें!',
+    ai_title:'पोषण AI कोच', ai_online:'ऑनलाइन',
+    ai_welcome:'<strong>नमस्ते! 👋</strong><br><br>मैं आपका पोषण AI कोच हूँ — भारतीय और अंतर्राष्ट्रीय खाद्य पदार्थों पर प्रशिक्षित। पनीर, दाल, सोया चंक्स, भारतीय भोजन योजना, शाकाहारी प्रोटीन लक्ष्य, या त्योहार भोजन रणनीतियों के बारे में पूछें।<br><br>पहले ऊपर अपने मैक्रो कैलकुलेट करें।',
+    faq_title:'अक्सर पूछे जाने वाले प्रश्न',
+    faq_q1:'भारतीयों को कितना प्रोटीन चाहिए?',
+    faq_a1:'सामान्य स्वास्थ्य के लिए: <strong>0.8–1.0g/kg</strong>। मांसपेशी लाभ या वसा हानि के लिए: <strong>1.6–2.2g/kg</strong>। पारंपरिक भारतीय आहार अक्सर प्रोटीन-कम होते हैं — 70kg व्यक्ति के लिए यह <strong>112–154g प्रोटीन/दिन</strong> है। सर्वोत्तम भारतीय स्रोत: पनीर (18g/100g), सोया चंक्स (52g/100g), दाल (9g/कप), दही (11g/100g), अंडे, चिकन, मछली।',
+    faq_q2:'क्या शाकाहारी प्रोटीन लक्ष्य हासिल कर सकते हैं?',
+    faq_a2:'<strong>हाँ, योजना के साथ।</strong> स्रोत: पनीर (18g/100g), सोया चंक्स (52g/100g), दाल (9g/कप), राजमा (13g/कप), दही (11g/100g), ग्रीक योगर्ट (10g/100g), बेसन (22g/100g), स्प्राउट्स (24g/100g)। <strong>दाल+चावल, रोटी+पनीर, या सोया+दही</strong> को मिलाएं ताकि पूर्ण अमीनो एसिड प्रोफ़ाइल मिले। ज़रूरत पड़े तो व्हे प्रोटीन मदद करता है।',
+    faq_q3:'भारतीयों के लिए कौनसा डाइट प्रोटोकॉल सबसे अच्छा है?',
+    faq_a3:'<strong>संतुलित (30/40/30)</strong> अधिकांश के लिए काम करता है। <strong>हाई प्रोटीन (40/30/30)</strong> शक्ति प्रशिक्षण करने वाले भारतीयों के लिए आदर्श है। <strong>भूमध्यसागरीय (25/45/30)</strong> हृदय स्वास्थ्य और मधुमेह रोकथाम के लिए सबसे मजबूत सबूत है — उच्च मधुमेह जोखिम वाले भारतीयों के लिए महत्वपूर्ण। <strong>कीटो</strong> शाकाहारियों के लिए कठिन है लेकिन मिर्गी/कुछ मेटाबोलिक स्थितियों के लिए काम कर सकता है।',
+    faq_q4:'भारतीय त्योहारों और सामाजिक भोजन के बारे में क्या?',
+    faq_a4:'त्योहार (दिवाली, शादियाँ) अपरिहार्य हैं। योजना: <strong>इवेंट से पहले हाई-प्रोटीन नाश्ता + दोपहर का भोजन</strong>, पसंदीदा व्यंजनों के मध्यम हिस्से, अगर चुनना हो तो मिठाई छोड़ें। एक दिन का अधिक खाना प्रगति को बर्बाद नहीं करेगा — अन्य 6 दिन अधिक मायने रखते हैं।',
+    faq_q5:'क्या मैं भारतीय भोजन के साथ ज़ोन डाइट कर सकता हूँ?',
+    faq_a5:'हाँ। ज़ोन <strong>30/40/30</strong> है जिसमें 40% कार्ब्स (अधिकतर लो-GI) पर ज़ोर है। भारतीय संस्करण: रोटी + दाल + दही + सब्जी (ब्लॉक-संतुलित), मिलेट रोटी + पनीर + सलाद, या चावल + चिकन + घी। <strong>लो-GI कार्ब्स को प्राथमिकता दें</strong> (मिलेट, ब्राउन राइस) सफेद चावल/मैदा से।',
+    faq_q6:'क्या मुझे सप्लीमेंट चाहिए?',
+    faq_a6:'<strong>पहले भोजन।</strong> विचार करें: व्हे प्रोटीन (यदि भारतीय शाकाहारी आहार पर 1.6g/kg हासिल करना कठिन है), B12 (सख्त वीगन/शाकाहारी), विटामिन D (70–90% भारतीय कमी), ओमेगा-3 (यदि मछली नहीं), आयरन (मासिक धर्म वाली शाकाहारी महिलाएं)। सप्लीमेंट शुरू करने से पहले डॉक्टर से परामर्श करें।',
+    faq_q7:'BMR सूत्र कितना सटीक है?',
+    faq_a7:'मिफ्लिन-सेंट जियोर अधिकांश लोगों के लिए <strong>±10%</strong> के भीतर सटीक है। व्यक्तिगत चयापचय आनुवंशिकी, मांसपेशी द्रव्यमान, थायरॉइड फ़ंक्शन और दवाओं के आधार पर भिन्न होता है। 2-4 सप्ताह में वास्तविक परिणामों के आधार पर मैक्रो समायोजित करें।',
+    faq_q8:'क्या मुझे अपने मैक्रो बिल्कुल हिट करने की ज़रूरत है?',
+    faq_a8:'प्रोटीन पर <strong>±5g</strong> और कार्ब्स/वसा पर ±10g का लक्ष्य रखें। सप्ताहों में स्थिरता दैनिक सटीकता से अधिक मायने रखती है। पहले प्रोटीन को प्राथमिकता दें, फिर शेष कैलोरी कार्ब्स और वसा से भरें।',
+    disc_title:'चिकित्सीय अस्वीकरण',
+    disc_1:'यह मैक्रो कैलकुलेटर <strong>केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए</strong> है। कैलोरी और मैक्रोन्यूट्रिएंट लक्ष्य मिफ्लिन-सेंट जियोर समीकरण और जनसंख्या औसत पर आधारित अनुमान हैं। व्यक्तिगत ज़रूरतें आनुवंशिकी, चिकित्सीय स्थितियों, दवाओं और गतिविधि पैटर्न के आधार पर भिन्न होती हैं।',
+    disc_2:'यह उपकरण पेशेवर चिकित्सीय सलाह, पंजीकृत आहार विशेषज्ञ परामर्श, या खाने के विकार, मधुमेह, गुर्दा रोग, या अन्य मेटाबोलिक स्थितियों के उपचार का <strong>विकल्प नहीं</strong> है। कोई भी नया आहार शुरू करने से पहले स्वास्थ्य सेवा प्रदाता से परामर्श करें, विशेष रूप से यदि आप गर्भवती, स्तनपान करा रही हैं, या पुरानी बीमारी का प्रबंधन कर रही हैं।',
+    f_priv:'गोपनीयता', f_terms:'शर्तें', f_report:'समस्या रिपोर्ट करें',
+    ip_1:'<strong>पनीर:</strong> 18g प्रोटीन, 3g कार्ब्स, 20g वसा',
+    ip_2:'<strong>सोया चंक्स (सूखा):</strong> 52g प्रोटीन, 33g कार्ब्स, 0.5g वसा',
+    ip_3:'<strong>दाल (पकी, 1 कप):</strong> 9g प्रोटीन, 20g कार्ब्स, 0.4g वसा',
+    ip_4:'<strong>राजमा (पका, 1 कप):</strong> 15g प्रोटीन, 40g कार्ब्स, 0.2g वसा',
+    ip_5:'<strong>दही (100g):</strong> 11g प्रोटीन, 4g कार्ब्स, 4g वसा',
+    ip_6:'<strong>अंडे (1 बड़ा):</strong> 6g प्रोटीन, 0.6g कार्ब्स, 5g वसा',
+    ip_7:'<strong>चिकन ब्रेस्ट (100g):</strong> 31g प्रोटीन, 0g कार्ब्स, 3.6g वसा',
+    ip_8:'<strong>बेसन (100g):</strong> 22g प्रोटीन, 58g कार्ब्स, 5g वसा',
+    meal_breakfast:'🌅 नाश्ता', meal_snack1:'🥤 स्नैक', meal_lunch:'🍽️ दोपहर का भोजन', meal_snack2:'🍎 स्नैक', meal_dinner:'🌙 रात का खाना',
+    kcal_label:'kcal', protein_label:'प्रोटीन'
+  },
+  bn: {
+    nav_home:'হোম', nav_tdee:'TDEE', nav_def:'ডেফিসিট', nav_keto:'কিটো', nav_macros:'ম্যাক্রো',
+    hero_title:'🎯 ম্যাক্রো ক্যালকুলেটর প্রো',
+    hero_subtitle:'<strong>ভারতীয় খাদ্য ডেটাবেস</strong> (ডাল, পনির, রুটি, মিলেট) সহ সুনির্দিষ্ট পুষ্টি, 6 ডায়েট প্রোটোকল, ডায়েট-টাইপ সচেতন খাবারের পরিকল্পনা এবং AI পুষ্টি কোচ।',
+    b_region:'ভারত + আন্তর্জাতিক', b_formula:'মিফলিন-সেন্ট জিওর', b_food:'ভারতীয় খাদ্য', b_ai:'AI কোচ', b_priv:'১০০% ব্যক্তিগত',
+    priv_text:'সব গণনা আপনার ব্রাউজারে চলে। ডেটা কখনও আপনার ডিভাইস ছেড়ে যায় না।',
+    lbl_region:'অঞ্চল:', r_india:'🇮🇳 ভারত (ডাল, পনির, রুটি, মিলেট)', r_intl:'🌍 আন্তর্জাতিক (পশ্চিমা)',
+    sec_profile:'আপনার প্রোফাইল', u_metric:'মেট্রিক', u_imperial:'ইম্পেরিয়াল',
+    lbl_diet_type:'ডায়েট প্রকার', diet_type_note:'(ভারতীয়দের জন্য অপরিহার্য)',
+    dt_veg:'🥬 নিরামিষ', dt_egg:'🥚 ডিম-নিরামিষ', dt_nonveg:'🍗 আমিষ', dt_vegan:'🌱 ভেগান',
+    lbl_diet_protocol:'ডায়েট প্রোটোকল',
+    dc_bal:'সুষম', dc_hp:'হাই প্রোটিন', dc_lc:'লো কার্ব', dc_keto:'কিটো', dc_med:'ভূমধ্যসাগরীয়', dc_zone:'জোন',
+    lbl_gender:'লিঙ্গ', g_male:'পুরুষ', g_female:'মহিলা',
+    lbl_age:'বয়স', lbl_weight_kg:'ওজন (kg)', lbl_height_cm:'উচ্চতা (cm)', lbl_weight_lbs:'ওজন (lbs)', lbl_height_ftin:'উচ্চতা (ft, in)',
+    lbl_activity:'কার্যকলাপের স্তর',
+    act_0:'নিষ্ক্রিয় (ব্যায়াম নেই)', act_1:'হালকা (1-3 দিন/সপ্তাহ)', act_2:'মধ্যম (3-5 দিন/সপ্তাহ)', act_3:'সক্রিয় (6-7 দিন/সপ্তাহ)', act_4:'খুব সক্রিয় (দৈনিক তীব্র)',
+    lbl_goal:'লক্ষ্য',
+    goal_l20:'আক্রমণাত্মক কাট (−20%)', goal_l10:'মধ্যম কাট (−10%)', goal_main:'রক্ষণাবেক্ষণ', goal_g10:'লিন বাল্ক (+10%)', goal_g20:'আক্রমণাত্মক বাল্ক (+20%)',
+    btn_calc:'আমার ম্যাক্রো গণনা করুন', btn_reset:'রিসেট', btn_pdf:'PDF', btn_share:'শেয়ার',
+    ip_title:'ভারতীয় প্রোটিন উৎস (প্রতি 100g)',
+    res_label:'দৈনিক ক্যালরি লক্ষ্য', m_protein:'প্রোটিন', m_carbs:'কার্বস', m_fats:'চর্বি',
+    ppk_label:'💪 প্রতি kg শরীর ওজনে প্রোটিন:', mc_pro:'প্রোটিন kcal', mc_carb:'কার্ব kcal', mc_fat:'চর্বি kcal', mc_water:'জল/দিন',
+    tab_meals:'🍽️ খাবার', tab_chart:'📊 চার্ট', tab_hist:'📋 ইতিহাস',
+    no_hist:'এখনও কোনো ইতিহাস নেই। আপনার ম্যাক্রো গণনা করুন!',
+    ai_title:'পুষ্টি AI কোচ', ai_online:'অনলাইন',
+    ai_welcome:'<strong>নমস্কার! 👋</strong><br><br>আমি আপনার পুষ্টি AI কোচ — ভারতীয় ও আন্তর্জাতিক খাবার সম্পর্কে প্রশিক্ষিত। পনির, ডাল, সয়া চাঙ্ক, ভারতীয় খাবারের পরিকল্পনা, নিরামিষ প্রোটিন লক্ষ্য বা উৎসবের খাদ্য কৌশল সম্পর্কে জিজ্ঞাসা করুন।<br><br>প্রথমে উপরে আপনার ম্যাক্রো গণনা করুন।',
+    faq_title:'সাধারণ প্রশ্নোত্তর',
+    faq_q1:'ভারতীয়দের কত প্রোটিন দরকার?',
+    faq_a1:'সাধারণ স্বাস্থ্যের জন্য: <strong>0.8–1.0g/kg</strong>। পেশী লাভ বা চর্বি হ্রাসের জন্য: <strong>1.6–2.2g/kg</strong>। ঐতিহ্যবাহী ভারতীয় খাদ্য প্রায়শই প্রোটিন-হালকা — 70kg ব্যক্তির জন্য এটি <strong>112–154g প্রোটিন/দিন</strong>। সেরা ভারতীয় উৎস: পনির (18g/100g), সয়া চাঙ্ক (52g/100g), ডাল (9g/কাপ), দই (11g/100g), ডিম, চিকেন, মাছ।',
+    faq_q2:'নিরামিষরা কি প্রোটিন লক্ষ্য পূরণ করতে পারে?',
+    faq_a2:'<strong>হ্যাঁ, পরিকল্পনার সাথে।</strong> উৎস: পনির (18g/100g), সয়া চাঙ্ক (52g/100g), ডাল (9g/কাপ), রাজমা (13g/কাপ), দই (11g/100g), গ্রিক দই (10g/100g), বেসন (22g/100g), স্প্রাউট (24g/100g)। <strong>ডাল+ভাত, রুটি+পনির, বা সয়া+দই</strong> একত্রিত করুন যাতে সম্পূর্ণ অ্যামিনো অ্যাসিড প্রোফাইল পাওয়া যায়। প্রয়োজনে হুই প্রোটিন সাহায্য করে।',
+    faq_q3:'ভারতীয়দের জন্য কোন ডায়েট প্রোটোকল সেরা?',
+    faq_a3:'<strong>সুষম (30/40/30)</strong> বেশিরভাগের জন্য কাজ করে। <strong>হাই প্রোটিন (40/30/30)</strong> শক্তি প্রশিক্ষণকারী ভারতীয়দের জন্য আদর্শ। <strong>ভূমধ্যসাগরীয় (25/45/30)</strong> হৃদরোগ এবং ডায়াবেটিস প্রতিরোধের জন্য সবচেয়ে শক্তিশালী প্রমাণ রয়েছে — উচ্চ ডায়াবেটিস ঝুঁকি সহ ভারতীয়দের জন্য গুরুত্বপূর্ণ। <strong>কিটো</strong> নিরামিষদের জন্য কঠিন কিন্তু মৃগী/কিছু বিপাকীয় অবস্থার জন্য কাজ করতে পারে।',
+    faq_q4:'ভারতীয় উৎসব এবং সামাজিক খাওয়া সম্পর্কে কী?',
+    faq_a4:'উৎসব (দিওয়ালি, বিয়ে) অনিবার্য। পরিকল্পনা: <strong>ইভেন্টের আগে হাই-প্রোটিন প্রাতঃরাশ + মধ্যাহ্নভোজ</strong>, পছন্দের খাবারের মধ্যম অংশ, যদি বেছে নিতে হয় তবে মিষ্টি এড়িয়ে যান। একদিন বেশি খাওয়া অগ্রগতি নষ্ট করবে না — অন্য 6 দিন বেশি গুরুত্বপূর্ণ।',
+    faq_q5:'আমি কি ভারতীয় খাবারে জোন ডায়েট করতে পারি?',
+    faq_a5:'হ্যাঁ। জোন <strong>30/40/30</strong> যেখানে 40% কার্ব (অধিকাংশ লো-GI) এর উপর জোর দেওয়া হয়। ভারতীয় সংস্করণ: রুটি + ডাল + দই + সবজি (ব্লক-সুষম), মিলেট রুটি + পনির + সালাদ, বা ভাত + চিকেন + ঘি। <strong>লো-GI কার্বকে অগ্রাধিকার দিন</strong> (মিলেট, ব্রাউন রাইস) সাদা ভাত/ময়দার চেয়ে।',
+    faq_q6:'আমার কি সাপ্লিমেন্ট দরকার?',
+    faq_a6:'<strong>প্রথমে খাদ্য।</strong> বিবেচনা করুন: হুই প্রোটিন (যদি ভারতীয় নিরামিষ ডায়েটে 1.6g/kg অর্জন কঠিন হয়), B12 (কঠোর ভেগান/নিরামিষ), ভিটামিন D (70–90% ভারতীয়দের ঘাটতি), ওমেগা-3 (যদি মাছ না থাকে), আয়রন (মাসিকের নিরামিষ মহিলারা)। সাপ্লিমেন্ট শুরু করার আগে ডাক্তারের সাথে পরামর্শ করুন।',
+    faq_q7:'BMR সূত্র কতটা সঠিক?',
+    faq_a7:'মিফলিন-সেন্ট জিওর বেশিরভাগ মানুষের জন্য <strong>±10%</strong> এর মধ্যে সঠিক। ব্যক্তিগত বিপাক জেনেটিক্স, পেশী ভর, থাইরয়েড ফাংশন এবং ওষুধের উপর নির্ভর করে পরিবর্তিত হয়। 2-4 সপ্তাহে বাস্তব ফলাফলের ভিত্তিতে ম্যাক্রো সামঞ্জস্য করুন।',
+    faq_q8:'আমার কি ম্যাক্রো সঠিকভাবে পূরণ করতে হবে?',
+    faq_a8:'প্রোটিনে <strong>±5g</strong> এবং কার্ব/চর্বিতে ±10g লক্ষ্য রাখুন। সপ্তাহের ধরে ধারাবাহিকতা দৈনিক নির্ভুলতার চেয়ে বেশি গুরুত্বপূর্ণ। প্রথমে প্রোটিনকে অগ্রাধিকার দিন, তারপর অবশিষ্ট ক্যালরি কার্ব এবং চর্বি দিয়ে পূরণ করুন।',
+    disc_title:'চিকিৎসা দাবিত্যাগ',
+    disc_1:'এই ম্যাক্রো ক্যালকুলেটর <strong>শুধুমাত্র শিক্ষামূলক এবং তথ্যমূলক উদ্দেশ্যে</strong>। ক্যালরি এবং ম্যাক্রোনিউট্রিয়েন্ট লক্ষ্য মিফলিন-সেন্ট জিওর সমীকরণ এবং জনসংখ্যার গড়ের উপর ভিত্তি করে অনুমান। ব্যক্তিগত চাহিদা জেনেটিক্স, চিকিৎসা অবস্থা, ওষুধ এবং কার্যকলাপের ধরন অনুযায়ী পরিবর্তিত হয়।',
+    disc_2:'এই টুল পেশাদার চিকিৎসা পরামর্শ, নিবন্ধিত ডায়েটিশিয়ান পরামর্শ, বা খাওয়ার ব্যাধি, ডায়াবেটিস, কিডনি রোগ, বা অন্যান্য বিপাকীয় অবস্থার চিকিৎসার <strong>বিকল্প নয়</strong>। কোনো নতুন ডায়েট শুরু করার আগে স্বাস্থ্যসেবা প্রদানকারীর সাথে পরামর্শ করুন, বিশেষত যদি আপনি গর্ভবতী, স্তন্যদান করছেন, বা দীর্ঘস্থায়ী অসুস্থতা পরিচালনা করছেন।',
+    f_priv:'গোপনীয়তা', f_terms:'শর্তাবলী', f_report:'সমস্যা রিপোর্ট',
+    ip_1:'<strong>পনির:</strong> 18g প্রোটিন, 3g কার্ব, 20g চর্বি',
+    ip_2:'<strong>সয়া চাঙ্ক (শুকনো):</strong> 52g প্রোটিন, 33g কার্ব, 0.5g চর্বি',
+    ip_3:'<strong>ডাল (রান্না, 1 কাপ):</strong> 9g প্রোটিন, 20g কার্ব, 0.4g চর্বি',
+    ip_4:'<strong>রাজমা (রান্না, 1 কাপ):</strong> 15g প্রোটিন, 40g কার্ব, 0.2g চর্বি',
+    ip_5:'<strong>দই (100g):</strong> 11g প্রোটিন, 4g কার্ব, 4g চর্বি',
+    ip_6:'<strong>ডিম (1 বড়):</strong> 6g প্রোটিন, 0.6g কার্ব, 5g চর্বি',
+    ip_7:'<strong>চিকেন ব্রেস্ট (100g):</strong> 31g প্রোটিন, 0g কার্ব, 3.6g চর্বি',
+    ip_8:'<strong>বেসন (100g):</strong> 22g প্রোটিন, 58g কার্ব, 5g চর্বি',
+    meal_breakfast:'🌅 প্রাতঃরাশ', meal_snack1:'🥤 স্ন্যাক', meal_lunch:'🍽️ মধ্যাহ্নভোজ', meal_snack2:'🍎 স্ন্যাক', meal_dinner:'🌙 রাতের খাবার',
+    kcal_label:'kcal', protein_label:'প্রোটিন'
+  },
+  ta: {
+    nav_home:'முகப்பு', nav_tdee:'TDEE', nav_def:'பற்றாக்குறை', nav_keto:'கீட்டோ', nav_macros:'மேக்ரோ',
+    hero_title:'🎯 மேக்ரோ கால்குலேட்டர் புரோ',
+    hero_subtitle:'<strong>இந்திய உணவு தரவுத்தளம்</strong> (பருப்பு, பனீர், ரொட்டி, சிறுதானியங்கள்) உடன் துல்லியமான ஊட்டச்சத்து, 6 உணவு நெறிமுறைகள், உணவு வகை அடிப்படையிலான உணவுத் திட்டங்கள் மற்றும் AI ஊட்டச்சத்து பயிற்சியாளர்.',
+    b_region:'இந்தியா + சர்வதேசம்', b_formula:'மிஃப்லின்-செயின்ட் ஜியோர்', b_food:'இந்திய உணவுகள்', b_ai:'AI பயிற்சியாளர்', b_priv:'100% தனிப்பட்டது',
+    priv_text:'அனைத்து கணக்கீடுகளும் உங்கள் உலாவியில் இயங்குகின்றன. தரவு உங்கள் சாதனத்தை விட்டு வெளியேறாது.',
+    lbl_region:'பிராந்தியம்:', r_india:'🇮🇳 இந்தியா (பருப்பு, பனீர், ரொட்டி, சிறுதானியங்கள்)', r_intl:'🌍 சர்வதேசம் (மேற்கத்திய)',
+    sec_profile:'உங்கள் சுயவிவரம்', u_metric:'மெட்ரிக்', u_imperial:'இம்பீரியல்',
+    lbl_diet_type:'உணவு வகை', diet_type_note:'(இந்தியர்களுக்கு அவசியம்)',
+    dt_veg:'🥬 சைவம்', dt_egg:'🥚 முட்டை-சைவம்', dt_nonveg:'🍗 அசைவம்', dt_vegan:'🌱 வீகன்',
+    lbl_diet_protocol:'உணவு நெறிமுறை',
+    dc_bal:'சமநிலை', dc_hp:'அதிக புரதம்', dc_lc:'குறை கார்ப்', dc_keto:'கீட்டோ', dc_med:'மத்திய தரைக்கடல்', dc_zone:'மண்டலம்',
+    lbl_gender:'பாலினம்', g_male:'ஆண்', g_female:'பெண்',
+    lbl_age:'வயது', lbl_weight_kg:'எடை (kg)', lbl_height_cm:'உயரம் (cm)', lbl_weight_lbs:'எடை (lbs)', lbl_height_ftin:'உயரம் (ft, in)',
+    lbl_activity:'செயல்பாட்டு நிலை',
+    act_0:'அமர்ந்திருத்தல் (உடற்பயிற்சி இல்லை)', act_1:'இலகு (1-3 நாட்கள்/வாரம்)', act_2:'மிதமானது (3-5 நாட்கள்/வாரம்)', act_3:'செயலில் (6-7 நாட்கள்/வாரம்)', act_4:'மிக செயலில் (தினசரி தீவிரம்)',
+    lbl_goal:'இலக்கு',
+    goal_l20:'ஆக்கிரமிப்பு கட் (−20%)', goal_l10:'மிதமான கட் (−10%)', goal_main:'பராமரிப்பு', goal_g10:'லீன் பல்க் (+10%)', goal_g20:'ஆக்கிரமிப்பு பல்க் (+20%)',
+    btn_calc:'என் மேக்ரோக்களைக் கணக்கிடுங்கள்', btn_reset:'மீட்டமை', btn_pdf:'PDF', btn_share:'பகிர்',
+    ip_title:'இந்திய புரத மூலங்கள் (100g க்கு)',
+    res_label:'தினசரி கலோரி இலக்கு', m_protein:'புரதம்', m_carbs:'கார்ப்', m_fats:'கொழுப்பு',
+    ppk_label:'💪 ஒரு kg உடல் எடைக்கு புரதம்:', mc_pro:'புரதம் kcal', mc_carb:'கார்ப் kcal', mc_fat:'கொழுப்பு kcal', mc_water:'நீர்/நாள்',
+    tab_meals:'🍽️ உணவுகள்', tab_chart:'📊 விளக்கப்படம்', tab_hist:'📋 வரலாறு',
+    no_hist:'இன்னும் வரலாறு இல்லை. உங்கள் மேக்ரோக்களைக் கணக்கிடுங்கள்!',
+    ai_title:'ஊட்டச்சத்து AI பயிற்சியாளர்', ai_online:'ஆன்லைன்',
+    ai_welcome:'<strong>வணக்கம்! 👋</strong><br><br>நான் உங்கள் ஊட்டச்சத்து AI பயிற்சியாளர் — இந்திய மற்றும் சர்வதேச உணவுகளில் பயிற்சி பெற்றவர். பனீர், பருப்பு, சோயா சங்க்ஸ், இந்திய உணவுத் திட்டங்கள், சைவ புரத இலக்குகள் அல்லது பண்டிகை உணவு உத்திகள் பற்றி கேளுங்கள்.<br><br>முதலில் மேலே உங்கள் மேக்ரோக்களைக் கணக்கிடுங்கள்.',
+    faq_title:'அடிக்கடி கேட்கப்படும் கேள்விகள்',
+    faq_q1:'இந்தியர்களுக்கு எவ்வளவு புரதம் தேவை?',
+    faq_a1:'பொது ஆரோக்கியத்திற்கு: <strong>0.8–1.0g/kg</strong>. தசை வளர்ச்சி அல்லது கொழுப்பு இழப்புக்கு: <strong>1.6–2.2g/kg</strong>. பாரம்பரிய இந்திய உணவுகள் பெரும்பாலும் புரதம் குறைவாக இருக்கும் — 70kg நபருக்கு <strong>112–154g புரதம்/நாள்</strong>. சிறந்த இந்திய மூலங்கள்: பனீர் (18g/100g), சோயா சங்க்ஸ் (52g/100g), பருப்பு (9g/கப்), தயிர் (11g/100g), முட்டை, சிக்கன், மீன்.',
+    faq_q2:'சைவர்கள் புரத இலக்குகளை அடைய முடியுமா?',
+    faq_a2:'<strong>ஆம், திட்டமிடலுடன்.</strong> மூலங்கள்: பனீர் (18g/100g), சோயா சங்க்ஸ் (52g/100g), பருப்பு (9g/கப்), ராஜ்மா (13g/கப்), தயிர் (11g/100g), கிரேக்கம் யோகர்ட் (10g/100g), கடலை மாவு (22g/100g), முளைகள் (24g/100g). <strong>பருப்பு+அரிசி, ரொட்டி+பனீர், அல்லது சோயா+தயிர்</strong> ஆகியவற்றை இணைக்கவும். தேவைப்பட்டால் வீ புரதம் உதவுகிறது.',
+    faq_q3:'இந்தியர்களுக்கு எந்த உணவு நெறிமுறை சிறந்தது?',
+    faq_a3:'<strong>சமநிலை (30/40/30)</strong> பெரும்பாலானவர்களுக்கு வேலை செய்கிறது. <strong>அதிக புரதம் (40/30/30)</strong> வலிமை பயிற்சி செய்யும் இந்தியர்களுக்கு சிறந்தது. <strong>மத்திய தரைக்கடல் (25/45/30)</strong> இதய ஆரோக்கியம் மற்றும் நீரிழிவு தடுப்புக்கு வலுவான ஆதாரங்களைக் கொண்டுள்ளது — அதிக நீரிழிவு ஆபத்து உள்ள இந்தியர்களுக்கு முக்கியம். <strong>கீட்டோ</strong> சைவர்களுக்கு கடினம் ஆனால் வலிப்பு/சில வளர்சிதை மாற்ற நிலைகளுக்கு வேலை செய்யலாம்.',
+    faq_q4:'இந்திய பண்டிகைகள் மற்றும் சமூக உணவு பற்றி என்ன?',
+    faq_a4:'பண்டிகைகள் (தீபாவளி, திருமணங்கள்) தவிர்க்க முடியாதவை. திட்டம்: <strong>நிகழ்வுக்கு முன் அதிக புரத காலை உணவு + மதிய உணவு</strong>, பிடித்த உணவுகளின் மிதமான பகுதிகள், தேர்வு செய்ய வேண்டுமென்றால் இனிப்புகளைத் தவிர்க்கவும். ஒரு நாள் அதிகமாக சாப்பிடுவது முன்னேற்றத்தை அழிக்காது — மற்ற 6 நாட்கள் முக்கியம்.',
+    faq_q5:'இந்திய உணவுடன் மண்டல உணவை செய்ய முடியுமா?',
+    faq_a5:'ஆம். மண்டலம் <strong>30/40/30</strong> இதில் 40% கார்ப் (பெரும்பாலும் குறைந்த GI) மீது கவனம். இந்திய பதிப்பு: ரொட்டி + பருப்பு + தயிர் + காய்கறி (தொகுதி-சமநிலை), சிறுதானிய ரொட்டி + பனீர் + சாலட், அல்லது அரிசி + சிக்கன் + நெய். <strong>குறைந்த GI கார்ப்களுக்கு முன்னுரிமை</strong> (சிறுதானியங்கள், கைக்குத்தல் அரிசி) வெள்ளை அரிசி/மைதாவை விட.',
+    faq_q6:'எனக்கு சப்ளிமெண்ட்ஸ் தேவையா?',
+    faq_a6:'<strong>முதலில் உணவு.</strong> கருத்தில் கொள்ளவும்: வீ புரதம் (இந்திய சைவ உணவில் 1.6g/kg அடைய கடினம்), B12 (கடுமையான வீகன்/சைவம்), வைட்டமின் D (70–90% இந்தியர்களுக்கு குறைபாடு), ஒமேகா-3 (மீன் இல்லையென்றால்), இரும்பு (மாதவிடாய் சைவ பெண்கள்). சப்ளிமெண்ட்ஸ் தொடங்குவதற்கு முன் மருத்துவரை அணுகவும்.',
+    faq_q7:'BMR சூத்திரம் எவ்வளவு துல்லியமானது?',
+    faq_a7:'மிஃப்லின்-செயின்ட் ஜியோர் பெரும்பாலான மக்களுக்கு <strong>±10%</strong> வரம்பிற்குள் துல்லியமானது. தனிப்பட்ட வளர்சிதை மாற்றம் மரபணு, தசை நிறை, தைராய்டு செயல்பாடு மற்றும் மருந்துகளைப் பொறுத்து மாறுபடும். 2-4 வாரங்களில் உண்மையான முடிவுகளின் அடிப்படையில் மேக்ரோக்களை சரிசெய்யவும்.',
+    faq_q8:'என் மேக்ரோக்களை சரியாக பூர்த்தி செய்ய வேண்டுமா?',
+    faq_a8:'புரதத்தில் <strong>±5g</strong> மற்றும் கார்ப்/கொழுப்பில் ±10g இலக்கு வைக்கவும். வாரங்களில் நிலைத்தன்மை தினசரி துல்லியத்தை விட முக்கியம். முதலில் புரதத்திற்கு முன்னுரிமை கொடுங்கள், பின்னர் மீதமுள்ள கலோரிகளை கார்ப் மற்றும் கொழுப்பால் நிரப்பவும்.',
+    disc_title:'மருத்துவ மறுப்பு',
+    disc_1:'இந்த மேக்ரோ கால்குலேட்டர் <strong>கல்வி மற்றும் தகவல் நோக்கங்களுக்கு மட்டுமே</strong>. கலோரி மற்றும் மேக்ரோநியூட்ரியண்ட் இலக்குகள் மிஃப்லின்-செயின்ட் ஜியோர் சமன்பாடு மற்றும் மக்கள்தொகை சராசரிகளின் அடிப்படையில் மதிப்பீடுகள். தனிப்பட்ட தேவைகள் மரபணு, மருத்துவ நிலைகள், மருந்துகள் மற்றும் செயல்பாட்டு முறைகளைப் பொறுத்து மாறுபடும்.',
+    disc_2:'இந்தக் கருவி தொழில்முறை மருத்துவ ஆலோசனை, பதிவு செய்யப்பட்ட உணவியல் நிபுணர் ஆலோசனை, அல்லது உணவுக் கோளாறுகள், நீரிழிவு, சிறுநீரக நோய் அல்லது பிற வளர்சிதை மாற்ற நிலைகளுக்கான சிகிச்சைக்கு <strong>மாற்றாக அல்ல</strong>. புதிய உணவைத் தொடங்குவதற்கு முன் சுகாதார வழங்குநரை அணுகவும், குறிப்பாக நீங்கள் கர்ப்பமாக இருந்தால், தாய்ப்பால் கொடுத்தால், அல்லது நாள்பட்ட நோயை நிர்வகித்தால்.',
+    f_priv:'தனியுரிமை', f_terms:'விதிமுறைகள்', f_report:'சிக்கலைப் புகாரளிக்கவும்',
+    ip_1:'<strong>பனீர்:</strong> 18g புரதம், 3g கார்ப், 20g கொழுப்பு',
+    ip_2:'<strong>சோயா சங்க்ஸ் (உலர்):</strong> 52g புரதம், 33g கார்ப், 0.5g கொழுப்பு',
+    ip_3:'<strong>பருப்பு (சமைத்த, 1 கப்):</strong> 9g புரதம், 20g கார்ப், 0.4g கொழுப்பு',
+    ip_4:'<strong>ராஜ்மா (சமைத்த, 1 கப்):</strong> 15g புரதம், 40g கார்ப், 0.2g கொழுப்பு',
+    ip_5:'<strong>தயிர் (100g):</strong> 11g புரதம், 4g கார்ப், 4g கொழுப்பு',
+    ip_6:'<strong>முட்டை (1 பெரியது):</strong> 6g புரதம், 0.6g கார்ப், 5g கொழுப்பு',
+    ip_7:'<strong>சிக்கன் மார்பு (100g):</strong> 31g புரதம், 0g கார்ப், 3.6g கொழுப்பு',
+    ip_8:'<strong>கடலை மாவு (100g):</strong> 22g புரதம், 58g கார்ப், 5g கொழுப்பு',
+    meal_breakfast:'🌅 காலை உணவு', meal_snack1:'🥤 சிற்றுண்டி', meal_lunch:'🍽️ மதிய உணவு', meal_snack2:'🍎 சிற்றுண்டி', meal_dinner:'🌙 இரவு உணவு',
+    kcal_label:'kcal', protein_label:'புரதம்'
+  },
+  te: {
+    nav_home:'హోమ్', nav_tdee:'TDEE', nav_def:'లోటు', nav_keto:'కీటో', nav_macros:'మ్యాక్రోలు',
+    hero_title:'🎯 మ్యాక్రో కాలిక్యులేటర్ ప్రో',
+    hero_subtitle:'<strong>భారతీయ ఆహార డేటాబేస్</strong> (పప్పు, పనీర్, రొట్టె, చిరుధాన్యాలు) తో ఖచ్చితమైన పోషకాహారం, 6 డైట్ ప్రోటోకాల్‌లు, డైట్-టైప్ ఆధారిత భోజన ప్రణాళికలు మరియు AI పోషకాహార కోచ్.',
+    b_region:'భారతదేశం + అంతర్జాతీయ', b_formula:'మిఫ్లిన్-సెయింట్ జియోర్', b_food:'భారతీయ ఆహారాలు', b_ai:'AI కోచ్', b_priv:'100% ప్రైవేట్',
+    priv_text:'అన్ని గణనలు మీ బ్రౌజర్‌లో నడుస్తాయి. డేటా మీ పరికరాన్ని ఎప్పుడూ వదిలిపోదు.',
+    lbl_region:'ప్రాంతం:', r_india:'🇮🇳 భారతదేశం (పప్పు, పనీర్, రొట్టె, చిరుధాన్యాలు)', r_intl:'🌍 అంతర్జాతీయ (పాశ్చాత్య)',
+    sec_profile:'మీ ప్రొఫైల్', u_metric:'మెట్రిక్', u_imperial:'ఇంపీరియల్',
+    lbl_diet_type:'ఆహార రకం', diet_type_note:'(భారతీయులకు అవసరం)',
+    dt_veg:'🥬 శాకాహారం', dt_egg:'🥚 గుడ్డు-శాకాహారం', dt_nonveg:'🍗 మాంసాహారం', dt_vegan:'🌱 వీగన్',
+    lbl_diet_protocol:'ఆహార ప్రోటోకాల్',
+    dc_bal:'సమతుల్యం', dc_hp:'అధిక ప్రోటీన్', dc_lc:'తక్కువ కార్బ్', dc_keto:'కీటో', dc_med:'మధ్యధరా', dc_zone:'జోన్',
+    lbl_gender:'లింగం', g_male:'పురుషుడు', g_female:'స్త్రీ',
+    lbl_age:'వయస్సు', lbl_weight_kg:'బరువు (kg)', lbl_height_cm:'ఎత్తు (cm)', lbl_weight_lbs:'బరువు (lbs)', lbl_height_ftin:'ఎత్తు (ft, in)',
+    lbl_activity:'కార్యకలాప స్థాయి',
+    act_0:'నిశ్చలం (వ్యాయామం లేదు)', act_1:'తేలిక (1-3 రోజులు/వారం)', act_2:'మితమైనది (3-5 రోజులు/వారం)', act_3:'చురుకుగా (6-7 రోజులు/వారం)', act_4:'చాలా చురుకుగా (రోజువారీ తీవ్రం)',
+    lbl_goal:'లక్ష్యం',
+    goal_l20:'దూకుడు కట్ (−20%)', goal_l10:'మితమైన కట్ (−10%)', goal_main:'నిర్వహణ', goal_g10:'లీన్ బల్క్ (+10%)', goal_g20:'దూకుడు బల్క్ (+20%)',
+    btn_calc:'నా మ్యాక్రోలను లెక్కించండి', btn_reset:'రీసెట్', btn_pdf:'PDF', btn_share:'షేర్',
+    ip_title:'భారతీయ ప్రోటీన్ మూలాలు (100g కి)',
+    res_label:'రోజువారీ కేలరీ లక్ష్యం', m_protein:'ప్రోటీన్', m_carbs:'కార్బ్‌లు', m_fats:'కొవ్వులు',
+    ppk_label:'💪 ప్రతి kg శరీర బరువుకు ప్రోటీన్:', mc_pro:'ప్రోటీన్ kcal', mc_carb:'కార్బ్ kcal', mc_fat:'కొవ్వు kcal', mc_water:'నీరు/రోజు',
+    tab_meals:'🍽️ భోజనాలు', tab_chart:'📊 చార్ట్', tab_hist:'📋 చరిత్ర',
+    no_hist:'ఇంకా చరిత్ర లేదు. మీ మ్యాక్రోలను లెక్కించండి!',
+    ai_title:'పోషకాహార AI కోచ్', ai_online:'ఆన్‌లైన్',
+    ai_welcome:'<strong>నమస్కారం! 👋</strong><br><br>నేను మీ పోషకాహార AI కోచ్ — భారతీయ మరియు అంతర్జాతీయ ఆహారాలపై శిక్షణ పొందాను. పనీర్, పప్పు, సోయా ఛంక్స్, భారతీయ భోజన ప్రణాళికలు, శాకాహార ప్రోటీన్ లక్ష్యాలు లేదా పండుగ ఆహార వ్యూహాల గురించి అడగండి.<br><br>మొదట పైన మీ మ్యాక్రోలను లెక్కించండి.',
+    faq_title:'తరచుగా అడిగే ప్రశ్నలు',
+    faq_q1:'భారతీయులకు ఎంత ప్రోటీన్ కావాలి?',
+    faq_a1:'సాధారణ ఆరోగ్యానికి: <strong>0.8–1.0g/kg</strong>. కండరాల పెరుగుదల లేదా కొవ్వు నష్టానికి: <strong>1.6–2.2g/kg</strong>. సాంప్రదాయ భారతీయ ఆహారాలు తరచుగా ప్రోటీన్ తక్కువగా ఉంటాయి — 70kg వ్యక్తికి ఇది <strong>112–154g ప్రోటీన్/రోజు</strong>. ఉత్తమ భారతీయ మూలాలు: పనీర్ (18g/100g), సోయా ఛంక్స్ (52g/100g), పప్పు (9g/కప్), పెరుగు (11g/100g), గుడ్లు, చికెన్, చేపలు.',
+    faq_q2:'శాకాహారులు ప్రోటీన్ లక్ష్యాలను చేరుకోగలరా?',
+    faq_a2:'<strong>అవును, ప్రణాళికతో.</strong> మూలాలు: పనీర్ (18g/100g), సోయా ఛంక్స్ (52g/100g), పప్పు (9g/కప్), రాజ్మా (13g/కప్), పెరుగు (11g/100g), గ్రీక్ యోగర్ట్ (10g/100g), బేసన్ (22g/100g), మొలకలు (24g/100g). <strong>పప్పు+అన్నం, రొట్టె+పనీర్, లేదా సోయా+పెరుగు</strong> కలపండి. అవసరమైతే వే ప్రోటీన్ సహాయపడుతుంది.',
+    faq_q3:'భారతీయులకు ఏ డైట్ ప్రోటోకాల్ ఉత్తమం?',
+    faq_a3:'<strong>సమతుల్యం (30/40/30)</strong> చాలా మందికి పనిచేస్తుంది. <strong>అధిక ప్రోటీన్ (40/30/30)</strong> శక్తి శిక్షణ చేసే భారతీయులకు ఆదర్శం. <strong>మధ్యధరా (25/45/30)</strong> హృదయ ఆరోగ్యం మరియు డయాబెటిస్ నివారణకు బలమైన ఆధారాలు ఉన్నాయి — అధిక డయాబెటిస్ ప్రమాదం ఉన్న భారతీయులకు కీలకం. <strong>కీటో</strong> శాకాహారులకు కష్టం కానీ మూర్ఛ/కొన్ని జీవక్రియ పరిస్థితులకు పనిచేయవచ్చు.',
+    faq_q4:'భారతీయ పండుగలు మరియు సామాజిక భోజనం గురించి ఏమిటి?',
+    faq_a4:'పండుగలు (దీపావళి, వివాహాలు) తప్పించుకోలేము. ప్రణాళిక: <strong>ఈవెంట్‌కు ముందు అధిక ప్రోటీన్ అల్పాహారం + మధ్యాహ్న భోజనం</strong>, ఇష్టమైన వంటకాల మితమైన భాగాలు, ఎంచుకోవాల్సి వస్తే స్వీట్లను వదిలేయండి. ఒక రోజు ఎక్కువగా తినడం పురోగతిని నాశనం చేయదు — మిగిలిన 6 రోజులు ముఖ్యం.',
+    faq_q5:'భారతీయ ఆహారంతో జోన్ డైట్ చేయవచ్చా?',
+    faq_a5:'అవును. జోన్ <strong>30/40/30</strong> ఇందులో 40% కార్బ్‌లు (ఎక్కువగా తక్కువ GI) పై దృష్టి. భారతీయ వెర్షన్: రొట్టె + పప్పు + పెరుగు + కూర (బ్లాక్-సమతుల్యం), చిరుధాన్య రొట్టె + పనీర్ + సలాడ్, లేదా అన్నం + చికెన్ + నెయ్యి. <strong>తక్కువ GI కార్బ్‌లకు ప్రాధాన్యత ఇవ్వండి</strong> (చిరుధాన్యాలు, బ్రౌన్ రైస్) తెల్ల అన్నం/మైదా కంటే.',
+    faq_q6:'నాకు సప్లిమెంట్లు అవసరమా?',
+    faq_a6:'<strong>మొదట ఆహారం.</strong> పరిగణించండి: వే ప్రోటీన్ (భారతీయ శాకాహార ఆహారంలో 1.6g/kg చేరుకోవడం కష్టమైతే), B12 (కఠినమైన వీగన్/శాకాహారం), విటమిన్ D (70–90% భారతీయులకు లోపం), ఒమేగా-3 (చేపలు లేకపోతే), ఇనుము (రుతుస్రావం శాకాహార మహిళలు). సప్లిమెంట్లు ప్రారంభించే ముందు వైద్యుడిని సంప్రదించండి.',
+    faq_q7:'BMR సూత్రం ఎంత ఖచ్చితమైనది?',
+    faq_a7:'మిఫ్లిన్-సెయింట్ జియోర్ చాలా మందికి <strong>±10%</strong> లోపు ఖచ్చితమైనది. వ్యక్తిగత జీవక్రియ జన్యువులు, కండర ద్రవ్యరాశి, థైరాయిడ్ పనితీరు మరియు మందుల ఆధారంగా మారుతుంది. 2-4 వారాల్లో వాస్తవ ఫలితాల ఆధారంగా మ్యాక్రోలను సర్దుబాటు చేయండి.',
+    faq_q8:'నా మ్యాక్రోలను ఖచ్చితంగా చేరుకోవాలా?',
+    faq_a8:'ప్రోటీన్‌లో <strong>±5g</strong> మరియు కార్బ్/కొవ్వులో ±10g లక్ష్యంగా పెట్టుకోండి. వారాల పాటు స్థిరత్వం రోజువారీ ఖచ్చితత్వం కంటే ముఖ్యం. మొదట ప్రోటీన్‌కు ప్రాధాన్యత ఇవ్వండి, తర్వాత మిగిలిన కేలరీలను కార్బ్ మరియు కొవ్వులతో నింపండి.',
+    disc_title:'వైద్య నిరాకరణ',
+    disc_1:'ఈ మ్యాక్రో కాలిక్యులేటర్ <strong>విద్యా మరియు సమాచార ప్రయోజనాల కోసం మాత్రమే</strong>. కేలరీ మరియు మ్యాక్రోన్యూట్రియెంట్ లక్ష్యాలు మిఫ్లిన్-సెయింట్ జియోర్ సమీకరణం మరియు జనాభా సగటుల ఆధారంగా అంచనాలు. వ్యక్తిగత అవసరాలు జన్యువులు, వైద్య పరిస్థితులు, మందులు మరియు కార్యకలాప నమూనాల ఆధారంగా మారుతాయి.',
+    disc_2:'ఈ సాధనం వృత్తిపరమైన వైద్య సలహా, నమోదిత డైటీషియన్ సంప్రదింపు, లేదా తినే రుగ్మతలు, డయాబెటిస్, కిడ్నీ వ్యాధి లేదా ఇతర జీవక్రియ పరిస్థితుల చికిత్సకు <strong>ప్రత్యామ్నాయం కాదు</strong>. కొత్త డైట్ ప్రారంభించే ముందు ఆరోగ్య సేవా ప్రదాతను సంప్రదించండి, ముఖ్యంగా మీరు గర్భవతి అయితే, స్తన్యం ఇస్తుంటే, లేదా దీర్ఘకాలిక అనారోగ్యాన్ని నిర్వహిస్తుంటే.',
+    f_priv:'గోప్యత', f_terms:'నిబంధనలు', f_report:'సమస్యను నివేదించండి',
+    ip_1:'<strong>పనీర్:</strong> 18g ప్రోటీన్, 3g కార్బ్, 20g కొవ్వు',
+    ip_2:'<strong>సోయా ఛంక్స్ (పొడి):</strong> 52g ప్రోటీన్, 33g కార్బ్, 0.5g కొవ్వు',
+    ip_3:'<strong>పప్పు (వండిన, 1 కప్):</strong> 9g ప్రోటీన్, 20g కార్బ్, 0.4g కొవ్వు',
+    ip_4:'<strong>రాజ్మా (వండిన, 1 కప్):</strong> 15g ప్రోటీన్, 40g కార్బ్, 0.2g కొవ్వు',
+    ip_5:'<strong>పెరుగు (100g):</strong> 11g ప్రోటీన్, 4g కార్బ్, 4g కొవ్వు',
+    ip_6:'<strong>గుడ్లు (1 పెద్దది):</strong> 6g ప్రోటీన్, 0.6g కార్బ్, 5g కొవ్వు',
+    ip_7:'<strong>చికెన్ బ్రెస్ట్ (100g):</strong> 31g ప్రోటీన్, 0g కార్బ్, 3.6g కొవ్వు',
+    ip_8:'<strong>బేసన్ (100g):</strong> 22g ప్రోటీన్, 58g కార్బ్, 5g కొవ్వు',
+    meal_breakfast:'🌅 అల్పాహారం', meal_snack1:'🥤 స్నాక్', meal_lunch:'🍽️ మధ్యాహ్న భోజనం', meal_snack2:'🍎 స్నాక్', meal_dinner:'🌙 రాత్రి భోజనం',
+    kcal_label:'kcal', protein_label:'ప్రోటీన్'
+  }
+};
+
+function applyTranslations(lang) {
+  var t = I18N[lang] || I18N.en;
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+  renderIndianProteinList();
+}
+
+function renderIndianProteinList() {
+  var t = I18N[currentLang] || I18N.en;
+  var ul = document.getElementById('indianProteinList');
+  if (!ul) return;
+  ul.innerHTML = ['ip_1','ip_2','ip_3','ip_4','ip_5','ip_6','ip_7','ip_8'].map(function(k){
+    return '<li>' + (t[k] || '') + '</li>';
+  }).join('');
+}
+
+/* ============================================
+   THEME
    ============================================ */
 function initTheme() {
-  var s = localStorage.getItem('healthcalc_theme') || 'light';
+  var s = localStorage.getItem('hc_theme') || localStorage.getItem('healthcalc_theme') || 'light';
   document.body.classList.toggle('dark', s === 'dark');
   document.getElementById('themeIcon').className = s === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
 }
 function toggleTheme() {
   var isDark = document.body.classList.contains('dark');
   var newTheme = isDark ? 'light' : 'dark';
+  localStorage.setItem('hc_theme', newTheme);
   localStorage.setItem('healthcalc_theme', newTheme);
   document.body.classList.toggle('dark', !isDark);
-  document.getElementById('themeIcon').className = !isDark ? 'fas fa-sun' : 'fas fa-moon';
+  document.getElementById('themeIcon').className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
   if (macroData && macroDoughnutChart) drawMacroDoughnut();
 }
 document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
 initTheme();
 
+/* ============================================
+   LANGUAGE
+   ============================================ */
 function setLanguage(lang) {
+  if (['en','hi','bn','ta','te'].indexOf(lang) === -1) lang = 'en';
   currentLang = lang;
   document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
-  document.body.classList.toggle('lang-hi', lang === 'hi');
+  document.body.classList.remove('lang-hi','lang-bn','lang-ta','lang-te');
+  if (lang !== 'en') document.body.classList.add('lang-' + lang);
+  document.documentElement.lang = lang;
   localStorage.setItem('macro_lang', lang);
-  var subtitle = document.getElementById('heroSubtitle');
-  if (lang === 'hi') {
-    subtitle.innerHTML = '<strong>भारतीय खाद्य डेटाबेस</strong> (दाल, पनीर, रोटी, मिलेट) के साथ सटीक पोषण, 6 डाइट प्रोटोकॉल, डाइट-टाइप आधारित भोजन योजना, और AI पोषण कोच।';
+
+  if (window.HealthCalc && typeof HealthCalc.setLanguage === 'function') {
+    HealthCalc.setLanguage(lang);
   } else {
-    subtitle.innerHTML = 'Precision nutrition with <strong>Indian food database</strong> (dal, paneer, roti, millets), 6 diet protocols, diet-type aware meal plans, and AI nutrition coaching.';
+    localStorage.setItem('hc_lang_v1', lang);
+  }
+
+  applyTranslations(lang);
+
+  if (macroData) {
+    displayResults(macroData);
+    generateMealPlan(macroData);
+    if (document.getElementById('chart-tab').style.display !== 'none') drawMacroDoughnut();
+  }
+  displayHistory();
+  updateWelcome();
+}
+
+function updateWelcome() {
+  var t = I18N[currentLang] || I18N.en;
+  var w = document.getElementById('aiWelcome');
+  if (w && !document.getElementById('aiChatMessages').querySelector('.ai-message-user')) {
+    w.innerHTML = t.ai_welcome;
   }
 }
-if (localStorage.getItem('macro_lang') === 'hi') setLanguage('hi');
 
+/* ============================================
+   REGION
+   ============================================ */
 function setRegion(region, skipSync) {
   currentRegion = region;
   document.getElementById('region').value = region;
   localStorage.setItem('macro_region', region);
   document.getElementById('indiaBox').style.display = region === 'india' ? 'block' : 'none';
-  if (!skipSync && window.HealthCalc) {
+  if (!skipSync && window.HealthCalc && typeof HealthCalc.setRegion === 'function') {
     HealthCalc.setRegion(region === 'india' ? 'IN' : 'US');
   }
   if (macroData) calculateMacros(false);
 }
 
 /* ============================================
-   UNIT SWITCH (synced with HealthCalc)
+   UNIT SWITCH
    ============================================ */
 function switchUnit(unit, skipSync) {
   if (unit === currentUnit) return;
@@ -790,10 +1128,10 @@ function switchUnit(unit, skipSync) {
     document.getElementById('ageImp').value = document.getElementById('age').value;
   } else {
     var wLbs = parseFloat(document.getElementById('weightLbs').value) || 143;
-    var ft = parseFloat(document.getElementById('heightFt').value) || 5;
-    var inch = parseFloat(document.getElementById('heightIn').value) || 5;
+    var ft2 = parseFloat(document.getElementById('heightFt').value) || 5;
+    var inch2 = parseFloat(document.getElementById('heightIn').value) || 5;
     document.getElementById('weight').value = (wLbs / 2.20462).toFixed(1);
-    document.getElementById('height').value = (((ft * 12) + inch) * 2.54).toFixed(1);
+    document.getElementById('height').value = (((ft2 * 12) + inch2) * 2.54).toFixed(1);
     document.getElementById('gender').value = document.getElementById('genderImp').value;
     document.getElementById('age').value = document.getElementById('ageImp').value;
   }
@@ -803,7 +1141,7 @@ function switchUnit(unit, skipSync) {
   document.getElementById('metric-inputs').style.display = unit === 'metric' ? 'block' : 'none';
   document.getElementById('imperial-inputs').style.display = unit === 'imperial' ? 'block' : 'none';
 
-  if (!skipSync && window.HealthCalc) {
+  if (!skipSync && window.HealthCalc && typeof HealthCalc.setUnits === 'function') {
     HealthCalc.setUnits(unit);
   }
 
@@ -836,10 +1174,10 @@ function switchTab(tabName) {
   if (tabName === 'history') displayHistory();
 }
 
-/* ============================================
-   FORMAT
-   ============================================ */
-function formatDate(date) { return new Date(date).toLocaleDateString('en-IN', {month:'short', day:'numeric'}); }
+function formatDate(date) {
+  var locale = currentLang === 'hi' ? 'hi-IN' : currentLang === 'bn' ? 'bn-IN' : currentLang === 'ta' ? 'ta-IN' : currentLang === 'te' ? 'te-IN' : 'en-IN';
+  return new Date(date).toLocaleDateString(locale, {month:'short', day:'numeric'});
+}
 
 /* ============================================
    MEAL PLANS
@@ -993,11 +1331,12 @@ function getIntlMeal(diet, meal) {
    MAIN CALCULATION
    ============================================ */
 function calculateMacros(fromButton) {
+  var t = I18N[currentLang] || I18N.en;
   if (fromButton) {
     var btn = document.getElementById('calcBtn');
     btn.disabled = true;
     var orig = btn.innerHTML;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Calculating...';
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + (currentLang === 'hi' ? 'गणना...' : currentLang === 'bn' ? 'গণনা...' : currentLang === 'ta' ? 'கணக்கிடுகிறது...' : currentLang === 'te' ? 'లెక్కిస్తోంది...' : 'Calculating...');
     setTimeout(function(){ btn.disabled = false; btn.innerHTML = orig; }, 300);
   }
 
@@ -1128,8 +1467,9 @@ function displayResults(data) {
    MEAL PLAN
    ============================================ */
 function generateMealPlan(data) {
+  var t = I18N[currentLang] || I18N.en;
   var mealRatios = [0.25, 0.10, 0.35, 0.10, 0.20];
-  var mealNames = ['🌅 Breakfast', '🥤 Snack', '🍽️ Lunch', '🍎 Snack', '🌙 Dinner'];
+  var mealNames = [t.meal_breakfast, t.meal_snack1, t.meal_lunch, t.meal_snack2, t.meal_dinner];
   var mealKeys = ['breakfast', 'snack1', 'lunch', 'snack2', 'dinner'];
 
   var html = mealNames.map(function(name, i) {
@@ -1137,7 +1477,7 @@ function generateMealPlan(data) {
     var mealProtein = Math.round(data.protein * mealRatios[i]);
     var items = getMealItems(data.diet, mealKeys[i], data.dietType, data.region);
     return '<div class="meal-card">' +
-      '<div class="meal-time">' + name + ' <span class="meal-macros">' + mealCal + ' kcal · ' + mealProtein + 'g protein</span></div>' +
+      '<div class="meal-time">' + name + ' <span class="meal-macros">' + mealCal + ' ' + t.kcal_label + ' · ' + mealProtein + 'g ' + t.protein_label + '</span></div>' +
       '<ul class="meal-items">' + items.map(function(i){ return '<li>• ' + escapeHTML(i) + '</li>'; }).join('') + '</ul>' +
       '</div>';
   }).join('');
@@ -1209,9 +1549,10 @@ function saveToHistory(data) {
 }
 
 function displayHistory() {
+  var t = I18N[currentLang] || I18N.en;
   var list = document.getElementById('historyList');
   if (macroHistory.length === 0) {
-    list.innerHTML = '<p style="color:var(--text-muted);text-align:center;font-size:12px;">No history yet.</p>';
+    list.innerHTML = '<p style="color:var(--text-muted);text-align:center;font-size:12px;">' + t.no_hist + '</p>';
     return;
   }
   list.innerHTML = macroHistory.slice(0, 10).map(function(entry) {
@@ -1249,6 +1590,7 @@ function loadHistory(id) {
    RESET / EXPORT / SHARE
    ============================================ */
 function resetAll() {
+  var t = I18N[currentLang] || I18N.en;
   document.getElementById('weight').value = '65';
   document.getElementById('height').value = '165';
   document.getElementById('age').value = '30';
@@ -1262,9 +1604,12 @@ function resetAll() {
   document.getElementById('ageImp').value = '30';
   document.getElementById('genderImp').value = 'female';
   selectDiet('balanced');
-  calculateMacros(false);
+
+  aiConversationHistory = [];
   document.getElementById('aiChatMessages').innerHTML =
-    '<div class="ai-message-bot"><strong>Chat reset. 👋</strong><br>Calculate your macros above, then ask me about Indian meal plans, protein sources, or nutrition.</div>';
+    '<div class="ai-message-bot" id="aiWelcome">' + t.ai_welcome + '</div>';
+
+  calculateMacros(false);
 }
 
 function exportPDF() {
@@ -1288,15 +1633,13 @@ async function shareResult() {
   } else {
     try {
       await navigator.clipboard.writeText(text + ' ' + window.location.href);
-      alert('✅ Copied to clipboard!');
-    } catch(e) {
-      prompt('Copy this result:', text + ' ' + window.location.href);
-    }
+      alert('✅ Copied!');
+    } catch(e) { prompt('Copy:', text + ' ' + window.location.href); }
   }
 }
 
 /* ============================================
-   AI CHAT (XSS-safe)
+   AI CHAT — REAL WORKER
    ============================================ */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
@@ -1319,7 +1662,7 @@ function showTyping() {
 function hideTyping() { var t = document.getElementById('aiTyping'); if (t) t.remove(); }
 
 function getMacroContext() {
-  if (!macroData) return '[User is on Macro Calculator — no macros yet. Region: ' + currentRegion + ', Diet type: ' + document.getElementById('dietType').value + ']';
+  if (!macroData) return '[User is on Macro Calculator — no macros yet. Region: ' + currentRegion + ', Diet type: ' + document.getElementById('dietType').value + ', Language: ' + currentLang + ']';
   var ctx = '[MACRO PROFILE — ' + (currentRegion === 'india' ? 'Indian context' : 'International') + ']\n';
   ctx += '- Calories: ' + macroData.targetCal + ' kcal\n';
   ctx += '- Protein: ' + macroData.protein + 'g (' + macroData.proPct + '%)\n';
@@ -1330,10 +1673,9 @@ function getMacroContext() {
   ctx += '- Diet type: ' + macroData.dietType + '\n';
   ctx += '- Goal: ' + macroData.goal + '\n';
   ctx += '- BMR: ' + macroData.bmr + ' | TDEE: ' + macroData.tdee + '\n';
+  ctx += '- Language: ' + currentLang + ' (respond in ' + ({en:'English',hi:'Hindi',bn:'Bengali',ta:'Tamil',te:'Telugu'}[currentLang] || 'English') + ')\n';
   if (currentRegion === 'india') {
-    ctx += '\n- IMPORTANT: User is in India. Prefer Indian foods: paneer (18g/100g), soya chunks (52g/100g), dal (9g/cup), rajma, curd, besan, sprouts, millet roti, poha, khichdi. Address Indian protein gap (traditional diets often protein-light). Mention festival eating strategies (Diwali, weddings). Reference ICMR-NIN 2024.\n';
-  } else {
-    ctx += '\n- User is using international/Western diet context.\n';
+    ctx += '\n- IMPORTANT: User is in India. Prefer Indian foods: paneer (18g/100g), soya chunks (52g/100g), dal (9g/cup), rajma, curd, besan, sprouts, millet roti, poha, khichdi. Address Indian protein gap. Mention festival strategies (Diwali, weddings). Reference ICMR-NIN 2024.\n';
   }
   if (macroData.dietType === 'veg' || macroData.dietType === 'vegan') {
     ctx += '- User is vegetarian/vegan: emphasize paneer, soya chunks, dal+rice combining for complete protein. B12 supplement for vegans.\n';
@@ -1344,6 +1686,15 @@ function getMacroContext() {
   return ctx;
 }
 
+var SYSTEM_PROMPT_MACRO = "You are an expert Nutrition AI Coach for HealthCalc.in.\n\n" +
+  "Provide evidence-based, structured nutrition advice in bullet points.\n" +
+  "Reference the user's actual macros when relevant.\n" +
+  "Use Indian food context where relevant: paneer, soya chunks, dal, rajma, curd, besan, sprouts, millet roti, poha, khichdi. Provide specific gram quantities. Address Indian protein gap. Mention festival strategies.\n" +
+  "Respond in the user's selected language (see context).\n" +
+  "Include specific quantities when suggesting meals.\n" +
+  "Keep responses under 200 words. Use **bold** for key facts.\n" +
+  "Never diagnose. Always end with: '⚠️ Consult a registered dietitian for personalized nutrition.'";
+
 async function sendAIMessage(prefilled) {
   if (isAIProcessing) return;
   var input = document.getElementById('aiChatInput');
@@ -1351,40 +1702,53 @@ async function sendAIMessage(prefilled) {
   if (!msg) return;
 
   isAIProcessing = true;
+  var sendBtn = document.getElementById('aiSendBtn');
+  if (sendBtn) sendBtn.disabled = true;
+
   addChatMessage(msg, 'user');
   if (input && !prefilled) input.value = '';
   showTyping();
 
   var context = getMacroContext();
-  var fullPrompt = "You are an expert Nutrition AI Coach for HealthCalc.in.\n\n" +
-    "Provide evidence-based, structured nutrition advice in bullet points.\n" +
-    "Reference the user's actual macros when relevant.\n" +
-    (currentRegion === 'india'
-      ? "Use Indian food context: paneer, soya chunks, dal, rajma, curd, besan, sprouts, millet roti, poha, khichdi. Provide specific gram quantities. Address Indian protein gap. Mention festival strategies.\n"
-      : "Use international food context.\n") +
-    "Include specific quantities when suggesting meals.\n" +
-    "Keep responses under 200 words. Use **bold** for key facts.\n" +
-    "Never diagnose. Always end with: '⚠️ Consult a registered dietitian for personalized nutrition.'\n\n" +
-    context + "\n\n[USER QUESTION]\n" + msg;
+  var messages = [
+    { role: 'system', content: SYSTEM_PROMPT_MACRO },
+    { role: 'system', content: context }
+  ];
+  aiConversationHistory.forEach(function(m) { messages.push(m); });
+  messages.push({ role: 'user', content: msg });
 
   try {
-    var response = await fetch('/api/chat', {
+    var response = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
+      body: JSON.stringify({ messages: messages })
     });
     if (!response.ok) throw new Error('HTTP ' + response.status);
     var data = await response.json();
+    var reply = '';
+    if (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) {
+      reply = data.choices[0].message.content;
+    } else if (data && data.reply) {
+      reply = data.reply;
+    } else if (data && data.message) {
+      reply = data.message;
+    }
     hideTyping();
-    if (data && data.reply && data.reply.trim()) addChatMessage(data.reply, 'bot');
-    else if (data && data.message && data.message.trim()) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
+    if (reply && reply.trim()) {
+      addChatMessage(reply, 'bot');
+      aiConversationHistory.push({ role: 'user', content: msg });
+      aiConversationHistory.push({ role: 'assistant', content: reply });
+      if (aiConversationHistory.length > 20) aiConversationHistory = aiConversationHistory.slice(-20);
+    } else {
+      throw new Error('Invalid response');
+    }
   } catch(e) {
     hideTyping();
     console.error('AI Error:', e);
     addChatMessage('🍽️ <strong>Connection Error</strong><br>AI coach se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: 1.6-2.2g protein/kg, prioritize paneer (18g/100g), soya chunks (52g/100g), dal+rice, curd. Combine sources for complete protein.<br><br>⚠️ Consult a registered dietitian.', 'bot');
   } finally {
     isAIProcessing = false;
+    if (sendBtn) sendBtn.disabled = false;
   }
 }
 
@@ -1402,30 +1766,27 @@ document.getElementById('aiSendBtn').addEventListener('click', function() { send
 });
 
 /* ============================================
-   INIT — synced with HealthCalc
+   INIT — synced with global.js
    ============================================ */
-// 1. Region: saved preference → HealthCalc locale → 'international' fallback
 if (localStorage.getItem('macro_region')) {
   setRegion(localStorage.getItem('macro_region'), true);
-} else if (window.HealthCalc) {
+} else if (window.HealthCalc && typeof HealthCalc.getRegion === 'function') {
   var derivedRegion = HealthCalc.getRegion() === 'IN' ? 'india' : 'international';
   setRegion(derivedRegion, true);
 } else {
   setRegion('international', true);
 }
 
-// 2. Units from HealthCalc
-if (window.HealthCalc && HealthCalc.isImperial() && currentUnit !== 'imperial') {
+if (window.HealthCalc && typeof HealthCalc.isImperial === 'function' && HealthCalc.isImperial() && currentUnit !== 'imperial') {
   switchUnit('imperial', true);
 }
 
-// 3. Sync on widget changes
 window.addEventListener('healthcalc:prefsChanged', function(e) {
-  if (e.detail.units) {
+  if (e.detail && e.detail.units) {
     var targetUnit = e.detail.units === 'imperial' ? 'imperial' : 'metric';
     if (targetUnit !== currentUnit) switchUnit(targetUnit, true);
   }
-  if (e.detail.guideline) {
+  if (e.detail && e.detail.guideline) {
     var targetRegion = e.detail.guideline === 'IN' ? 'india' : 'international';
     if (targetRegion !== currentRegion && !localStorage.getItem('macro_region')) {
       setRegion(targetRegion, true);
@@ -1433,7 +1794,24 @@ window.addEventListener('healthcalc:prefsChanged', function(e) {
   }
 });
 
-// 4. Render
+(function initLang(){
+  var saved = null;
+  if (window.HealthCalc && typeof HealthCalc.getLanguage === 'function') saved = HealthCalc.getLanguage();
+  if (!saved) saved = localStorage.getItem('macro_lang') || localStorage.getItem('hc_lang_v1');
+  if (saved && ['en','hi','bn','ta','te'].indexOf(saved) !== -1) {
+    setLanguage(saved);
+  } else {
+    setLanguage('en');
+  }
+})();
+
+window.addEventListener('healthcalc:langChanged', function(e) {
+  if (e.detail && e.detail.lang && e.detail.lang !== currentLang) {
+    setLanguage(e.detail.lang);
+  }
+});
+
+renderIndianProteinList();
 calculateMacros(false);
 displayHistory();
 </script>
