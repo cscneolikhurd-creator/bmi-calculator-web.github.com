@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#6366f1">
 
 <title>Sleep Debt Calculator 2026: India (Shift Work) + International | 7-Day Recovery | AI Coach | HealthCalc</title>
-<meta name="description" content="Free sleep debt calculator with India (shift work, IT/BPO, heat, ayurvedic aids) + international (CDC/NHS) context. 7-day recovery plan, chronotype test (Lark/Owl/Intermediate/Dolphin), sleep score, manual actual sleep input, and AI sleep coach.">
+<meta name="description" content="Free sleep debt calculator with India (shift work, IT/BPO, heat, ayurvedic aids) + international (CDC/NHS) context. 7-day recovery plan, chronotype test (Lark/Owl/Intermediate/Dolphin), sleep score, manual actual sleep input, and AI sleep coach. 5 languages (EN/HI/ES/FR/AR).">
 <meta name="keywords" content="sleep debt calculator, sleep debt india, shift work sleep, night shift sleep india, ayurveda sleep, sleep recovery plan, chronotype test, lark owl chronotype, sleep score india">
 <meta name="author" content="HealthCalc">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -16,6 +16,9 @@
 <link rel="alternate" hreflang="en" href="https://healthcalc.in/sleep-debt-calculator.html">
 <link rel="alternate" hreflang="en-in" href="https://healthcalc.in/sleep-debt-calculator.html">
 <link rel="alternate" hreflang="hi-in" href="https://healthcalc.in/sleep-debt-calculator.html">
+<link rel="alternate" hreflang="es" href="https://healthcalc.in/sleep-debt-calculator.html">
+<link rel="alternate" hreflang="fr" href="https://healthcalc.in/sleep-debt-calculator.html">
+<link rel="alternate" hreflang="ar" href="https://healthcalc.in/sleep-debt-calculator.html">
 <link rel="alternate" hreflang="x-default" href="https://healthcalc.in/sleep-debt-calculator.html">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +28,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://healthcalc.in/sleep-debt-calculator.html">
 <meta property="og:title" content="Sleep Debt Calculator | India (Shift Work) + International">
-<meta property="og:description" content="India shift-work mode, ayurvedic aids, 7-day recovery, chronotype test, AI coach.">
+<meta property="og:description" content="India shift-work mode, ayurvedic aids, 7-day recovery, chronotype test, AI coach, 5 languages.">
 <meta property="og:image" content="https://healthcalc.in/images/sleep-debt-og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -52,7 +55,7 @@
       "browserRequirements": "Requires JavaScript",
       "description": "Sleep debt calculator with India (shift work, ayurveda) and International (CDC/NHS) context, 7-day recovery plan, chronotype test, sleep score, and AI coach.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "es", "fr", "ar"],
       "featureList": [
         "Sleep debt calculator",
         "India shift-work mode (IT/BPO, doctors)",
@@ -62,7 +65,7 @@
         "Ayurvedic sleep aids",
         "India summer heat adjustment",
         "AI sleep assistant",
-        "Bilingual English / Hindi"
+        "5 languages (EN/HI/ES/FR/AR)"
       ],
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "1247" }
     },
@@ -72,7 +75,7 @@
       "url": "https://healthcalc.in/sleep-debt-calculator.html",
       "name": "Sleep Debt Calculator - 7-Day Recovery Plan & Chronotype Test",
       "description": "Calculate sleep debt, get a recovery plan, discover chronotype with AI assistance.",
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "es", "fr", "ar"],
       "isPartOf": { "@type": "WebSite", "@id": "https://healthcalc.in/#website", "url": "https://healthcalc.in", "name": "HealthCalc" },
       "about": { "@type": "MedicalCondition", "name": "Sleep Deprivation" },
       "audience": { "@type": "PeopleAudience", "audienceType": "Adults" },
@@ -107,6 +110,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="global.css">
 
 <style>
 :root {
@@ -145,12 +149,14 @@ body {
   color: var(--text);
   transition: background 0.3s, color 0.3s;
 }
+body.lang-ar { font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif; }
 
 .container { max-width: 1300px; margin: 0 auto; }
 
 .top-controls {
   display: flex; justify-content: flex-end; align-items: center;
   gap: 10px; flex-wrap: wrap; margin-bottom: 16px;
+  padding-right: 220px;
 }
 .theme-toggle, .lang-toggle { display: flex; gap: 6px; }
 .theme-option, .lang-btn {
@@ -315,7 +321,6 @@ body.lang-hi .hint-hi { display: block; }
 .btn-share { background: linear-gradient(135deg, #10b981, #059669); border-color: transparent; color: white; }
 .btn-share:hover { box-shadow: 0 8px 20px rgba(16,185,129,0.3); color: white; border-color: transparent; }
 
-/* India box */
 .india-box {
   background: rgba(245,158,11,0.08);
   border-left: 4px solid var(--accent);
@@ -554,38 +559,27 @@ body.lang-hi .hint-hi { display: block; }
 
 @media (max-width: 600px) {
   .ai-chat-messages { height: 200px; }
-  .top-controls { justify-content: center; }
+  .top-controls { justify-content: center; padding-right: 0; }
   .header { padding: 28px 18px; }
 }
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 <div class="container">
 
     <div class="top-controls">
-        <div class="lang-toggle">
+        <div class="lang-toggle" id="langToggle">
             <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
             <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिं</button>
+            <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+            <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+            <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">عر</button>
         </div>
         <div class="theme-toggle">
             <button class="theme-option active" data-theme="dark" onclick="setTheme('dark')" aria-label="Dark mode">🌙</button>
@@ -594,21 +588,21 @@ body.lang-hi .hint-hi { display: block; }
     </div>
 
     <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="/index.html"><i class="fas fa-home"></i> <span id="navHome">Home</span></a>
         <span>›</span>
-        <a href="/index.html#tools">Health Tools</a>
+        <a href="/index.html#tools"><span id="navTools">Health Tools</span></a>
         <span>›</span>
-        <span>Sleep Debt Calculator</span>
+        <span id="navSleep">Sleep Debt Calculator</span>
     </nav>
 
     <header class="header">
-        <h1>😴 Sleep Debt Calculator</h1>
+        <h1>😴 <span id="mainTitle">Sleep Debt Calculator</span></h1>
         <p id="headerSubtitle">Recovery Plan • Chronotype Test • AI Sleep Chat • Science-Based Tips</p>
         <div class="badge-container">
             <span class="badge"><i class="fas fa-calendar-week"></i> <span id="badge1">7-Day Recovery</span></span>
             <span class="badge"><i class="fas fa-brain"></i> <span id="badge2">Chronotype Test</span></span>
             <span class="badge"><i class="fas fa-chart-line"></i> <span id="badge3">Sleep Score</span></span>
-            <span class="badge chat-badge"><i class="fas fa-robot"></i> AI Sleep Chat</span>
+            <span class="badge chat-badge"><i class="fas fa-robot"></i> <span id="badgeAI">AI Sleep Chat</span></span>
             <span class="badge"><i class="fas fa-lock"></i> <span id="badge4">100% Private</span></span>
         </div>
     </header>
@@ -617,11 +611,11 @@ body.lang-hi .hint-hi { display: block; }
         <div class="region-selector">
             <label for="countrySelect"><i class="fas fa-globe-asia"></i> <span id="regionLabel">Guidelines:</span></label>
             <select id="countrySelect" onchange="setCountry(this.value)">
-                <option value="india" selected>🇮🇳 India (shift work, ayurveda)</option>
-                <option value="us">🇺🇸 USA (CDC)</option>
-                <option value="uk">🇬🇧 UK (NHS)</option>
-                <option value="ca">🇨🇦 Canada (Health Canada)</option>
-                <option value="au">🇦🇺 Australia (DoH)</option>
+                <option value="india" selected id="countryIndia">🇮🇳 India (shift work, ayurveda)</option>
+                <option value="us" id="countryUS">🇺🇸 USA (CDC)</option>
+                <option value="uk" id="countryUK">🇬🇧 UK (NHS)</option>
+                <option value="ca" id="countryCA">🇨🇦 Canada (Health Canada)</option>
+                <option value="au" id="countryAU">🇦🇺 Australia (DoH)</option>
             </select>
         </div>
     </div>
@@ -666,7 +660,7 @@ body.lang-hi .hint-hi { display: block; }
             <div class="input-group">
                 <label for="actualSleep"><i class="fas fa-hourglass-half"></i> <span id="actualSleepLabel">Actual hours slept per night (avg)</span></label>
                 <input type="number" id="actualSleep" value="6" min="0" max="16" step="0.5">
-                <div class="hint-hi">अगर आप बिस्तर पर 8 घंटे हैं पर 6 घंटे सोते हैं, तो 6 डालें।</div>
+                <div class="hint-hi" id="actualSleepHintHi">अगर आप बिस्तर पर 8 घंटे हैं पर 6 घंटे सोते हैं, तो 6 डालें।</div>
             </div>
 
             <div class="input-group">
@@ -756,7 +750,7 @@ body.lang-hi .hint-hi { display: block; }
                         <span>😴</span>
                         <span id="aiHeaderText">Sleep AI Assistant</span>
                     </div>
-                    <span class="ai-chat-status">🟢 Online</span>
+                    <span class="ai-chat-status" id="aiStatusText">🟢 Online</span>
                 </div>
                 <div class="ai-chat-messages" id="aiChatMessages" role="log">
                     <div class="ai-message-bot" id="aiWelcome">
@@ -765,11 +759,11 @@ body.lang-hi .hint-hi { display: block; }
                     </div>
                 </div>
                 <div class="ai-chat-suggestions">
-                    <span class="ai-suggestion-chip" data-msg="How do I sleep well after a night shift?">🌙 Night shift</span>
-                    <span class="ai-suggestion-chip" data-msg="Ayurvedic remedies for better sleep?">🌿 Ayurveda</span>
-                    <span class="ai-suggestion-chip" data-msg="How to stop late-night phone scrolling?">📵 Screen time</span>
-                    <span class="ai-suggestion-chip" data-msg="How to fix my sleep debt?">📊 Fix debt</span>
-                    <span class="ai-suggestion-chip" data-msg="How to sleep in Indian summer heat?">☀️ Heat sleep</span>
+                    <span class="ai-suggestion-chip" data-msg="How do I sleep well after a night shift?" id="chip1">🌙 Night shift</span>
+                    <span class="ai-suggestion-chip" data-msg="Ayurvedic remedies for better sleep?" id="chip2">🌿 Ayurveda</span>
+                    <span class="ai-suggestion-chip" data-msg="How to stop late-night phone scrolling?" id="chip3">📵 Screen time</span>
+                    <span class="ai-suggestion-chip" data-msg="How to fix my sleep debt?" id="chip4">📊 Fix debt</span>
+                    <span class="ai-suggestion-chip" data-msg="How to sleep in Indian summer heat?" id="chip5">☀️ Heat sleep</span>
                 </div>
                 <div class="ai-chat-input-row">
                     <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Ask about sleep..." aria-label="Ask a question" onkeypress="if(event.key==='Enter')sendAIMessage()">
@@ -817,72 +811,73 @@ body.lang-hi .hint-hi { display: block; }
             </div>
 
             <nav class="interlinks" aria-label="Related calculators">
-                <a href="sleep-cycle-calculator.html">🌙 Sleep Cycle</a>
-                <a href="bmi-calculator.html">⚖️ BMI</a>
-                <a href="water-intake-calculator.html">💧 Water</a>
-                <a href="calorie-calculator.html">🔥 Calories</a>
+                <a href="sleep-cycle-calculator.html">🌙 <span id="linkSleepCycle">Sleep Cycle</span></a>
+                <a href="bmi-calculator.html">⚖️ <span id="linkBMI">BMI</span></a>
+                <a href="water-intake-calculator.html">💧 <span id="linkWater">Water</span></a>
+                <a href="calorie-calculator.html">🔥 <span id="linkCal">Calories</span></a>
             </nav>
         </div>
     </main>
 
     <footer class="footer">
-        <p>© 2026 HealthCalc.in — Sleep Debt Calculator | CDC/NHS/ICMR Guidelines</p>
-        <p style="font-size: 11px; margin-top: 4px;">100% Private Browser-Based | <a href="/privacy-policy.html">Privacy</a> | <a href="/terms-of-service.html">Terms</a></p>
+        <p>© 2026 HealthCalc.in — <span id="footerTitle">Sleep Debt Calculator</span> | CDC/NHS/ICMR Guidelines</p>
+        <p style="font-size: 11px; margin-top: 4px;">100% Private Browser-Based | <a href="/privacy-policy.html" id="footerPrivacy">Privacy</a> | <a href="/terms-of-service.html" id="footerTerms">Terms</a></p>
     </footer>
 </div>
 
 <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
+    <h2 id="faqHeading">Frequently Asked Questions</h2>
 
     <details>
-        <summary>How do I manage sleep on Indian night shifts (IT/BPO)?</summary>
-        <p>For night shift (10 PM – 7 AM), sleep during the day in a dark room (<strong>blackout curtains + eye mask</strong>), maintain consistent schedule even on off days, avoid caffeine after 3 AM, use a white noise machine, and prioritize 7-8 hours. <strong>Fixed shifts are better than rotating.</strong> Indian IT/BPO shift-work sleep disorder is common — if you cannot sleep 1 hour after shift end, see a sleep specialist.</p>
+        <summary id="faq1Q">How do I manage sleep on Indian night shifts (IT/BPO)?</summary>
+        <p id="faq1A">For night shift (10 PM – 7 AM), sleep during the day in a dark room (<strong>blackout curtains + eye mask</strong>), maintain consistent schedule even on off days, avoid caffeine after 3 AM, use a white noise machine, and prioritize 7-8 hours. <strong>Fixed shifts are better than rotating.</strong> Indian IT/BPO shift-work sleep disorder is common — if you cannot sleep 1 hour after shift end, see a sleep specialist.</p>
     </details>
 
     <details>
-        <summary>Do Ayurvedic sleep aids work?</summary>
-        <p>Some have evidence: <strong>Ashwagandha</strong> (300–600 mg at night) reduces cortisol and improves sleep quality; <strong>Brahmi</strong> (300 mg) supports calm; <strong>Jatamansi</strong> is a traditional sedative. <strong>Warm milk with nutmeg</strong> has tryptophan + sedative effect. These are supportive — not replacements for medical treatment. Avoid mixing with prescription sedatives.</p>
+        <summary id="faq2Q">Do Ayurvedic sleep aids work?</summary>
+        <p id="faq2A">Some have evidence: <strong>Ashwagandha</strong> (300–600 mg at night) reduces cortisol and improves sleep quality; <strong>Brahmi</strong> (300 mg) supports calm; <strong>Jatamansi</strong> is a traditional sedative. <strong>Warm milk with nutmeg</strong> has tryptophan + sedative effect. These are supportive — not replacements for medical treatment. Avoid mixing with prescription sedatives.</p>
     </details>
 
     <details>
-        <summary>Why is sleep difficult in Indian summer?</summary>
-        <p>In Indian summers (Apr–Jun), room temperatures above 30°C disrupt sleep onset and reduce deep sleep. Optimal sleep temperature is <strong>18–22°C</strong>. Strategies: cool shower before bed, cotton/linen bedding, fan + wet towel trick, hydrate. Avoid alcohol — it worsens heat-related dehydration during sleep.</p>
+        <summary id="faq3Q">Why is sleep difficult in Indian summer?</summary>
+        <p id="faq3A">In Indian summers (Apr–Jun), room temperatures above 30°C disrupt sleep onset and reduce deep sleep. Optimal sleep temperature is <strong>18–22°C</strong>. Strategies: cool shower before bed, cotton/linen bedding, fan + wet towel trick, hydrate. Avoid alcohol — it worsens heat-related dehydration during sleep.</p>
     </details>
 
     <details>
-        <summary>How do I fix sleep debt from late-night OTT/WhatsApp scrolling?</summary>
-        <p>Blue light and stimulating content delay melatonin by <strong>1–2 hours</strong>. Fix: no screens 60 min before bed, use Night Shift/warm display after 8 PM, keep phone outside the bedroom, charge overnight in another room. Add <strong>1 hour sleep per night for 5–7 nights</strong> to repay debt.</p>
+        <summary id="faq4Q">How do I fix sleep debt from late-night OTT/WhatsApp scrolling?</summary>
+        <p id="faq4A">Blue light and stimulating content delay melatonin by <strong>1–2 hours</strong>. Fix: no screens 60 min before bed, use Night Shift/warm display after 8 PM, keep phone outside the bedroom, charge overnight in another room. Add <strong>1 hour sleep per night for 5–7 nights</strong> to repay debt.</p>
     </details>
 
     <details>
-        <summary>How do joint families affect sleep in India?</summary>
-        <p>Joint families often mean shared rooms, early-morning sounds, elder care, and no quiet space. Strategies: <strong>earplugs + white noise</strong> (fan/app), eye mask, coordinate with family on quiet hours, sleep in the coolest/quietest room, use a curtain divider if needed. Communicate openly — sleep is health, not luxury.</p>
+        <summary id="faq5Q">How do joint families affect sleep in India?</summary>
+        <p id="faq5A">Joint families often mean shared rooms, early-morning sounds, elder care, and no quiet space. Strategies: <strong>earplugs + white noise</strong> (fan/app), eye mask, coordinate with family on quiet hours, sleep in the coolest/quietest room, use a curtain divider if needed. Communicate openly — sleep is health, not luxury.</p>
     </details>
 
     <details>
-        <summary>What is sleep debt?</summary>
-        <p>Sleep debt is the cumulative difference between the sleep you need and what you actually get. Even 1 hour missed per night adds up to a <strong>full night's sleep</strong> by the end of the week.</p>
+        <summary id="faq6Q">What is sleep debt?</summary>
+        <p id="faq6A">Sleep debt is the cumulative difference between the sleep you need and what you actually get. Even 1 hour missed per night adds up to a <strong>full night's sleep</strong> by the end of the week.</p>
     </details>
 
     <details>
-        <summary>How do I recover from sleep debt?</summary>
-        <p>Recover <strong>gradually</strong> by adding 30–90 minutes of extra sleep daily over 1–2 weeks. Consistent recovery is better than weekend binge-sleeping.</p>
+        <summary id="faq7Q">How do I recover from sleep debt?</summary>
+        <p id="faq7A">Recover <strong>gradually</strong> by adding 30–90 minutes of extra sleep daily over 1–2 weeks. Consistent recovery is better than weekend binge-sleeping.</p>
     </details>
 
     <details>
-        <summary>What are signs of high sleep debt?</summary>
-        <p>Signs include daytime fatigue, irritability, difficulty concentrating, increased appetite (especially sugar/carbs), weakened immunity, and slower reaction times. Chronic debt is linked to <strong>heart disease, diabetes, and depression</strong>.</p>
+        <summary id="faq8Q">What are signs of high sleep debt?</summary>
+        <p id="faq8A">Signs include daytime fatigue, irritability, difficulty concentrating, increased appetite (especially sugar/carbs), weakened immunity, and slower reaction times. Chronic debt is linked to <strong>heart disease, diabetes, and depression</strong>.</p>
     </details>
 </section>
 
 <section class="medical-disclaimer">
-    <h3><i class="fas fa-triangle-exclamation" style="color:var(--warning);"></i> Medical Disclaimer</h3>
-    <p>This sleep debt calculator is for <strong>educational purposes only</strong>. Sleep needs vary between individuals based on genetics, age, health conditions, and lifestyle. The 7–9 hour guideline is an average for adults — some people thrive on less, others need more.</p>
-    <p>This tool is <strong>not a substitute</strong> for professional medical advice, diagnosis, or treatment. If you experience <strong>chronic insomnia, sleep apnea, excessive daytime sleepiness, shift-work sleep disorder, or other sleep concerns</strong>, consult a sleep specialist or healthcare provider.</p>
-    <p><strong>Sources:</strong> CDC Sleep Guidelines. | NHS Sleep Advice. | Health Canada. | Australian Department of Health. | AASM (American Academy of Sleep Medicine). | ICMR-NIN (2024) Dietary Guidelines for Indians. | AYUSH Ministry Guidelines on Ayurvedic Sleep Aids.</p>
-    <p><strong>Last reviewed:</strong> January 2026 | <strong>Reviewed by:</strong> HealthCalc Medical Review Team</p>
+    <h3><i class="fas fa-triangle-exclamation" style="color:var(--warning);"></i> <span id="disclaimerHeading">Medical Disclaimer</span></h3>
+    <p id="disclaimer1">This sleep debt calculator is for <strong>educational purposes only</strong>. Sleep needs vary between individuals based on genetics, age, health conditions, and lifestyle. The 7–9 hour guideline is an average for adults — some people thrive on less, others need more.</p>
+    <p id="disclaimer2">This tool is <strong>not a substitute</strong> for professional medical advice, diagnosis, or treatment. If you experience <strong>chronic insomnia, sleep apnea, excessive daytime sleepiness, shift-work sleep disorder, or other sleep concerns</strong>, consult a sleep specialist or healthcare provider.</p>
+    <p><strong id="disclaimerSourcesLabel">Sources:</strong> <span id="disclaimerSources">CDC Sleep Guidelines. | NHS Sleep Advice. | Health Canada. | Australian Department of Health. | AASM (American Academy of Sleep Medicine). | ICMR-NIN (2024) Dietary Guidelines for Indians. | AYUSH Ministry Guidelines on Ayurvedic Sleep Aids.</span></p>
+    <p><strong id="disclaimerReviewedLabel">Last reviewed:</strong> <span id="disclaimerReviewed">January 2026 | Reviewed by: HealthCalc Medical Review Team</span></p>
 </section>
 
+<script src="global.js"></script>
 <script>
 /* ==============================================
    GLOBAL STATE
@@ -891,6 +886,22 @@ var isAIProcessing = false;
 var currentLang = 'en';
 var currentCountry = 'india';
 var sleepHistory = JSON.parse(localStorage.getItem('sleepDebtHistory') || '[]');
+var aiConversationHistory = [];
+var WORKER_URL = "https://health-chat.cscneolikhurd.workers.dev/";
+
+/* ==============================================
+   SYSTEM PROMPT (for AI Worker)
+   ============================================== */
+var SYSTEM_PROMPT = "You are an expert Sleep Health AI Coach for HealthCalc.in. " +
+  "Provide evidence-based, structured sleep advice in bullet points. " +
+  "Reference the user's actual sleep data (age, work pattern, bedtime, wake time, actual hours, bad days, quality, debt, chronotype, score) when relevant. " +
+  "Follow CDC/NHS/AASM and ICMR/AYUSH guidelines. " +
+  "When user is in India: use Indian context — shift work (IT/BPO/doctors), ayurvedic aids (Ashwagandha 300-600mg, Brahmi 300mg, Jatamansi, warm milk + nutmeg), joint family noise, late-night OTT/WhatsApp scrolling, Indian summer heat (room >30°C disrupts deep sleep; cool shower, cotton bedding, hydrate). " +
+  "When user is international: use CDC/NHS/Health Canada/Australian DoH context. " +
+  "Include specific actionable tips with times/quantities. " +
+  "Keep responses under 200 words. Use **bold** for key facts. " +
+  "Never diagnose. Never replace medical treatment. " +
+  "Always end with: '⚠️ Consult a sleep specialist for chronic issues.'";
 
 /* ==============================================
    HELPERS
@@ -900,19 +911,23 @@ function escapeHTML(str) {
 }
 
 /* ==============================================
-   TRANSLATIONS
+   5-LANGUAGE TRANSLATIONS (EN / HI / ES / FR / AR)
    ============================================== */
 var translations = {
   en: {
+    navHome: 'Home', navTools: 'Health Tools', navSleep: 'Sleep Debt Calculator',
+    mainTitle: 'Sleep Debt Calculator',
     headerSubtitle: 'Recovery Plan • Chronotype Test • AI Sleep Chat • Science-Based Tips',
-    badge1: '7-Day Recovery', badge2: 'Chronotype Test', badge3: 'Sleep Score', badge4: '100% Private',
+    badge1: '7-Day Recovery', badge2: 'Chronotype Test', badge3: 'Sleep Score', badgeAI: 'AI Sleep Chat', badge4: '100% Private',
     regionLabel: 'Guidelines:',
+    countryIndia: '🇮🇳 India (shift work, ayurveda)', countryUS: '🇺🇸 USA (CDC)', countryUK: '🇬🇧 UK (NHS)', countryCA: '🇨🇦 Canada (Health Canada)', countryAU: '🇦🇺 Australia (DoH)',
     privacyText: 'All calculations run in your browser. Data never leaves your device.',
     inputTitle: 'Your Sleep Patterns',
     ageLabel: 'Age', workPatternLabel: 'Work Pattern',
     wpRegular: 'Regular (9 AM – 6 PM)', wpNight: 'Night shift (10 PM – 7 AM)', wpRotating: 'Rotating shift', wpStudent: 'Student',
     bedtimeLabel: 'Bedtime', waketimeLabel: 'Wake time',
     actualSleepLabel: 'Actual hours slept per night (avg)',
+    actualSleepHintHi: 'अगर आप बिस्तर पर 8 घंटे हैं पर 6 घंटे सोते हैं, तो 6 डालें।',
     badDaysLabel: 'Days of insufficient sleep (last 7 days)', qualityLabel: 'Sleep quality (1-10)',
     quizTitle: 'Quick Chronotype Quiz', energyLabel: 'When do you feel most energetic?',
     energyMorning: 'Morning (6am-12pm)', energyAfternoon: 'Afternoon (12pm-6pm)', energyEvening: 'Evening (6pm-12am)', energyNight: 'Night (after 12am)',
@@ -923,7 +938,7 @@ var translations = {
     scoreLabel: 'Sleep Score', resetText: 'Reset', exportText: 'Export', shareText: 'Share',
     historyTitle: 'History', clearText: 'Clear', noHistoryText: 'No calculations yet.',
     bestBedtimeLabel: 'Recommended Bedtime', bestBedtimeHint: 'Based on your chronotype and wake time',
-    aiHeaderText: 'Sleep AI Assistant',
+    aiHeaderText: 'Sleep AI Assistant', aiStatusText: '🟢 Online',
     aiDisclaimer: '⚠️ Educational only. Consult a sleep specialist for chronic issues.',
     indiaBoxTitle: 'Indian Sleep Aids & Context',
     gradeExcellent: 'Excellent', gradeVeryGood: 'Very Good', gradeGood: 'Good', gradeFair: 'Fair', gradePoor: 'Poor',
@@ -941,21 +956,36 @@ var translations = {
     sleepAidBrahmi: 'Brahmi 300 mg — supports calm',
     sleepAidJatamansi: 'Jatamansi — traditional sedative (consult practitioner)',
     sleepAidFootBath: 'Warm foot bath with rock salt — draws blood from head',
-    heatNote: '☀️ India Summer Note: Room temperature >30°C disrupts deep sleep. Cool shower before bed, cotton/linen bedding, fan + wet towel trick, stay hydrated. Optimal: 18-22°C.'
+    heatNote: '☀️ India Summer Note: Room temperature >30°C disrupts deep sleep. Cool shower before bed, cotton/linen bedding, fan + wet towel trick, stay hydrated. Optimal: 18-22°C.',
+    aiWelcome: '<strong>Namaste! 👋</strong><br>I\'m your Sleep AI — trained on Indian & international sleep science. Ask me about shift work, ayurvedic aids, screen time, or fixing sleep debt.',
+    chip1: '🌙 Night shift', chip2: '🌿 Ayurveda', chip3: '📵 Screen time', chip4: '📊 Fix debt', chip5: '☀️ Heat sleep',
+    linkSleepCycle: 'Sleep Cycle', linkBMI: 'BMI', linkWater: 'Water', linkCal: 'Calories',
+    footerTitle: 'Sleep Debt Calculator', footerPrivacy: 'Privacy', footerTerms: 'Terms',
+    faqHeading: 'Frequently Asked Questions',
+    disclaimerHeading: 'Medical Disclaimer',
+    disclaimerSourcesLabel: 'Sources:', disclaimerReviewedLabel: 'Last reviewed:',
+    disclaimerReviewed: 'January 2026 | Reviewed by: HealthCalc Medical Review Team',
+    disclaimer1: 'This sleep debt calculator is for <strong>educational purposes only</strong>. Sleep needs vary between individuals based on genetics, age, health conditions, and lifestyle. The 7–9 hour guideline is an average for adults — some people thrive on less, others need more.',
+    disclaimer2: 'This tool is <strong>not a substitute</strong> for professional medical advice, diagnosis, or treatment. If you experience <strong>chronic insomnia, sleep apnea, excessive daytime sleepiness, shift-work sleep disorder, or other sleep concerns</strong>, consult a sleep specialist or healthcare provider.',
+    disclaimerSources: 'CDC Sleep Guidelines. | NHS Sleep Advice. | Health Canada. | Australian Department of Health. | AASM (American Academy of Sleep Medicine). | ICMR-NIN (2024) Dietary Guidelines for Indians. | AYUSH Ministry Guidelines on Ayurvedic Sleep Aids.'
   },
   hi: {
+    navHome: 'होम', navTools: 'स्वास्थ्य उपकरण', navSleep: 'नींद कर्ज़ कैलकुलेटर',
+    mainTitle: 'नींद कर्ज़ कैलकुलेटर',
     headerSubtitle: 'रिकवरी प्लान • क्रोनोटाइप टेस्ट • AI स्लीप चैट • वैज्ञानिक सुझाव',
-    badge1: '7-दिन रिकवरी', badge2: 'क्रोनोटाइप टेस्ट', badge3: 'नींद स्कोर', badge4: '100% निजी',
+    badge1: '7-दिन रिकवरी', badge2: 'क्रोनोटाइप टेस्ट', badge3: 'नींद स्कोर', badgeAI: 'AI स्लीप चैट', badge4: '100% निजी',
     regionLabel: 'दिशानिर्देश:',
+    countryIndia: '🇮🇳 भारत (शिफ्ट वर्क, आयुर्वेद)', countryUS: '🇺🇸 अमेरिका (CDC)', countryUK: '🇬🇧 यूके (NHS)', countryCA: '🇨🇦 कनाडा (Health Canada)', countryAU: '🇦🇺 ऑस्ट्रेलिया (DoH)',
     privacyText: 'सभी गणनाएँ आपके ब्राउज़र में। डेटा कहीं नहीं जाता।',
     inputTitle: 'आपकी नींद की आदतें',
     ageLabel: 'आयु', workPatternLabel: 'कार्य पैटर्न',
     wpRegular: 'नियमित (9 AM – 6 PM)', wpNight: 'नाइट शिफ्ट (10 PM – 7 AM)', wpRotating: 'रोटेटिंग शिफ्ट', wpStudent: 'छात्र',
     bedtimeLabel: 'सोने का समय', waketimeLabel: 'जागने का समय',
     actualSleepLabel: 'प्रति रात वास्तविक नींद (औसत घंटे)',
+    actualSleepHintHi: 'अगर आप बिस्तर पर 8 घंटे हैं पर 6 घंटे सोते हैं, तो 6 डालें।',
     badDaysLabel: 'पिछले 7 दिनों में अपर्याप्त नींद वाले दिन', qualityLabel: 'नींद की गुणवत्ता (1-10)',
     quizTitle: 'त्वरित क्रोनोटाइप क्विज़', energyLabel: 'आप सबसे अधिक ऊर्जावान कब महसूस करते हैं?',
-    energyMorning: 'सुबह', energyAfternoon: 'दोपहर', energyEvening: 'शाम', energyNight: 'रात',
+    energyMorning: 'सुबह (6am-12pm)', energyAfternoon: 'दोपहर (12pm-6pm)', energyEvening: 'शाम (6pm-12am)', energyNight: 'रात (12am के बाद)',
     wakePrefLabel: 'अगर छुट्टी हो, तो कब जागेंगे?', wakeEarly: '7 बजे से पहले', wakeNormal: '7-9 बजे', wakeLate: '9 बजे के बाद',
     coffeeLabel: 'सुबह चाय/कॉफी की ज़रूरत?', coffeeYes: 'बिना पिए काम नहीं चलता', coffeeSometimes: 'कभी-कभी', coffeeNo: 'नहीं, मैं सतर्क हूँ',
     calcBtnText: 'नींद का कर्ज़ कैलकुलेट करें', resultsTitle: 'आपकी नींद का विश्लेषण',
@@ -963,7 +993,7 @@ var translations = {
     scoreLabel: 'नींद स्कोर', resetText: 'रीसेट', exportText: 'निर्यात', shareText: 'शेयर',
     historyTitle: 'इतिहास', clearText: 'साफ़ करें', noHistoryText: 'अभी तक कोई गणना नहीं।',
     bestBedtimeLabel: 'सुझाया गया सोने का समय', bestBedtimeHint: 'आपके क्रोनोटाइप और जागने के समय पर आधारित',
-    aiHeaderText: 'स्लीप AI सहायक',
+    aiHeaderText: 'स्लीप AI सहायक', aiStatusText: '🟢 ऑनलाइन',
     aiDisclaimer: '⚠️ केवल शैक्षिक। पुरानी समस्याओं के लिए विशेषज्ञ से मिलें।',
     indiaBoxTitle: 'भारतीय नींद सहायक और संदर्भ',
     gradeExcellent: 'उत्कृष्ट', gradeVeryGood: 'बहुत अच्छा', gradeGood: 'अच्छा', gradeFair: 'ठीक', gradePoor: 'खराब',
@@ -981,8 +1011,240 @@ var translations = {
     sleepAidBrahmi: 'ब्राह्मी 300 मि.ग्रा. — शांति में सहायक',
     sleepAidJatamansi: 'जटामांसी — पारंपरिक शामक (वैद्य से परामर्श)',
     sleepAidFootBath: 'गर्म पैर स्नान + सेंधा नमक — सिर से रक्त खींचता है',
-    heatNote: '☀️ भारतीय गर्मी: कमरे का तापमान >30°C गहरी नींद बाधित करता है। ठंडा शॉवर, सूती चादर, पंखा + गीला तौलिया, हाइड्रेटेड रहें।'
+    heatNote: '☀️ भारतीय गर्मी: कमरे का तापमान >30°C गहरी नींद बाधित करता है। ठंडा शॉवर, सूती चादर, पंखा + गीला तौलिया, हाइड्रेटेड रहें। आदर्श: 18-22°C।',
+    aiWelcome: '<strong>नमस्ते! 👋</strong><br>मैं आपका स्लीप AI हूँ — भारतीय और अंतर्राष्ट्रीय नींद विज्ञान में प्रशिक्षित। मुझसे शिफ्ट वर्क, आयुर्वेदिक उपाय, स्क्रीन टाइम, या नींद का कर्ज़ ठीक करने के बारे में पूछें।',
+    chip1: '🌙 नाइट शिफ्ट', chip2: '🌿 आयुर्वेद', chip3: '📵 स्क्रीन टाइम', chip4: '📊 कर्ज़ ठीक करें', chip5: '☀️ गर्मी में नींद',
+    linkSleepCycle: 'स्लीप साइकल', linkBMI: 'BMI', linkWater: 'पानी', linkCal: 'कैलोरी',
+    footerTitle: 'नींद कर्ज़ कैलकुलेटर', footerPrivacy: 'प्राइवेसी', footerTerms: 'शर्तें',
+    faqHeading: 'अक्सर पूछे जाने वाले प्रश्न',
+    disclaimerHeading: 'चिकित्सा अस्वीकरण',
+    disclaimerSourcesLabel: 'स्रोत:', disclaimerReviewedLabel: 'अंतिम समीक्षा:',
+    disclaimerReviewed: 'जनवरी 2026 | समीक्षा: HealthCalc Medical Review Team',
+    disclaimer1: 'यह नींद कर्ज़ कैलकुलेटर <strong>केवल शैक्षिक उद्देश्यों के लिए</strong> है। नींद की ज़रूरतें आनुवंशिकी, आयु, स्वास्थ्य स्थितियों और जीवनशैली के आधार पर भिन्न होती हैं। 7–9 घंटे का दिशानिर्देश वयस्कों के लिए औसत है — कुछ लोग कम पर पनपते हैं, अन्य को अधिक चाहिए।',
+    disclaimer2: 'यह टूल पेशेवर चिकित्सा सलाह, निदान, या उपचार का <strong>विकल्प नहीं</strong> है। यदि आप <strong>पुरानी अनिद्रा, स्लीप एपनिया, अत्यधिक दिन की नींद, शिफ्ट-वर्क स्लीप डिसऑर्डर, या अन्य नींद संबंधी चिंताओं</strong> का अनुभव करते हैं, तो नींद विशेषज्ञ या स्वास्थ्य सेवा प्रदाता से परामर्श करें।',
+    disclaimerSources: 'CDC Sleep Guidelines. | NHS Sleep Advice. | Health Canada. | Australian Department of Health. | AASM (American Academy of Sleep Medicine). | ICMR-NIN (2024) Dietary Guidelines for Indians. | AYUSH Ministry Guidelines on Ayurvedic Sleep Aids.'
+  },
+  es: {
+    navHome: 'Inicio', navTools: 'Herramientas de salud', navSleep: 'Calculadora de Deuda de Sueño',
+    mainTitle: 'Calculadora de Deuda de Sueño',
+    headerSubtitle: 'Plan de recuperación • Test de cronotipo • Chat IA de sueño • Consejos científicos',
+    badge1: 'Recuperación 7 días', badge2: 'Test de cronotipo', badge3: 'Puntuación de sueño', badgeAI: 'Chat IA de sueño', badge4: '100% Privado',
+    regionLabel: 'Directrices:',
+    countryIndia: '🇮🇳 India (turnos, ayurveda)', countryUS: '🇺🇸 EE.UU. (CDC)', countryUK: '🇬🇧 Reino Unido (NHS)', countryCA: '🇨🇦 Canadá (Health Canada)', countryAU: '🇦🇺 Australia (DoH)',
+    privacyText: 'Todos los cálculos se ejecutan en tu navegador. Los datos nunca salen de tu dispositivo.',
+    inputTitle: 'Tus patrones de sueño',
+    ageLabel: 'Edad', workPatternLabel: 'Patrón de trabajo',
+    wpRegular: 'Regular (9 AM – 6 PM)', wpNight: 'Turno nocturno (10 PM – 7 AM)', wpRotating: 'Turno rotativo', wpStudent: 'Estudiante',
+    bedtimeLabel: 'Hora de acostarse', waketimeLabel: 'Hora de despertar',
+    actualSleepLabel: 'Horas reales dormidas por noche (promedio)',
+    actualSleepHintHi: 'Si estás 8 horas en cama pero duermes 6, ingresa 6.',
+    badDaysLabel: 'Días de sueño insuficiente (últimos 7 días)', qualityLabel: 'Calidad del sueño (1-10)',
+    quizTitle: 'Test rápido de cronotipo', energyLabel: '¿Cuándo te sientes más energético?',
+    energyMorning: 'Mañana (6am-12pm)', energyAfternoon: 'Tarde (12pm-6pm)', energyEvening: 'Noche (6pm-12am)', energyNight: 'Madrugada (después de 12am)',
+    wakePrefLabel: 'Si estuvieras libre, ¿cuándo despertarías naturalmente?', wakeEarly: 'Antes de las 7am', wakeNormal: '7am-9am', wakeLate: 'Después de las 9am',
+    coffeeLabel: '¿Necesitas café/té por la mañana?', coffeeYes: 'Lo necesito para funcionar', coffeeSometimes: 'A veces', coffeeNo: 'No, estoy alerta naturalmente',
+    calcBtnText: 'Calcular deuda de sueño', resultsTitle: 'Tu análisis de sueño',
+    debtLabel: 'Deuda total de sueño (horas)', timelineTitle: 'Plan de recuperación de 7 días', tipsTitle: 'Consejos personalizados de sueño',
+    scoreLabel: 'Puntuación de sueño', resetText: 'Reiniciar', exportText: 'Exportar', shareText: 'Compartir',
+    historyTitle: 'Historial', clearText: 'Limpiar', noHistoryText: 'Aún no hay cálculos.',
+    bestBedtimeLabel: 'Hora de acostarse recomendada', bestBedtimeHint: 'Basado en tu cronotipo y hora de despertar',
+    aiHeaderText: 'Asistente IA de Sueño', aiStatusText: '🟢 En línea',
+    aiDisclaimer: '⚠️ Solo educativo. Consulta a un especialista del sueño para problemas crónicos.',
+    indiaBoxTitle: 'Ayudas para dormir indias y contexto',
+    gradeExcellent: 'Excelente', gradeVeryGood: 'Muy bueno', gradeGood: 'Bueno', gradeFair: 'Regular', gradePoor: 'Malo',
+    dayLabel: 'Día', hoursUnit: 'h', recovered: '✅ Hecho', noDebt: '✨ Sin deuda de sueño — ¡gran trabajo!',
+    daysAccum: 'días de deuda acumulada',
+    chronoLark: 'Alondra matutina', chronoOwl: 'Búho nocturno', chronoDolphin: 'Delfín', chronoIntermediate: 'Intermedio',
+    chronoLarkDesc: 'Eres más energético por la mañana — programa tareas clave temprano',
+    chronoOwlDesc: 'Eres más activo por la noche — programa trabajo creativo por la tarde/noche',
+    chronoDolphinDesc: 'Durmiente ligero — una rutina estricta y un cuarto oscuro y silencioso ayudan más',
+    chronoIntermediateDesc: 'Eres flexible — apunta a un horario consistente',
+    fullRecovery: 'Plan de recuperación total: {days} días (agrega {hours}h de sueño extra en ese período)',
+    beyond7: '⚠️ Tu deuda supera 7 días de +1.5h. Considera 2 semanas o consulta a un especialista.',
+    sleepAidWarmMilk: 'Leche tibia + nuez moscada — triptófano + efecto sedante',
+    sleepAidAshwagandha: 'Ashwagandha 300–600 mg por la noche — reduce el cortisol',
+    sleepAidBrahmi: 'Brahmi 300 mg — favorece la calma',
+    sleepAidJatamansi: 'Jatamansi — sedante tradicional (consultar practicante)',
+    sleepAidFootBath: 'Baño tibio de pies con sal de roca — atrae sangre desde la cabeza',
+    heatNote: '☀️ Nota de verano en India: Temperatura >30°C interrumpe el sueño profundo. Ducha fresca antes de dormir, ropa de cama de algodón/lino, truco del ventilador + toalla húmeda, mantente hidratado. Óptimo: 18-22°C.',
+    aiWelcome: '<strong>¡Namaste! 👋</strong><br>Soy tu IA de sueño — entrenada en ciencia del sueño india e internacional. Pregúntame sobre turnos, ayudas ayurvédicas, tiempo de pantalla o cómo arreglar la deuda de sueño.',
+    chip1: '🌙 Turno nocturno', chip2: '🌿 Ayurveda', chip3: '📵 Tiempo de pantalla', chip4: '📊 Arreglar deuda', chip5: '☀️ Sueño en calor',
+    linkSleepCycle: 'Ciclo de sueño', linkBMI: 'IMC', linkWater: 'Agua', linkCal: 'Calorías',
+    footerTitle: 'Calculadora de Deuda de Sueño', footerPrivacy: 'Privacidad', footerTerms: 'Términos',
+    faqHeading: 'Preguntas frecuentes',
+    disclaimerHeading: 'Descargo de responsabilidad médico',
+    disclaimerSourcesLabel: 'Fuentes:', disclaimerReviewedLabel: 'Última revisión:',
+    disclaimerReviewed: 'Enero 2026 | Revisado por: HealthCalc Medical Review Team',
+    disclaimer1: 'Esta calculadora de deuda de sueño es <strong>solo con fines educativos</strong>. Las necesidades de sueño varían entre individuos según genética, edad, condiciones de salud y estilo de vida. La guía de 7–9 horas es un promedio para adultos — algunos prosperan con menos, otros necesitan más.',
+    disclaimer2: 'Esta herramienta <strong>no sustituye</strong> el consejo médico profesional, diagnóstico o tratamiento. Si experimentas <strong>insomnio crónico, apnea del sueño, somnolencia diurna excesiva, trastorno del sueño por turnos u otras preocupaciones del sueño</strong>, consulta a un especialista del sueño o proveedor de salud.',
+    disclaimerSources: 'CDC Sleep Guidelines. | NHS Sleep Advice. | Health Canada. | Australian Department of Health. | AASM (American Academy of Sleep Medicine). | ICMR-NIN (2024) Dietary Guidelines for Indians. | AYUSH Ministry Guidelines on Ayurvedic Sleep Aids.'
+  },
+  fr: {
+    navHome: 'Accueil', navTools: 'Outils de santé', navSleep: 'Calculateur de Dette de Sommeil',
+    mainTitle: 'Calculateur de Dette de Sommeil',
+    headerSubtitle: 'Plan de récupération • Test de chronotype • Chat IA sommeil • Conseils scientifiques',
+    badge1: 'Récupération 7 jours', badge2: 'Test de chronotype', badge3: 'Score de sommeil', badgeAI: 'Chat IA sommeil', badge4: '100% Privé',
+    regionLabel: 'Directives :',
+    countryIndia: '🇮🇳 Inde (travail posté, ayurveda)', countryUS: '🇺🇸 États-Unis (CDC)', countryUK: '🇬🇧 Royaume-Uni (NHS)', countryCA: '🇨🇦 Canada (Health Canada)', countryAU: '🇦🇺 Australie (DoH)',
+    privacyText: 'Tous les calculs s\'exécutent dans votre navigateur. Les données ne quittent jamais votre appareil.',
+    inputTitle: 'Vos habitudes de sommeil',
+    ageLabel: 'Âge', workPatternLabel: 'Mode de travail',
+    wpRegular: 'Régulier (9h – 18h)', wpNight: 'Poste de nuit (22h – 7h)', wpRotating: 'Poste rotatif', wpStudent: 'Étudiant',
+    bedtimeLabel: 'Heure du coucher', waketimeLabel: 'Heure de réveil',
+    actualSleepLabel: 'Heures réelles dormies par nuit (moyenne)',
+    actualSleepHintHi: 'Si vous êtes 8h au lit mais dormez 6h, entrez 6.',
+    badDaysLabel: 'Jours de sommeil insuffisant (7 derniers jours)', qualityLabel: 'Qualité du sommeil (1-10)',
+    quizTitle: 'Test rapide de chronotype', energyLabel: 'Quand vous sentez-vous le plus énergique ?',
+    energyMorning: 'Matin (6h-12h)', energyAfternoon: 'Après-midi (12h-18h)', energyEvening: 'Soir (18h-00h)', energyNight: 'Nuit (après minuit)',
+    wakePrefLabel: 'Si libre, quand vous réveilleriez-vous naturellement ?', wakeEarly: 'Avant 7h', wakeNormal: '7h-9h', wakeLate: 'Après 9h',
+    coffeeLabel: 'Café/thé du matin nécessaire ?', coffeeYes: 'Besoin pour fonctionner', coffeeSometimes: 'Parfois', coffeeNo: 'Non, je suis alerte naturellement',
+    calcBtnText: 'Calculer la dette de sommeil', resultsTitle: 'Votre analyse de sommeil',
+    debtLabel: 'Dette totale de sommeil (heures)', timelineTitle: 'Plan de récupération de 7 jours', tipsTitle: 'Conseils personnalisés de sommeil',
+    scoreLabel: 'Score de sommeil', resetText: 'Réinitialiser', exportText: 'Exporter', shareText: 'Partager',
+    historyTitle: 'Historique', clearText: 'Effacer', noHistoryText: 'Aucun calcul pour l\'instant.',
+    bestBedtimeLabel: 'Heure de coucher recommandée', bestBedtimeHint: 'Basé sur votre chronotype et heure de réveil',
+    aiHeaderText: 'Assistant IA de Sommeil', aiStatusText: '🟢 En ligne',
+    aiDisclaimer: '⚠️ Éducatif uniquement. Consultez un spécialiste du sommeil pour les problèmes chroniques.',
+    indiaBoxTitle: 'Aides au sommeil indiennes et contexte',
+    gradeExcellent: 'Excellent', gradeVeryGood: 'Très bien', gradeGood: 'Bien', gradeFair: 'Passable', gradePoor: 'Mauvais',
+    dayLabel: 'Jour', hoursUnit: 'h', recovered: '✅ Fait', noDebt: '✨ Pas de dette de sommeil — excellent travail !',
+    daysAccum: 'jours de dette accumulée',
+    chronoLark: 'Alouette matinale', chronoOwl: 'Hibou nocturne', chronoDolphin: 'Dauphin', chronoIntermediate: 'Intermédiaire',
+    chronoLarkDesc: 'Vous êtes plus énergique le matin — planifiez les tâches clés tôt',
+    chronoOwlDesc: 'Vous êtes plus actif la nuit — planifiez le travail créatif le soir',
+    chronoDolphinDesc: 'Sommeil léger — une routine stricte et une chambre sombre et silencieuse aident le plus',
+    chronoIntermediateDesc: 'Vous êtes flexible — visez un horaire cohérent',
+    fullRecovery: 'Plan de récupération total : {days} jours (ajoute {hours}h de sommeil supplémentaire sur cette période)',
+    beyond7: '⚠️ Votre dette dépasse 7 jours de +1.5h. Envisagez 2 semaines ou consultez un spécialiste.',
+    sleepAidWarmMilk: 'Lait chaud + noix de muscade — tryptophane + effet sédatif',
+    sleepAidAshwagandha: 'Ashwagandha 300–600 mg le soir — réduit le cortisol',
+    sleepAidBrahmi: 'Brahmi 300 mg — favorise le calme',
+    sleepAidJatamansi: 'Jatamansi — sédatif traditionnel (consulter un praticien)',
+    sleepAidFootBath: 'Bain de pieds chaud avec sel de roche — attire le sang de la tête',
+    heatNote: '☀️ Note d\'été en Inde : Température >30°C perturbe le sommeil profond. Douche fraîche avant le coucher, literie en coton/lin, astuce ventilateur + serviette humide, restez hydraté. Optimal : 18-22°C.',
+    aiWelcome: '<strong>Namaste ! 👋</strong><br>Je suis votre IA de sommeil — formée sur la science du sommeil indienne et internationale. Demandez-moi sur le travail posté, les aides ayurvédiques, le temps d\'écran ou comment corriger la dette de sommeil.',
+    chip1: '🌙 Poste de nuit', chip2: '🌿 Ayurveda', chip3: '📵 Temps d\'écran', chip4: '📊 Corriger la dette', chip5: '☀️ Sommeil en chaleur',
+    linkSleepCycle: 'Cycle de sommeil', linkBMI: 'IMC', linkWater: 'Eau', linkCal: 'Calories',
+    footerTitle: 'Calculateur de Dette de Sommeil', footerPrivacy: 'Confidentialité', footerTerms: 'Conditions',
+    faqHeading: 'Questions fréquemment posées',
+    disclaimerHeading: 'Avis médical',
+    disclaimerSourcesLabel: 'Sources :', disclaimerReviewedLabel: 'Dernière révision :',
+    disclaimerReviewed: 'Janvier 2026 | Révisé par : HealthCalc Medical Review Team',
+    disclaimer1: 'Ce calculateur de dette de sommeil est <strong>à des fins éducatives uniquement</strong>. Les besoins de sommeil varient entre individus selon la génétique, l\'âge, les conditions de santé et le mode de vie. La directive de 7–9 heures est une moyenne pour les adultes — certains prospèrent avec moins, d\'autres ont besoin de plus.',
+    disclaimer2: 'Cet outil <strong>ne remplace pas</strong> un avis médical professionnel, un diagnostic ou un traitement. Si vous souffrez d\'<strong>insomnie chronique, d\'apnée du sommeil, de somnolence diurne excessive, de trouble du sommeil lié au travail posté ou d\'autres problèmes de sommeil</strong>, consultez un spécialiste du sommeil ou un professionnel de santé.',
+    disclaimerSources: 'CDC Sleep Guidelines. | NHS Sleep Advice. | Health Canada. | Australian Department of Health. | AASM (American Academy of Sleep Medicine). | ICMR-NIN (2024) Dietary Guidelines for Indians. | AYUSH Ministry Guidelines on Ayurvedic Sleep Aids.'
+  },
+  ar: {
+    navHome: 'الرئيسية', navTools: 'أدوات الصحة', navSleep: 'حاسبة دين النوم',
+    mainTitle: 'حاسبة دين النوم',
+    headerSubtitle: 'خطة التعافي • اختبار النمط الزمني • دردشة الذكاء الاصطناعي للنوم • نصائح علمية',
+    badge1: 'تعافي 7 أيام', badge2: 'اختبار النمط الزمني', badge3: 'درجة النوم', badgeAI: 'دردشة AI للنوم', badge4: '100% خاص',
+    regionLabel: 'الإرشادات:',
+    countryIndia: '🇮🇳 الهند (العمل بنظام الورديات، الأيورفيدا)', countryUS: '🇺🇸 الولايات المتحدة (CDC)', countryUK: '🇬🇧 المملكة المتحدة (NHS)', countryCA: '🇨🇦 كندا (Health Canada)', countryAU: '🇦🇺 أستراليا (DoH)',
+    privacyText: 'جميع الحسابات تتم في متصفحك. البيانات لا تغادر جهازك أبداً.',
+    inputTitle: 'أنماط نومك',
+    ageLabel: 'العمر', workPatternLabel: 'نمط العمل',
+    wpRegular: 'منتظم (9 ص – 6 م)', wpNight: 'وردية ليلية (10 م – 7 ص)', wpRotating: 'وردية متناوبة', wpStudent: 'طالب',
+    bedtimeLabel: 'وقت النوم', waketimeLabel: 'وقت الاستيقاظ',
+    actualSleepLabel: 'ساعات النوم الفعلية لكل ليلة (متوسط)',
+    actualSleepHintHi: 'إذا كنت في السرير 8 ساعات لكن تنام 6، أدخل 6.',
+    badDaysLabel: 'أيام النوم غير الكافي (آخر 7 أيام)', qualityLabel: 'جودة النوم (1-10)',
+    quizTitle: 'اختبار سريع للنمط الزمني', energyLabel: 'متى تشعر بأكبر طاقة؟',
+    energyMorning: 'الصباح (6ص-12م)', energyAfternoon: 'بعد الظهر (12م-6م)', energyEvening: 'المساء (6م-12ص)', energyNight: 'الليل (بعد منتصف الليل)',
+    wakePrefLabel: 'إذا كنت حراً، متى تستيقظ طبيعياً؟', wakeEarly: 'قبل 7 صباحاً', wakeNormal: '7-9 صباحاً', wakeLate: 'بعد 9 صباحاً',
+    coffeeLabel: 'هل تحتاج قهوة/شاي صباحاً؟', coffeeYes: 'أحتاجه لأعمل', coffeeSometimes: 'أحياناً', coffeeNo: 'لا، أنا يقظ طبيعياً',
+    calcBtnText: 'احسب دين النوم', resultsTitle: 'تحليل نومك',
+    debtLabel: 'إجمالي دين النوم (ساعات)', timelineTitle: 'خطة التعافي لمدة 7 أيام', tipsTitle: 'نصائح نوم شخصية',
+    scoreLabel: 'درجة النوم', resetText: 'إعادة تعيين', exportText: 'تصدير', shareText: 'مشاركة',
+    historyTitle: 'السجل', clearText: 'مسح', noHistoryText: 'لا توجد حسابات بعد.',
+    bestBedtimeLabel: 'وقت النوم الموصى به', bestBedtimeHint: 'بناءً على نمطك الزمني ووقت الاستيقاظ',
+    aiHeaderText: 'مساعد الذكاء الاصطناعي للنوم', aiStatusText: '🟢 متصل',
+    aiDisclaimer: '⚠️ تعليمي فقط. استشر أخصائي نوم للمشاكل المزمنة.',
+    indiaBoxTitle: 'مساعدات النوم الهندية والسياق',
+    gradeExcellent: 'ممتاز', gradeVeryGood: 'جيد جداً', gradeGood: 'جيد', gradeFair: 'مقبول', gradePoor: 'سيء',
+    dayLabel: 'يوم', hoursUnit: 'س', recovered: '✅ تم', noDebt: '✨ لا يوجد دين نوم — عمل رائع!',
+    daysAccum: 'أيام من الدين المتراكم',
+    chronoLark: 'قبرة الصباح', chronoOwl: 'بومة الليل', chronoDolphin: 'دلفين', chronoIntermediate: 'متوسط',
+    chronoLarkDesc: 'أنت أكثر نشاطاً في الصباح — جدول المهام الرئيسية مبكراً',
+    chronoOwlDesc: 'أنت أكثر نشاطاً في الليل — جدول العمل الإبداعي في المساء',
+    chronoDolphinDesc: 'نوم خفيف — الروتين الصارم والغرفة المظلمة الهادئة يساعدان أكثر',
+    chronoIntermediateDesc: 'أنت مرن — استهدف جدولاً ثابتاً',
+    fullRecovery: 'خطة التعافي الإجمالية: {days} يوماً (يضيف {hours} ساعة نوم إضافية خلال تلك الفترة)',
+    beyond7: '⚠️ دينك يتجاوز 7 أيام من +1.5 ساعة. فكر في أسبوعين أو استشر أخصائياً.',
+    sleepAidWarmMilk: 'حليب دافئ + جوزة الطيب — تريبتوفان + تأثير مهدئ',
+    sleepAidAshwagandha: 'أشواغاندا 300–600 ملغ ليلاً — يقلل الكورتيزول',
+    sleepAidBrahmi: 'براهمي 300 ملغ — يدعم الهدوء',
+    sleepAidJatamansi: 'جاتامانسي — مهدئ تقليدي (استشر ممارساً)',
+    sleepAidFootBath: 'حمام قدم دافئ بملح صخري — يسحب الدم من الرأس',
+    heatNote: '☀️ ملاحظة صيف الهند: درجة حرارة الغرفة >30°C تعطل النوم العميق. دش بارد قبل النوم، أغطية قطن/كتان، حيلة المروحة + منشفة مبللة، حافظ على الترطيب. الأمثل: 18-22°C.',
+    aiWelcome: '<strong>ناماستي! 👋</strong><br>أنا ذكاؤك الاصطناعي للنوم — مدرب على علوم النوم الهندية والدولية. اسألني عن العمل بنظام الورديات، المساعدات الأيورفيدية، وقت الشاشة، أو كيفية إصلاح دين النوم.',
+    chip1: '🌙 وردية ليلية', chip2: '🌿 أيورفيدا', chip3: '📵 وقت الشاشة', chip4: '📊 إصلاح الدين', chip5: '☀️ النوم في الحرارة',
+    linkSleepCycle: 'دورة النوم', linkBMI: 'BMI', linkWater: 'ماء', linkCal: 'سعرات',
+    footerTitle: 'حاسبة دين النوم', footerPrivacy: 'الخصوصية', footerTerms: 'الشروط',
+    faqHeading: 'الأسئلة الشائعة',
+    disclaimerHeading: 'إخلاء المسؤولية الطبية',
+    disclaimerSourcesLabel: 'المصادر:', disclaimerReviewedLabel: 'آخر مراجعة:',
+    disclaimerReviewed: 'يناير 2026 | مراجعة: HealthCalc Medical Review Team',
+    disclaimer1: 'حاسبة دين النوم هذه <strong>لأغراض تعليمية فقط</strong>. تختلف احتياجات النوم بين الأفراد حسب الوراثة والعمر والحالات الصحية ونمط الحياة. إرشاد 7–9 ساعات هو متوسط للبالغين — بعض الناس يزدهرون بأقل، وآخرون يحتاجون أكثر.',
+    disclaimer2: 'هذه الأداة <strong>ليست بديلاً</strong> عن المشورة الطبية المهنية أو التشخيص أو العلاج. إذا كنت تعاني من <strong>الأرق المزمن، انقطاع النفس النومي، النعاس المفرط أثناء النهار، اضطراب النوم بسبب العمل بنظام الورديات، أو مخاوف نوم أخرى</strong>، استشر أخصائي نوم أو مقدم رعاية صحية.',
+    disclaimerSources: 'CDC Sleep Guidelines. | NHS Sleep Advice. | Health Canada. | Australian Department of Health. | AASM (American Academy of Sleep Medicine). | ICMR-NIN (2024) Dietary Guidelines for Indians. | AYUSH Ministry Guidelines on Ayurvedic Sleep Aids.'
   }
+};
+
+/* ==============================================
+   FAQ TRANSLATIONS
+   ============================================== */
+var FAQ_TRANSLATIONS = {
+  en: [
+    { q: 'How do I manage sleep on Indian night shifts (IT/BPO)?', a: 'For night shift (10 PM – 7 AM), sleep during the day in a dark room (<strong>blackout curtains + eye mask</strong>), maintain consistent schedule even on off days, avoid caffeine after 3 AM, use a white noise machine, and prioritize 7-8 hours. <strong>Fixed shifts are better than rotating.</strong> Indian IT/BPO shift-work sleep disorder is common — if you cannot sleep 1 hour after shift end, see a sleep specialist.' },
+    { q: 'Do Ayurvedic sleep aids work?', a: 'Some have evidence: <strong>Ashwagandha</strong> (300–600 mg at night) reduces cortisol and improves sleep quality; <strong>Brahmi</strong> (300 mg) supports calm; <strong>Jatamansi</strong> is a traditional sedative. <strong>Warm milk with nutmeg</strong> has tryptophan + sedative effect. These are supportive — not replacements for medical treatment. Avoid mixing with prescription sedatives.' },
+    { q: 'Why is sleep difficult in Indian summer?', a: 'In Indian summers (Apr–Jun), room temperatures above 30°C disrupt sleep onset and reduce deep sleep. Optimal sleep temperature is <strong>18–22°C</strong>. Strategies: cool shower before bed, cotton/linen bedding, fan + wet towel trick, hydrate. Avoid alcohol — it worsens heat-related dehydration during sleep.' },
+    { q: 'How do I fix sleep debt from late-night OTT/WhatsApp scrolling?', a: 'Blue light and stimulating content delay melatonin by <strong>1–2 hours</strong>. Fix: no screens 60 min before bed, use Night Shift/warm display after 8 PM, keep phone outside the bedroom, charge overnight in another room. Add <strong>1 hour sleep per night for 5–7 nights</strong> to repay debt.' },
+    { q: 'How do joint families affect sleep in India?', a: 'Joint families often mean shared rooms, early-morning sounds, elder care, and no quiet space. Strategies: <strong>earplugs + white noise</strong> (fan/app), eye mask, coordinate with family on quiet hours, sleep in the coolest/quietest room, use a curtain divider if needed. Communicate openly — sleep is health, not luxury.' },
+    { q: 'What is sleep debt?', a: 'Sleep debt is the cumulative difference between the sleep you need and what you actually get. Even 1 hour missed per night adds up to a <strong>full night\'s sleep</strong> by the end of the week.' },
+    { q: 'How do I recover from sleep debt?', a: 'Recover <strong>gradually</strong> by adding 30–90 minutes of extra sleep daily over 1–2 weeks. Consistent recovery is better than weekend binge-sleeping.' },
+    { q: 'What are signs of high sleep debt?', a: 'Signs include daytime fatigue, irritability, difficulty concentrating, increased appetite (especially sugar/carbs), weakened immunity, and slower reaction times. Chronic debt is linked to <strong>heart disease, diabetes, and depression</strong>.' }
+  ],
+  hi: [
+    { q: 'भारतीय नाइट शिफ्ट (IT/BPO) में नींद कैसे मैनेज करें?', a: 'नाइट शिफ्ट (10 PM – 7 AM) के लिए, दिन में अंधेरे कमरे में सोएं (<strong>ब्लैकआउट पर्दे + आई मास्क</strong>), छुट्टी के दिनों में भी शेड्यूल बनाए रखें, 3 AM के बाद कैफीन से बचें, व्हाइट नॉइज़ मशीन का उपयोग करें, और 7-8 घंटे को प्राथमिकता दें। <strong>फिक्स्ड शिफ्ट रोटेटिंग से बेहतर है।</strong> भारतीय IT/BPO शिफ्ट-वर्क स्लीप डिसऑर्डर आम है — यदि शिफ्ट खत्म होने के 1 घंटे बाद नींद नहीं आती, तो नींद विशेषज्ञ से मिलें।' },
+    { q: 'क्या आयुर्वेदिक नींद सहायक काम करते हैं?', a: 'कुछ के पास प्रमाण हैं: <strong>अश्वगंधा</strong> (रात में 300–600 मि.ग्रा.) कॉर्टिसोल कम करता है और नींद की गुणवत्ता सुधारता है; <strong>ब्राह्मी</strong> (300 मि.ग्रा.) शांति का समर्थन करती है; <strong>जटामांसी</strong> पारंपरिक शामक है। <strong>गर्म दूध + जायफल</strong> में ट्रिप्टोफैन + शामक प्रभाव है। ये सहायक हैं — चिकित्सा उपचार के विकल्प नहीं। प्रिस्क्रिप्शन शामक के साथ मिलाने से बचें।' },
+    { q: 'भारतीय गर्मी में नींद क्यों मुश्किल होती है?', a: 'भारतीय गर्मियों (अप्रैल–जून) में, 30°C से ऊपर कमरे का तापमान नींद की शुरुआत को बाधित करता है और गहरी नींद कम करता है। इष्टतम नींद तापमान <strong>18–22°C</strong> है। रणनीतियाँ: सोने से पहले ठंडा शॉवर, सूती/लिनन बिस्तर, पंखा + गीला तौलिया ट्रिक, हाइड्रेट। शराब से बचें — यह नींद के दौरान गर्मी-संबंधी निर्जलीकरण को बढ़ाता है।' },
+    { q: 'देर रात OTT/WhatsApp स्क्रॉलिंग से नींद का कर्ज़ कैसे ठीक करें?', a: 'ब्लू लाइट और उत्तेजक सामग्री मेलाटोनिन को <strong>1–2 घंटे</strong> देर कर देती है। समाधान: सोने से 60 मिनट पहले स्क्रीन बंद, 8 PM के बाद Night Shift/गर्म डिस्प्ले, फोन बेडरूम के बाहर रखें, रात में दूसरे कमरे में चार्ज करें। कर्ज़ चुकाने के लिए <strong>5–7 रातों तक प्रति रात 1 घंटा अतिरिक्त नींद</strong> जोड़ें।' },
+    { q: 'संयुक्त परिवार भारत में नींद को कैसे प्रभावित करते हैं?', a: 'संयुक्त परिवारों में अक्सर साझा कमरे, सुबह की आवाज़ें, बुजुर्गों की देखभाल, और शांत जगह की कमी होती है। रणनीतियाँ: <strong>इयरप्लग + व्हाइट नॉइज़</strong> (पंखा/ऐप), आई मास्क, परिवार के साथ शांत घंटों का समन्वय, सबसे ठंडे/शांत कमरे में सोएं, ज़रूरत पड़ने पर पर्दा डिवाइडर। खुलकर बात करें — नींद स्वास्थ्य है, विलासिता नहीं।' },
+    { q: 'नींद का कर्ज़ क्या है?', a: 'नींद का कर्ज़ आपकी ज़रूरत और वास्तव में मिलने वाली नींद के बीच का संचयी अंतर है। प्रति रात 1 घंटा भी चूकना सप्ताह के अंत तक <strong>पूरी रात की नींद</strong> के बराबर हो जाता है।' },
+    { q: 'नींद के कर्ज़ से कैसे उबरें?', a: '1–2 सप्ताह में प्रतिदिन 30–90 मिनट अतिरिक्त नींद जोड़कर <strong>धीरे-धीरे</strong> उबरें। सप्ताहांत में binge-sleeping से लगातार रिकवरी बेहतर है।' },
+    { q: 'उच्च नींद कर्ज़ के संकेत क्या हैं?', a: 'संकेतों में दिन की थकान, चिड़चिड़ापन, ध्यान केंद्रित करने में कठिनाई, बढ़ी हुई भूख (विशेषकर चीनी/कार्ब्स), कमजोर प्रतिरक्षा, और धीमी प्रतिक्रिया समय शामिल हैं। पुराना कर्ज़ <strong>हृदय रोग, डायबिटीज और अवसाद</strong> से जुड़ा है।' }
+  ],
+  es: [
+    { q: '¿Cómo manejo el sueño en turnos nocturnos indios (IT/BPO)?', a: 'Para turno nocturno (10 PM – 7 AM), duerme durante el día en una habitación oscura (<strong>cortinas blackout + antifaz</strong>), mantén un horario consistente incluso en días libres, evita la cafeína después de las 3 AM, usa una máquina de ruido blanco y prioriza 7-8 horas. <strong>Los turnos fijos son mejores que los rotativos.</strong> El trastorno del sueño por turnos en IT/BPO indio es común — si no puedes dormir 1 hora después del turno, consulta a un especialista del sueño.' },
+    { q: '¿Funcionan las ayudas ayurvédicas para dormir?', a: 'Algunas tienen evidencia: <strong>Ashwagandha</strong> (300–600 mg por la noche) reduce el cortisol y mejora la calidad del sueño; <strong>Brahmi</strong> (300 mg) favorece la calma; <strong>Jatamansi</strong> es un sedante tradicional. <strong>Leche tibia con nuez moscada</strong> tiene triptófano + efecto sedante. Son de apoyo — no reemplazan el tratamiento médico. Evita mezclarlas con sedantes recetados.' },
+    { q: '¿Por qué es difícil dormir en el verano indio?', a: 'En los veranos indios (abril–junio), las temperaturas superiores a 30°C interrumpen el inicio del sueño y reducen el sueño profundo. La temperatura óptima para dormir es <strong>18–22°C</strong>. Estrategias: ducha fresca antes de dormir, ropa de cama de algodón/lino, truco del ventilador + toalla húmeda, hidrátate. Evita el alcohol — empeora la deshidratación relacionada con el calor durante el sueño.' },
+    { q: '¿Cómo arreglo la deuda de sueño por scrolling nocturno de OTT/WhatsApp?', a: 'La luz azul y el contenido estimulante retrasan la melatonina <strong>1–2 horas</strong>. Solución: sin pantallas 60 min antes de dormir, usa Night Shift/pantalla cálida después de las 8 PM, mantén el teléfono fuera del dormitorio, carga durante la noche en otra habitación. Agrega <strong>1 hora de sueño por noche durante 5–7 noches</strong> para pagar la deuda.' },
+    { q: '¿Cómo afectan las familias conjuntas al sueño en India?', a: 'Las familias conjuntas a menudo implican habitaciones compartidas, sonidos madrugadores, cuidado de ancianos y falta de espacio tranquilo. Estrategias: <strong>tapones para oídos + ruido blanco</strong> (ventilador/app), antifaz, coordina con la familia las horas de silencio, duerme en la habitación más fresca/silenciosa, usa un divisor de cortina si es necesario. Comunica abiertamente — el sueño es salud, no lujo.' },
+    { q: '¿Qué es la deuda de sueño?', a: 'La deuda de sueño es la diferencia acumulada entre el sueño que necesitas y el que realmente obtienes. Incluso 1 hora perdida por noche suma una <strong>noche completa de sueño</strong> al final de la semana.' },
+    { q: '¿Cómo me recupero de la deuda de sueño?', a: 'Recupérate <strong>gradualmente</strong> agregando 30–90 minutos de sueño extra diario durante 1–2 semanas. La recuperación consistente es mejor que dormir en exceso los fines de semana.' },
+    { q: '¿Cuáles son los signos de alta deuda de sueño?', a: 'Los signos incluyen fatiga diurna, irritabilidad, dificultad para concentrarse, mayor apetito (especialmente azúcar/carbohidratos), inmunidad debilitada y tiempos de reacción más lentos. La deuda crónica está vinculada a <strong>enfermedades cardíacas, diabetes y depresión</strong>.' }
+  ],
+  fr: [
+    { q: 'Comment gérer le sommeil lors des quarts de nuit indiens (IT/BPO) ?', a: 'Pour le quart de nuit (22h – 7h), dormez pendant la journée dans une chambre sombre (<strong>rideaux occultants + masque pour les yeux</strong>), maintenez un horaire cohérent même les jours de congé, évitez la caféine après 3h, utilisez une machine à bruit blanc et priorisez 7-8 heures. <strong>Les quarts fixes sont meilleurs que les rotatifs.</strong> Le trouble du sommeil lié au travail posté dans l\'IT/BPO indien est courant — si vous ne pouvez pas dormir 1 heure après la fin du quart, consultez un spécialiste du sommeil.' },
+    { q: 'Les aides ayurvédiques au sommeil fonctionnent-elles ?', a: 'Certaines ont des preuves : <strong>Ashwagandha</strong> (300–600 mg le soir) réduit le cortisol et améliore la qualité du sommeil ; <strong>Brahmi</strong> (300 mg) favorise le calme ; <strong>Jatamansi</strong> est un sédatif traditionnel. <strong>Lait chaud avec noix de muscade</strong> contient du tryptophane + effet sédatif. Ce sont des soutiens — pas des remplacements du traitement médical. Évitez de les mélanger avec des sédatifs sur ordonnance.' },
+    { q: 'Pourquoi est-il difficile de dormir en été indien ?', a: 'En été indien (avril–juin), des températures supérieures à 30°C perturbent l\'endormissement et réduisent le sommeil profond. La température optimale de sommeil est <strong>18–22°C</strong>. Stratégies : douche fraîche avant le coucher, literie en coton/lin, astuce ventilateur + serviette humide, hydratez-vous. Évitez l\'alcool — il aggrave la déshydratation liée à la chaleur pendant le sommeil.' },
+    { q: 'Comment corriger la dette de sommeil due au scrolling nocturne OTT/WhatsApp ?', a: 'La lumière bleue et le contenu stimulant retardent la mélatonine de <strong>1–2 heures</strong>. Solution : pas d\'écrans 60 min avant le coucher, utilisez Night Shift/affichage chaud après 20h, gardez le téléphone hors de la chambre, chargez-le la nuit dans une autre pièce. Ajoutez <strong>1 heure de sommeil par nuit pendant 5–7 nuits</strong> pour rembourser la dette.' },
+    { q: 'Comment les familles conjointes affectent-elles le sommeil en Inde ?', a: 'Les familles conjointes signifient souvent des chambres partagées, des bruits matinaux, les soins aux aînés et pas d\'espace calme. Stratégies : <strong>bouchons d\'oreilles + bruit blanc</strong> (ventilateur/app), masque pour les yeux, coordonnez avec la famille les heures calmes, dormez dans la chambre la plus fraîche/calme, utilisez un rideau séparateur si nécessaire. Communiquez ouvertement — le sommeil est la santé, pas un luxe.' },
+    { q: 'Qu\'est-ce que la dette de sommeil ?', a: 'La dette de sommeil est la différence cumulée entre le sommeil dont vous avez besoin et celui que vous obtenez réellement. Même 1 heure manquée par nuit s\'accumule en une <strong>nuit complète de sommeil</strong> à la fin de la semaine.' },
+    { q: 'Comment récupérer de la dette de sommeil ?', a: 'Récupérez <strong>progressivement</strong> en ajoutant 30–90 minutes de sommeil supplémentaire par jour sur 1–2 semaines. Une récupération cohérente est meilleure que de dormir excessivement le week-end.' },
+    { q: 'Quels sont les signes d\'une dette de sommeil élevée ?', a: 'Les signes incluent fatigue diurne, irritabilité, difficulté à se concentrer, appétit accru (surtout sucre/glucides), immunité affaiblie et temps de réaction plus lents. La dette chronique est liée aux <strong>maladies cardiaques, au diabète et à la dépression</strong>.' }
+  ],
+  ar: [
+    { q: 'كيف أدير النوم في الورديات الليلية الهندية (IT/BPO)؟', a: 'للوردية الليلية (10 م – 7 ص)، نم نهاراً في غرفة مظلمة (<strong>ستائر معتمة + قناع عين</strong>)، حافظ على جدول ثابت حتى في أيام الإجازة، تجنب الكافيين بعد 3 صباحاً، استخدم جهاز ضوضاء بيضاء، وأعط الأولوية لـ 7-8 ساعات. <strong>الورديات الثابتة أفضل من المتناوبة.</strong> اضطراب النوم بسبب العمل بنظام الورديات في IT/BPO الهندي شائع — إذا لم تستطع النوم بعد ساعة من انتهاء الوردية، استشر أخصائي نوم.' },
+    { q: 'هل تعمل المساعدات الأيورفيدية للنوم؟', a: 'بعضها له أدلة: <strong>أشواغاندا</strong> (300–600 ملغ ليلاً) يقلل الكورتيزول ويحسن جودة النوم؛ <strong>براهمي</strong> (300 ملغ) يدعم الهدوء؛ <strong>جاتامانسي</strong> مهدئ تقليدي. <strong>الحليب الدافئ مع جوزة الطيب</strong> يحتوي على تريبتوفان + تأثير مهدئ. هذه داعمة — وليست بدائل للعلاج الطبي. تجنب خلطها مع المهدئات الموصوفة.' },
+    { q: 'لماذا يصعب النوم في صيف الهند؟', a: 'في صيف الهند (أبريل–يونيو)، درجات الحرارة فوق 30°C تعطل بداية النوم وتقلل النوم العميق. درجة حرارة النوم المثالية هي <strong>18–22°C</strong>. الاستراتيجيات: دش بارد قبل النوم، أغطية قطن/كتان، حيلة المروحة + منشفة مبللة، حافظ على الترطيب. تجنب الكحول — فهو يزيد الجفاف المرتبط بالحرارة أثناء النوم.' },
+    { q: 'كيف أصلح دين النوم من التمرير الليلي على OTT/WhatsApp؟', a: 'الضوء الأزرق والمحتوى المحفز يؤخران الميلاتونين <strong>1–2 ساعة</strong>. الحل: لا شاشات 60 دقيقة قبل النوم، استخدم Night Shift/عرض دافئ بعد 8 مساءً، أبقِ الهاتف خارج غرفة النوم، اشحنه ليلاً في غرفة أخرى. أضف <strong>ساعة نوم واحدة لكل ليلة لمدة 5–7 ليالٍ</strong> لسداد الدين.' },
+    { q: 'كيف تؤثر العائلات الممتدة على النوم في الهند؟', a: 'العائلات الممتدة غالباً تعني غرفاً مشتركة، أصوات الصباح الباكر، رعاية كبار السن، وعدم وجود مساحة هادئة. الاستراتيجيات: <strong>سدادات أذن + ضوضاء بيضاء</strong> (مروحة/تطبيق)، قناع عين، نسق مع العائلة على ساعات الهدوء، نم في أبرد/أهدأ غرفة، استخدم فاصل ستارة إذا لزم الأمر. تواصل بانفتاح — النوم صحة، وليس رفاهية.' },
+    { q: 'ما هو دين النوم؟', a: 'دين النوم هو الفرق التراكمي بين النوم الذي تحتاجه والذي تحصل عليه فعلاً. حتى ساعة واحدة مفقودة لكل ليلة تتراكم إلى <strong>ليلة نوم كاملة</strong> بنهاية الأسبوع.' },
+    { q: 'كيف أتعافى من دين النوم؟', a: 'تعافَ <strong>تدريجياً</strong> بإضافة 30–90 دقيقة من النوم الإضافي يومياً على مدى 1–2 أسبوع. التعافي المتسق أفضل من النوم المفرط في عطلة نهاية الأسبوع.' },
+    { q: 'ما علامات دين النوم المرتفع؟', a: 'تشمل العلامات الإرهاق النهاري، التهيج، صعوبة التركيز، زيادة الشهية (خاصة السكر/الكربوهيدرات)، ضعف المناعة، وبطء وقت رد الفعل. يرتبط الدين المزمن <strong>بأمراض القلب والسكري والاكتئاب</strong>.' }
+  ]
 };
 
 var countryData = {
@@ -994,76 +1256,129 @@ var countryData = {
 };
 
 /* ==============================================
-   THEME
+   REGION MAPPING (page ↔ HealthCalc)
    ============================================== */
-function initTheme() {
-  var saved = localStorage.getItem('healthcalc_theme') || 'dark';
-  applyTheme(saved);
+function countryToHealthCalc(c) {
+  if (c === 'india') return 'IN';
+  if (c === 'uk') return 'UK';
+  if (c === 'ca') return 'CA';
+  if (c === 'au') return 'AU';
+  return 'US';
 }
+function healthCalcToCountry(r) {
+  if (r === 'IN') return 'india';
+  if (r === 'UK') return 'uk';
+  if (r === 'CA') return 'ca';
+  if (r === 'AU') return 'au';
+  return 'us';
+}
+
+/* ==============================================
+   THEME — synced with global widget (hc_theme + healthcalc_theme)
+   ============================================== */
 function applyTheme(theme) {
   document.body.classList.toggle('light-mode', theme === 'light');
   document.querySelectorAll('.theme-option').forEach(function(b) {
     b.classList.toggle('active', b.dataset.theme === theme);
   });
+  try { localStorage.setItem('healthcalc_theme', theme); localStorage.setItem('hc_theme', theme); } catch(e) {}
+}
+function initTheme() {
+  var saved = localStorage.getItem('hc_theme') || localStorage.getItem('healthcalc_theme') || 'dark';
+  applyTheme(saved);
 }
 function setTheme(theme) {
-  localStorage.setItem('healthcalc_theme', theme);
   applyTheme(theme);
 }
 initTheme();
 
 /* ==============================================
-   LANGUAGE + REGION
+   LANGUAGE SWITCH
    ============================================== */
 function setLang(lang) {
   currentLang = lang;
   document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
   document.body.classList.toggle('lang-hi', lang === 'hi');
-  localStorage.setItem('sleep_lang', lang);
-  updateUIText();
-  updateHealthNote();
-  updateIndiaList();
-  calculateSleep(false);
-}
-if (localStorage.getItem('sleep_lang')) setLang(localStorage.getItem('sleep_lang'));
+  document.body.classList.toggle('lang-ar', lang === 'ar');
+  document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  try { localStorage.setItem('sleep_lang', lang); } catch(e) {}
 
-function setCountry(country) {
-  currentCountry = country;
-  document.getElementById('countrySelect').value = country;
-  localStorage.setItem('sleep_country', country);
-  // Show/hide India box and heat note
-  document.getElementById('indiaBox').style.display = (country === 'india') ? 'block' : 'none';
-  var m = new Date().getMonth();
-  var isSummer = (m >= 3 && m <= 5);
-  document.getElementById('heatNote').style.display = (country === 'india' && isSummer) ? 'block' : 'none';
-  updateHealthNote();
-  calculateSleep(false);
-}
-if (localStorage.getItem('sleep_country')) setCountry(localStorage.getItem('sleep_country'));
-
-/* ==============================================
-   UI TEXT UPDATER
-   ============================================== */
-function updateUIText() {
-  var t = translations[currentLang];
-  if (!t) return;
-  var ids = ['headerSubtitle','badge1','badge2','badge3','badge4','regionLabel','privacyText','inputTitle','ageLabel','workPatternLabel','wpRegular','wpNight','wpRotating','wpStudent','bedtimeLabel','waketimeLabel','actualSleepLabel','badDaysLabel','qualityLabel','quizTitle','energyLabel','energyMorning','energyAfternoon','energyEvening','energyNight','wakePrefLabel','wakeEarly','wakeNormal','wakeLate','coffeeLabel','coffeeYes','coffeeSometimes','coffeeNo','calcBtnText','resultsTitle','debtLabel','timelineTitle','tipsTitle','scoreLabel','resetText','exportText','shareText','historyTitle','clearText','noHistoryText','bestBedtimeLabel','bestBedtimeHint','aiHeaderText','aiDisclaimer','indiaBoxTitle','dayLabel','recovered','daysAccum','indiaList'];
+  var t = translations[lang] || translations.en;
+  var ids = ['navHome','navTools','navSleep','mainTitle','headerSubtitle','badge1','badge2','badge3','badgeAI','badge4','regionLabel','countryIndia','countryUS','countryUK','countryCA','countryAU','privacyText','inputTitle','ageLabel','workPatternLabel','wpRegular','wpNight','wpRotating','wpStudent','bedtimeLabel','waketimeLabel','actualSleepLabel','actualSleepHintHi','badDaysLabel','qualityLabel','quizTitle','energyLabel','energyMorning','energyAfternoon','energyEvening','energyNight','wakePrefLabel','wakeEarly','wakeNormal','wakeLate','coffeeLabel','coffeeYes','coffeeSometimes','coffeeNo','calcBtnText','resultsTitle','debtLabel','timelineTitle','tipsTitle','scoreLabel','resetText','exportText','shareText','historyTitle','clearText','noHistoryText','bestBedtimeLabel','bestBedtimeHint','aiHeaderText','aiStatusText','aiDisclaimer','indiaBoxTitle','dayLabel','hoursUnit','recovered','noDebt','daysAccum','sleepAidWarmMilk','sleepAidAshwagandha','sleepAidBrahmi','sleepAidJatamansi','sleepAidFootBath','heatNote','linkSleepCycle','linkBMI','linkWater','linkCal','footerTitle','footerPrivacy','footerTerms','faqHeading','disclaimerHeading','disclaimerSourcesLabel','disclaimerReviewedLabel','disclaimerReviewed','disclaimer1','disclaimer2','disclaimerSources'];
   ids.forEach(function(id) {
     var el = document.getElementById(id);
-    if (el && t[id] !== undefined && !el.children.length) el.innerHTML = t[id];
+    if (el && t[id] !== undefined) el.innerHTML = t[id];
   });
+
+  // AI welcome
+  var welcome = document.getElementById('aiWelcome');
+  if (welcome && t.aiWelcome) welcome.innerHTML = t.aiWelcome;
+
+  // AI chips
+  ['chip1','chip2','chip3','chip4','chip5'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el && t[id]) el.textContent = t[id];
+  });
+
+  // FAQ
+  var faqs = FAQ_TRANSLATIONS[lang] || FAQ_TRANSLATIONS.en;
+  faqs.forEach(function(f, i) {
+    var qEl = document.getElementById('faq' + (i+1) + 'Q');
+    var aEl = document.getElementById('faq' + (i+1) + 'A');
+    if (qEl) qEl.textContent = f.q;
+    if (aEl) aEl.innerHTML = f.a;
+  });
+
   // Quality label
   updateQualityLabel(document.getElementById('quality').value);
   // Heat note
   if (currentCountry === 'india') {
     document.getElementById('heatNote').innerHTML = t.heatNote;
   }
-}
+  // India list
+  updateIndiaList();
 
+  // Re-render dynamic content
+  updateHealthNote();
+  if (sleepData) calculateSleep(false);
+  renderHistory();
+}
+if (localStorage.getItem('sleep_lang')) setLang(localStorage.getItem('sleep_lang'));
+
+/* ==============================================
+   COUNTRY SWITCH
+   ============================================== */
+function setCountry(country, skipSync) {
+  currentCountry = country;
+  document.getElementById('countrySelect').value = country;
+  try { localStorage.setItem('sleep_country', country); } catch(e) {}
+
+  document.getElementById('indiaBox').style.display = (country === 'india') ? 'block' : 'none';
+  var m = new Date().getMonth();
+  var isSummer = (m >= 3 && m <= 5);
+  document.getElementById('heatNote').style.display = (country === 'india' && isSummer) ? 'block' : 'none';
+
+  if (!skipSync && window.HealthCalc) {
+    HealthCalc.setRegion(countryToHealthCalc(country));
+  }
+  updateHealthNote();
+  if (sleepData) calculateSleep(false);
+}
+if (localStorage.getItem('sleep_country')) setCountry(localStorage.getItem('sleep_country'), true);
+
+/* ==============================================
+   UI HELPERS
+   ============================================== */
 function updateQualityLabel(val) {
   var v = parseInt(val);
   var labels = currentLang === 'hi'
     ? {1:'बहुत खराब',2:'खराब',3:'औसत से कम',4:'ठीक',5:'औसत',6:'अच्छी',7:'बहुत अच्छी',8:'शानदार',9:'उत्कृष्ट',10:'बेहतरीन'}
+    : currentLang === 'es'
+    ? {1:'Muy malo',2:'Malo',3:'Bajo promedio',4:'Regular',5:'Promedio',6:'Bueno',7:'Muy bueno',8:'Genial',9:'Excelente',10:'Sobresaliente'}
+    : currentLang === 'fr'
+    ? {1:'Très mauvais',2:'Mauvais',3:'Sous moyenne',4:'Passable',5:'Moyen',6:'Bon',7:'Très bon',8:'Génial',9:'Excellent',10:'Exceptionnel'}
+    : currentLang === 'ar'
+    ? {1:'سيء جداً',2:'سيء',3:'أقل من المتوسط',4:'مقبول',5:'متوسط',6:'جيد',7:'جيد جداً',8:'رائع',9:'ممتاز',10:'استثنائي'}
     : {1:'Very Poor',2:'Poor',3:'Below Avg',4:'Fair',5:'Average',6:'Good',7:'Very Good',8:'Great',9:'Excellent',10:'Outstanding'};
   document.getElementById('qualityValue').textContent = v + '/10 - ' + (labels[v] || labels[5]);
 }
@@ -1074,14 +1389,8 @@ function updateHealthNote() {
 }
 
 function updateIndiaList() {
-  var t = translations[currentLang];
-  var items = [
-    t.sleepAidWarmMilk,
-    t.sleepAidAshwagandha,
-    t.sleepAidBrahmi,
-    t.sleepAidJatamansi,
-    t.sleepAidFootBath
-  ];
+  var t = translations[currentLang] || translations.en;
+  var items = [t.sleepAidWarmMilk, t.sleepAidAshwagandha, t.sleepAidBrahmi, t.sleepAidJatamansi, t.sleepAidFootBath];
   document.getElementById('indiaList').innerHTML = items.map(function(i){ return '<li>' + i + '</li>'; }).join('');
 }
 
@@ -1089,11 +1398,10 @@ function updateIndiaList() {
    HELPERS
    ============================================== */
 function getRequiredSleep(age) {
-  // FIXED: CDC midpoint values
   if (age < 13) return 9.5;
-  if (age < 18) return 9; // Teen 8-10 → midpoint 9 (was 8.5, wrong)
-  if (age < 65) return 8; // Adult 7-9 → midpoint 8
-  return 7; // Senior 7-8 → midpoint 7.5, using 7 for safety
+  if (age < 18) return 9;
+  if (age < 65) return 8;
+  return 7;
 }
 
 function getSleepHours(bedtime, waketime) {
@@ -1103,24 +1411,25 @@ function getSleepHours(bedtime, waketime) {
   var wm = parseInt(waketime.split(':')[1]);
   var minutes = (wh * 60 + wm) - (bh * 60 + bm);
   if (minutes < 0) minutes += 24 * 60;
-  // FIXED: if exactly 0, return 0 not 24
   if (minutes === 0) return 0;
-  return Math.round(minutes / 6) / 10; // Round to 1 decimal
+  return Math.round(minutes / 6) / 10;
 }
 
 /* ==============================================
    MAIN CALCULATION
    ============================================== */
+var sleepData = null;
+
 function calculateSleep(fromButton) {
   if (fromButton) {
     var btn = document.getElementById('calcBtn');
     btn.disabled = true;
     var orig = btn.innerHTML;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Calculating...';
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ...';
     setTimeout(function(){ btn.disabled = false; btn.innerHTML = orig; }, 300);
   }
 
-  var t = translations[currentLang];
+  var t = translations[currentLang] || translations.en;
   var age = parseInt(document.getElementById('age').value) || 30;
   var bedtime = document.getElementById('bedtime').value;
   var waketime = document.getElementById('waketime').value;
@@ -1129,55 +1438,41 @@ function calculateSleep(fromButton) {
   var quality = parseInt(document.getElementById('quality').value) || 6;
   var workPattern = document.getElementById('workPattern').value;
 
-  // Use actual sleep if provided, else calculate from bedtime/waketime
   var sleepHours = actualSleep > 0 ? actualSleep : getSleepHours(bedtime, waketime);
   var required = getRequiredSleep(age);
 
-  // Debt: (Required - Actual) × bad days
   var dailyDeficit = Math.max(0, required - sleepHours);
   var totalDebt = Math.round(dailyDeficit * badDays * 10) / 10;
 
-  // CHRONOTYPE (FIXED: Dolphin only if quality ≤4)
+  // Chronotype
   var energy = document.getElementById('energy').value;
   var wakePref = document.getElementById('wakePref').value;
   var coffee = document.getElementById('coffee').value;
 
-  var chronoType, chronoIcon, chronoDesc;
-  if (quality <= 4) {
-    chronoType = t.chronoDolphin;
-    chronoIcon = '🐬';
-    chronoDesc = t.chronoDolphinDesc;
-  } else if (energy === 'morning' || (wakePref === 'early' && coffee === 'no')) {
-    chronoType = t.chronoLark;
-    chronoIcon = '🐦';
-    chronoDesc = t.chronoLarkDesc;
-  } else if (energy === 'night' || wakePref === 'late') {
-    chronoType = t.chronoOwl;
-    chronoIcon = '🦉';
-    chronoDesc = t.chronoOwlDesc;
-  } else {
-    chronoType = t.chronoIntermediate;
-    chronoIcon = '🐧';
-    chronoDesc = t.chronoIntermediateDesc;
-  }
+  var chronoType, chronoIcon, chronoDesc, chronoKey;
+  if (quality <= 4) { chronoKey = 'chronoDolphin'; chronoIcon = '🐬'; }
+  else if (energy === 'morning' || (wakePref === 'early' && coffee === 'no')) { chronoKey = 'chronoLark'; chronoIcon = '🐦'; }
+  else if (energy === 'night' || wakePref === 'late') { chronoKey = 'chronoOwl'; chronoIcon = '🦉'; }
+  else { chronoKey = 'chronoIntermediate'; chronoIcon = '🐧'; }
+  chronoType = t[chronoKey] || chronoKey;
+  chronoDesc = t[chronoKey + 'Desc'] || '';
   document.getElementById('chronoName').textContent = chronoType;
   document.getElementById('chronotypeIcon').textContent = chronoIcon;
   document.getElementById('chronoDesc').textContent = chronoDesc;
 
-  // BEST BEDTIME
+  // Best bedtime
   var wh = parseInt(waketime.split(':')[0]);
   var wm = parseInt(waketime.split(':')[1]);
   var idealBedMinutes = (wh * 60 + wm) - required * 60;
   while (idealBedMinutes < 0) idealBedMinutes += 24 * 60;
-  // Chronotype adjustment
-  if (chronoType === t.chronoOwl) idealBedMinutes += 60;
-  else if (chronoType === t.chronoLark) idealBedMinutes -= 30;
+  if (chronoKey === 'chronoOwl') idealBedMinutes += 60;
+  else if (chronoKey === 'chronoLark') idealBedMinutes -= 30;
   idealBedMinutes = (idealBedMinutes + 24 * 60) % (24 * 60);
   var idealH = Math.floor(idealBedMinutes / 60);
   var idealM = idealBedMinutes % 60;
   document.getElementById('bestBedtimeValue').textContent = String(idealH).padStart(2,'0') + ':' + String(idealM).padStart(2,'0');
 
-  // DEBT DISPLAY
+  // Debt display
   var debtEl = document.getElementById('debtHours');
   if (totalDebt > 0) {
     debtEl.textContent = totalDebt.toFixed(1);
@@ -1189,16 +1484,14 @@ function calculateSleep(fromButton) {
     document.getElementById('debtDays').textContent = t.noDebt;
   }
 
-  // TIMELINE
+  // Timeline
   var timelineEl = document.getElementById('timeline');
   var recoveryTotalEl = document.getElementById('recoveryTotal');
   timelineEl.innerHTML = '';
-
   if (totalDebt === 0) {
     recoveryTotalEl.innerHTML = '';
     timelineEl.innerHTML = '<div style="padding:16px;text-align:center;color:#10b981;font-weight:600;">' + t.noDebt + '</div>';
   } else {
-    // FIXED: show total recovery days (beyond 7 if needed)
     var daysToRecover = Math.ceil(totalDebt / 1.5);
     var recoveryText = t.fullRecovery.replace('{days}', daysToRecover).replace('{hours}', totalDebt.toFixed(1));
     var warningHtml = daysToRecover > 7 ? '<br><br>' + t.beyond7 : '';
@@ -1217,20 +1510,20 @@ function calculateSleep(fromButton) {
     }
   }
 
-  // TIPS
+  // Tips (language-aware, simple templates)
   var tipsList = [];
-  if (totalDebt > 10) tipsList.push({icon: '⏰', title: currentLang === 'hi' ? 'बड़ा कर्ज़' : 'Major debt', desc: currentLang === 'hi' ? 'अगले 2 सप्ताह +1 घंटा रोज़' : 'Add +1hr daily for 2 weeks'});
-  if (sleepHours < 6) tipsList.push({icon: '🌙', title: currentLang === 'hi' ? 'बहुत कम नींद' : 'Too little', desc: currentLang === 'hi' ? '30 मिनट पहले सोएं' : 'Go to bed 30 min earlier'});
-  if (quality < 5) tipsList.push({icon: '📱', title: currentLang === 'hi' ? 'गुणवत्ता सुधारें' : 'Poor quality', desc: currentLang === 'hi' ? 'सोने से 1 घंटा पहले स्क्रीन बंद' : 'No screens 1 hour before bed'});
-  if (workPattern === 'night_shift' || workPattern === 'rotating') tipsList.push({icon: '🌙', title: currentLang === 'hi' ? 'शिफ्ट-वर्क' : 'Shift work', desc: currentLang === 'hi' ? 'ब्लैकआउट + आई मास्क + व्हाइट नॉइज़' : 'Blackout curtains + eye mask + white noise'});
-  tipsList.push({icon: '☕', title: currentLang === 'hi' ? 'दोपहर 2 बजे बाद कैफीन नहीं' : 'No caffeine after 2pm', desc: currentLang === 'hi' ? 'कैफीन 6+ घंटे असर करता है' : 'Caffeine lingers 6+ hours'});
-  tipsList.push({icon: '🌅', title: currentLang === 'hi' ? 'सुबह की धूप' : 'Morning sunlight', desc: currentLang === 'hi' ? '10 मिनट जागने के 1 घंटे में' : '10 min within 1hr of waking'});
+  if (totalDebt > 10) tipsList.push({icon: '⏰', title: t.tipDebtT || 'Major debt', desc: t.tipDebtD || 'Add +1hr daily for 2 weeks'});
+  if (sleepHours < 6) tipsList.push({icon: '🌙', title: t.tipLittleT || 'Too little', desc: t.tipLittleD || 'Go to bed 30 min earlier'});
+  if (quality < 5) tipsList.push({icon: '📱', title: t.tipQualityT || 'Poor quality', desc: t.tipQualityD || 'No screens 1 hour before bed'});
+  if (workPattern === 'night_shift' || workPattern === 'rotating') tipsList.push({icon: '🌙', title: t.tipShiftT || 'Shift work', desc: t.tipShiftD || 'Blackout curtains + eye mask + white noise'});
+  tipsList.push({icon: '☕', title: t.tipCaffeineT || 'No caffeine after 2pm', desc: t.tipCaffeineD || 'Caffeine lingers 6+ hours'});
+  tipsList.push({icon: '🌅', title: t.tipSunT || 'Morning sunlight', desc: t.tipSunD || '10 min within 1hr of waking'});
 
   document.getElementById('tips').innerHTML = tipsList.slice(0, 5).map(function(tip) {
     return '<div class="tip-item"><span style="font-size:26px;">' + tip.icon + '</span><div><strong>' + escapeHTML(tip.title) + '</strong><p>' + escapeHTML(tip.desc) + '</p></div></div>';
   }).join('');
 
-  // SLEEP SCORE
+  // Sleep score
   var score = 100;
   score -= Math.min(40, dailyDeficit * 10);
   score -= Math.min(25, (10 - quality) * 3);
@@ -1248,7 +1541,7 @@ function calculateSleep(fromButton) {
   document.getElementById('sleepScore').textContent = score;
   document.getElementById('scoreGrade').textContent = grade;
 
-  // Persist
+  sleepData = { totalDebt: totalDebt, score: score, chronoKey: chronoKey };
   saveData();
   if (totalDebt > 0) saveToHistory(totalDebt, chronoType);
 }
@@ -1300,7 +1593,7 @@ function loadData() {
 function saveToHistory(debt, chrono) {
   var now = new Date();
   var last = sleepHistory[0];
-  if (last && last.debt === debt && (now - new Date(last.date)) < 5 * 60 * 1000) return;
+  if (last && last.debt === debt.toFixed(1) && (now - new Date(last.date)) < 5 * 60 * 1000) return;
   sleepHistory.unshift({
     date: now.toISOString(),
     debt: debt.toFixed(1),
@@ -1308,19 +1601,20 @@ function saveToHistory(debt, chrono) {
     region: currentCountry
   });
   if (sleepHistory.length > 20) sleepHistory = sleepHistory.slice(0, 20);
-  localStorage.setItem('sleepDebtHistory', JSON.stringify(sleepHistory));
+  try { localStorage.setItem('sleepDebtHistory', JSON.stringify(sleepHistory)); } catch(e) {}
   renderHistory();
 }
 
 function renderHistory() {
   var list = document.getElementById('historyList');
+  var t = translations[currentLang] || translations.en;
   if (!sleepHistory.length) {
-    list.innerHTML = '<p style="color:var(--text-muted);text-align:center;font-size:12px;">' + translations[currentLang].noHistoryText + '</p>';
+    list.innerHTML = '<p style="color:var(--text-muted);text-align:center;font-size:12px;" id="noHistoryText">' + (t.noHistoryText || 'No calculations yet.') + '</p>';
     return;
   }
   list.innerHTML = sleepHistory.slice(0, 8).map(function(e) {
     var d = new Date(e.date);
-    var dateStr = d.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : 'en-IN', { month: 'short', day: 'numeric' });
+    var dateStr = d.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : currentLang === 'ar' ? 'ar-EG' : currentLang, { month: 'short', day: 'numeric' });
     var flag = e.region === 'india' ? '🇮🇳' : '🌍';
     return '<div class="history-item">' +
       '<div><div style="font-weight:600;">' + flag + ' ' + e.debt + ' hrs debt</div>' +
@@ -1330,15 +1624,16 @@ function renderHistory() {
 }
 
 function clearHistory() {
-  if (confirm(currentLang === 'hi' ? 'सारा इतिहास साफ़ करें?' : 'Clear all history?')) {
+  var msg = currentLang === 'hi' ? 'सारा इतिहास साफ़ करें?' : currentLang === 'es' ? '¿Borrar todo el historial?' : currentLang === 'fr' ? 'Effacer tout l\'historique ?' : currentLang === 'ar' ? 'مسح كل السجل؟' : 'Clear all history?';
+  if (confirm(msg)) {
     sleepHistory = [];
-    localStorage.removeItem('sleepDebtHistory');
+    try { localStorage.removeItem('sleepDebtHistory'); } catch(e) {}
     renderHistory();
   }
 }
 
 /* ==============================================
-   RESET / EXPORT / SHARE
+   RESET (AI history bhi clear)
    ============================================== */
 function resetAll() {
   document.getElementById('age').value = 30;
@@ -1352,6 +1647,14 @@ function resetAll() {
   document.getElementById('wakePref').value = 'normal';
   document.getElementById('coffee').value = 'sometimes';
   updateQualityLabel(6);
+  sleepData = null;
+
+  // AI history clear
+  aiConversationHistory = [];
+  var t = translations[currentLang] || translations.en;
+  document.getElementById('aiChatMessages').innerHTML =
+    '<div class="ai-message-bot" id="aiWelcome">' + (t.aiWelcome || 'Chat reset. 👋') + '</div>';
+
   calculateSleep(false);
 }
 
@@ -1388,7 +1691,7 @@ async function shareResult() {
 });
 
 /* ==============================================
-   AI CHAT (XSS-safe + India-aware)
+   AI CHAT — Connected to Cloudflare Worker + Groq
    ============================================== */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
@@ -1399,6 +1702,7 @@ function addChatMessage(text, sender) {
   md.appendChild(div);
   md.scrollTop = md.scrollHeight;
 }
+
 function showTyping() {
   var md = document.getElementById('aiChatMessages');
   var d = document.createElement('div');
@@ -1410,7 +1714,6 @@ function showTyping() {
 function hideTyping() { var t = document.getElementById('aiTyping'); if (t) t.remove(); }
 
 function getSleepContext() {
-  // FIXED: build from raw inputs, not stale DOM text
   var age = document.getElementById('age').value;
   var workPattern = document.getElementById('workPattern').value;
   var bedtime = document.getElementById('bedtime').value;
@@ -1425,7 +1728,8 @@ function getSleepContext() {
   var month = new Date().getMonth();
   var isSummer = (month >= 3 && month <= 5);
 
-  var ctx = '[SLEEP PROFILE — ' + (currentCountry === 'india' ? 'Indian context' : 'International') + ']\n';
+  var ctx = '[SLEEP PROFILE — ' + (currentCountry === 'india' ? 'Indian context' : 'International (' + c.authority + ')') + ']\n';
+  ctx += '- Language preference: ' + currentLang + '\n';
   ctx += '- Age: ' + age + '\n';
   ctx += '- Work pattern: ' + workPattern + '\n';
   ctx += '- Bedtime: ' + bedtime + '\n';
@@ -1438,7 +1742,7 @@ function getSleepContext() {
   ctx += '- Sleep score: ' + score + '/100\n';
   ctx += '- Country guidelines: ' + c.authority + ' (' + c.guideline + ')\n';
   if (currentCountry === 'india') {
-    ctx += '\n- IMPORTANT: User is in India. Reference shift work (IT/BPO/doctors common), ayurvedic aids (Ashwagandha, Brahmi, Jatamansi, warm milk + nutmeg), joint family noise, late-night OTT/WhatsApp.';
+    ctx += '\n- IMPORTANT: User is in India. Reference shift work (IT/BPO/doctors common), ayurvedic aids (Ashwagandha 300-600mg, Brahmi 300mg, Jatamansi, warm milk + nutmeg), joint family noise, late-night OTT/WhatsApp.';
     if (isSummer) ctx += ' It is Indian summer — heat disrupts deep sleep; recommend cool shower, cotton bedding, hydrate.';
     ctx += '\n';
   }
@@ -1450,36 +1754,38 @@ async function sendAIMessage(prefilled) {
   var input = document.getElementById('aiChatInput');
   var msg = prefilled || (input ? input.value.trim() : '');
   if (!msg) return;
+
   isAIProcessing = true;
   addChatMessage(msg, 'user');
   if (input && !prefilled) input.value = '';
   showTyping();
 
   var context = getSleepContext();
-  var fullPrompt = "You are an expert Sleep Health AI for HealthCalc.in.\n\n" +
-    "Follow CDC/NHS/AASM and ICMR/AYUSH guidelines.\n" +
-    "Provide evidence-based, structured advice in bullet points.\n" +
-    "Reference the user's actual sleep data.\n" +
-    (currentCountry === 'india' ? "Use Indian context: shift work (IT/BPO), ayurvedic aids, summer heat, joint family, OTT/WhatsApp.\n" : "Use international context.\n") +
-    "Keep responses under 200 words. Use **bold** for key facts.\n" +
-    "Never diagnose. Never replace medical treatment.\n" +
-    "Always end with: '⚠️ Consult a sleep specialist for chronic issues.'\n\n" +
-    context + "\n\n[USER QUESTION]\n" + msg;
+  var langInstruction = '\n\n[IMPORTANT: Respond in the user\'s selected language: ' + currentLang + ' (en=English, hi=Hindi, es=Spanish, fr=French, ar=Arabic).]';
+  var fullPrompt = context + '\n\n[USER QUESTION]\n' + msg + langInstruction;
+
+  aiConversationHistory.push({ role: 'user', content: fullPrompt });
+  var trimmed = aiConversationHistory.slice(-20);
+  var messagesPayload = [{ role: 'system', content: SYSTEM_PROMPT }].concat(trimmed);
 
   try {
-    var res = await fetch('/api/chat', {
+    var res = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
+      body: JSON.stringify({ messages: messagesPayload })
     });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
+    if (!res.ok) throw new Error('Worker HTTP ' + res.status);
     var data = await res.json();
+    var reply = data && data.choices && data.choices[0] && data.choices[0].message
+      ? data.choices[0].message.content
+      : "Sorry, koi jawab nahi mila. Kripya dobara try karein.";
+
+    aiConversationHistory.push({ role: 'assistant', content: reply });
     hideTyping();
-    if (data && data.reply && data.reply.trim()) addChatMessage(data.reply, 'bot');
-    else if (data && data.message && data.message.trim()) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
+    addChatMessage(reply, 'bot');
   } catch(e) {
     hideTyping();
+    aiConversationHistory.pop();
     console.error('AI Error:', e);
     addChatMessage('😴 <strong>Connection Error</strong><br>AI assistant se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: consistent sleep schedule, cool dark room, no screens 1 hr before bed, warm milk + nutmeg.<br><br>⚠️ Consult a sleep specialist for chronic issues.', 'bot');
   } finally {
@@ -1493,23 +1799,32 @@ document.querySelectorAll('.ai-suggestion-chip').forEach(function(chip) {
 document.getElementById('aiSendBtn').addEventListener('click', function() { sendAIMessage(); });
 
 /* ==============================================
-   CLEANUP
+   INIT — synced with HealthCalc
    ============================================== */
-window.addEventListener('beforeunload', function() {
-  // No intervals to clear
+if (localStorage.getItem('sleep_country')) {
+  setCountry(localStorage.getItem('sleep_country'), true);
+} else if (window.HealthCalc) {
+  setCountry(healthCalcToCountry(HealthCalc.getRegion()), true);
+} else {
+  setCountry('india', true);
+}
+
+window.addEventListener('healthcalc:prefsChanged', function(e) {
+  if (e.detail.guideline) {
+    var targetCountry = healthCalcToCountry(e.detail.guideline);
+    if (targetCountry !== currentCountry && !localStorage.getItem('sleep_country')) {
+      setCountry(targetCountry, true);
+    }
+  }
 });
 
-/* ==============================================
-   INIT
-   ============================================== */
 loadData();
 if (!document.getElementById('workPattern').value) {
   document.getElementById('workPattern').value = 'regular';
 }
 updateQualityLabel(document.getElementById('quality').value);
-updateUIText();
-updateHealthNote();
 updateIndiaList();
+updateHealthNote();
 renderHistory();
 calculateSleep(false);
 </script>
