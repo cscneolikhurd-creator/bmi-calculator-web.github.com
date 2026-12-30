@@ -7,18 +7,26 @@
 <meta name="theme-color" content="#10b981">
 
 <title>Calorie Calculator 2026: TDEE & BMR (India + International) | Mifflin/Katch-McArdle | AI Coach | HealthCalc</title>
-<meta name="description" content="Free calorie & TDEE calculator with Mifflin-St Jeor, Katch-McArdle, Harris-Benedict formulas. Indian diet plans (paneer, dal, roti, millets), veg/egg/non-veg macro splits, protein per kg, water & fiber targets, AI nutrition coach.">
+<meta name="description" content="Free calorie & TDEE calculator with Mifflin-St Jeor, Katch-McArdle, Harris-Benedict formulas. Indian diet plans (paneer, dal, roti, millets), veg/egg/non-veg macro splits, protein per kg, water & fiber targets, 5 languages (EN/HI/ES/FR/AR), AI nutrition coach.">
 <meta name="keywords" content="calorie calculator, TDEE calculator india, BMR calculator, mifflin st jeor, katch mcardle, indian diet plan, veg protein sources, macro calculator india, protein per kg, calorie deficit india, poha calories, dal protein">
 <meta name="author" content="HealthCalc">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://healthcalc.in/calorie-calculator.html">
+
+<link rel="alternate" hreflang="en" href="https://healthcalc.in/calorie-calculator.html">
+<link rel="alternate" hreflang="en-in" href="https://healthcalc.in/calorie-calculator.html">
+<link rel="alternate" hreflang="hi-in" href="https://healthcalc.in/calorie-calculator.html">
+<link rel="alternate" hreflang="es" href="https://healthcalc.in/calorie-calculator.html">
+<link rel="alternate" hreflang="fr" href="https://healthcalc.in/calorie-calculator.html">
+<link rel="alternate" hreflang="ar" href="https://healthcalc.in/calorie-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://healthcalc.in/calorie-calculator.html">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
 <meta property="og:title" content="Calorie Calculator | TDEE & BMR (India + International)">
-<meta property="og:description" content="BMR, TDEE, Indian diet plans, veg protein, protein/kg, AI nutrition coach.">
+<meta property="og:description" content="BMR, TDEE, Indian diet plans, veg protein, protein/kg, 5 languages, AI nutrition coach.">
 <meta property="og:url" content="https://healthcalc.in/calorie-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HealthCalc">
@@ -30,7 +38,7 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Calorie Calculator | India + International">
-<meta name="twitter:description" content="TDEE, BMR, Indian diet plans, veg protein, AI coach.">
+<meta name="twitter:description" content="TDEE, BMR, Indian diet plans, veg protein, 5 languages, AI coach.">
 <meta name="twitter:image" content="https://healthcalc.in/assets/calorie-calculator-og.jpg">
 
 <script type="application/ld+json">
@@ -56,7 +64,7 @@
         "Water and fiber targets",
         "Weight loss timeline",
         "AI nutrition coach",
-        "Bilingual English / Hindi",
+        "5 languages (EN/HI/ES/FR/AR)",
         "Progress history"
       ],
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "ratingCount": "4128" }
@@ -67,7 +75,7 @@
       "url": "https://healthcalc.in/calorie-calculator.html",
       "name": "Calorie Calculator - BMR & TDEE",
       "description": "Calculate BMR and TDEE using Mifflin-St Jeor, Katch-McArdle, or Harris-Benedict equations with Indian diet context.",
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "es", "fr", "ar"],
       "isPartOf": { "@type": "WebSite", "@id": "https://healthcalc.in/#website", "url": "https://healthcalc.in", "name": "HealthCalc" },
       "about": { "@type": "MedicalCondition", "name": "Nutrition and Metabolism" },
       "audience": { "@type": "PeopleAudience", "audienceType": "Adults" },
@@ -122,6 +130,8 @@ body.dark {
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: 'Inter', sans-serif; background: var(--bg-gradient); color: var(--text); line-height: 1.6; min-height: 100vh; transition: var(--transition); }
+body.lang-ar { font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif; }
+body.lang-ar .top-nav, body.lang-ar .international-bar { direction: rtl; }
 .container { max-width: 1150px; margin: 0 auto; padding: 20px; }
 
 /* Right padding to prevent overlap with global prefs widget */
@@ -133,8 +143,8 @@ body.dark .top-nav { background: rgba(30,41,59,0.9); }
 .nav-tools { display: flex; gap: 8px; align-items: center; }
 .theme-toggle-btn { background: var(--card-bg); border: 1px solid var(--border); width: 42px; height: 42px; border-radius: 50%; color: var(--text); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
 .theme-toggle-btn:hover { background: var(--primary-light); }
-.lang-toggle { display: flex; gap: 4px; }
-.lang-btn { padding: 6px 12px; border: 1px solid var(--border); border-radius: 50px; font-size: 12px; font-weight: 700; cursor: pointer; background: var(--card-bg); color: var(--text-muted); transition: var(--transition); }
+.lang-toggle { display: flex; gap: 3px; flex-wrap: wrap; }
+.lang-btn { padding: 5px 9px; border: 1px solid var(--border); border-radius: 50px; font-size: 11px; font-weight: 700; cursor: pointer; background: var(--card-bg); color: var(--text-muted); transition: var(--transition); }
 .lang-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
 .international-bar { position: static; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; background: var(--card-bg); padding: 16px 24px; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
@@ -171,7 +181,7 @@ input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 4px 
 .hint-hi { display: none; font-size: 11px; color: var(--secondary); margin-top: 4px; font-style: italic; }
 body.lang-hi .hint-hi { display: block; }
 
-.calc-btn { background: linear-gradient(135deg, var(--primary), var(--primary-hover)); color: white; border: none; padding: 16px; width: 100%; border-radius: 50px; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 10px; transition: var(--transition); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3); display: flex; justify-content: center; gap: 10px; align-items: center; }
+.calc-btn { background: linear-gradient(135deg, var(--primary), var(--primary-hover)); color: white; border: none; padding: 16px; width: 100%; border-radius: 50px; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 10px; transition: var(--transition); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3); display: flex; justify-content: center; gap: 10px; align-items: center; font-family: inherit; }
 .calc-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(16, 185, 129, 0.4); }
 .calc-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 .btn-group { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
@@ -196,7 +206,7 @@ body.lang-hi .hint-hi { display: block; }
 body.dark .bmr-text { background: rgba(16,185,129,0.1); color: #6ee7b7; }
 
 .macro-tabs { display: flex; gap: 6px; margin-bottom: 14px; background: var(--bg-gradient); padding: 4px; border-radius: 14px; }
-.macro-tab { flex: 1; padding: 10px; border: none; background: transparent; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 12px; color: var(--text-muted); transition: var(--transition); }
+.macro-tab { flex: 1; padding: 10px; border: none; background: transparent; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 12px; color: var(--text-muted); transition: var(--transition); font-family: inherit; }
 .macro-tab.active { background: var(--primary); color: white; }
 
 .macro-section { background: var(--card-bg); border-radius: var(--radius-lg); padding: 20px; border: 1px solid var(--border); margin-bottom: 20px; }
@@ -237,7 +247,7 @@ body.dark .ai-chat-panel { background: rgba(15,23,42,0.9); }
 .ai-chat-messages { height: 260px; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; font-size: 14px; background: rgba(15,23,42,0.4); }
 .ai-chat-messages::-webkit-scrollbar { width: 5px; }
 .ai-chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 10px; }
-.ai-message { max-width: 85%; padding: 14px 18px; line-height: 1.5; animation: slideIn 0.3s ease; }
+.ai-message { max-width: 85%; padding: 14px 18px; line-height: 1.5; animation: slideIn 0.3s ease; word-wrap: break-word; }
 .ai-message-bot { background: rgba(255,255,255,0.1); color: #f8fafc; border-radius: 16px; border-top-left-radius: 4px; align-self: flex-start; border: 1px solid rgba(255,255,255,0.05); }
 .ai-message-user { background: var(--primary); color: white; font-weight: 500; border-radius: 16px; border-top-right-radius: 4px; align-self: flex-end; }
 .ai-chat-suggestions { display: flex; overflow-x: auto; gap: 8px; padding: 12px 16px; background: rgba(0,0,0,0.2); border-top: 1px solid rgba(255,255,255,0.05); }
@@ -277,28 +287,22 @@ body.dark .ai-chat-panel { background: rgba(15,23,42,0.9); }
 .typing-dots div:nth-child(2) { animation-delay: -0.16s; }
 @keyframes typing { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
 
-@media(max-width: 768px) { .calorie-score { font-size: 42px; } .result-grid { grid-template-columns: 1fr; } .top-nav { padding: 10px 14px; } }
+@media(max-width: 768px) {
+  .calorie-score { font-size: 42px; }
+  .result-grid { grid-template-columns: 1fr; }
+  .top-nav { padding: 10px 140px 10px 14px; }
+  .lang-btn { padding: 4px 8px; font-size: 10px; }
+}
+@media(max-width: 480px) {
+  .top-nav { padding: 10px 120px 10px 14px; }
+}
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 
@@ -311,9 +315,12 @@ body.dark .ai-chat-panel { background: rgba(15,23,42,0.9); }
       <a href="calorie-calculator.html" class="active"><i class="fas fa-utensils"></i> Calories</a>
     </div>
     <div class="nav-tools">
-      <div class="lang-toggle">
+      <div class="lang-toggle" id="langToggle">
         <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
         <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिं</button>
+        <button class="lang-btn" data-lang="es" onclick="setLanguage('es')">ES</button>
+        <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+        <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">عر</button>
       </div>
       <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle theme"><i class="fas fa-moon" id="themeIcon"></i></button>
     </div>
@@ -321,48 +328,48 @@ body.dark .ai-chat-panel { background: rgba(15,23,42,0.9); }
 
   <div class="international-bar">
     <div class="region-selector">
-      <label for="regionSelect" style="font-weight:600; margin-right:8px; font-size:13px;"><i class="fas fa-globe-asia"></i> Diet Region:</label>
+      <label for="regionSelect" style="font-weight:600; margin-right:8px; font-size:13px;"><i class="fas fa-globe-asia"></i> <span id="regionLabel">Diet Region:</span></label>
       <select id="regionSelect" onchange="setRegion(this.value)">
         <option value="india">🇮🇳 India (Indian food context)</option>
         <option value="international" selected>🌍 International (Western)</option>
       </select>
     </div>
     <div class="unit-toggle">
-      <button class="unit-btn active" data-unit="metric" onclick="setUnit('metric')">📏 Metric</button>
-      <button class="unit-btn" data-unit="imperial" onclick="setUnit('imperial')">🇺🇸 Imperial</button>
+      <button class="unit-btn active" data-unit="metric" onclick="setUnit('metric')">📏 <span id="metricLabel">Metric</span></button>
+      <button class="unit-btn" data-unit="imperial" onclick="setUnit('imperial')">🇺🇸 <span id="imperialLabel">Imperial</span></button>
     </div>
   </div>
 
   <header class="hero">
     <h1>🔥 Calorie & TDEE Calculator</h1>
-    <p>BMR, TDEE, macro splits with <strong>Indian food plans</strong> (paneer, dal, roti, millets), protein-per-kg targets, water & fiber metrics, and AI nutrition coaching.</p>
+    <p id="heroSubtitle">BMR, TDEE, macro splits with <strong>Indian food plans</strong> (paneer, dal, roti, millets), protein-per-kg targets, water & fiber metrics, and AI nutrition coaching.</p>
     <div class="badges">
-      <span class="badge"><i class="fas fa-calculator"></i> Mifflin / Katch-McArdle</span>
-      <span class="badge"><i class="fas fa-utensils"></i> Indian Diet Plans</span>
-      <span class="badge"><i class="fas fa-chart-pie"></i> Per-Goal Macros</span>
-      <span class="badge"><i class="fas fa-robot"></i> AI Nutrition Coach</span>
-      <span class="badge"><i class="fas fa-lock"></i> 100% Private</span>
+      <span class="badge"><i class="fas fa-calculator"></i> <span id="badge1">Mifflin / Katch-McArdle</span></span>
+      <span class="badge"><i class="fas fa-utensils"></i> <span id="badge2">Indian Diet Plans</span></span>
+      <span class="badge"><i class="fas fa-chart-pie"></i> <span id="badge3">Per-Goal Macros</span></span>
+      <span class="badge"><i class="fas fa-robot"></i> <span id="badge4">AI Nutrition Coach</span></span>
+      <span class="badge"><i class="fas fa-lock"></i> <span id="badge5">100% Private</span></span>
     </div>
   </header>
 
   <main class="main-grid">
     <div class="card">
       <div class="privacy-badge">
-        <i class="fas fa-lock"></i> All calculations run in your browser. Data never leaves your device.
+        <i class="fas fa-lock"></i> <span id="privacyText">All calculations run in your browser. Data never leaves your device.</span>
       </div>
 
-      <div class="section-title"><i class="fas fa-sliders"></i> Metabolic Profile</div>
+      <div class="section-title"><i class="fas fa-sliders"></i> <span id="profileTitle">Metabolic Profile</span></div>
 
       <div class="row-2">
         <div class="form-group">
-          <label for="gender"><i class="fas fa-venus-mars"></i> Biological Sex</label>
+          <label for="gender"><i class="fas fa-venus-mars"></i> <span id="sexLabel">Biological Sex</span></label>
           <select id="gender">
             <option value="male">👨 Male</option>
             <option value="female">👩 Female</option>
           </select>
         </div>
         <div class="form-group">
-          <label for="age"><i class="fas fa-calendar"></i> Age (Years)</label>
+          <label for="age"><i class="fas fa-calendar"></i> <span id="ageLabel">Age (Years)</span></label>
           <input type="number" id="age" value="30" min="15" max="100">
         </div>
       </div>
@@ -370,12 +377,12 @@ body.dark .ai-chat-panel { background: rgba(15,23,42,0.9); }
       <div id="metricInputs">
         <div class="row-2">
           <div class="form-group">
-            <label for="heightCm"><i class="fas fa-ruler-vertical"></i> Height (cm)</label>
+            <label for="heightCm"><i class="fas fa-ruler-vertical"></i> <span id="heightLabel">Height (cm)</span></label>
             <input type="number" id="heightCm" value="175" min="100" max="250" step="0.1">
             <div class="hint-hi">बिना जूते के, सीधे खड़े होकर मापें।</div>
           </div>
           <div class="form-group">
-            <label for="weightKg"><i class="fas fa-weight-scale"></i> Weight (kg)</label>
+            <label for="weightKg"><i class="fas fa-weight-scale"></i> <span id="weightLabel">Weight (kg)</span></label>
             <input type="number" id="weightKg" value="70" min="20" max="300" step="0.1">
           </div>
         </div>
@@ -384,18 +391,18 @@ body.dark .ai-chat-panel { background: rgba(15,23,42,0.9); }
       <div id="imperialInputs" style="display:none;">
         <div class="row-2">
           <div class="form-group">
-            <label for="heightIn"><i class="fas fa-ruler-vertical"></i> Height (inches)</label>
+            <label for="heightIn"><i class="fas fa-ruler-vertical"></i> <span id="heightLabelImp">Height (inches)</span></label>
             <input type="number" id="heightIn" value="69" min="40" max="100" step="0.1">
           </div>
           <div class="form-group">
-            <label for="weightLbs"><i class="fas fa-weight-scale"></i> Weight (lbs)</label>
+            <label for="weightLbs"><i class="fas fa-weight-scale"></i> <span id="weightLabelImp">Weight (lbs)</span></label>
             <input type="number" id="weightLbs" value="154" min="40" max="700" step="0.1">
           </div>
         </div>
       </div>
 
       <div class="form-group">
-        <label for="activity"><i class="fas fa-person-running"></i> Activity Level</label>
+        <label for="activity"><i class="fas fa-person-running"></i> <span id="activityLabel">Activity Level</span></label>
         <select id="activity">
           <option value="1.2">🪑 Sedentary — Desk job, no exercise</option>
           <option value="1.375">🚶 Lightly Active — Exercise 1-3x/week</option>
@@ -407,7 +414,7 @@ body.dark .ai-chat-panel { background: rgba(15,23,42,0.9); }
 
       <div class="row-2">
         <div class="form-group">
-          <label for="dietType"><i class="fas fa-leaf"></i> Diet Type</label>
+          <label for="dietType"><i class="fas fa-leaf"></i> <span id="dietLabel">Diet Type</span></label>
           <select id="dietType">
             <option value="veg" selected>🥬 Vegetarian</option>
             <option value="egg">🥚 Eggetarian</option>
@@ -416,7 +423,7 @@ body.dark .ai-chat-panel { background: rgba(15,23,42,0.9); }
           </select>
         </div>
         <div class="form-group">
-          <label for="formula"><i class="fas fa-flask"></i> BMR Formula</label>
+          <label for="formula"><i class="fas fa-flask"></i> <span id="formulaLabel">BMR Formula</span></label>
           <select id="formula">
             <option value="mifflin" selected>Mifflin-St Jeor (default)</option>
             <option value="katch">Katch-McArdle (needs BF%)</option>
@@ -426,45 +433,45 @@ body.dark .ai-chat-panel { background: rgba(15,23,42,0.9); }
       </div>
 
       <div class="form-group" id="bfGroup" style="display:none;">
-        <label for="bodyFat"><i class="fas fa-percentage"></i> Body Fat % (for Katch-McArdle)</label>
+        <label for="bodyFat"><i class="fas fa-percentage"></i> <span id="bfLabel">Body Fat % (for Katch-McArdle)</span></label>
         <input type="number" id="bodyFat" placeholder="e.g., 18" min="3" max="60" step="0.1">
         <div class="input-hint">Use our Body Fat Calculator if unsure</div>
       </div>
 
       <div class="form-group">
-        <label for="goal"><i class="fas fa-bullseye"></i> Goal Weight (optional)</label>
+        <label for="goal"><i class="fas fa-bullseye"></i> <span id="goalLabel">Goal Weight (optional)</span></label>
         <input type="number" id="goal" placeholder="Target weight (kg/lbs)" step="0.1">
         <div class="input-hint">For personalized weight-loss timeline</div>
       </div>
 
-      <button class="calc-btn" id="calcBtn"><i class="fas fa-calculator"></i> Calculate Calories</button>
+      <button class="calc-btn" id="calcBtn"><i class="fas fa-calculator"></i> <span id="calcBtnText">Calculate Calories</span></button>
 
       <div class="btn-group">
-        <button class="btn-outline" id="resetBtn" onclick="resetAll()"><i class="fas fa-redo"></i> Reset</button>
-        <button class="btn-outline" id="exportBtn" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> Export</button>
-        <button class="btn-outline btn-share" id="shareBtn" onclick="shareResult()"><i class="fas fa-share-alt"></i> Share</button>
+        <button class="btn-outline" id="resetBtn" onclick="resetAll()"><i class="fas fa-redo"></i> <span id="resetText">Reset</span></button>
+        <button class="btn-outline" id="exportBtn" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> <span id="exportText">Export</span></button>
+        <button class="btn-outline btn-share" id="shareBtn" onclick="shareResult()"><i class="fas fa-share-alt"></i> <span id="shareText">Share</span></button>
       </div>
     </div>
 
     <div class="card" id="resultsCard">
-      <div class="section-title"><i class="fas fa-fire"></i> Daily Calorie Goals</div>
+      <div class="section-title"><i class="fas fa-fire"></i> <span id="resultsTitle">Daily Calorie Goals</span></div>
 
       <div class="result-main-box">
-        <div style="font-size:14px; opacity:0.8; font-weight:500;">Weight Maintenance (TDEE)</div>
+        <div style="font-size:14px; opacity:0.8; font-weight:500;" id="tdeeLabel">Weight Maintenance (TDEE)</div>
         <div class="calorie-score" id="tdeeVal" aria-live="polite">—</div>
-        <div style="font-size:13px; opacity:0.8;">Calories / day</div>
+        <div style="font-size:13px; opacity:0.8;" id="perDayLabel">Calories / day</div>
       </div>
 
       <div class="result-grid">
         <div class="result-sub-box loss">
-          <div style="font-size:12px; opacity:0.8;">Weight Loss (−500 kcal)</div>
+          <div style="font-size:12px; opacity:0.8;" id="lossLabel">Weight Loss (−500 kcal)</div>
           <div class="sub-val" id="lossVal">—</div>
-          <div style="font-size:11px; opacity:0.8;">Cal/day</div>
+          <div style="font-size:11px; opacity:0.8;" id="lossPerDayLabel">Cal/day</div>
         </div>
         <div class="result-sub-box gain">
-          <div style="font-size:12px; opacity:0.8;">Lean Gain (+250 kcal)</div>
+          <div style="font-size:12px; opacity:0.8;" id="gainLabel">Lean Gain (+250 kcal)</div>
           <div class="sub-val" id="gainVal">—</div>
-          <div style="font-size:11px; opacity:0.8;">Cal/day</div>
+          <div style="font-size:11px; opacity:0.8;" id="gainPerDayLabel">Cal/day</div>
         </div>
       </div>
 
@@ -473,24 +480,24 @@ body.dark .ai-chat-panel { background: rgba(15,23,42,0.9); }
       <div class="bonus-grid">
         <div class="bonus-card">
           <div class="bonus-val" id="proteinPerKgVal">—</div>
-          <div class="bonus-label">Protein / kg</div>
+          <div class="bonus-label" id="proteinPerKgLabel">Protein / kg</div>
         </div>
         <div class="bonus-card">
           <div class="bonus-val" id="waterVal">—</div>
-          <div class="bonus-label">Water (L/day)</div>
+          <div class="bonus-label" id="waterLabel">Water (L/day)</div>
         </div>
         <div class="bonus-card">
           <div class="bonus-val" id="fiberVal">—</div>
-          <div class="bonus-label">Fiber (g/day)</div>
+          <div class="bonus-label" id="fiberLabel">Fiber (g/day)</div>
         </div>
       </div>
 
       <div class="macro-section">
-        <div class="macro-title"><i class="fas fa-chart-pie" style="color:var(--primary);"></i> Macro Split by Goal</div>
+        <div class="macro-title"><i class="fas fa-chart-pie" style="color:var(--primary);"></i> <span id="macroTitle">Macro Split by Goal</span></div>
         <div class="macro-tabs">
-          <button class="macro-tab" data-goal="loss" onclick="switchMacroTab('loss')">🔥 Loss</button>
-          <button class="macro-tab active" data-goal="maintain" onclick="switchMacroTab('maintain')">⚖️ Maintain</button>
-          <button class="macro-tab" data-goal="gain" onclick="switchMacroTab('gain')">💪 Gain</button>
+          <button class="macro-tab" data-goal="loss" onclick="switchMacroTab('loss')">🔥 <span id="macroLossLabel">Loss</span></button>
+          <button class="macro-tab active" data-goal="maintain" onclick="switchMacroTab('maintain')">⚖️ <span id="macroMaintainLabel">Maintain</span></button>
+          <button class="macro-tab" data-goal="gain" onclick="switchMacroTab('gain')">💪 <span id="macroGainLabel">Gain</span></button>
         </div>
         <div class="macro-bar" id="macroBar">
           <div class="macro-segment macro-protein" style="width:30%;">30%</div>
@@ -498,9 +505,9 @@ body.dark .ai-chat-panel { background: rgba(15,23,42,0.9); }
           <div class="macro-segment macro-fat" style="width:30%;">30%</div>
         </div>
         <div class="macro-legend">
-          <span><span class="macro-dot" style="background:#10b981;"></span> Protein <strong id="proteinG">—g</strong></span>
-          <span><span class="macro-dot" style="background:#f59e0b;"></span> Carbs <strong id="carbsG">—g</strong></span>
-          <span><span class="macro-dot" style="background:#8b5cf6;"></span> Fat <strong id="fatG">—g</strong></span>
+          <span><span class="macro-dot" style="background:#10b981;"></span> <span id="macroProteinLabel">Protein</span> <strong id="proteinG">—g</strong></span>
+          <span><span class="macro-dot" style="background:#f59e0b;"></span> <span id="macroCarbsLabel">Carbs</span> <strong id="carbsG">—g</strong></span>
+          <span><span class="macro-dot" style="background:#8b5cf6;"></span> <span id="macroFatLabel">Fat</span> <strong id="fatG">—g</strong></span>
         </div>
       </div>
 
@@ -510,7 +517,7 @@ body.dark .ai-chat-panel { background: rgba(15,23,42,0.9); }
       </div>
 
       <div class="timeline-section" id="timelineSection" style="display:none;">
-        <div class="timeline-title"><i class="fas fa-clock" style="color:var(--primary);"></i> Weight Loss Timeline</div>
+        <div class="timeline-title"><i class="fas fa-clock" style="color:var(--primary);"></i> <span id="timelineTitle">Weight Loss Timeline</span></div>
         <div id="timelineContent"></div>
       </div>
 
@@ -518,7 +525,7 @@ body.dark .ai-chat-panel { background: rgba(15,23,42,0.9); }
         <div class="ai-chat-header">
           <div style="display:flex; align-items:center; gap:8px;">
             <i class="fas fa-robot" style="color:var(--primary-light);"></i>
-            <span>Nutrition AI Coach</span>
+            <span id="aiHeaderText">Nutrition AI Coach</span>
           </div>
           <span style="font-size:10px; background:rgba(16,185,129,0.2); color:#6ee7b7; padding:4px 10px; border-radius:20px;">🟢 Online</span>
         </div>
@@ -538,12 +545,12 @@ body.dark .ai-chat-panel { background: rgba(15,23,42,0.9); }
           <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Ask about macros, diets, TDEE..." aria-label="Type your question" onkeypress="if(event.key==='Enter')sendAIMessage()">
           <button class="ai-chat-send-btn" id="aiSendBtn" onclick="sendAIMessage()" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
         </div>
-        <div class="ai-chat-disclaimer">⚠️ Educational only. Consult a registered dietitian for medical nutrition therapy.</div>
+        <div class="ai-chat-disclaimer" id="aiDisclaimer">⚠️ Educational only. Consult a registered dietitian for medical nutrition therapy.</div>
       </div>
 
       <div style="margin-top:20px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h4 style="font-size:14px; font-weight:700;"><i class="fas fa-history" style="color:var(--primary);"></i> History</h4>
+          <h4 style="font-size:14px; font-weight:700;"><i class="fas fa-history" style="color:var(--primary);"></i> <span id="historyTitle">History</span></h4>
           <button onclick="clearHistory()" style="background:none; border:1px solid var(--primary); color:var(--primary); padding:4px 12px; border-radius:6px; cursor:pointer; font-size:11px; font-weight:600;">Clear</button>
         </div>
         <div id="historyList"><p style="color:var(--text-muted); text-align:center; font-size:12px;">No calculations yet.</p></div>
@@ -629,9 +636,218 @@ var currentMacroGoal = 'maintain';
 var isAIProcessing = false;
 var calorieData = null;
 var calHistory = JSON.parse(localStorage.getItem('calHistory') || '[]');
+var aiConversationHistory = [];
+var WORKER_URL = "https://health-chat.cscneolikhurd.workers.dev/";
+
+var SYSTEM_PROMPT = "You are an expert Nutrition AI Coach for HealthCalc.in. " +
+    "Provide evidence-based, structured nutrition advice in bullet points. " +
+    "Reference the user's actual calorie targets, macros, BMR, and TDEE when relevant. " +
+    "When user is in India: use Indian food examples (paneer, dal, roti, poha, idli, millets, curd, soya chunks, rajma, chole), address the common Indian protein-gap issue. Reference ICMR 2024 guidelines. " +
+    "When user is international: use Western food examples. " +
+    "Include specific quantities (g, kcal, servings) when suggesting foods. " +
+    "Keep responses under 200 words. Use **bold** for key numbers. " +
+    "Never diagnose. Always end with: '⚠️ Consult a registered dietitian for personalized medical nutrition.'";
 
 /* ==============================================
-   INDIAN FOOD DB (per macro per diet type)
+   HELPERS
+   ============================================== */
+function escapeHTML(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+/* ==============================================
+   THEME — synced with global widget (hc_theme + healthcalc_theme)
+   ============================================== */
+function applyTheme(t) {
+  document.body.classList.toggle('dark', t === 'dark');
+  var icon = document.getElementById('themeIcon');
+  if (icon) icon.className = t === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  try { localStorage.setItem('hc_theme', t); localStorage.setItem('healthcalc_theme', t); } catch(e) {}
+}
+function initTheme() {
+  var s = localStorage.getItem('hc_theme') || localStorage.getItem('healthcalc_theme') || 'light';
+  applyTheme(s);
+}
+function toggleTheme() {
+  var isDark = document.body.classList.contains('dark');
+  applyTheme(isDark ? 'light' : 'dark');
+}
+document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+initTheme();
+
+/* ==============================================
+   5-LANGUAGE TRANSLATIONS (EN / HI / ES / FR / AR)
+   ============================================== */
+var TRANSLATIONS = {
+  en: {
+    heroSubtitle: 'BMR, TDEE, macro splits with <strong>Indian food plans</strong> (paneer, dal, roti, millets), protein-per-kg targets, water & fiber metrics, and AI nutrition coaching.',
+    badge1: 'Mifflin / Katch-McArdle', badge2: 'Indian Diet Plans', badge3: 'Per-Goal Macros', badge4: 'AI Nutrition Coach', badge5: '100% Private',
+    regionLabel: 'Diet Region:', metricLabel: 'Metric', imperialLabel: 'Imperial',
+    privacyText: 'All calculations run in your browser. Data never leaves your device.',
+    profileTitle: 'Metabolic Profile', sexLabel: 'Biological Sex', ageLabel: 'Age (Years)',
+    heightLabel: 'Height (cm)', weightLabel: 'Weight (kg)', heightLabelImp: 'Height (inches)', weightLabelImp: 'Weight (lbs)',
+    activityLabel: 'Activity Level', dietLabel: 'Diet Type', formulaLabel: 'BMR Formula',
+    bfLabel: 'Body Fat % (for Katch-McArdle)', goalLabel: 'Goal Weight (optional)',
+    calcBtnText: 'Calculate Calories', resetText: 'Reset', exportText: 'Export', shareText: 'Share',
+    resultsTitle: 'Daily Calorie Goals', tdeeLabel: 'Weight Maintenance (TDEE)', perDayLabel: 'Calories / day',
+    lossLabel: 'Weight Loss (−500 kcal)', lossPerDayLabel: 'Cal/day',
+    gainLabel: 'Lean Gain (+250 kcal)', gainPerDayLabel: 'Cal/day',
+    proteinPerKgLabel: 'Protein / kg', waterLabel: 'Water (L/day)', fiberLabel: 'Fiber (g/day)',
+    macroTitle: 'Macro Split by Goal', macroLossLabel: 'Loss', macroMaintainLabel: 'Maintain', macroGainLabel: 'Gain',
+    macroProteinLabel: 'Protein', macroCarbsLabel: 'Carbs', macroFatLabel: 'Fat',
+    timelineTitle: 'Weight Loss Timeline', aiHeaderText: 'Nutrition AI Coach', historyTitle: 'History',
+    aiDisclaimer: '⚠️ Educational only. Consult a registered dietitian for medical nutrition therapy.'
+  },
+  hi: {
+    heroSubtitle: 'BMR, TDEE, मैक्रो स्प्लिट <strong>भारतीय खाद्य योजनाओं</strong> (पनीर, दाल, रोटी, मिलेट) के साथ, प्रोटीन-प्रति-किग्रा लक्ष्य, पानी और फाइबर मेट्रिक्स, और AI पोषण कोचिंग।',
+    badge1: 'Mifflin / Katch-McArdle', badge2: 'भारतीय डाइट प्लान', badge3: 'प्रति-लक्ष्य मैक्रो', badge4: 'AI पोषण कोच', badge5: '100% निजी',
+    regionLabel: 'डाइट क्षेत्र:', metricLabel: 'मीट्रिक', imperialLabel: 'इम्पीरियल',
+    privacyText: 'सभी गणनाएँ ब्राउज़र में। डेटा सुरक्षित।',
+    profileTitle: 'मेटाबॉलिक प्रोफ़ाइल', sexLabel: 'जैविक लिंग', ageLabel: 'आयु (वर्ष)',
+    heightLabel: 'ऊंचाई (से.मी.)', weightLabel: 'वजन (कि.ग्रा.)', heightLabelImp: 'ऊंचाई (इंच)', weightLabelImp: 'वजन (पाउंड)',
+    activityLabel: 'गतिविधि स्तर', dietLabel: 'डाइट प्रकार', formulaLabel: 'BMR सूत्र',
+    bfLabel: 'बॉडी फैट % (Katch-McArdle के लिए)', goalLabel: 'लक्ष्य वजन (वैकल्पिक)',
+    calcBtnText: 'कैलोरी कैलकुलेट करें', resetText: 'रीसेट', exportText: 'निर्यात', shareText: 'शेयर',
+    resultsTitle: 'दैनिक कैलोरी लक्ष्य', tdeeLabel: 'वजन रखरखाव (TDEE)', perDayLabel: 'कैलोरी / दिन',
+    lossLabel: 'वजन घटाना (−500 कैलोरी)', lossPerDayLabel: 'कैलोरी/दिन',
+    gainLabel: 'लीन गेन (+250 कैलोरी)', gainPerDayLabel: 'कैलोरी/दिन',
+    proteinPerKgLabel: 'प्रोटीन / कि.ग्रा.', waterLabel: 'पानी (लीटर/दिन)', fiberLabel: 'फाइबर (ग्राम/दिन)',
+    macroTitle: 'लक्ष्य अनुसार मैक्रो स्प्लिट', macroLossLabel: 'घटाना', macroMaintainLabel: 'बनाए रखें', macroGainLabel: 'बढ़ाएं',
+    macroProteinLabel: 'प्रोटीन', macroCarbsLabel: 'कार्ब्स', macroFatLabel: 'वसा',
+    timelineTitle: 'वजन घटाने की समयरेखा', aiHeaderText: 'पोषण AI कोच', historyTitle: 'इतिहास',
+    aiDisclaimer: '⚠️ केवल शैक्षिक। चिकित्सा पोषण के लिए पंजीकृत आहार विशेषज्ञ से परामर्श करें।'
+  },
+  es: {
+    heroSubtitle: 'BMR, TDEE, división de macros con <strong>planes de comida india</strong> (paneer, dal, roti, mijo), objetivos de proteína por kg, métricas de agua y fibra, y entrenamiento nutricional con IA.',
+    badge1: 'Mifflin / Katch-McArdle', badge2: 'Planes de dieta india', badge3: 'Macros por objetivo', badge4: 'Entrenador IA de Nutrición', badge5: '100% Privado',
+    regionLabel: 'Región de dieta:', metricLabel: 'Métrico', imperialLabel: 'Imperial',
+    privacyText: 'Todos los cálculos se ejecutan en tu navegador. Los datos nunca salen de tu dispositivo.',
+    profileTitle: 'Perfil metabólico', sexLabel: 'Sexo biológico', ageLabel: 'Edad (años)',
+    heightLabel: 'Altura (cm)', weightLabel: 'Peso (kg)', heightLabelImp: 'Altura (pulgadas)', weightLabelImp: 'Peso (lbs)',
+    activityLabel: 'Nivel de actividad', dietLabel: 'Tipo de dieta', formulaLabel: 'Fórmula BMR',
+    bfLabel: '% Grasa corporal (para Katch-McArdle)', goalLabel: 'Peso objetivo (opcional)',
+    calcBtnText: 'Calcular calorías', resetText: 'Reiniciar', exportText: 'Exportar', shareText: 'Compartir',
+    resultsTitle: 'Objetivos diarios de calorías', tdeeLabel: 'Mantenimiento de peso (TDEE)', perDayLabel: 'Calorías / día',
+    lossLabel: 'Pérdida de peso (−500 kcal)', lossPerDayLabel: 'Cal/día',
+    gainLabel: 'Ganancia magra (+250 kcal)', gainPerDayLabel: 'Cal/día',
+    proteinPerKgLabel: 'Proteína / kg', waterLabel: 'Agua (L/día)', fiberLabel: 'Fibra (g/día)',
+    macroTitle: 'División de macros por objetivo', macroLossLabel: 'Pérdida', macroMaintainLabel: 'Mantener', macroGainLabel: 'Ganancia',
+    macroProteinLabel: 'Proteína', macroCarbsLabel: 'Carbohidratos', macroFatLabel: 'Grasa',
+    timelineTitle: 'Cronograma de pérdida de peso', aiHeaderText: 'Entrenador IA de Nutrición', historyTitle: 'Historial',
+    aiDisclaimer: '⚠️ Solo educativo. Consulte a un dietista registrado para terapia nutricional médica.'
+  },
+  fr: {
+    heroSubtitle: 'BMR, TDEE, répartition des macros avec <strong>plans alimentaires indiens</strong> (paneer, dal, roti, millet), objectifs de protéines par kg, métriques d\'eau et de fibres, et coaching nutritionnel IA.',
+    badge1: 'Mifflin / Katch-McArdle', badge2: 'Plans alimentaires indiens', badge3: 'Macros par objectif', badge4: 'Coach IA Nutrition', badge5: '100% Privé',
+    regionLabel: 'Région alimentaire :', metricLabel: 'Métrique', imperialLabel: 'Impérial',
+    privacyText: 'Tous les calculs s\'exécutent dans votre navigateur. Les données ne quittent jamais votre appareil.',
+    profileTitle: 'Profil métabolique', sexLabel: 'Sexe biologique', ageLabel: 'Âge (années)',
+    heightLabel: 'Taille (cm)', weightLabel: 'Poids (kg)', heightLabelImp: 'Taille (pouces)', weightLabelImp: 'Poids (lbs)',
+    activityLabel: 'Niveau d\'activité', dietLabel: 'Type de régime', formulaLabel: 'Formule BMR',
+    bfLabel: '% Graisse corporelle (pour Katch-McArdle)', goalLabel: 'Poids cible (optionnel)',
+    calcBtnText: 'Calculer les calories', resetText: 'Réinitialiser', exportText: 'Exporter', shareText: 'Partager',
+    resultsTitle: 'Objectifs caloriques quotidiens', tdeeLabel: 'Maintien du poids (TDEE)', perDayLabel: 'Calories / jour',
+    lossLabel: 'Perte de poids (−500 kcal)', lossPerDayLabel: 'Cal/jour',
+    gainLabel: 'Gain maigre (+250 kcal)', gainPerDayLabel: 'Cal/jour',
+    proteinPerKgLabel: 'Protéines / kg', waterLabel: 'Eau (L/jour)', fiberLabel: 'Fibres (g/jour)',
+    macroTitle: 'Répartition des macros par objectif', macroLossLabel: 'Perte', macroMaintainLabel: 'Maintien', macroGainLabel: 'Gain',
+    macroProteinLabel: 'Protéines', macroCarbsLabel: 'Glucides', macroFatLabel: 'Lipides',
+    timelineTitle: 'Chronologie de perte de poids', aiHeaderText: 'Coach IA Nutrition', historyTitle: 'Historique',
+    aiDisclaimer: '⚠️ Éducatif uniquement. Consultez un diététicien enregistré pour une thérapie nutritionnelle médicale.'
+  },
+  ar: {
+    heroSubtitle: 'BMR، TDEE، تقسيم الماكروز مع <strong>خطط الطعام الهندية</strong> (بانير، دال، روتي، دخن)، أهداف البروتين لكل كجم، مقاييس الماء والألياف، وتدريب التغذية بالذكاء الاصطناعي.',
+    badge1: 'Mifflin / Katch-McArdle', badge2: 'خطط النظام الغذائي الهندي', badge3: 'ماكرو لكل هدف', badge4: 'مدرب التغذية AI', badge5: '100% خاص',
+    regionLabel: 'منطقة النظام الغذائي:', metricLabel: 'متري', imperialLabel: 'إمبراطوري',
+    privacyText: 'جميع الحسابات تتم في متصفحك. البيانات لا تغادر جهازك أبداً.',
+    profileTitle: 'الملف الأيضي', sexLabel: 'الجنس البيولوجي', ageLabel: 'العمر (سنوات)',
+    heightLabel: 'الطول (سم)', weightLabel: 'الوزن (كجم)', heightLabelImp: 'الطول (بوصة)', weightLabelImp: 'الوزن (رطل)',
+    activityLabel: 'مستوى النشاط', dietLabel: 'نوع النظام الغذائي', formulaLabel: 'صيغة BMR',
+    bfLabel: 'نسبة الدهون (لـ Katch-McArdle)', goalLabel: 'الوزن المستهدف (اختياري)',
+    calcBtnText: 'احسب السعرات', resetText: 'إعادة تعيين', exportText: 'تصدير', shareText: 'مشاركة',
+    resultsTitle: 'أهداف السعرات اليومية', tdeeLabel: 'الحفاظ على الوزن (TDEE)', perDayLabel: 'سعرة / يوم',
+    lossLabel: 'فقدان الوزن (−500 سعرة)', lossPerDayLabel: 'سعرة/يوم',
+    gainLabel: 'زيادة عضلية (+250 سعرة)', gainPerDayLabel: 'سعرة/يوم',
+    proteinPerKgLabel: 'بروتين / كجم', waterLabel: 'ماء (لتر/يوم)', fiberLabel: 'ألياف (جم/يوم)',
+    macroTitle: 'تقسيم الماكرو حسب الهدف', macroLossLabel: 'فقدان', macroMaintainLabel: 'حفاظ', macroGainLabel: 'زيادة',
+    macroProteinLabel: 'بروتين', macroCarbsLabel: 'كربوهيدرات', macroFatLabel: 'دهون',
+    timelineTitle: 'الجدول الزمني لفقدان الوزن', aiHeaderText: 'مدرب التغذية AI', historyTitle: 'السجل',
+    aiDisclaimer: '⚠️ تعليمي فقط. استشر اختصاصي تغذية مسجل للعلاج التغذوي الطبي.'
+  }
+};
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
+  document.body.classList.toggle('lang-hi', lang === 'hi');
+  document.body.classList.toggle('lang-ar', lang === 'ar');
+  document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  try { localStorage.setItem('calLang', lang); } catch(e) {}
+
+  var t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+  var ids = ['heroSubtitle','badge1','badge2','badge3','badge4','badge5','regionLabel','metricLabel','imperialLabel','privacyText','profileTitle','sexLabel','ageLabel','heightLabel','weightLabel','heightLabelImp','weightLabelImp','activityLabel','dietLabel','formulaLabel','bfLabel','goalLabel','calcBtnText','resetText','exportText','shareText','resultsTitle','tdeeLabel','perDayLabel','lossLabel','lossPerDayLabel','gainLabel','gainPerDayLabel','proteinPerKgLabel','waterLabel','fiberLabel','macroTitle','macroLossLabel','macroMaintainLabel','macroGainLabel','macroProteinLabel','macroCarbsLabel','macroFatLabel','timelineTitle','aiHeaderText','historyTitle','aiDisclaimer'];
+  ids.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el && t[id]) el.innerHTML = t[id];
+  });
+  if (calorieData) {
+    renderMacroTabs();
+    renderFoodCard();
+    renderTimeline();
+    renderHistory();
+  }
+}
+if (localStorage.getItem('calLang')) setLanguage(localStorage.getItem('calLang'));
+
+function setRegion(region, skipSync) {
+  currentRegion = region;
+  document.getElementById('regionSelect').value = region;
+  try { localStorage.setItem('calRegion', region); } catch(e) {}
+  if (!skipSync && window.HealthCalc) {
+    HealthCalc.setRegion(region === 'india' ? 'IN' : 'US');
+  }
+  if (calorieData) renderFoodCard();
+}
+
+/* ==============================================
+   UNIT SWITCH (synced with HealthCalc)
+   ============================================== */
+function setUnit(unit, skipSync) {
+  if (unit === currentUnit) return;
+  if (unit === 'imperial') {
+    var hCm = parseFloat(document.getElementById('heightCm').value) || 175;
+    var wKg = parseFloat(document.getElementById('weightKg').value) || 70;
+    document.getElementById('heightIn').value = (hCm / 2.54).toFixed(1);
+    document.getElementById('weightLbs').value = (wKg / 0.453592).toFixed(1);
+  } else {
+    var hIn = parseFloat(document.getElementById('heightIn').value) || 69;
+    var wLb = parseFloat(document.getElementById('weightLbs').value) || 154;
+    document.getElementById('heightCm').value = (hIn * 2.54).toFixed(1);
+    document.getElementById('weightKg').value = (wLb * 0.453592).toFixed(1);
+  }
+  currentUnit = unit;
+  document.querySelectorAll('.unit-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.unit === unit); });
+  document.getElementById('metricInputs').style.display = unit === 'metric' ? 'block' : 'none';
+  document.getElementById('imperialInputs').style.display = unit === 'imperial' ? 'block' : 'none';
+
+  if (!skipSync && window.HealthCalc) {
+    HealthCalc.setUnits(unit);
+  }
+
+  calculateCalories();
+}
+
+/* ==============================================
+   FORMULA TOGGLE
+   ============================================== */
+document.getElementById('formula').addEventListener('change', function() {
+  document.getElementById('bfGroup').style.display = this.value === 'katch' ? 'block' : 'none';
+  calculateCalories();
+});
+
+/* ==============================================
+   INDIAN FOOD DB
    ============================================== */
 var INDIAN_FOODS = {
   veg: {
@@ -671,80 +887,6 @@ var MACRO_SPLITS = {
   maintain: { protein: 0.30, carbs: 0.40, fat: 0.30, label: 'Maintenance (balanced)' },
   gain:     { protein: 0.25, carbs: 0.45, fat: 0.30, label: 'Muscle Gain (higher carbs)' }
 };
-
-/* ==============================================
-   THEME + LANGUAGE + REGION
-   ============================================== */
-function initTheme() {
-  var s = localStorage.getItem('hc_theme') || 'light';
-  document.body.classList.toggle('dark', s === 'dark');
-  document.getElementById('themeIcon').className = s === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-}
-function toggleTheme() {
-  var isDark = document.body.classList.contains('dark');
-  var newTheme = isDark ? 'light' : 'dark';
-  localStorage.setItem('hc_theme', newTheme);
-  document.body.classList.toggle('dark', !isDark);
-  document.getElementById('themeIcon').className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-}
-document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
-initTheme();
-
-function setLanguage(lang) {
-  currentLang = lang;
-  document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
-  document.body.classList.toggle('lang-hi', lang === 'hi');
-  localStorage.setItem('calLang', lang);
-}
-if (localStorage.getItem('calLang') === 'hi') setLanguage('hi');
-
-function setRegion(region, skipSync) {
-  currentRegion = region;
-  document.getElementById('regionSelect').value = region;
-  localStorage.setItem('calRegion', region);
-  // Sync with HealthCalc (only if not called from widget listener)
-  if (!skipSync && window.HealthCalc) {
-    HealthCalc.setRegion(region === 'india' ? 'IN' : 'US');
-  }
-  if (calorieData) renderFoodCard();
-}
-
-/* ==============================================
-   UNIT SWITCH (synced with HealthCalc)
-   ============================================== */
-function setUnit(unit, skipSync) {
-  if (unit === currentUnit) return;
-  if (unit === 'imperial') {
-    var hCm = parseFloat(document.getElementById('heightCm').value) || 175;
-    var wKg = parseFloat(document.getElementById('weightKg').value) || 70;
-    document.getElementById('heightIn').value = (hCm / 2.54).toFixed(1);
-    document.getElementById('weightLbs').value = (wKg / 0.453592).toFixed(1);
-  } else {
-    var hIn = parseFloat(document.getElementById('heightIn').value) || 69;
-    var wLb = parseFloat(document.getElementById('weightLbs').value) || 154;
-    document.getElementById('heightCm').value = (hIn * 2.54).toFixed(1);
-    document.getElementById('weightKg').value = (wLb * 0.453592).toFixed(1);
-  }
-  currentUnit = unit;
-  document.querySelectorAll('.unit-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.unit === unit); });
-  document.getElementById('metricInputs').style.display = unit === 'metric' ? 'block' : 'none';
-  document.getElementById('imperialInputs').style.display = unit === 'imperial' ? 'block' : 'none';
-
-  // Sync with HealthCalc
-  if (!skipSync && window.HealthCalc) {
-    HealthCalc.setUnits(unit);
-  }
-
-  calculateCalories();
-}
-
-/* ==============================================
-   FORMULA TOGGLE
-   ============================================== */
-document.getElementById('formula').addEventListener('change', function() {
-  document.getElementById('bfGroup').style.display = this.value === 'katch' ? 'block' : 'none';
-  calculateCalories();
-});
 
 /* ==============================================
    ACTIVITY LABELS
@@ -900,8 +1042,6 @@ function renderFoodCard() {
   document.getElementById('foodContent').innerHTML = html;
 }
 
-function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-
 /* ==============================================
    TIMELINE (unit-aware)
    ============================================== */
@@ -914,7 +1054,7 @@ function renderTimeline() {
     var weeksAt05 = Math.ceil(toLoseKg / 0.5);
     var targetDate = new Date();
     targetDate.setDate(targetDate.getDate() + weeksAt05 * 7);
-    var dateStr = targetDate.toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' });
+    var dateStr = targetDate.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : currentLang === 'ar' ? 'ar-EG' : currentLang, { month: 'short', day: 'numeric', year: 'numeric' });
 
     var unitLabel = currentUnit === 'imperial' ? 'lbs' : 'kg';
     var displayLose = currentUnit === 'imperial' ? (toLoseKg * 2.20462).toFixed(1) : toLoseKg.toFixed(1);
@@ -946,7 +1086,7 @@ document.getElementById('calcBtn').addEventListener('click', function() {
   var btn = this;
   btn.disabled = true;
   var orig = btn.innerHTML;
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Calculating...';
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + (currentLang === 'hi' ? 'गणना...' : currentLang === 'es' ? 'Calculando...' : currentLang === 'fr' ? 'Calcul...' : currentLang === 'ar' ? 'جاري الحساب...' : 'Calculating...');
   setTimeout(function() {
     calculateCalories();
     btn.disabled = false;
@@ -980,6 +1120,7 @@ function resetAll() {
 
   document.getElementById('aiChatMessages').innerHTML =
     '<div class="ai-message ai-message-bot"><strong>Chat reset. 👋</strong><br>Calculate your TDEE above, then ask me for meal plans, macros, or deficit strategies.</div>';
+  aiConversationHistory = [];
 }
 
 function exportPDF() {
@@ -1014,7 +1155,7 @@ function saveToHistory() {
     weight: calorieData.weightKg.toFixed(1)
   });
   if (calHistory.length > 20) calHistory = calHistory.slice(0, 20);
-  localStorage.setItem('calHistory', JSON.stringify(calHistory));
+  try { localStorage.setItem('calHistory', JSON.stringify(calHistory)); } catch(e) {}
   renderHistory();
 }
 
@@ -1026,30 +1167,30 @@ function renderHistory() {
   }
   list.innerHTML = calHistory.map(function(e){
     var d = new Date(e.date);
-    var dateStr = d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' });
-    var timeStr = d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    var dateStr = d.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : currentLang === 'ar' ? 'ar-EG' : currentLang, { month: 'short', day: 'numeric' });
+    var timeStr = d.toLocaleTimeString(currentLang === 'hi' ? 'hi-IN' : currentLang === 'ar' ? 'ar-EG' : currentLang, { hour: '2-digit', minute: '2-digit' });
     return '<div class="history-item"><div><div style="font-weight:600;">TDEE ' + e.tdee + ' Cal</div><div class="history-date">' + dateStr + ' at ' + timeStr + '</div></div>' +
       '<div style="text-align:right;"><div class="history-value">' + e.weight + ' kg</div></div></div>';
   }).join('');
 }
 
 function clearHistory() {
-  if (confirm('Clear all history?')) {
+  if (confirm(currentLang === 'hi' ? 'सारा इतिहास साफ़ करें?' : currentLang === 'es' ? '¿Borrar todo el historial?' : currentLang === 'fr' ? 'Effacer tout l\'historique ?' : currentLang === 'ar' ? 'مسح كل السجل؟' : 'Clear all history?')) {
     calHistory = [];
-    localStorage.removeItem('calHistory');
+    try { localStorage.removeItem('calHistory'); } catch(e) {}
     renderHistory();
   }
 }
 
 /* ==============================================
-   AI CHAT
+   AI CHAT — Connected to Cloudflare Worker + Groq
    ============================================== */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
   var msgDiv = document.createElement('div');
   msgDiv.className = 'ai-message ' + (sender === 'user' ? 'ai-message-user' : 'ai-message-bot');
-  text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
-  msgDiv.innerHTML = text;
+  var safe = escapeHTML(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+  msgDiv.innerHTML = safe;
   md.appendChild(msgDiv);
   md.scrollTop = md.scrollHeight;
 }
@@ -1064,7 +1205,7 @@ function showTyping() {
   md.scrollTop = md.scrollHeight;
 }
 
-function removeTyping() {
+function hideTyping() {
   var t = document.getElementById('aiTypingIndicator');
   if (t) t.remove();
 }
@@ -1088,7 +1229,7 @@ function getCalorieContext() {
     ctx += '- Macros for that goal: ' + calorieData.currentMacros.protein + 'g protein, ' + calorieData.currentMacros.carbs + 'g carbs, ' + calorieData.currentMacros.fat + 'g fat\n';
   }
   if (currentRegion === 'india') {
-    ctx += '\n- IMPORTANT: User is in India. Prefer Indian food suggestions (paneer, dal, roti, sabzi, curd, millets, poha, idli, soya chunks). Address the common Indian protein-gap issue.\n';
+    ctx += '\n- IMPORTANT: User is in India. Prefer Indian food suggestions (paneer, dal, roti, sabzi, curd, millets, poha, idli, soya chunks). Address the common Indian protein-gap issue. Reference ICMR 2024.\n';
   }
   return ctx;
 }
@@ -1104,33 +1245,34 @@ async function sendAIMessage(prefilled) {
   if (input && !prefilled) input.value = '';
   showTyping();
 
-  var context = getCalorieContext();
-  var fullPrompt = "You are an expert Nutrition AI Coach for HealthCalc.in.\n\n" +
-    "Provide evidence-based, structured advice in bullet points.\n" +
-    "Reference the user's actual calorie targets and macros.\n" +
-    (currentRegion === 'india' ? "Use Indian food examples (paneer, dal, roti, poha, idli, millets, curd, soya chunks). Address the Indian protein-gap problem.\n" : "Use international/Western food examples.\n") +
-    "Keep responses under 200 words. Use **bold** for key numbers.\n" +
-    "Never diagnose. Always end with: '⚠️ Consult a registered dietitian for personalized medical nutrition.'\n\n" +
-    context + "\n\n[USER QUESTION]\n" + message;
+  var contextMessage = getCalorieContext() + '\n\n[USER QUESTION]\n' + message;
+
+  aiConversationHistory.push({ role: 'user', content: contextMessage });
+  var trimmed = aiConversationHistory.slice(-10);
+  var messagesPayload = [{ role: 'system', content: SYSTEM_PROMPT }].concat(trimmed);
 
   try {
-    var response = await fetch('/api/chat', {
+    var response = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
+      body: JSON.stringify({ messages: messagesPayload })
     });
-    if (!response.ok) throw new Error('HTTP ' + response.status);
+    if (!response.ok) throw new Error('Worker HTTP ' + response.status);
     var data = await response.json();
-    removeTyping();
-    if (data && data.reply) addChatMessage(data.reply, 'bot');
-    else if (data && data.message) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
+    var reply = data && data.choices && data.choices[0] && data.choices[0].message
+      ? data.choices[0].message.content
+      : "Sorry, koi jawab nahi mila. Kripya dobara try karein.";
+
+    aiConversationHistory.push({ role: 'assistant', content: reply });
+    hideTyping();
+    addChatMessage(reply, 'bot');
   } catch(e) {
-    removeTyping();
+    hideTyping();
+    aiConversationHistory.pop();
     console.error('AI Error:', e);
     addChatMessage(
-      '❌ <strong>Connection Error</strong><br>AI coach se connect nahi ho pa raha. Please try again.<br><br>' +
-      '💡 Meanwhile: protein 1.6-2.2g/kg, fiber 25-35g/day, water 2.5-3.5L, prioritize whole foods, and stay in a 300-500 kcal deficit.<br><br>' +
+      '❌ **Connection Error** — AI coach se connect nahi ho pa raha. Please try again.\n\n' +
+      '💡 Meanwhile: protein 1.6-2.2g/kg, fiber 25-35g/day, water 2.5-3.5L, prioritize whole foods, and stay in a 300-500 kcal deficit.\n\n' +
       '⚠️ Consult a registered dietitian.',
       'bot'
     );
@@ -1139,12 +1281,14 @@ async function sendAIMessage(prefilled) {
   }
 }
 
+document.querySelectorAll('.ai-suggestion-chip').forEach(function(chip) {
+  chip.addEventListener('click', function() { sendAIMessage(this.getAttribute('onclick') ? this.getAttribute('onclick').match(/'([^']+)'/)[1] : ''); });
+});
 document.getElementById('aiSendBtn').addEventListener('click', function() { sendAIMessage(); });
 
 /* ==============================================
    INIT — synced with HealthCalc
    ============================================== */
-// 1. Region: saved preference → HealthCalc locale → 'international' fallback
 if (localStorage.getItem('calRegion')) {
   currentRegion = localStorage.getItem('calRegion');
   document.getElementById('regionSelect').value = currentRegion;
@@ -1153,12 +1297,10 @@ if (localStorage.getItem('calRegion')) {
   document.getElementById('regionSelect').value = currentRegion;
 }
 
-// 2. Units from HealthCalc
 if (window.HealthCalc && HealthCalc.isImperial() && currentUnit !== 'imperial') {
   setUnit('imperial', true);
 }
 
-// 3. Sync on widget changes
 window.addEventListener('healthcalc:prefsChanged', function(e) {
   if (e.detail.units) {
     var targetUnit = e.detail.units === 'imperial' ? 'imperial' : 'metric';
@@ -1174,7 +1316,6 @@ window.addEventListener('healthcalc:prefsChanged', function(e) {
   }
 });
 
-// 4. Render
 renderHistory();
 calculateCalories();
 </script>
