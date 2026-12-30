@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#3B82F6">
 
 <title>Trending Keywords Finder 2026: India + US, UK, Canada, Australia | Hinglish & Regional | HealthCalc</title>
-<meta name="description" content="Discover trending keywords across India, US, UK, Canada, and Australia. Includes Hinglish queries, sarkari jobs, festivals, education, business, health keywords. Free SEO tool with intent classification, difficulty estimate, shortlist, CSV export, and AI content strategist.">
+<meta name="description" content="Discover trending keywords across India, US, UK, Canada, and Australia. Includes Hinglish queries, sarkari jobs, festivals, education, business, health keywords. Free SEO tool with intent classification, difficulty estimate, shortlist, CSV export, 5 languages (EN/HI/ES/FR/AR), and AI content strategist.">
 <meta name="keywords" content="trending keywords 2026, indian keywords, sarkari naukri keywords, hinglish keywords, keyword finder india, SEO tool india, trending searches india, regional language SEO, health keywords india">
 <meta name="author" content="HealthCalc">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -24,10 +24,13 @@
 <link rel="alternate" hreflang="en-au" href="https://healthcalc.in/trending-keywords-finder.html">
 <link rel="alternate" hreflang="en-in" href="https://healthcalc.in/trending-keywords-finder.html">
 <link rel="alternate" hreflang="hi-in" href="https://healthcalc.in/trending-keywords-finder.html">
+<link rel="alternate" hreflang="es" href="https://healthcalc.in/trending-keywords-finder.html">
+<link rel="alternate" hreflang="fr" href="https://healthcalc.in/trending-keywords-finder.html">
+<link rel="alternate" hreflang="ar" href="https://healthcalc.in/trending-keywords-finder.html">
 <link rel="alternate" hreflang="x-default" href="https://healthcalc.in/trending-keywords-finder.html">
 
 <meta property="og:title" content="Trending Keywords Finder 2026 | India + Global | HealthCalc">
-<meta property="og:description" content="Trending keywords for India (Hinglish, sarkari, festivals) + US, UK, Canada, Australia. Intent, difficulty, shortlist, CSV export, AI strategist.">
+<meta property="og:description" content="Trending keywords for India (Hinglish, sarkari, festivals) + US, UK, Canada, Australia. Intent, difficulty, shortlist, CSV export, 5 languages, AI strategist.">
 <meta property="og:url" content="https://healthcalc.in/trending-keywords-finder.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HealthCalc">
@@ -56,7 +59,7 @@
       "browserRequirements": "Requires JavaScript",
       "description": "Curated trending keywords across India, US, UK, Canada, Australia. Includes Hinglish queries, sarkari jobs, festivals, education, business, health categories with intent classification and difficulty estimate.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "es", "fr", "ar"],
       "audience": {
         "@type": "Audience",
         "geographicArea": [
@@ -110,8 +113,6 @@
   --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
   --shadow-md: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
   --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-xl: 28px;
-
-  /* Widget compatibility aliases */
   --bg: var(--bg-dark);
   --bg-secondary: var(--card-dark);
   --bg-tertiary: var(--bg-darker);
@@ -123,8 +124,6 @@ body.light {
   --bg-dark: #f8fafc; --bg-darker: #e2e8f0; --card-dark: #ffffff; --card-hover: #f1f5f9;
   --border-dark: #e2e8f0; --text-primary: #1e293b; --text-secondary: #475569; --text-muted: #94a3b8;
   --shadow-lg: 0 10px 30px rgba(0,0,0,0.1); --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
-
-  /* Widget compatibility aliases re-map for light */
   --bg: #f8fafc;
   --bg-secondary: #ffffff;
   --bg-tertiary: #e2e8f0;
@@ -136,6 +135,8 @@ body {
   font-family: 'Inter', system-ui, sans-serif; background: var(--bg-dark); min-height: 100vh;
   padding: 20px; color: var(--text-primary); transition: background 0.3s;
 }
+body.lang-ar { font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif; }
+body.lang-ar .top-bar { direction: rtl; }
 .tool-container {
   max-width: 1350px; margin: 0 auto; background: var(--card-dark);
   border: 1px solid var(--border-dark); border-radius: var(--radius-xl);
@@ -163,11 +164,11 @@ body {
 }
 .region-selector select:focus { outline: 2px solid var(--accent-blue); }
 .controls-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.lang-toggle, .theme-toggle { display: flex; gap: 4px; }
+.lang-toggle, .theme-toggle { display: flex; gap: 3px; flex-wrap: wrap; }
 .lang-option, .theme-option {
-  padding: 7px 12px; border-radius: 20px; border: 1px solid var(--border-dark);
+  padding: 5px 9px; border-radius: 20px; border: 1px solid var(--border-dark);
   background: transparent; color: var(--text-secondary); cursor: pointer;
-  font-size: 12px; transition: all 0.2s; font-family: inherit; font-weight: 600;
+  font-size: 11px; transition: all 0.2s; font-family: inherit; font-weight: 700;
 }
 .lang-option:hover, .theme-option:hover { background: var(--accent-blue); color: white; border-color: var(--accent-blue); }
 .lang-option.active, .theme-option.active { background: var(--accent-blue); color: white; border-color: var(--accent-blue); }
@@ -380,12 +381,13 @@ body {
   border-top-left-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);
   max-width: 85%; font-size: 13px; line-height: 1.5; align-self: flex-start;
   color: var(--text-primary); animation: messageSlideIn 0.3s ease;
+  border: 1px solid var(--border-dark); word-wrap: break-word;
 }
 .ai-message-user {
   background: var(--accent-blue); color: white; padding: 10px 14px;
   border-radius: 12px; border-top-right-radius: 4px; max-width: 85%;
   font-size: 13px; line-height: 1.5; align-self: flex-end;
-  animation: messageSlideIn 0.3s ease;
+  animation: messageSlideIn 0.3s ease; word-wrap: break-word;
 }
 .ai-chat-suggestions {
   display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px;
@@ -470,34 +472,21 @@ footer.tool-footer-note a:hover { text-decoration: underline; }
   .category-tabs { gap: 0.3rem; }
   .category-btn { padding: 0.5rem 0.9rem; font-size: 0.75rem; }
   .ai-chat-messages { height: 200px; }
+  .lang-option, .theme-option { padding: 4px 8px; font-size: 10px; }
 }
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 <div class="tool-container">
   <div class="top-bar">
     <div class="region-selector">
-      <label for="countrySelect"><i class="fas fa-globe"></i> Region:</label>
+      <label for="countrySelect"><i class="fas fa-globe"></i> <span id="regionLabel">Region:</span></label>
       <select id="countrySelect" aria-label="Select region">
         <option value="all">🌐 All Countries</option>
         <option value="in">🇮🇳 India</option>
@@ -508,9 +497,12 @@ footer.tool-footer-note a:hover { text-decoration: underline; }
       </select>
     </div>
     <div class="controls-right">
-      <div class="lang-toggle">
+      <div class="lang-toggle" id="langToggle">
         <button class="lang-option active" data-lang="en" onclick="setLanguage('en')">EN</button>
         <button class="lang-option" data-lang="hi" onclick="setLanguage('hi')">हिं</button>
+        <button class="lang-option" data-lang="es" onclick="setLanguage('es')">ES</button>
+        <button class="lang-option" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+        <button class="lang-option" data-lang="ar" onclick="setLanguage('ar')">عر</button>
       </div>
       <div class="theme-toggle">
         <button class="theme-option active" data-theme="light" aria-label="Light mode">☀️</button>
@@ -526,11 +518,11 @@ footer.tool-footer-note a:hover { text-decoration: underline; }
   </div>
 
   <div class="privacy-badge">
-    <i class="fas fa-lock"></i> Runs in your browser. No tracking, no signup.
+    <i class="fas fa-lock"></i> <span id="privacyText">Runs in your browser. No tracking, no signup.</span>
   </div>
 
   <div class="tool-header">
-    <div class="live-badge"><i class="fas fa-star" style="font-size: 8px;"></i> CURATED</div>
+    <div class="live-badge"><i class="fas fa-star" style="font-size: 8px;"></i> <span id="curatedLabel">CURATED</span></div>
     <div>
       <h1 class="tool-title"><span>Trending Keywords Finder</span> 2026</h1>
       <div class="tool-subtitle" id="subtitleText">Curated trending keywords for India (incl. Hinglish) + US, UK, Canada, Australia</div>
@@ -538,65 +530,65 @@ footer.tool-footer-note a:hover { text-decoration: underline; }
   </div>
 
   <div class="info-bar">
-    <div class="data-info"><i class="fas fa-database"></i> <span id="totalCount">—</span> keywords across 5 countries</div>
+    <div class="data-info"><i class="fas fa-database"></i> <span id="totalCount">—</span> <span id="keywordsLabel">keywords across 5 countries</span></div>
     <div class="update-time">
-      <i class="fas fa-sync-alt"></i> Curated monthly
-      <span style="margin-left: 10px;"><i class="fas fa-calendar-check"></i> Last reviewed: <strong id="updateDate"></strong></span>
+      <i class="fas fa-sync-alt"></i> <span id="curatedMonthlyLabel">Curated monthly</span>
+      <span style="margin-left: 10px;"><i class="fas fa-calendar-check"></i> <span id="lastReviewedLabel">Last reviewed:</span> <strong id="updateDate"></strong></span>
     </div>
   </div>
 
   <div class="search-section">
     <div class="category-tabs">
-      <button class="category-btn active" data-category="all"><i class="fas fa-fire"></i> All</button>
-      <button class="category-btn" data-category="in">🇮🇳 India</button>
-      <button class="category-btn" data-category="us">🇺🇸 USA</button>
-      <button class="category-btn" data-category="uk">🇬🇧 UK</button>
-      <button class="category-btn" data-category="ca">🇨🇦 Canada</button>
-      <button class="category-btn" data-category="au">🇦🇺 Australia</button>
-      <button class="category-btn" data-category="sarkari">🏛️ Sarkari</button>
-      <button class="category-btn" data-category="festivals">🎉 Festivals</button>
-      <button class="category-btn" data-category="education">📚 Education</button>
-      <button class="category-btn" data-category="business">💼 Business</button>
-      <button class="category-btn" data-category="travel">✈️ Travel</button>
-      <button class="category-btn" data-category="health">❤️ Health</button>
-      <button class="category-btn" data-category="finance">💹 Finance</button>
-      <button class="category-btn" data-category="ai">🤖 AI & Tech</button>
-      <button class="category-btn" data-category="global">🌐 Global</button>
-      <button class="category-btn bookmark-btn-tab" data-category="shortlist">★ Shortlist</button>
+      <button class="category-btn active" data-category="all"><i class="fas fa-fire"></i> <span data-t="all">All</span></button>
+      <button class="category-btn" data-category="in">🇮🇳 <span data-t="in">India</span></button>
+      <button class="category-btn" data-category="us">🇺🇸 <span data-t="us">USA</span></button>
+      <button class="category-btn" data-category="uk">🇬🇧 <span data-t="uk">UK</span></button>
+      <button class="category-btn" data-category="ca">🇨🇦 <span data-t="ca">Canada</span></button>
+      <button class="category-btn" data-category="au">🇦🇺 <span data-t="au">Australia</span></button>
+      <button class="category-btn" data-category="sarkari">🏛️ <span data-t="sarkari">Sarkari</span></button>
+      <button class="category-btn" data-category="festivals">🎉 <span data-t="festivals">Festivals</span></button>
+      <button class="category-btn" data-category="education">📚 <span data-t="education">Education</span></button>
+      <button class="category-btn" data-category="business">💼 <span data-t="business">Business</span></button>
+      <button class="category-btn" data-category="travel">✈️ <span data-t="travel">Travel</span></button>
+      <button class="category-btn" data-category="health">❤️ <span data-t="health">Health</span></button>
+      <button class="category-btn" data-category="finance">💹 <span data-t="finance">Finance</span></button>
+      <button class="category-btn" data-category="ai">🤖 <span data-t="ai">AI & Tech</span></button>
+      <button class="category-btn" data-category="global">🌐 <span data-t="global">Global</span></button>
+      <button class="category-btn bookmark-btn-tab" data-category="shortlist">★ <span data-t="shortlist">Shortlist</span></button>
     </div>
 
     <div class="search-box">
       <input type="text" id="keywordSearch" placeholder="Search keywords... (e.g., SEO, sarkari, kaise, ChatGPT, Diwali)" aria-label="Search keywords">
-      <button id="searchBtn"><i class="fas fa-search"></i> Find</button>
+      <button id="searchBtn"><i class="fas fa-search"></i> <span id="searchBtnText">Find</span></button>
     </div>
 
     <div class="toolbar">
-      <button class="toolbar-btn" onclick="resetFilters()"><i class="fas fa-redo"></i> Reset Filters</button>
-      <button class="toolbar-btn" onclick="exportCSV()"><i class="fas fa-download"></i> Export CSV</button>
-      <button class="toolbar-btn" onclick="copyAllFiltered()"><i class="fas fa-copy"></i> Copy All Filtered</button>
+      <button class="toolbar-btn" onclick="resetFilters()"><i class="fas fa-redo"></i> <span id="resetText">Reset Filters</span></button>
+      <button class="toolbar-btn" onclick="exportCSV()"><i class="fas fa-download"></i> <span id="exportText">Export CSV</span></button>
+      <button class="toolbar-btn" onclick="copyAllFiltered()"><i class="fas fa-copy"></i> <span id="copyAllText">Copy All Filtered</span></button>
     </div>
 
     <div class="sort-controls">
-      <span style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 600;">Sort by:</span>
-      <button class="sort-btn active" data-sort="trend">🔥 Trending</button>
-      <button class="sort-btn" data-sort="volume">📊 Volume</button>
-      <button class="sort-btn" data-sort="name">🔤 A-Z</button>
+      <span style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 600;" id="sortByLabel">Sort by:</span>
+      <button class="sort-btn active" data-sort="trend">🔥 <span data-sort-t="trend">Trending</span></button>
+      <button class="sort-btn" data-sort="volume">📊 <span data-sort-t="volume">Volume</span></button>
+      <button class="sort-btn" data-sort="name">🔤 <span data-sort-t="name">A-Z</span></button>
     </div>
   </div>
 
   <div class="results-header">
     <div class="results-count" role="status">
-      <i class="fas fa-fire"></i> Showing <strong id="keywordCount" aria-live="polite">0</strong> keywords
+      <i class="fas fa-fire"></i> <span id="showingLabel">Showing</span> <strong id="keywordCount" aria-live="polite">0</strong> <span id="keywordsFoundLabel">keywords</span>
     </div>
     <div class="trend-badge-24h">
-      <i class="fas fa-arrow-up"></i> Sorted by highest growth %
+      <i class="fas fa-arrow-up"></i> <span id="sortedByLabel">Sorted by highest growth %</span>
     </div>
   </div>
 
   <div id="keywordsGrid" class="keywords-grid">
     <div style="text-align: center; padding: 3rem; color: var(--text-secondary); grid-column: 1/-1;">
       <i class="fas fa-spinner fa-pulse" style="font-size: 2rem;"></i>
-      <p style="margin-top: 1rem;">Loading keywords...</p>
+      <p style="margin-top: 1rem;" id="loadingLabel">Loading keywords...</p>
     </div>
   </div>
 
@@ -604,7 +596,7 @@ footer.tool-footer-note a:hover { text-decoration: underline; }
     <div class="ai-chat-header">
       <div class="ai-chat-header-left">
         <span>🚀</span>
-        <span>SEO & Keyword AI Assistant</span>
+        <span id="aiHeaderText">SEO & Keyword AI Assistant</span>
       </div>
       <span class="ai-chat-status">🟢 Online</span>
     </div>
@@ -625,20 +617,20 @@ footer.tool-footer-note a:hover { text-decoration: underline; }
       <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Ask about SEO, content ideas, keyword strategy..." aria-label="Type your SEO question">
       <button class="ai-chat-send-btn" id="aiSendBtn" aria-label="Send message">➤</button>
     </div>
-    <div class="ai-chat-disclaimer">
+    <div class="ai-chat-disclaimer" id="aiDisclaimer">
       ⚠️ Educational only. Always validate against Google Search guidelines.
     </div>
   </div>
 
   <div class="geo-context">
-    <span class="geo-tag in-tag"><i class="fas fa-flag"></i> India Trends</span>
-    <span class="geo-tag us-tag"><i class="fas fa-flag-usa"></i> US Trends</span>
-    <span class="geo-tag uk-tag"><i class="fas fa-flag"></i> UK Trends</span>
-    <span class="geo-tag ca-tag"><i class="fas fa-leaf"></i> Canada Trends</span>
-    <span class="geo-tag au-tag"><i class="fas fa-globe-asia"></i> Australia Trends</span>
+    <span class="geo-tag in-tag"><i class="fas fa-flag"></i> <span data-geo="in">India Trends</span></span>
+    <span class="geo-tag us-tag"><i class="fas fa-flag-usa"></i> <span data-geo="us">US Trends</span></span>
+    <span class="geo-tag uk-tag"><i class="fas fa-flag"></i> <span data-geo="uk">UK Trends</span></span>
+    <span class="geo-tag ca-tag"><i class="fas fa-leaf"></i> <span data-geo="ca">Canada Trends</span></span>
+    <span class="geo-tag au-tag"><i class="fas fa-globe-asia"></i> <span data-geo="au">Australia Trends</span></span>
   </div>
 
-  <div class="disclaimer-note">
+  <div class="disclaimer-note" id="disclaimerNote">
     <i class="fas fa-info-circle"></i> <strong>Note:</strong> Curated data from Google Trends, social platforms, news, and Indian government portals. Volumes & growth % are <strong>estimates</strong>. Validate with Google Keyword Planner / Ahrefs / Semrush before major content investments.
   </div>
 
@@ -725,6 +717,16 @@ var currentSort = 'trend';
 var currentCountry = 'us';
 var currentLang = 'en';
 var shortlist = JSON.parse(localStorage.getItem('shortlistedKeywords') || '[]');
+var aiConversationHistory = [];
+var WORKER_URL = "https://health-chat.cscneolikhurd.workers.dev/";
+
+var SYSTEM_PROMPT = "You are an expert SEO & Content Marketing AI Assistant for HealthCalc.in. " +
+    "Provide structured, evidence-based SEO advice in bullet points. " +
+    "Include blog outlines (H2/H3), keyword strategies, and search intent optimization when relevant. " +
+    "When user is focused on India: use Indian SEO context (Hinglish keywords, mobile-first, vernacular content, WhatsApp/UPI ecosystem, Google India ranking factors, affordable-data audience). " +
+    "When user is international: use global SEO best practices. " +
+    "Keep responses under 180 words. Use **bold** for key facts. " +
+    "Always end with: '⚠️ Test strategies against Google Search guidelines.'";
 
 /* ==============================================
    REGION MAPPING (page country ↔ HealthCalc region)
@@ -739,10 +741,53 @@ function healthCalcRegionToCountry(r) {
 }
 
 /* ==============================================
+   HELPERS
+   ============================================== */
+function escapeHTML(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function getTrendValue(trendStr) {
+  var sign = trendStr.indexOf('-') === 0 ? -1 : 1;
+  var val = parseInt(trendStr.replace(/[^0-9]/g, '')) || 0;
+  return sign * val;
+}
+function getVolumeValue(volumeStr) {
+  var val = parseFloat(volumeStr.replace(/[^0-9.]/g, ''));
+  if (volumeStr.includes('M')) return Math.round(val * 1000000);
+  if (volumeStr.includes('K')) return Math.round(val * 1000);
+  return Math.round(val) || 0;
+}
+function getCountryFlag(country) {
+  var flags = {'United States':'🇺🇸','United Kingdom':'🇬🇧','Canada':'🇨🇦','Australia':'🇦🇺','India':'🇮🇳','Global':'🌐'};
+  return flags[country] || '🌐';
+}
+function getIntent(name) {
+  var n = name.toLowerCase();
+  if (/\b(buy|price|download|apply|book|register|order|purchase|kharid|kharide)\b/.test(n)) return { label: 'Transactional', cls: 'intent-transactional' };
+  if (/\b(best|top|vs|comparison|review|alternative|compare)\b/.test(n)) return { label: 'Commercial', cls: 'intent-commercial' };
+  if (/\b(login|official|website|portal|site|account)\b/.test(n)) return { label: 'Navigational', cls: 'intent-navigational' };
+  return { label: 'Informational', cls: 'intent-informational' };
+}
+function getDifficulty(name, volume) {
+  var vol = getVolumeValue(volume);
+  var words = name.split(/\s+/).length;
+  if (vol >= 500000 && words <= 3) return { label: 'High', cls: 'diff-high' };
+  if (vol >= 100000 && words <= 4) return { label: 'Medium', cls: 'diff-medium' };
+  if (words >= 4) return { label: 'Low', cls: 'diff-low' };
+  return { label: 'Medium', cls: 'diff-medium' };
+}
+function sortKeywords(keywords) {
+  return keywords.slice().sort(function(a, b) {
+    if (currentSort === 'trend') return getTrendValue(b.trend) - getTrendValue(a.trend);
+    if (currentSort === 'volume') return getVolumeValue(b.volume) - getVolumeValue(a.volume);
+    return a.name.localeCompare(b.name);
+  });
+}
+
+/* ==============================================
    KEYWORD DATABASE — India-heavy + International
    ============================================== */
 var keywordDatabase = [
-  // -------- INDIA: SARKARI (jobs & schemes) --------
   { name: "Sarkari Naukri 2026 latest", category: "sarkari", subCat: "sarkari", volume: "890K", trend: "+720%", country: "India", region: "IN" },
   { name: "SSC CGL 2026 notification", category: "sarkari", subCat: "sarkari", volume: "567K", trend: "+890%", country: "India", region: "IN" },
   { name: "UPSC prelims result 2026", category: "sarkari", subCat: "sarkari", volume: "456K", trend: "+1200%", country: "India", region: "IN" },
@@ -752,14 +797,10 @@ var keywordDatabase = [
   { name: "Ayushman Bharat card apply online", category: "sarkari", subCat: "sarkari", volume: "345K", trend: "+420%", country: "India", region: "IN" },
   { name: "Ration card status check online", category: "sarkari", subCat: "sarkari", volume: "289K", trend: "+340%", country: "India", region: "IN" },
   { name: "New pension scheme UPS update", category: "sarkari", subCat: "sarkari", volume: "234K", trend: "+480%", country: "India", region: "IN" },
-
-  // -------- INDIA: FESTIVALS --------
   { name: "Diwali 2026 date", category: "festivals", subCat: "festivals", volume: "890K", trend: "+680%", country: "India", region: "IN" },
   { name: "Holi 2026 date and time", category: "festivals", subCat: "festivals", volume: "567K", trend: "+720%", country: "India", region: "IN" },
   { name: "Navratri 2026 calendar", category: "festivals", subCat: "festivals", volume: "345K", trend: "+580%", country: "India", region: "IN" },
   { name: "Raksha Bandhan 2026 date", category: "festivals", subCat: "festivals", volume: "289K", trend: "+520%", country: "India", region: "IN" },
-
-  // -------- INDIA: FINANCE --------
   { name: "UPI transaction limit increase 2026", category: "finance", subCat: "finance", volume: "289K", trend: "+660%", country: "India", region: "IN" },
   { name: "IPL 2026 schedule and tickets", category: "business", subCat: "sports", volume: "2.5M", trend: "+1500%", country: "India", region: "IN" },
   { name: "New income tax slabs 2026-27", category: "finance", subCat: "finance", volume: "789K", trend: "+680%", country: "India", region: "IN" },
@@ -767,91 +808,63 @@ var keywordDatabase = [
   { name: "NPS vs PPF comparison 2026", category: "finance", subCat: "finance", volume: "189K", trend: "+290%", country: "India", region: "IN" },
   { name: "Best credit card in India 2026", category: "finance", subCat: "finance", volume: "345K", trend: "+310%", country: "India", region: "IN" },
   { name: "ITR filing last date FY 2025-26", category: "finance", subCat: "finance", volume: "550K", trend: "+430%", country: "India", region: "IN" },
-
-  // -------- INDIA: EDUCATION --------
   { name: "NEET 2026 expected date", category: "education", subCat: "education", volume: "1.2M", trend: "+850%", country: "India", region: "IN" },
   { name: "JEE Mains 2026 registration", category: "education", subCat: "education", volume: "890K", trend: "+720%", country: "India", region: "IN" },
   { name: "CBSE board exam 2026 datesheet", category: "education", subCat: "education", volume: "678K", trend: "+580%", country: "India", region: "IN" },
   { name: "Study abroad scholarship 2026", category: "education", subCat: "education", volume: "234K", trend: "+340%", country: "India", region: "IN" },
-
-  // -------- INDIA: BUSINESS (incl. Hinglish) --------
   { name: "YouTube channel se paise kaise kamaye", category: "business", subCat: "business", volume: "567K", trend: "+520%", country: "India", region: "IN" },
   { name: "Instagram followers badhane ka tarika", category: "business", subCat: "business", volume: "890K", trend: "+680%", country: "India", region: "IN" },
   { name: "Freelancing in India 2026", category: "business", subCat: "business", volume: "345K", trend: "+420%", country: "India", region: "IN" },
   { name: "Dropshipping business India guide", category: "business", subCat: "business", volume: "189K", trend: "+460%", country: "India", region: "IN" },
   { name: "Digital marketing course India", category: "business", subCat: "business", volume: "289K", trend: "+380%", country: "India", region: "IN" },
-
-  // -------- INDIA: HEALTH --------
   { name: "PCOS diet plan Indian", category: "health", subCat: "health", volume: "234K", trend: "+480%", country: "India", region: "IN" },
   { name: "Yoga for weight loss at home", category: "health", subCat: "health", volume: "678K", trend: "+320%", country: "India", region: "IN" },
   { name: "Thyroid diet plan Indian", category: "health", subCat: "health", volume: "189K", trend: "+420%", country: "India", region: "IN" },
   { name: "Ayurvedic medicine for diabetes", category: "health", subCat: "health", volume: "345K", trend: "+280%", country: "India", region: "IN" },
   { name: "Home remedies for acidity", category: "health", subCat: "health", volume: "289K", trend: "+310%", country: "India", region: "IN" },
-
-  // -------- INDIA: TRAVEL --------
   { name: "Kedarnath Yatra 2026 registration", category: "travel", subCat: "travel", volume: "345K", trend: "+780%", country: "India", region: "IN" },
   { name: "Cheap flights to Goa", category: "travel", subCat: "travel", volume: "567K", trend: "+340%", country: "India", region: "IN" },
   { name: "Hill stations near Delhi", category: "travel", subCat: "travel", volume: "456K", trend: "+290%", country: "India", region: "IN" },
-
-  // -------- INDIA: NEWS / OTHER --------
   { name: "Delhi assembly election results 2026", category: "in", subCat: "news", volume: "1.1M", trend: "+2100%", country: "India", region: "IN" },
   { name: "Flipkart Big Billion Days 2026 date", category: "in", subCat: "ecom", volume: "1.2M", trend: "+490%", country: "India", region: "IN" },
   { name: "Best smartphone under 15000 2026", category: "in", subCat: "tech", volume: "890K", trend: "+212%", country: "India", region: "IN" },
   { name: "Startup India registration process", category: "business", subCat: "business", volume: "189K", trend: "+245%", country: "India", region: "IN" },
-
-  // -------- US --------
   { name: "US midterm elections 2026 polls", category: "us", subCat: "news", volume: "890K", trend: "+720%", country: "United States", region: "US" },
   { name: "IRS tax filing deadline 2026", category: "us", subCat: "finance", volume: "678K", trend: "+580%", country: "United States", region: "US" },
   { name: "Super Bowl 2027 tickets price", category: "us", subCat: "sports", volume: "456K", trend: "+890%", country: "United States", region: "US" },
   { name: "Social Security COLA increase 2026", category: "us", subCat: "finance", volume: "234K", trend: "+345%", country: "United States", region: "US" },
   { name: "Medicare enrollment deadline 2026", category: "health", subCat: "health", volume: "198K", trend: "+265%", country: "United States", region: "US" },
-
-  // -------- UK --------
   { name: "UK general election results 2026", category: "uk", subCat: "news", volume: "567K", trend: "+890%", country: "United Kingdom", region: "UK" },
   { name: "NHS waiting times latest 2026", category: "health", subCat: "health", volume: "345K", trend: "+450%", country: "United Kingdom", region: "UK" },
   { name: "UK housing market forecast 2026", category: "uk", subCat: "finance", volume: "289K", trend: "+560%", country: "United Kingdom", region: "UK" },
   { name: "Premier League table 2026/27", category: "uk", subCat: "sports", volume: "890K", trend: "+310%", country: "United Kingdom", region: "UK" },
   { name: "UK visa sponsorship jobs 2026", category: "uk", subCat: "immigration", volume: "178K", trend: "+290%", country: "United Kingdom", region: "UK" },
-
-  // -------- CANADA --------
   { name: "Canada carbon tax rebate 2026", category: "ca", subCat: "finance", volume: "234K", trend: "+670%", country: "Canada", region: "CA" },
   { name: "Canadian federal election polls", category: "ca", subCat: "news", volume: "789K", trend: "+1200%", country: "Canada", region: "CA" },
   { name: "Toronto housing market forecast", category: "ca", subCat: "finance", volume: "345K", trend: "+380%", country: "Canada", region: "CA" },
   { name: "Express Entry draw results 2026", category: "ca", subCat: "immigration", volume: "289K", trend: "+450%", country: "Canada", region: "CA" },
-
-  // -------- AUSTRALIA --------
   { name: "RBA interest rate decision 2026", category: "au", subCat: "finance", volume: "234K", trend: "+560%", country: "Australia", region: "AU" },
   { name: "Sydney house prices forecast 2026", category: "au", subCat: "finance", volume: "212K", trend: "+410%", country: "Australia", region: "AU" },
   { name: "Australian Open 2027 tickets", category: "au", subCat: "sports", volume: "456K", trend: "+780%", country: "Australia", region: "AU" },
   { name: "Ashes cricket series 2026 schedule", category: "au", subCat: "sports", volume: "345K", trend: "+620%", country: "Australia", region: "AU" },
-
-  // -------- GLOBAL: AI & TECH --------
   { name: "ChatGPT 5 release date", category: "ai", subCat: "ai", volume: "345K", trend: "+520%", country: "Global", region: "Global" },
   { name: "Best AI tools for students 2026", category: "ai", subCat: "ai", volume: "278K", trend: "+310%", country: "Global", region: "Global" },
   { name: "Gemini AI vs ChatGPT comparison", category: "ai", subCat: "ai", volume: "256K", trend: "+380%", country: "Global", region: "Global" },
   { name: "Google SGE impact on SEO 2026", category: "ai", subCat: "ai", volume: "189K", trend: "+310%", country: "Global", region: "Global" },
   { name: "AI coding assistants comparison", category: "ai", subCat: "ai", volume: "321K", trend: "+460%", country: "Global", region: "Global" },
   { name: "AI content detection tools 2026", category: "ai", subCat: "ai", volume: "234K", trend: "+175%", country: "Global", region: "Global" },
-
-  // -------- GLOBAL: HEALTH --------
   { name: "How to lose belly fat fast", category: "health", subCat: "health", volume: "890K", trend: "+340%", country: "Global", region: "Global" },
   { name: "Vitamin D deficiency symptoms", category: "health", subCat: "health", volume: "456K", trend: "+280%", country: "Global", region: "Global" },
   { name: "Intermittent fasting 16:8 guide", category: "health", subCat: "health", volume: "567K", trend: "+320%", country: "Global", region: "Global" },
-
-  // -------- GLOBAL: SEO / MARKETING --------
   { name: "Core Web Vitals optimization guide", category: "global", subCat: "seo", volume: "167K", trend: "+145%", country: "Global", region: "Global" },
   { name: "INP metric improvement tips", category: "global", subCat: "seo", volume: "98K", trend: "+225%", country: "Global", region: "Global" },
   { name: "Schema markup generator tool", category: "global", subCat: "seo", volume: "212K", trend: "+188%", country: "Global", region: "Global" },
   { name: "EEAT guidelines for SEO", category: "global", subCat: "seo", volume: "145K", trend: "+210%", country: "Global", region: "Global" },
   { name: "Zero-click search optimization", category: "global", subCat: "seo", volume: "87K", trend: "+340%", country: "Global", region: "Global" },
   { name: "Free AI writing tools 2026", category: "ai", subCat: "ai", volume: "533K", trend: "+305%", country: "Global", region: "Global" },
-
-  // -------- GLOBAL: SOCIAL --------
   { name: "YouTube thumbnail downloader HD", category: "global", subCat: "social", volume: "389K", trend: "+235%", country: "Global", region: "Global" },
   { name: "Instagram hashtag generator 2026", category: "global", subCat: "social", volume: "410K", trend: "+215%", country: "Global", region: "Global" },
   { name: "TikTok SEO strategy guide", category: "global", subCat: "social", volume: "156K", trend: "+280%", country: "Global", region: "Global" },
-
-  // -------- GLOBAL: FINANCE --------
   { name: "Cryptocurrency market outlook 2026", category: "finance", subCat: "finance", volume: "456K", trend: "+380%", country: "Global", region: "Global" },
   { name: "Federal Reserve interest rate decision", category: "finance", subCat: "finance", volume: "423K", trend: "+510%", country: "United States", region: "US" }
 ];
@@ -869,50 +882,148 @@ var countrySelect = document.getElementById('countrySelect');
 var totalCountSpan = document.getElementById('totalCount');
 
 /* ==============================================
-   AUTO-CLASSIFY HELPERS
+   5-LANGUAGE TRANSLATIONS (EN / HI / ES / FR / AR)
    ============================================== */
-function getIntent(name) {
-  var n = name.toLowerCase();
-  if (/\b(buy|price|download|apply|book|register|order|purchase|kharid|kharide)\b/.test(n)) return { label: 'Transactional', cls: 'intent-transactional' };
-  if (/\b(best|top|vs|comparison|review|alternative|compare)\b/.test(n)) return { label: 'Commercial', cls: 'intent-commercial' };
-  if (/\b(login|official|website|portal|site|account)\b/.test(n)) return { label: 'Navigational', cls: 'intent-navigational' };
-  return { label: 'Informational', cls: 'intent-informational' };
-}
+var TRANSLATIONS = {
+  en: {
+    subtitle: 'Curated trending keywords for India (incl. Hinglish) + US, UK, Canada, Australia',
+    searchPlaceholder: 'Search keywords... (e.g., SEO, sarkari, kaise, ChatGPT, Diwali)',
+    privacyText: 'Runs in your browser. No tracking, no signup.',
+    regionLabel: 'Region:', curatedLabel: 'CURATED',
+    keywordsLabel: 'keywords across 5 countries', curatedMonthlyLabel: 'Curated monthly', lastReviewedLabel: 'Last reviewed:',
+    all: 'All', in: 'India', us: 'USA', uk: 'UK', ca: 'Canada', au: 'Australia',
+    sarkari: 'Sarkari', festivals: 'Festivals', education: 'Education', business: 'Business',
+    travel: 'Travel', health: 'Health', finance: 'Finance', ai: 'AI & Tech', global: 'Global', shortlist: 'Shortlist',
+    searchBtnText: 'Find', resetText: 'Reset Filters', exportText: 'Export CSV', copyAllText: 'Copy All Filtered',
+    sortByLabel: 'Sort by:', trendSort: 'Trending', volumeSort: 'Volume', nameSort: 'A-Z',
+    showingLabel: 'Showing', keywordsFoundLabel: 'keywords', sortedByLabel: 'Sorted by highest growth %',
+    loadingLabel: 'Loading keywords...',
+    aiHeaderText: 'SEO & Keyword AI Assistant', aiDisclaimer: '⚠️ Educational only. Always validate against Google Search guidelines.',
+    geoIn: 'India Trends', geoUs: 'US Trends', geoUk: 'UK Trends', geoCa: 'Canada Trends', geoAu: 'Australia Trends',
+    disclaimerNote: '<i class="fas fa-info-circle"></i> <strong>Note:</strong> Curated data from Google Trends, social platforms, news, and Indian government portals. Volumes & growth % are <strong>estimates</strong>. Validate with Google Keyword Planner / Ahrefs / Semrush before major content investments.'
+  },
+  hi: {
+    subtitle: 'भारत (हिंग्लिश सहित) + अमेरिका, ब्रिटेन, कनाडा, ऑस्ट्रेलिया के लिए ट्रेंडिंग कीवर्ड',
+    searchPlaceholder: 'कीवर्ड खोजें... (जैसे: सरकारी, कैसे, Diwali, ChatGPT)',
+    privacyText: 'ब्राउज़र में चलता है। कोई ट्रैकिंग नहीं, कोई साइनअप नहीं।',
+    regionLabel: 'क्षेत्र:', curatedLabel: 'क्यूरेटेड',
+    keywordsLabel: '5 देशों में कीवर्ड', curatedMonthlyLabel: 'मासिक क्यूरेटेड', lastReviewedLabel: 'अंतिम समीक्षा:',
+    all: 'सभी', in: 'भारत', us: 'अमेरिका', uk: 'ब्रिटेन', ca: 'कनाडा', au: 'ऑस्ट्रेलिया',
+    sarkari: 'सरकारी', festivals: 'त्योहार', education: 'शिक्षा', business: 'व्यापार',
+    travel: 'यात्रा', health: 'स्वास्थ्य', finance: 'वित्त', ai: 'AI और टेक', global: 'वैश्विक', shortlist: 'शॉर्टलिस्ट',
+    searchBtnText: 'खोजें', resetText: 'फ़िल्टर रीसेट', exportText: 'CSV निर्यात', copyAllText: 'सभी फ़िल्टर कॉपी करें',
+    sortByLabel: 'क्रमबद्ध करें:', trendSort: 'ट्रेंडिंग', volumeSort: 'वॉल्यूम', nameSort: 'A-Z',
+    showingLabel: 'दिखा रहे हैं', keywordsFoundLabel: 'कीवर्ड', sortedByLabel: 'उच्चतम वृद्धि % से क्रमबद्ध',
+    loadingLabel: 'कीवर्ड लोड हो रहे हैं...',
+    aiHeaderText: 'SEO और कीवर्ड AI सहायक', aiDisclaimer: '⚠️ केवल शैक्षिक। Google खोज दिशानिर्देशों के विरुद्ध सत्यापित करें।',
+    geoIn: 'भारत ट्रेंड', geoUs: 'US ट्रेंड', geoUk: 'UK ट्रेंड', geoCa: 'कनाडा ट्रेंड', geoAu: 'ऑस्ट्रेलिया ट्रेंड',
+    disclaimerNote: '<i class="fas fa-info-circle"></i> <strong>नोट:</strong> Google Trends, सोशल प्लेटफ़ॉर्म, समाचार, और भारतीय सरकारी पोर्टलों से क्यूरेटेड डेटा। वॉल्यूम और वृद्धि % <strong>अनुमान</strong> हैं। बड़े निवेश से पहले Google Keyword Planner / Ahrefs / Semrush से सत्यापित करें।'
+  },
+  es: {
+    subtitle: 'Palabras clave de tendencia seleccionadas para India (incl. Hinglish) + EE. UU., Reino Unido, Canadá, Australia',
+    searchPlaceholder: 'Buscar palabras clave... (ej., SEO, sarkari, kaise, ChatGPT, Diwali)',
+    privacyText: 'Funciona en tu navegador. Sin seguimiento, sin registro.',
+    regionLabel: 'Región:', curatedLabel: 'CURADO',
+    keywordsLabel: 'palabras clave en 5 países', curatedMonthlyLabel: 'Curado mensualmente', lastReviewedLabel: 'Última revisión:',
+    all: 'Todo', in: 'India', us: 'EE. UU.', uk: 'Reino Unido', ca: 'Canadá', au: 'Australia',
+    sarkari: 'Sarkari', festivals: 'Festivales', education: 'Educación', business: 'Negocios',
+    travel: 'Viajes', health: 'Salud', finance: 'Finanzas', ai: 'IA y Tecnología', global: 'Global', shortlist: 'Lista corta',
+    searchBtnText: 'Buscar', resetText: 'Restablecer filtros', exportText: 'Exportar CSV', copyAllText: 'Copiar todo filtrado',
+    sortByLabel: 'Ordenar por:', trendSort: 'Tendencia', volumeSort: 'Volumen', nameSort: 'A-Z',
+    showingLabel: 'Mostrando', keywordsFoundLabel: 'palabras clave', sortedByLabel: 'Ordenado por mayor crecimiento %',
+    loadingLabel: 'Cargando palabras clave...',
+    aiHeaderText: 'Asistente IA de SEO y Palabras Clave', aiDisclaimer: '⚠️ Solo educativo. Siempre valide contra las pautas de Google Search.',
+    geoIn: 'Tendencias India', geoUs: 'Tendencias EE. UU.', geoUk: 'Tendencias Reino Unido', geoCa: 'Tendencias Canadá', geoAu: 'Tendencias Australia',
+    disclaimerNote: '<i class="fas fa-info-circle"></i> <strong>Nota:</strong> Datos seleccionados de Google Trends, plataformas sociales, noticias y portales gubernamentales indios. Los volúmenes y % de crecimiento son <strong>estimaciones</strong>. Valide con Google Keyword Planner / Ahrefs / Semrush antes de inversiones importantes.'
+  },
+  fr: {
+    subtitle: 'Mots-clés tendance sélectionnés pour l\'Inde (y compris Hinglish) + États-Unis, Royaume-Uni, Canada, Australie',
+    searchPlaceholder: 'Rechercher des mots-clés... (ex. SEO, sarkari, kaise, ChatGPT, Diwali)',
+    privacyText: 'Fonctionne dans votre navigateur. Aucun suivi, aucune inscription.',
+    regionLabel: 'Région :', curatedLabel: 'SÉLECTIONNÉ',
+    keywordsLabel: 'mots-clés dans 5 pays', curatedMonthlyLabel: 'Sélection mensuelle', lastReviewedLabel: 'Dernière révision :',
+    all: 'Tout', in: 'Inde', us: 'États-Unis', uk: 'Royaume-Uni', ca: 'Canada', au: 'Australie',
+    sarkari: 'Sarkari', festivals: 'Festivals', education: 'Éducation', business: 'Affaires',
+    travel: 'Voyage', health: 'Santé', finance: 'Finance', ai: 'IA et Tech', global: 'Mondial', shortlist: 'Liste courte',
+    searchBtnText: 'Rechercher', resetText: 'Réinitialiser les filtres', exportText: 'Exporter CSV', copyAllText: 'Copier tout filtré',
+    sortByLabel: 'Trier par :', trendSort: 'Tendance', volumeSort: 'Volume', nameSort: 'A-Z',
+    showingLabel: 'Affichage', keywordsFoundLabel: 'mots-clés', sortedByLabel: 'Trié par croissance la plus élevée %',
+    loadingLabel: 'Chargement des mots-clés...',
+    aiHeaderText: 'Assistant IA SEO et Mots-Clés', aiDisclaimer: '⚠️ Éducatif uniquement. Validez toujours par rapport aux directives de Google Search.',
+    geoIn: 'Tendances Inde', geoUs: 'Tendances États-Unis', geoUk: 'Tendances Royaume-Uni', geoCa: 'Tendances Canada', geoAu: 'Tendances Australie',
+    disclaimerNote: '<i class="fas fa-info-circle"></i> <strong>Note :</strong> Données sélectionnées de Google Trends, plateformes sociales, actualités et portails gouvernementaux indiens. Les volumes et % de croissance sont des <strong>estimations</strong>. Validez avec Google Keyword Planner / Ahrefs / Semrush avant les investissements majeurs.'
+  },
+  ar: {
+    subtitle: 'كلمات مفتاحية رائجة مختارة للهند (بما في ذلك Hinglish) + الولايات المتحدة والمملكة المتحدة وكندا وأستراليا',
+    searchPlaceholder: 'ابحث عن الكلمات المفتاحية... (مثل SEO، sarkari، kaise، ChatGPT، Diwali)',
+    privacyText: 'يعمل في متصفحك. لا تتبع، لا تسجيل.',
+    regionLabel: 'المنطقة:', curatedLabel: 'مختارة',
+    keywordsLabel: 'كلمة مفتاحية في 5 دول', curatedMonthlyLabel: 'مختارة شهرياً', lastReviewedLabel: 'آخر مراجعة:',
+    all: 'الكل', in: 'الهند', us: 'أمريكا', uk: 'المملكة المتحدة', ca: 'كندا', au: 'أستراليا',
+    sarkari: 'Sarkari', festivals: 'المهرجانات', education: 'التعليم', business: 'الأعمال',
+    travel: 'السفر', health: 'الصحة', finance: 'المالية', ai: 'الذكاء الاصطناعي والتقنية', global: 'عالمي', shortlist: 'القائمة المختصرة',
+    searchBtnText: 'ابحث', resetText: 'إعادة تعيين الفلاتر', exportText: 'تصدير CSV', copyAllText: 'نسخ كل المفلتر',
+    sortByLabel: 'ترتيب حسب:', trendSort: 'رائج', volumeSort: 'الحجم', nameSort: 'أ-ي',
+    showingLabel: 'عرض', keywordsFoundLabel: 'كلمة مفتاحية', sortedByLabel: 'مرتبة حسب أعلى نسبة نمو %',
+    loadingLabel: 'جاري تحميل الكلمات المفتاحية...',
+    aiHeaderText: 'مساعد SEO والكلمات المفتاحية AI', aiDisclaimer: '⚠️ تعليمي فقط. تحقق دائماً من إرشادات Google Search.',
+    geoIn: 'اتجاهات الهند', geoUs: 'اتجاهات أمريكا', geoUk: 'اتجاهات المملكة المتحدة', geoCa: 'اتجاهات كندا', geoAu: 'اتجاهات أستراليا',
+    disclaimerNote: '<i class="fas fa-info-circle"></i> <strong>ملاحظة:</strong> بيانات مختارة من Google Trends والمنصات الاجتماعية والأخبار والبوابات الحكومية الهندية. الأحجام ونسب النمو <strong>تقديرات</strong>. تحقق باستخدام Google Keyword Planner / Ahrefs / Semrush قبل الاستثمارات الكبيرة.'
+  }
+};
 
-function getDifficulty(name, volume) {
-  var vol = getVolumeValue(volume);
-  var words = name.split(/\s+/).length;
-  if (vol >= 500000 && words <= 3) return { label: 'High', cls: 'diff-high' };
-  if (vol >= 100000 && words <= 4) return { label: 'Medium', cls: 'diff-medium' };
-  if (words >= 4) return { label: 'Low', cls: 'diff-low' };
-  return { label: 'Medium', cls: 'diff-medium' };
-}
+function setLanguage(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-option').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
+  document.body.classList.toggle('lang-hi', lang === 'hi');
+  document.body.classList.toggle('lang-ar', lang === 'ar');
+  document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  try { localStorage.setItem('healthcalc_kw_lang', lang); } catch(e) {}
 
-/* ==============================================
-   HELPERS
-   ============================================== */
-function getTrendValue(trendStr) {
-  var sign = trendStr.indexOf('-') === 0 ? -1 : 1;
-  var val = parseInt(trendStr.replace(/[^0-9]/g, '')) || 0;
-  return sign * val;
-}
-function getVolumeValue(volumeStr) {
-  var val = parseFloat(volumeStr.replace(/[^0-9.]/g, ''));
-  if (volumeStr.includes('M')) return Math.round(val * 1000000);
-  if (volumeStr.includes('K')) return Math.round(val * 1000);
-  return Math.round(val) || 0;
-}
-function sortKeywords(keywords) {
-  return keywords.slice().sort(function(a, b) {
-    if (currentSort === 'trend') return getTrendValue(b.trend) - getTrendValue(a.trend);
-    if (currentSort === 'volume') return getVolumeValue(b.volume) - getVolumeValue(a.volume);
-    return a.name.localeCompare(b.name);
+  var t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+  document.getElementById('subtitleText').textContent = t.subtitle;
+  searchInput.placeholder = t.searchPlaceholder;
+  document.getElementById('privacyText').textContent = t.privacyText;
+  document.getElementById('regionLabel').textContent = t.regionLabel;
+  document.getElementById('curatedLabel').textContent = t.curatedLabel;
+  document.getElementById('keywordsLabel').textContent = t.keywordsLabel;
+  document.getElementById('curatedMonthlyLabel').textContent = t.curatedMonthlyLabel;
+  document.getElementById('lastReviewedLabel').textContent = t.lastReviewedLabel;
+  document.getElementById('searchBtnText').textContent = t.searchBtnText;
+  document.getElementById('resetText').textContent = t.resetText;
+  document.getElementById('exportText').textContent = t.exportText;
+  document.getElementById('copyAllText').textContent = t.copyAllText;
+  document.getElementById('sortByLabel').textContent = t.sortByLabel;
+  document.getElementById('showingLabel').textContent = t.showingLabel;
+  document.getElementById('keywordsFoundLabel').textContent = t.keywordsFoundLabel;
+  document.getElementById('sortedByLabel').textContent = t.sortedByLabel;
+  document.getElementById('loadingLabel').textContent = t.loadingLabel;
+  document.getElementById('aiHeaderText').textContent = t.aiHeaderText;
+  document.getElementById('aiDisclaimer').innerHTML = t.aiDisclaimer;
+  document.getElementById('disclaimerNote').innerHTML = t.disclaimerNote;
+
+  // Category tabs
+  document.querySelectorAll('[data-t]').forEach(function(el) {
+    var key = el.getAttribute('data-t');
+    if (t[key]) el.textContent = t[key];
   });
+  // Sort buttons
+  document.querySelectorAll('[data-sort-t]').forEach(function(el) {
+    var key = el.getAttribute('data-sort-t');
+    if (key === 'trend') el.textContent = t.trendSort;
+    else if (key === 'volume') el.textContent = t.volumeSort;
+    else if (key === 'name') el.textContent = t.nameSort;
+  });
+  // Geo tags
+  var geoNames = { in: t.geoIn, us: t.geoUs, uk: t.geoUk, ca: t.geoCa, au: t.geoAu };
+  document.querySelectorAll('[data-geo]').forEach(function(el) {
+    var g = el.getAttribute('data-geo');
+    if (geoNames[g]) el.textContent = geoNames[g];
+  });
+
+  renderKeywords();
 }
-function getCountryFlag(country) {
-  var flags = {'United States':'🇺🇸','United Kingdom':'🇬🇧','Canada':'🇨🇦','Australia':'🇦🇺','India':'🇮🇳','Global':'🌐'};
-  return flags[country] || '🌐';
-}
+if (localStorage.getItem('healthcalc_kw_lang')) setLanguage(localStorage.getItem('healthcalc_kw_lang'));
 
 /* ==============================================
    RENDER
@@ -921,19 +1032,15 @@ function getFilteredKeywords() {
   var regionMap = {'in':'IN','us':'US','uk':'UK','ca':'CA','au':'AU'};
 
   return keywordDatabase.filter(function(item) {
-    // Shortlist filter
     if (activeCategory === 'shortlist') {
       return shortlist.indexOf(item.name) !== -1;
     }
-    // Category filter (checks category OR subCat)
     if (activeCategory !== 'all') {
       if (item.category !== activeCategory && item.subCat !== activeCategory) return false;
     }
-    // Country filter
     if (currentCountry !== 'all') {
       if (item.region !== 'Global' && !item.region.includes(regionMap[currentCountry])) return false;
     }
-    // Search filter
     if (searchQuery.trim() !== '') {
       var q = searchQuery.trim().toLowerCase();
       return item.name.toLowerCase().includes(q) ||
@@ -950,6 +1057,7 @@ function renderKeywords() {
   keywordCountSpan.textContent = filtered.length;
 
   if (filtered.length === 0) {
+    var t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
     var emptyMsg = activeCategory === 'shortlist'
       ? 'No keywords in your shortlist yet. Click the ★ icon on any card to add.'
       : 'No keywords found. Try a different search or category.';
@@ -963,7 +1071,7 @@ function renderKeywords() {
     var intent = getIntent(kw.name);
     var diff = getDifficulty(kw.name, kw.volume);
     var isBookmarked = shortlist.indexOf(kw.name) !== -1;
-    var safeName = kw.name.replace(/"/g, '&quot;');
+    var safeName = escapeHTML(kw.name);
 
     return '<div class="keyword-card">' +
       '<div class="keyword-actions">' +
@@ -986,7 +1094,6 @@ function renderKeywords() {
       '</div>';
   }).join('');
 
-  // Bind actions
   gridContainer.querySelectorAll('[data-copy]').forEach(function(btn) {
     btn.addEventListener('click', function(e) {
       e.stopPropagation();
@@ -1019,7 +1126,6 @@ function copyKeyword(keyword) {
     prompt('Copy keyword:', text);
   }
 }
-
 function toggleBookmark(keyword) {
   var idx = shortlist.indexOf(keyword);
   if (idx > -1) {
@@ -1029,15 +1135,13 @@ function toggleBookmark(keyword) {
     shortlist.push(keyword);
     showToast('★ Added to shortlist', '#F97316');
   }
-  localStorage.setItem('shortlistedKeywords', JSON.stringify(shortlist));
+  try { localStorage.setItem('shortlistedKeywords', JSON.stringify(shortlist)); } catch(e) {}
   renderKeywords();
 }
-
 function askAIAboutKeyword(keyword) {
   sendAIMessage("How can I rank for '" + keyword + "'? Give me a blog outline (H2/H3) and target search intent.");
   document.getElementById('aiChatPanel').scrollIntoView({ behavior: 'smooth' });
 }
-
 function showToast(msg, bg) {
   var t = document.createElement('div');
   t.textContent = msg;
@@ -1045,7 +1149,6 @@ function showToast(msg, bg) {
   document.body.appendChild(t);
   setTimeout(function(){ t.remove(); }, 1800);
 }
-
 function resetFilters() {
   activeCategory = 'all';
   searchQuery = '';
@@ -1058,7 +1161,6 @@ function resetFilters() {
   renderKeywords();
   showToast('🔄 Filters reset', '#3B82F6');
 }
-
 function copyAllFiltered() {
   var filtered = sortKeywords(getFilteredKeywords());
   if (filtered.length === 0) { showToast('⚠️ No keywords to copy', '#F59E0B'); return; }
@@ -1071,7 +1173,6 @@ function copyAllFiltered() {
     prompt('Copy all:', text);
   }
 }
-
 function exportCSV() {
   var filtered = sortKeywords(getFilteredKeywords());
   if (filtered.length === 0) { showToast('⚠️ No keywords to export', '#F59E0B'); return; }
@@ -1122,7 +1223,7 @@ searchBtn.addEventListener('click', function() {
   var btn = this;
   btn.disabled = true;
   var orig = btn.innerHTML;
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Searching...';
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ...';
   setTimeout(function() {
     searchQuery = searchInput.value;
     renderKeywords();
@@ -1135,18 +1236,15 @@ searchInput.addEventListener('keypress', function(e) {
   if (e.key === 'Enter') searchBtn.click();
 });
 
-/* Country dropdown: user manually changes → save + sync widget */
 countrySelect.addEventListener('change', function() {
   currentCountry = this.value;
-  localStorage.setItem('healthcalc_kw_country', this.value);
-  // Sync widget (only when specific country, not 'all')
+  try { localStorage.setItem('healthcalc_kw_country', this.value); } catch(e) {}
   if (window.HealthCalc && this.value !== 'all') {
     HealthCalc.setRegion(countryToHealthCalcRegion(this.value));
   }
   renderKeywords();
 });
 
-/* Widget changes → sync page (only if user hasn't explicitly chosen) */
 window.addEventListener('healthcalc:prefsChanged', function(e) {
   if (e.detail.guideline) {
     var targetCountry = healthCalcRegionToCountry(e.detail.guideline);
@@ -1159,65 +1257,47 @@ window.addEventListener('healthcalc:prefsChanged', function(e) {
 });
 
 /* ==============================================
-   THEME (synced with healthcalc_theme, defaults to light)
+   THEME — synced with global widget (hc_theme + healthcalc_theme)
    ============================================== */
-function initTheme() {
-  var saved = localStorage.getItem('healthcalc_theme') || 'light';
-  document.body.classList.toggle('light', saved !== 'dark');
-  document.querySelectorAll('.theme-option').forEach(function(b){ b.classList.toggle('active', b.dataset.theme === saved); });
-}
-function setTheme(theme) {
-  localStorage.setItem('healthcalc_theme', theme);
+function applyTheme(theme) {
   document.body.classList.toggle('light', theme !== 'dark');
   document.querySelectorAll('.theme-option').forEach(function(b){ b.classList.toggle('active', b.dataset.theme === theme); });
+  try { localStorage.setItem('healthcalc_theme', theme); localStorage.setItem('hc_theme', theme); } catch(e) {}
 }
+function initTheme() {
+  var saved = localStorage.getItem('hc_theme') || localStorage.getItem('healthcalc_theme') || 'light';
+  applyTheme(saved);
+}
+function setTheme(theme) { applyTheme(theme); }
 document.querySelectorAll('.theme-option').forEach(function(btn) {
   btn.addEventListener('click', function() { setTheme(this.dataset.theme); });
 });
 initTheme();
 
 /* ==============================================
-   LANGUAGE
-   ============================================== */
-function setLanguage(lang) {
-  currentLang = lang;
-  document.querySelectorAll('.lang-option').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
-  localStorage.setItem('healthcalc_kw_lang', lang);
-  var subtitle = document.getElementById('subtitleText');
-  if (lang === 'hi') {
-    subtitle.textContent = 'भारत (हिंग्लिश सहित) + अमेरिका, ब्रिटेन, कनाडा, ऑस्ट्रेलिया के लिए ट्रेंडिंग कीवर्ड';
-    searchInput.placeholder = 'कीवर्ड खोजें... (जैसे: सरकारी, कैसे, Diwali, ChatGPT)';
-  } else {
-    subtitle.textContent = 'Curated trending keywords for India (incl. Hinglish) + US, UK, Canada, Australia';
-    searchInput.placeholder = 'Search keywords... (e.g., SEO, sarkari, kaise, ChatGPT, Diwali)';
-  }
-}
-if (localStorage.getItem('healthcalc_kw_lang') === 'hi') setLanguage('hi');
-
-/* ==============================================
    UPDATE DATE + DYNAMIC COUNT
    ============================================== */
 function setUpdateDate() {
   var today = new Date();
-  document.getElementById('updateDate').textContent = today.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+  document.getElementById('updateDate').textContent = today.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : currentLang === 'ar' ? 'ar-EG' : currentLang, { year: 'numeric', month: 'long' });
 }
 totalCountSpan.textContent = keywordDatabase.length + '+';
 
 /* ==============================================
-   AI CHAT
+   AI CHAT — Connected to Cloudflare Worker + Groq
    ============================================== */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
   if (!md) return;
   var div = document.createElement('div');
   div.className = sender === 'user' ? 'ai-message-user' : 'ai-message-bot';
-  text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
-  div.innerHTML = text;
+  var safe = escapeHTML(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+  div.innerHTML = safe;
   md.appendChild(div);
   md.scrollTop = md.scrollHeight;
 }
 
-function showTypingIndicator() {
+function showTyping() {
   var md = document.getElementById('aiChatMessages');
   if (!md) return;
   var td = document.createElement('div');
@@ -1227,7 +1307,7 @@ function showTypingIndicator() {
   md.appendChild(td);
   md.scrollTop = md.scrollHeight;
 }
-function removeTypingIndicator() { var t = document.getElementById('aiTypingIndicator'); if (t) t.remove(); }
+function hideTyping() { var t = document.getElementById('aiTypingIndicator'); if (t) t.remove(); }
 
 function getSEOContext() {
   var count = document.getElementById('keywordCount').textContent;
@@ -1256,32 +1336,32 @@ async function sendAIMessage(prefilledText) {
   isAIProcessing = true;
   addChatMessage(message, 'user');
   if (input && !prefilledText) input.value = '';
-  showTypingIndicator();
+  showTyping();
 
-  var fullPrompt = "You are an SEO & Content Marketing AI Assistant for HealthCalc.in.\n\n" +
-    "Provide structured, evidence-based SEO advice in bullet points.\n" +
-    "Include blog outlines, keyword strategies, and search intent optimization when relevant.\n" +
-    (currentCountry === 'in' ? "Focus on Indian SEO context (Hinglish, mobile-first, vernacular, Google India).\n" : "") +
-    "Keep responses under 180 words. Use **bold** for key facts.\n" +
-    "Always end with: '⚠️ Test strategies against Google Search guidelines.'\n\n" +
-    getSEOContext() + "\n\n[USER QUESTION]\n" + message;
+  var contextMessage = getSEOContext() + '\n\n[USER QUESTION]\n' + message;
+  aiConversationHistory.push({ role: 'user', content: contextMessage });
+  var trimmed = aiConversationHistory.slice(-10);
+  var messagesPayload = [{ role: 'system', content: SYSTEM_PROMPT }].concat(trimmed);
 
   try {
-    var response = await fetch('/api/chat', {
+    var response = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
+      body: JSON.stringify({ messages: messagesPayload })
     });
-    if (!response.ok) throw new Error('HTTP ' + response.status);
+    if (!response.ok) throw new Error('Worker HTTP ' + response.status);
     var data = await response.json();
-    removeTypingIndicator();
-    if (data && data.reply) addChatMessage(data.reply, 'bot');
-    else if (data && data.message) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
+    var reply = data && data.choices && data.choices[0] && data.choices[0].message
+      ? data.choices[0].message.content
+      : "Sorry, koi jawab nahi mila. Kripya dobara try karein.";
+    aiConversationHistory.push({ role: 'assistant', content: reply });
+    hideTyping();
+    addChatMessage(reply, 'bot');
   } catch(e) {
-    removeTypingIndicator();
+    hideTyping();
+    aiConversationHistory.pop();
     console.error('AI Error:', e);
-    addChatMessage('🚀 <strong>Connection Error</strong><br>AI assistant se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: target high-intent long-tail keywords, build E-E-A-T content, optimize Core Web Vitals, add Schema markup.<br><br>⚠️ Test against Google Search guidelines.', 'bot');
+    addChatMessage('🚀 **Connection Error** — AI assistant se connect nahi ho pa raha. Please try again.\n\n💡 Meanwhile: target high-intent long-tail keywords, build E-E-A-T content, optimize Core Web Vitals, add Schema markup.\n\n⚠️ Test against Google Search guidelines.', 'bot');
   } finally {
     isAIProcessing = false;
   }
@@ -1298,7 +1378,6 @@ document.getElementById('aiChatInput').addEventListener('keypress', function(e) 
 /* ==============================================
    INIT — synced with HealthCalc
    ============================================== */
-// 1. Country: saved preference → HealthCalc locale → 'us' (international fallback)
 if (localStorage.getItem('healthcalc_kw_country')) {
   currentCountry = localStorage.getItem('healthcalc_kw_country');
   countrySelect.value = currentCountry;
