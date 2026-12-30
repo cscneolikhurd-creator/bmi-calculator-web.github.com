@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
@@ -7,15 +7,18 @@
 <meta name="theme-color" content="#ef4444">
 
 <title>Heart Rate Zones Calculator 2026: Karvonen + India (ICMR) + ACSM/NHS | AI Coach | HealthCalc</title>
-<meta name="description" content="Free Heart Rate Zones Calculator using Karvonen formula with India (ICMR-NIN 2024) + ACSM/NHS/CSEP/ESSA guidelines. 5 training zones, Talk Test, RPE, fitness test protocol, medication warnings (beta blockers), India heat/humidity adjustment, AI fitness coach.">
+<meta name="description" content="Free Heart Rate Zones Calculator using Karvonen formula with India (ICMR-NIN 2024) + ACSM/NHS/CSEP/ESSA guidelines. 5 training zones, Talk Test, RPE, fitness test protocol, medication warnings (beta blockers), India heat/humidity adjustment, 5-language support, AI fitness coach.">
 <meta name="keywords" content="heart rate zones calculator, karvonen formula india, target heart rate india, ICMR physical activity, fat burn zone, beta blocker heart rate, talk test running, RPE zones, yoga heart rate, gym heart rate india">
 <meta name="author" content="HealthCalc">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://healthcalc.in/heart-rate-calculator.html">
 
 <link rel="alternate" hreflang="en" href="https://healthcalc.in/heart-rate-calculator.html">
 <link rel="alternate" hreflang="en-in" href="https://healthcalc.in/heart-rate-calculator.html">
 <link rel="alternate" hreflang="hi-in" href="https://healthcalc.in/heart-rate-calculator.html">
+<link rel="alternate" hreflang="bn-in" href="https://healthcalc.in/heart-rate-calculator.html">
+<link rel="alternate" hreflang="ta-in" href="https://healthcalc.in/heart-rate-calculator.html">
+<link rel="alternate" hreflang="te-in" href="https://healthcalc.in/heart-rate-calculator.html">
 <link rel="alternate" hreflang="x-default" href="https://healthcalc.in/heart-rate-calculator.html">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +55,7 @@
       "browserRequirements": "Requires JavaScript",
       "description": "Heart rate training zones using Karvonen formula with India (ICMR-NIN 2024), ACSM, NHS, CSEP, ESSA guidelines. Includes Talk Test, RPE, fitness test protocol, medication warnings.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "bn", "ta", "te"],
       "featureList": [
         "Karvonen method (Heart Rate Reserve)",
         "India ICMR-NIN 2024 guidelines",
@@ -63,7 +66,7 @@
         "Beta blocker medication warning",
         "India heat/humidity adjustment",
         "AI fitness coach",
-        "Bilingual English / Hindi"
+        "5-language UI"
       ],
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "1876" }
     },
@@ -73,7 +76,7 @@
       "url": "https://healthcalc.in/heart-rate-calculator.html",
       "name": "Heart Rate Zones Calculator - India & International",
       "description": "Calculate heart rate zones using Karvonen with India and international guidelines.",
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "bn", "ta", "te"],
       "isPartOf": { "@type": "WebSite", "@id": "https://healthcalc.in/#website", "url": "https://healthcalc.in", "name": "HealthCalc" },
       "about": { "@type": "MedicalCondition", "name": "Cardiovascular Fitness" },
       "audience": { "@type": "PeopleAudience", "audienceType": "Adults" },
@@ -131,7 +134,6 @@ body.dark {
 body { font-family: 'Inter', sans-serif; background: var(--bg-gradient); color: var(--text); line-height: 1.6; min-height: 100vh; transition: var(--transition); }
 .container { max-width: 1150px; margin: 0 auto; padding: 20px; }
 
-/* Right padding for global prefs widget */
 .top-nav { background: rgba(255,255,255,0.9); backdrop-filter: blur(12px); padding: 16px 240px 16px 24px; border-radius: 100px; margin-bottom: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 16px; z-index: 1000; flex-wrap: wrap; gap: 10px; }
 body.dark .top-nav { background: rgba(30,41,59,0.9); }
 .nav-links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
@@ -141,16 +143,15 @@ body.dark .top-nav { background: rgba(30,41,59,0.9); }
 .theme-toggle-btn { background: var(--card-bg); border: 1px solid var(--border); width: 42px; height: 42px; border-radius: 50%; color: var(--text); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
 .theme-toggle-btn:hover { background: var(--primary-light); transform: rotate(15deg); }
 .lang-toggle { display: flex; gap: 4px; }
-.lang-btn { padding: 6px 12px; border: 1px solid var(--border); border-radius: 50px; font-size: 12px; font-weight: 700; cursor: pointer; background: var(--card-bg); color: var(--text-muted); transition: all 0.2s; font-family: inherit; }
+.lang-btn { padding: 6px 10px; border: 1px solid var(--border); border-radius: 50px; font-size: 11px; font-weight: 700; cursor: pointer; background: var(--card-bg); color: var(--text-muted); transition: all 0.2s; font-family: inherit; }
 .lang-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
-/* Override global sticky for this tool */
 .international-bar { position: static; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; background: var(--card-bg); padding: 16px 24px; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
 .region-selector select { padding: 10px 20px; border: 2px solid var(--border); border-radius: 50px; font-size: 14px; font-weight: 600; background: var(--card-bg); color: var(--text); cursor: pointer; outline: none; transition: var(--transition); font-family: inherit; }
 .region-selector select:focus { border-color: var(--primary); }
 
 .hero { text-align: center; padding: 20px 20px 30px; }
-.hero h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; color: transparent; margin-bottom: 12px; letter-spacing: -1px; }
+.hero h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 12px; letter-spacing: -1px; }
 .hero p { font-size: 16px; color: var(--text-muted); max-width: 760px; margin: 0 auto; }
 .health-authority-note { background: var(--primary-light); color: var(--primary-hover); padding: 10px 20px; border-radius: 50px; font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px; }
 
@@ -179,8 +180,8 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24p
 input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.1); }
 select, input[type="number"] { width: 100%; padding: 14px 16px; border: 2px solid var(--border); border-radius: var(--radius-md); font-size: 15px; background: var(--card-bg); color: var(--text); outline: none; transition: var(--transition); font-weight: 500; font-family: inherit; }
 select:focus, input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(239,68,68,0.1); }
-.hint-hi { display: none; font-size: 11px; color: var(--info); margin-top: 4px; font-style: italic; }
-body.lang-hi .hint-hi { display: block; }
+.hint-hi, .hint-bn, .hint-ta, .hint-te { display: none; font-size: 11px; color: var(--info); margin-top: 4px; font-style: italic; }
+body.lang-hi .hint-hi, body.lang-bn .hint-bn, body.lang-ta .hint-ta, body.lang-te .hint-te { display: block; }
 
 .manual-hr-group { display: none; }
 .manual-hr-group.show { display: block; }
@@ -197,7 +198,7 @@ body.lang-hi .hint-hi { display: block; }
 
 .max-hr-box { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-radius: var(--radius-xl); padding: 24px; text-align: center; margin-bottom: 24px; color: white; position: relative; overflow: hidden; }
 .max-hr-box::before { content: '❤️'; position: absolute; font-size: 100px; opacity: 0.05; right: -15px; bottom: -15px; }
-.max-value { font-size: 52px; font-weight: 900; background: linear-gradient(135deg, #fca5a5, #ef4444); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; margin: 5px 0; position: relative; z-index: 1; }
+.max-value { font-size: 52px; font-weight: 900; background: linear-gradient(135deg, #fca5a5, #ef4444); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; margin: 5px 0; position: relative; z-index: 1; }
 .formula-label { font-size: 11px; opacity: 0.7; margin-top: 6px; position: relative; z-index: 1; }
 
 .zone-item { background: var(--card-bg); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); transition: var(--transition); box-shadow: var(--shadow-sm); }
@@ -245,6 +246,7 @@ body.dark .india-note strong { color: #fca5a5; }
 .ai-chat-input:focus { border-color: var(--primary); }
 .ai-chat-send-btn { width: 48px; height: 48px; border-radius: 50%; background: var(--primary); color: white; border: none; cursor: pointer; font-size: 18px; transition: var(--transition); display: flex; align-items: center; justify-content: center; }
 .ai-chat-send-btn:hover { background: var(--primary-hover); transform: scale(1.05); }
+.ai-chat-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .ai-chat-disclaimer { padding: 8px; text-align: center; font-size: 11px; color: var(--text-muted); background: var(--bg-gradient); border-top: 1px solid var(--border); }
 
 .history-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 12px; flex-wrap: wrap; gap: 6px; }
@@ -285,27 +287,19 @@ footer a { color: var(--primary); text-decoration: none; }
 @media(max-width: 480px) {
   .top-nav { padding: 10px 120px 10px 14px; }
 }
+
+@media print {
+  .top-nav, .ai-chat-panel, .btn-group, .international-bar, .privacy-badge, footer, button, .interlinks, .hero .health-authority-note { display: none !important; }
+  body { background: white; color: black; padding: 0; }
+  .card { box-shadow: none; border: 1px solid #ccc; }
+}
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 
@@ -313,15 +307,18 @@ footer a { color: var(--primary); text-decoration: none; }
 
   <nav class="top-nav">
     <div class="nav-links">
-      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="index.html"><i class="fas fa-home"></i> <span data-i18n="nav_home">Home</span></a>
       <a href="ascvd-risk-calculator.html"><i class="fas fa-heartbeat"></i> ASCVD</a>
-      <a href="heart-rate-calculator.html" class="active"><i class="fas fa-wave-square"></i> Heart Rate</a>
-      <a href="calorie-calculator.html"><i class="fas fa-utensils"></i> Calories</a>
+      <a href="heart-rate-calculator.html" class="active"><i class="fas fa-wave-square"></i> <span data-i18n="nav_hr">Heart Rate</span></a>
+      <a href="calorie-calculator.html"><i class="fas fa-utensils"></i> <span data-i18n="nav_cal">Calories</span></a>
     </div>
     <div class="nav-tools">
       <div class="lang-toggle">
         <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
         <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिं</button>
+        <button class="lang-btn" data-lang="bn" onclick="setLanguage('bn')">বাং</button>
+        <button class="lang-btn" data-lang="ta" onclick="setLanguage('ta')">த</button>
+        <button class="lang-btn" data-lang="te" onclick="setLanguage('te')">తె</button>
       </div>
       <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle theme">
         <i class="fas fa-moon" id="themeIcon"></i>
@@ -331,44 +328,44 @@ footer a { color: var(--primary); text-decoration: none; }
 
   <div class="international-bar">
     <div class="region-selector">
-      <label for="countrySelect" style="font-weight:600; font-size:13px; margin-right:6px;"><i class="fas fa-globe"></i> Guidelines:</label>
+      <label for="countrySelect" style="font-weight:600; font-size:13px; margin-right:6px;"><i class="fas fa-globe"></i> <span data-i18n="lbl_guidelines">Guidelines:</span></label>
       <select id="countrySelect" aria-label="Select country guidelines">
-        <option value="in">🇮🇳 India (ICMR-NIN 2024)</option>
-        <option value="us" selected>🇺🇸 United States (ACSM)</option>
-        <option value="uk">🇬🇧 United Kingdom (NHS)</option>
-        <option value="ca">🇨🇦 Canada (CSEP)</option>
-        <option value="au">🇦🇺 Australia (ESSA)</option>
+        <option value="in" data-i18n="c_in">🇮🇳 India (ICMR-NIN 2024)</option>
+        <option value="us" selected data-i18n="c_us">🇺🇸 United States (ACSM)</option>
+        <option value="uk" data-i18n="c_uk">🇬🇧 United Kingdom (NHS)</option>
+        <option value="ca" data-i18n="c_ca">🇨🇦 Canada (CSEP)</option>
+        <option value="au" data-i18n="c_au">🇦🇺 Australia (ESSA)</option>
       </select>
     </div>
     <div style="font-weight: 600; color: var(--text-muted); font-size:13px;" id="healthAuthorityNote">
-      <i class="fas fa-shield-halved"></i> Based on ACSM guidelines
+      <i class="fas fa-shield-halved"></i> <span data-i18n="auth_note">Based on ACSM guidelines</span>
     </div>
   </div>
 
   <header class="hero">
-    <h1>❤️ Heart Rate Zones Calculator</h1>
-    <p>5 personalized training zones using Karvonen formula. Includes India (ICMR-NIN 2024) + international guidelines, Talk Test, RPE, medication warnings, and heat adjustment.</p>
+    <h1 data-i18n="hero_title">❤️ Heart Rate Zones Calculator</h1>
+    <p data-i18n="hero_subtitle">5 personalized training zones using Karvonen formula. Includes India (ICMR-NIN 2024) + international guidelines, Talk Test, RPE, medication warnings, and heat adjustment.</p>
     <div class="health-authority-note">
-      <i class="fas fa-flask"></i> Karvonen Formula · HRR Method · Gender-specific
+      <i class="fas fa-flask"></i> <span data-i18n="hero_note">Karvonen Formula · HRR Method · Gender-specific</span>
     </div>
   </header>
 
   <main class="main-grid">
     <div class="card">
       <div class="privacy-badge">
-        <i class="fas fa-lock"></i> All calculations run in your browser. Data never leaves your device.
+        <i class="fas fa-lock"></i> <span data-i18n="privacy_text">All calculations run in your browser. Data never leaves your device.</span>
       </div>
 
-      <div class="section-title"><i class="fas fa-sliders-h"></i> Your Profile</div>
+      <div class="section-title"><i class="fas fa-sliders-h"></i> <span data-i18n="sec_profile">Your Profile</span></div>
 
       <div class="method-toggle">
-        <button class="method-btn active" data-method="karvonen" aria-pressed="true"><i class="fas fa-chart-pie"></i> Karvonen (Accurate)</button>
-        <button class="method-btn" data-method="standard" aria-pressed="false"><i class="fas fa-chart-line"></i> Standard (220−Age)</button>
+        <button class="method-btn active" data-method="karvonen" aria-pressed="true"><i class="fas fa-chart-pie"></i> <span data-i18n="m_karvonen">Karvonen (Accurate)</span></button>
+        <button class="method-btn" data-method="standard" aria-pressed="false"><i class="fas fa-chart-line"></i> <span data-i18n="m_standard">Standard (220−Age)</span></button>
       </div>
 
       <div class="input-group">
         <div class="input-row">
-          <label for="age"><i class="fas fa-calendar-alt"></i> Age</label>
+          <label for="age"><i class="fas fa-calendar-alt"></i> <span data-i18n="lbl_age">Age</span></label>
           <span class="value-badge" id="ageValue">35</span>
         </div>
         <input type="range" id="age" min="15" max="100" value="35" step="1" aria-label="Age">
@@ -376,83 +373,89 @@ footer a { color: var(--primary); text-decoration: none; }
 
       <div class="input-group">
         <div class="input-row">
-          <label for="restingHr"><i class="fas fa-heartbeat"></i> Resting Heart Rate (bpm)</label>
+          <label for="restingHr"><i class="fas fa-heartbeat"></i> <span data-i18n="lbl_rest">Resting Heart Rate (bpm)</span></label>
           <span class="value-badge" id="restingValue">70</span>
         </div>
         <input type="range" id="restingHr" min="30" max="120" value="70" step="1" aria-label="Resting heart rate">
-        <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Normal: 60–100 bpm. Athletes: 40–60 bpm. Measure in the morning.</div>
+        <div style="font-size:11px; color:var(--text-muted); margin-top:4px;" data-i18n="rest_hint">Normal: 60–100 bpm. Athletes: 40–60 bpm. Measure in the morning.</div>
         <div class="hint-hi">सुबह उठकर तुरंत मापें, बिस्तर से उठने से पहले।</div>
+        <div class="hint-bn">সকালে ঘুম থেকে উঠে সাথে সাথে মাপুন।</div>
+        <div class="hint-ta">காலையில் எழுந்ததும் உடனே அளவிடவும்.</div>
+        <div class="hint-te">ఉదయం నిద్రలేచిన వెంటనే కొలవండి.</div>
       </div>
 
       <div class="input-group">
-        <label for="gender"><i class="fas fa-venus-mars"></i> Gender</label>
+        <label for="gender"><i class="fas fa-venus-mars"></i> <span data-i18n="lbl_gender">Gender</span></label>
         <select id="gender">
-          <option value="male">Male</option>
-          <option value="female" selected>Female</option>
+          <option value="male" data-i18n="g_male">Male</option>
+          <option value="female" selected data-i18n="g_female">Female</option>
         </select>
       </div>
 
       <div class="input-group" style="margin-top: 24px;">
-        <label for="fitness"><i class="fas fa-running"></i> Fitness Level</label>
+        <label for="fitness"><i class="fas fa-running"></i> <span data-i18n="lbl_fitness">Fitness Level</span></label>
         <select id="fitness">
-          <option value="beginner">Beginner (0–6 months)</option>
-          <option value="intermediate" selected>Intermediate (6m–2 yrs)</option>
-          <option value="advanced">Advanced (2+ yrs)</option>
-          <option value="athlete">Athlete / Elite</option>
+          <option value="beginner" data-i18n="f_beginner">Beginner (0–6 months)</option>
+          <option value="intermediate" selected data-i18n="f_inter">Intermediate (6m–2 yrs)</option>
+          <option value="advanced" data-i18n="f_adv">Advanced (2+ yrs)</option>
+          <option value="athlete" data-i18n="f_athlete">Athlete / Elite</option>
         </select>
       </div>
 
       <div class="input-group">
-        <label for="goal"><i class="fas fa-bullseye"></i> Primary Goal</label>
+        <label for="goal"><i class="fas fa-bullseye"></i> <span data-i18n="lbl_goal">Primary Goal</span></label>
         <select id="goal">
-          <option value="fatburn">🔥 Fat Loss / Weight Loss</option>
-          <option value="cardio">🏃 Cardiovascular Endurance</option>
-          <option value="performance">⚡ Performance / Speed</option>
-          <option value="general" selected>🌟 General Health & Fitness</option>
+          <option value="fatburn" data-i18n="goal_fat">🔥 Fat Loss / Weight Loss</option>
+          <option value="cardio" data-i18n="goal_cardio">🏃 Cardiovascular Endurance</option>
+          <option value="performance" data-i18n="goal_perf">⚡ Performance / Speed</option>
+          <option value="general" selected data-i18n="goal_gen">🌟 General Health & Fitness</option>
         </select>
       </div>
 
       <div class="input-group">
-        <label for="medications"><i class="fas fa-pills"></i> Medications Affecting HR</label>
+        <label for="medications"><i class="fas fa-pills"></i> <span data-i18n="lbl_meds">Medications Affecting HR</span></label>
         <select id="medications">
-          <option value="none" selected>None / Not applicable</option>
-          <option value="beta_blocker">Beta blockers (metoprolol, atenolol, etc.)</option>
-          <option value="calcium_blocker">Calcium channel blockers</option>
-          <option value="other">Other HR-affecting medication</option>
+          <option value="none" selected data-i18n="med_none">None / Not applicable</option>
+          <option value="beta_blocker" data-i18n="med_bb">Beta blockers (metoprolol, atenolol, etc.)</option>
+          <option value="calcium_blocker" data-i18n="med_ccb">Calcium channel blockers</option>
+          <option value="other" data-i18n="med_other">Other HR-affecting medication</option>
         </select>
         <div class="hint-hi">Beta blockers HR को 15-30 bpm कम कर देते हैं।</div>
+        <div class="hint-bn">বিটা ব্লকার HR 15-30 bpm কমিয়ে দেয়।</div>
+        <div class="hint-ta">பீட்டா பிளாக்கர்கள் HR ஐ 15-30 bpm குறைக்கின்றன.</div>
+        <div class="hint-te">బీటా బ్లాకర్లు HR ను 15-30 bpm తగ్గిస్తాయి.</div>
       </div>
 
       <div class="input-group">
-        <label for="maxHrManual"><i class="fas fa-hand"></i> Known Max HR (optional)</label>
-        <input type="number" id="maxHrManual" placeholder="e.g., 185 (if you've tested it)" min="100" max="230">
-        <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">If you've done a max HR test or lab test, enter it directly.</div>
+        <label for="maxHrManual"><i class="fas fa-hand"></i> <span data-i18n="lbl_manual">Known Max HR (optional)</span></label>
+        <input type="number" id="maxHrManual" placeholder="e.g., 185" min="100" max="230">
+        <div style="font-size:11px; color:var(--text-muted); margin-top:4px;" data-i18n="manual_hint">If you've done a max HR test or lab test, enter it directly.</div>
       </div>
 
-      <button class="calc-btn" id="calculateBtn"><i class="fas fa-calculator"></i> Calculate My Zones</button>
+      <button class="calc-btn" id="calculateBtn"><i class="fas fa-calculator"></i> <span data-i18n="btn_calc">Calculate My Zones</span></button>
 
       <div class="btn-group">
-        <button class="btn-outline" onclick="resetAll()"><i class="fas fa-redo"></i> Reset</button>
-        <button class="btn-outline" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> Export</button>
-        <button class="btn-outline btn-share" onclick="shareResult()"><i class="fas fa-share-alt"></i> Share</button>
+        <button class="btn-outline" onclick="resetAll()"><i class="fas fa-redo"></i> <span data-i18n="btn_reset">Reset</span></button>
+        <button class="btn-outline" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> <span data-i18n="btn_export">Export</span></button>
+        <button class="btn-outline btn-share" onclick="shareResult()"><i class="fas fa-share-alt"></i> <span data-i18n="btn_share">Share</span></button>
       </div>
     </div>
 
     <div class="card">
-      <div class="section-title"><i class="fas fa-heart-pulse"></i> Your Training Zones</div>
+      <div class="section-title"><i class="fas fa-heart-pulse"></i> <span data-i18n="sec_zones">Your Training Zones</span></div>
 
       <div class="max-hr-box">
-        <div style="font-size:14px; opacity:0.8; font-weight:600; position:relative; z-index:1;">Maximum Heart Rate (bpm)</div>
+        <div style="font-size:14px; opacity:0.8; font-weight:600; position:relative; z-index:1;" data-i18n="max_hr_label">Maximum Heart Rate (bpm)</div>
         <div class="max-value" id="maxHr" aria-live="polite">--</div>
         <div id="reserveLabel" style="font-size:12px; opacity:0.75; margin-top:8px; position:relative; z-index:1;"></div>
         <div class="formula-label" id="formulaLabel"></div>
       </div>
 
-      <div id="medicationWarning" class="med-warning" style="display:none;">
+      <div id="medicationWarning" class="med-warning" style="display:none;" data-i18n="med_warning">
         ⚠️ <strong>Beta blocker alert:</strong> Your medication lowers heart rate by 15–30 bpm. Zones below will be <strong>less accurate</strong>. Add +20 bpm to zone numbers OR use the Talk Test / RPE below to gauge intensity. Consult your doctor before changing training intensity.
       </div>
 
-      <div id="indiaHeatNote" class="india-note" style="display:none;">
+      <div id="indiaHeatNote" class="india-note" style="display:none;" data-i18n="heat_note">
         ☀️ <strong>India heat/humidity:</strong> In Indian summers (Apr–Jun), HR naturally increases by 5–15 bpm at the same workload. Train early morning (5–7 AM), stay hydrated, and use RPE if HR feels off. Do not exceed Zone 4 in extreme heat.
       </div>
 
@@ -464,12 +467,12 @@ footer a { color: var(--primary); text-decoration: none; }
 
       <div class="tools-grid">
         <div class="tool-card">
-          <h4>🗣️ Talk Test</h4>
-          <p><strong>Zone 2:</strong> Full conversation<br><strong>Zone 3:</strong> Short sentences<br><strong>Zone 4:</strong> Few words<br><strong>Zone 5:</strong> Cannot talk</p>
+          <h4 data-i18n="talk_title">🗣️ Talk Test</h4>
+          <p data-i18n="talk_body"><strong>Zone 2:</strong> Full conversation<br><strong>Zone 3:</strong> Short sentences<br><strong>Zone 4:</strong> Few words<br><strong>Zone 5:</strong> Cannot talk</p>
         </div>
         <div class="tool-card">
-          <h4>📊 RPE Scale (1-10)</h4>
-          <p><strong>Zone 2:</strong> RPE 3-4 (easy)<br><strong>Zone 3:</strong> RPE 5-6 (moderate)<br><strong>Zone 4:</strong> RPE 7-8 (hard)<br><strong>Zone 5:</strong> RPE 9-10 (max)</p>
+          <h4 data-i18n="rpe_title">📊 RPE Scale (1-10)</h4>
+          <p data-i18n="rpe_body"><strong>Zone 2:</strong> RPE 3-4 (easy)<br><strong>Zone 3:</strong> RPE 5-6 (moderate)<br><strong>Zone 4:</strong> RPE 7-8 (hard)<br><strong>Zone 5:</strong> RPE 9-10 (max)</p>
         </div>
       </div>
 
@@ -477,16 +480,13 @@ footer a { color: var(--primary); text-decoration: none; }
         <div class="ai-chat-header">
           <div style="display:flex; align-items:center; gap:8px;">
             <i class="fas fa-robot"></i>
-            <span>Heart Rate AI Coach</span>
+            <span data-i18n="ai_title">Heart Rate AI Coach</span>
           </div>
-          <span style="font-size:10px; background:rgba(16,185,129,0.2); color:#6ee7b7; padding:4px 10px; border-radius:20px;">🟢 Online</span>
+          <span style="font-size:10px; background:rgba(16,185,129,0.2); color:#6ee7b7; padding:4px 10px; border-radius:20px;">🟢 <span data-i18n="ai_online">Online</span></span>
         </div>
 
         <div class="ai-chat-messages" id="aiChatMessages" role="log">
-          <div class="ai-message ai-message-bot">
-            <strong>Namaste! 👋</strong><br>
-            I'm your Heart Rate AI Coach — trained on Indian (ICMR) and international (ACSM/NHS) guidelines. Ask me about fat loss, yoga zones, beta blockers, heat training, or HIIT.
-          </div>
+          <div class="ai-message ai-message-bot" id="aiWelcome"><strong>Namaste! 👋</strong><br>I'm your Heart Rate AI Coach — trained on Indian (ICMR) and international (ACSM/NHS) guidelines. Ask me about fat loss, yoga zones, beta blockers, heat training, or HIIT.</div>
         </div>
 
         <div class="ai-chat-suggestions">
@@ -501,15 +501,15 @@ footer a { color: var(--primary); text-decoration: none; }
           <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Ask about training, fat loss, or HIIT..." aria-label="Ask a question">
           <button class="ai-chat-send-btn" id="aiSendBtn" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
         </div>
-        <div class="ai-chat-disclaimer">⚠️ Educational only. Consult a cardiologist if you have heart disease.</div>
+        <div class="ai-chat-disclaimer" data-i18n="ai_disc">⚠️ Educational only. Consult a cardiologist if you have heart disease.</div>
       </div>
 
       <div style="margin-top:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <h4 style="font-size:14px; font-weight:800;"><i class="fas fa-history" style="color:var(--primary);"></i> History</h4>
-          <button onclick="clearHistory()" style="background:none; border:1px solid var(--primary); color:var(--primary); padding:4px 12px; border-radius:6px; cursor:pointer; font-size:11px; font-weight:600;">Clear</button>
+          <h4 style="font-size:14px; font-weight:800;"><i class="fas fa-history" style="color:var(--primary);"></i> <span data-i18n="hist_title">History</span></h4>
+          <button onclick="clearHistory()" style="background:none; border:1px solid var(--primary); color:var(--primary); padding:4px 12px; border-radius:6px; cursor:pointer; font-size:11px; font-weight:600; font-family:inherit;" data-i18n="btn_clear">Clear</button>
         </div>
-        <div id="historyList"><p style="color:var(--text-muted); text-align:center; font-size:12px;">No calculations yet.</p></div>
+        <div id="historyList"><p style="color:var(--text-muted); text-align:center; font-size:12px;" data-i18n="no_hist">No calculations yet.</p></div>
       </div>
     </div>
   </main>
@@ -524,61 +524,61 @@ footer a { color: var(--primary); text-decoration: none; }
   </nav>
 
   <footer role="contentinfo">
-    <p>© 2026 HealthCalc.in — Free Heart Rate Training Tool. <a href="privacy-policy.html">Privacy</a> · <a href="terms-of-service.html">Terms</a> · <a href="report-problem.html">Report Issue</a></p>
-    <p style="margin-top:6px;font-size:11px;">Educational only · Consult a cardiologist · Beta blockers alter HR zones</p>
+    <p>© 2026 HealthCalc.in — <span data-i18n="footer_tag">Free Heart Rate Training Tool</span>. <a href="privacy-policy.html" data-i18n="footer_privacy">Privacy</a> · <a href="terms-of-service.html" data-i18n="footer_terms">Terms</a> · <a href="report-problem.html" data-i18n="footer_report">Report Issue</a></p>
+    <p style="margin-top:6px;font-size:11px;" data-i18n="footer_note">Educational only · Consult a cardiologist · Beta blockers alter HR zones</p>
   </footer>
 
 </div>
 
 <section class="faq-section">
-  <h2>Frequently Asked Questions</h2>
+  <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
 
   <details>
-    <summary>What is the best heart rate formula for Indians?</summary>
-    <p>For Indians, use <strong>Tanaka</strong> (208 − 0.7 × age) or <strong>Nes</strong> (211 − 0.64 × age) rather than the outdated 220−age. Indian women should use the <strong>Gulati formula</strong> (206 − 0.88 × age). If you can do a field test or lab test, that's most accurate. The 220−age formula can be off by ±10–12 bpm.</p>
+    <summary data-i18n="faq_q1">What is the best heart rate formula for Indians?</summary>
+    <p data-i18n="faq_a1">For Indians, use <strong>Tanaka</strong> (208 − 0.7 × age) or <strong>Nes</strong> (211 − 0.64 × age) rather than the outdated 220−age. Indian women should use the <strong>Gulati formula</strong> (206 − 0.88 × age). If you can do a field test or lab test, that's most accurate. The 220−age formula can be off by ±10–12 bpm.</p>
   </details>
 
   <details>
-    <summary>How do beta blockers affect heart rate zones?</summary>
-    <p><strong>Beta blockers (metoprolol, atenolol, propranolol, bisoprolol)</strong> reduce resting and max HR by <strong>15–30 bpm</strong>. Standard formulas will severely underestimate your zones. Add +20–30 bpm to calculated zones OR use <strong>RPE and Talk Test</strong> instead. Millions of Indians take beta blockers for hypertension — critical to know.</p>
+    <summary data-i18n="faq_q2">How do beta blockers affect heart rate zones?</summary>
+    <p data-i18n="faq_a2"><strong>Beta blockers (metoprolol, atenolol, propranolol, bisoprolol)</strong> reduce resting and max HR by <strong>15–30 bpm</strong>. Standard formulas will severely underestimate your zones. Add +20–30 bpm to calculated zones OR use <strong>RPE and Talk Test</strong> instead. Millions of Indians take beta blockers for hypertension — critical to know.</p>
   </details>
 
   <details>
-    <summary>What are ICMR physical activity guidelines for Indians?</summary>
-    <p><strong>ICMR-NIN 2024 recommends 60 minutes of moderate-intensity activity daily</strong> (higher than ACSM's 30 min × 5 days). Includes yoga (Surya Namaskar), brisk walking, cycling, household activities. For weight loss and diabetes prevention, 60–90 min/day is ideal. India has high diabetes and heart disease rates — daily activity is critical.</p>
+    <summary data-i18n="faq_q3">What are ICMR physical activity guidelines for Indians?</summary>
+    <p data-i18n="faq_a3"><strong>ICMR-NIN 2024 recommends 60 minutes of moderate-intensity activity daily</strong> (higher than ACSM's 30 min × 5 days). Includes yoga (Surya Namaskar), brisk walking, cycling, household activities. For weight loss and diabetes prevention, 60–90 min/day is ideal. India has high diabetes and heart disease rates — daily activity is critical.</p>
   </details>
 
   <details>
-    <summary>Why is my heart rate higher in Indian summers?</summary>
-    <p>In hot/humid Indian weather, HR naturally increases by <strong>5–15 bpm</strong> at the same workload because the body works harder to cool itself (cardiac drift). Train in early morning (5–7 AM) or evening, stay hydrated, and don't push calculated zones in extreme heat — use RPE instead.</p>
+    <summary data-i18n="faq_q4">Why is my heart rate higher in Indian summers?</summary>
+    <p data-i18n="faq_a4">In hot/humid Indian weather, HR naturally increases by <strong>5–15 bpm</strong> at the same workload because the body works harder to cool itself (cardiac drift). Train in early morning (5–7 AM) or evening, stay hydrated, and don't push calculated zones in extreme heat — use RPE instead.</p>
   </details>
 
   <details>
-    <summary>What is the Talk Test?</summary>
-    <p>The <strong>Talk Test</strong> is a practical way to identify your zone without a heart rate monitor. <strong>Zone 2:</strong> full conversation. <strong>Zone 3:</strong> short sentences. <strong>Zone 4:</strong> few words. <strong>Zone 5:</strong> cannot talk. Especially useful if HR is unreliable due to medications, heat, or device accuracy.</p>
+    <summary data-i18n="faq_q5">What is the Talk Test?</summary>
+    <p data-i18n="faq_a5">The <strong>Talk Test</strong> is a practical way to identify your zone without a heart rate monitor. <strong>Zone 2:</strong> full conversation. <strong>Zone 3:</strong> short sentences. <strong>Zone 4:</strong> few words. <strong>Zone 5:</strong> cannot talk. Especially useful if HR is unreliable due to medications, heat, or device accuracy.</p>
   </details>
 
   <details>
-    <summary>How does yoga / Surya Namaskar fit into heart rate zones?</summary>
-    <p>Most yoga (Hatha, Iyengar) is <strong>Zone 1-2</strong>. Surya Namaskar at fast pace is <strong>Zone 2-3</strong>. Power yoga or Vinyasa flow can be <strong>Zone 3</strong>. Traditional Hatha yoga is excellent for Zone 1-2 recovery and flexibility. Combine yoga with brisk walking or cycling for complete fitness.</p>
+    <summary data-i18n="faq_q6">How does yoga / Surya Namaskar fit into heart rate zones?</summary>
+    <p data-i18n="faq_a6">Most yoga (Hatha, Iyengar) is <strong>Zone 1-2</strong>. Surya Namaskar at fast pace is <strong>Zone 2-3</strong>. Power yoga or Vinyasa flow can be <strong>Zone 3</strong>. Traditional Hatha yoga is excellent for Zone 1-2 recovery and flexibility. Combine yoga with brisk walking or cycling for complete fitness.</p>
   </details>
 
   <details>
-    <summary>What is the Karvonen formula?</summary>
-    <p><strong>Target HR = Resting HR + (Max HR − Resting HR) × Intensity %</strong>. More accurate than 220−age because it accounts for individual resting HR. This is the standard for ACSM/NHS/CSEP/ESSA guidelines.</p>
+    <summary data-i18n="faq_q7">What is the Karvonen formula?</summary>
+    <p data-i18n="faq_a7"><strong>Target HR = Resting HR + (Max HR − Resting HR) × Intensity %</strong>. More accurate than 220−age because it accounts for individual resting HR. This is the standard for ACSM/NHS/CSEP/ESSA guidelines.</p>
   </details>
 
   <details>
-    <summary>Is it safe to exercise in Zone 5?</summary>
-    <p>Zone 5 (90–100% max HR) is very intense — only for <strong>short bursts (30s–2min)</strong>. Beginners, people over 50, and anyone with heart conditions should avoid it. Get medical clearance. <strong>Indians with diabetes, hypertension, or family history of heart disease</strong> should consult a cardiologist before Zone 5 training.</p>
+    <summary data-i18n="faq_q8">Is it safe to exercise in Zone 5?</summary>
+    <p data-i18n="faq_a8">Zone 5 (90–100% max HR) is very intense — only for <strong>short bursts (30s–2min)</strong>. Beginners, people over 50, and anyone with heart conditions should avoid it. Get medical clearance. <strong>Indians with diabetes, hypertension, or family history of heart disease</strong> should consult a cardiologist before Zone 5 training.</p>
   </details>
 </section>
 
 <section class="medical-disclaimer">
-  <h3><i class="fas fa-triangle-exclamation" style="color:var(--warning);"></i> Medical Disclaimer</h3>
-  <p>This heart rate zones calculator is for <strong>educational and informational purposes only</strong>. Predicted maximum heart rate formulas (Karvonen, 220-age, Tanaka, Nes, Gulati) provide estimates — actual max HR can vary by <strong>±10-12 bpm</strong> for most people. The most accurate method is a supervised lab test (treadmill or cycle ergometer).</p>
-  <p>This tool is <strong>not a substitute</strong> for professional medical advice, cardiac stress testing, or diagnosis of any cardiovascular condition. If you have heart disease, hypertension, arrhythmias, or are on beta-blockers or other heart-rate-altering medications, consult your <strong>cardiologist</strong> before starting any exercise program.</p>
-  <p><strong>Stop exercising immediately</strong> if you experience chest pain, severe shortness of breath, dizziness, fainting, or an irregular heartbeat. Call emergency services (India: 112, US: 911, UK: 999) if symptoms persist.</p>
+  <h3><i class="fas fa-triangle-exclamation" style="color:var(--warning);"></i> <span data-i18n="disc_title">Medical Disclaimer</span></h3>
+  <p data-i18n="disc_1">This heart rate zones calculator is for <strong>educational and informational purposes only</strong>. Predicted maximum heart rate formulas (Karvonen, 220-age, Tanaka, Nes, Gulati) provide estimates — actual max HR can vary by <strong>±10-12 bpm</strong> for most people. The most accurate method is a supervised lab test (treadmill or cycle ergometer).</p>
+  <p data-i18n="disc_2">This tool is <strong>not a substitute</strong> for professional medical advice, cardiac stress testing, or diagnosis of any cardiovascular condition. If you have heart disease, hypertension, arrhythmias, or are on beta-blockers or other heart-rate-altering medications, consult your <strong>cardiologist</strong> before starting any exercise program.</p>
+  <p data-i18n="disc_3"><strong>Stop exercising immediately</strong> if you experience chest pain, severe shortness of breath, dizziness, fainting, or an irregular heartbeat. Call emergency services (India: 112, US: 911, UK: 999) if symptoms persist.</p>
   <p><strong>Sources:</strong> ACSM Guidelines for Exercise Testing and Prescription (11th ed.). | NHS Physical Activity Guidelines. | CSEP PATH. | ESSA Position Statement. | ICMR-NIN (2024) Dietary Guidelines for Indians. | Tanaka H et al. (2001) JACC. | Gulati M et al. (2010) Circ. | Nes BM et al. (2013) Med Sci Sports Exerc.</p>
   <p><strong>Last reviewed:</strong> January 2026 | <strong>Reviewed by:</strong> HealthCalc Medical Review Team</p>
 </section>
@@ -594,9 +594,12 @@ var currentLang = 'en';
 var isAIProcessing = false;
 var hrData = null;
 var hrHistory = JSON.parse(localStorage.getItem('hrHistory') || '[]');
+var aiConversationHistory = [];
+
+var WORKER_URL = 'https://health-chat.cscneolikhurd.workers.dev/';
 
 /* ==============================================
-   REGION MAPPING (page ↔ HealthCalc)
+   REGION MAPPING
    ============================================== */
 function healthCalcToCountry(region) {
   var map = { 'IN': 'in', 'US': 'us', 'UK': 'uk', 'CA': 'ca', 'AU': 'au', 'EU': 'us' };
@@ -626,10 +629,355 @@ function escapeHTML(str) {
 }
 
 /* ==============================================
-   THEME + LANGUAGE
+   TRANSLATIONS — 5 LANGUAGES
+   ============================================== */
+var I18N = {
+  en: {
+    nav_home:'Home', nav_hr:'Heart Rate', nav_cal:'Calories',
+    lbl_guidelines:'Guidelines:',
+    c_in:'🇮🇳 India (ICMR-NIN 2024)', c_us:'🇺🇸 United States (ACSM)', c_uk:'🇬🇧 United Kingdom (NHS)', c_ca:'🇨🇦 Canada (CSEP)', c_au:'🇦🇺 Australia (ESSA)',
+    auth_note:'Based on ACSM guidelines',
+    hero_title:'❤️ Heart Rate Zones Calculator',
+    hero_subtitle:'5 personalized training zones using Karvonen formula. Includes India (ICMR-NIN 2024) + international guidelines, Talk Test, RPE, medication warnings, and heat adjustment.',
+    hero_note:'Karvonen Formula · HRR Method · Gender-specific',
+    privacy_text:'All calculations run in your browser. Data never leaves your device.',
+    sec_profile:'Your Profile', sec_zones:'Your Training Zones',
+    m_karvonen:'Karvonen (Accurate)', m_standard:'Standard (220−Age)',
+    lbl_age:'Age', lbl_rest:'Resting Heart Rate (bpm)', rest_hint:'Normal: 60–100 bpm. Athletes: 40–60 bpm. Measure in the morning.',
+    lbl_gender:'Gender', g_male:'Male', g_female:'Female',
+    lbl_fitness:'Fitness Level', f_beginner:'Beginner (0–6 months)', f_inter:'Intermediate (6m–2 yrs)', f_adv:'Advanced (2+ yrs)', f_athlete:'Athlete / Elite',
+    lbl_goal:'Primary Goal', goal_fat:'🔥 Fat Loss / Weight Loss', goal_cardio:'🏃 Cardiovascular Endurance', goal_perf:'⚡ Performance / Speed', goal_gen:'🌟 General Health & Fitness',
+    lbl_meds:'Medications Affecting HR', med_none:'None / Not applicable', med_bb:'Beta blockers (metoprolol, atenolol, etc.)', med_ccb:'Calcium channel blockers', med_other:'Other HR-affecting medication',
+    lbl_manual:'Known Max HR (optional)', manual_hint:"If you've done a max HR test or lab test, enter it directly.",
+    btn_calc:'Calculate My Zones', btn_reset:'Reset', btn_export:'Export', btn_share:'Share',
+    max_hr_label:'Maximum Heart Rate (bpm)',
+    med_warning:'⚠️ <strong>Beta blocker alert:</strong> Your medication lowers heart rate by 15–30 bpm. Zones below will be <strong>less accurate</strong>. Add +20 bpm to zone numbers OR use the Talk Test / RPE below to gauge intensity. Consult your doctor before changing training intensity.',
+    heat_note:'☀️ <strong>India heat/humidity:</strong> In Indian summers (Apr–Jun), HR naturally increases by 5–15 bpm at the same workload. Train early morning (5–7 AM), stay hydrated, and use RPE if HR feels off. Do not exceed Zone 4 in extreme heat.',
+    talk_title:'🗣️ Talk Test', talk_body:'<strong>Zone 2:</strong> Full conversation<br><strong>Zone 3:</strong> Short sentences<br><strong>Zone 4:</strong> Few words<br><strong>Zone 5:</strong> Cannot talk',
+    rpe_title:'📊 RPE Scale (1-10)', rpe_body:'<strong>Zone 2:</strong> RPE 3-4 (easy)<br><strong>Zone 3:</strong> RPE 5-6 (moderate)<br><strong>Zone 4:</strong> RPE 7-8 (hard)<br><strong>Zone 5:</strong> RPE 9-10 (max)',
+    ai_title:'Heart Rate AI Coach', ai_online:'Online',
+    ai_welcome:'<strong>Namaste! 👋</strong><br>I\'m your Heart Rate AI Coach — trained on Indian (ICMR) and international (ACSM/NHS) guidelines. Ask me about fat loss, yoga zones, beta blockers, heat training, or HIIT.',
+    ai_disc:'⚠️ Educational only. Consult a cardiologist if you have heart disease.',
+    hist_title:'History', btn_clear:'Clear', no_hist:'No calculations yet.',
+    footer_tag:'Free Heart Rate Training Tool', footer_privacy:'Privacy', footer_terms:'Terms', footer_report:'Report Issue',
+    footer_note:'Educational only · Consult a cardiologist · Beta blockers alter HR zones',
+    faq_title:'Frequently Asked Questions',
+    faq_q1:'What is the best heart rate formula for Indians?',
+    faq_a1:'For Indians, use <strong>Tanaka</strong> (208 − 0.7 × age) or <strong>Nes</strong> (211 − 0.64 × age) rather than the outdated 220−age. Indian women should use the <strong>Gulati formula</strong> (206 − 0.88 × age). If you can do a field test or lab test, that\'s most accurate. The 220−age formula can be off by ±10–12 bpm.',
+    faq_q2:'How do beta blockers affect heart rate zones?',
+    faq_a2:'<strong>Beta blockers (metoprolol, atenolol, propranolol, bisoprolol)</strong> reduce resting and max HR by <strong>15–30 bpm</strong>. Standard formulas will severely underestimate your zones. Add +20–30 bpm to calculated zones OR use <strong>RPE and Talk Test</strong> instead. Millions of Indians take beta blockers for hypertension — critical to know.',
+    faq_q3:'What are ICMR physical activity guidelines for Indians?',
+    faq_a3:'<strong>ICMR-NIN 2024 recommends 60 minutes of moderate-intensity activity daily</strong> (higher than ACSM\'s 30 min × 5 days). Includes yoga (Surya Namaskar), brisk walking, cycling, household activities. For weight loss and diabetes prevention, 60–90 min/day is ideal. India has high diabetes and heart disease rates — daily activity is critical.',
+    faq_q4:'Why is my heart rate higher in Indian summers?',
+    faq_a4:'In hot/humid Indian weather, HR naturally increases by <strong>5–15 bpm</strong> at the same workload because the body works harder to cool itself (cardiac drift). Train in early morning (5–7 AM) or evening, stay hydrated, and don\'t push calculated zones in extreme heat — use RPE instead.',
+    faq_q5:'What is the Talk Test?',
+    faq_a5:'The <strong>Talk Test</strong> is a practical way to identify your zone without a heart rate monitor. <strong>Zone 2:</strong> full conversation. <strong>Zone 3:</strong> short sentences. <strong>Zone 4:</strong> few words. <strong>Zone 5:</strong> cannot talk. Especially useful if HR is unreliable due to medications, heat, or device accuracy.',
+    faq_q6:'How does yoga / Surya Namaskar fit into heart rate zones?',
+    faq_a6:'Most yoga (Hatha, Iyengar) is <strong>Zone 1-2</strong>. Surya Namaskar at fast pace is <strong>Zone 2-3</strong>. Power yoga or Vinyasa flow can be <strong>Zone 3</strong>. Traditional Hatha yoga is excellent for Zone 1-2 recovery and flexibility. Combine yoga with brisk walking or cycling for complete fitness.',
+    faq_q7:'What is the Karvonen formula?',
+    faq_a7:'<strong>Target HR = Resting HR + (Max HR − Resting HR) × Intensity %</strong>. More accurate than 220−age because it accounts for individual resting HR. This is the standard for ACSM/NHS/CSEP/ESSA guidelines.',
+    faq_q8:'Is it safe to exercise in Zone 5?',
+    faq_a8:'Zone 5 (90–100% max HR) is very intense — only for <strong>short bursts (30s–2min)</strong>. Beginners, people over 50, and anyone with heart conditions should avoid it. Get medical clearance. <strong>Indians with diabetes, hypertension, or family history of heart disease</strong> should consult a cardiologist before Zone 5 training.',
+    disc_title:'Medical Disclaimer',
+    disc_1:'This heart rate zones calculator is for <strong>educational and informational purposes only</strong>. Predicted maximum heart rate formulas (Karvonen, 220-age, Tanaka, Nes, Gulati) provide estimates — actual max HR can vary by <strong>±10-12 bpm</strong> for most people. The most accurate method is a supervised lab test (treadmill or cycle ergometer).',
+    disc_2:'This tool is <strong>not a substitute</strong> for professional medical advice, cardiac stress testing, or diagnosis of any cardiovascular condition. If you have heart disease, hypertension, arrhythmias, or are on beta-blockers or other heart-rate-altering medications, consult your <strong>cardiologist</strong> before starting any exercise program.',
+    disc_3:'<strong>Stop exercising immediately</strong> if you experience chest pain, severe shortness of breath, dizziness, fainting, or an irregular heartbeat. Call emergency services (India: 112, US: 911, UK: 999) if symptoms persist.',
+    // Zones (short)
+    z1_name:'Zone 1 · Very Light', z1_desc:'Recovery & Warm-Up', z1_dur:'5-10 min warm-up', z1_talk:'Full conversation, very easy',
+    z2_name:'Zone 2 · Light', z2_desc:'Aerobic Base', z2_dur:'30-60 min steady state', z2_talk:'Full conversation, comfortable',
+    z3_name:'Zone 3 · Moderate', z3_desc:'Aerobic Endurance', z3_dur:'20-40 min', z3_talk:'Short sentences, breathing harder',
+    z4_name:'Zone 4 · Hard', z4_desc:'Lactate Threshold', z4_dur:'3-8 min intervals', z4_talk:'A few words at a time',
+    z5_name:'Zone 5 · Maximum', z5_desc:'Anaerobic Peak', z5_dur:'30s-2 min intervals', z5_talk:'Cannot talk, gasping',
+    based_on:'Based on', guidelines:'guidelines',
+    hrr_label:'Heart Rate Reserve (HRR)', std_label:'Standard calculation (220 − age)',
+    goal_fat_desc:'<strong>Fat Loss:</strong> 30–45 min in Zone 2 (4–5 days/week) + 1–2 HIIT sessions in Zone 4. Pair with 300–500 kcal daily deficit.',
+    goal_cardio_desc:'<strong>Cardio Endurance:</strong> 40–60 min in Zone 2 + Zone 3 intervals.',
+    goal_perf_desc:'<strong>Performance:</strong> HIIT in Zones 4–5 with 1:2 or 1:3 work-rest ratio. Limit to 2–3 sessions/week.',
+    goal_gen_desc:'<strong>General Health:</strong>',
+    med_bb_alert:'Beta blocker alert:',
+    med_bb_short:'Your medication lowers heart rate by 15–30 bpm.',
+    heat_short:'In Indian summers, HR naturally increases by 5–15 bpm at the same workload.',
+    years_short:'yrs'
+  },
+  hi: {
+    nav_home:'होम', nav_hr:'हृदय गति', nav_cal:'कैलोरी',
+    lbl_guidelines:'दिशानिर्देश:',
+    c_in:'🇮🇳 भारत (ICMR-NIN 2024)', c_us:'🇺🇸 संयुक्त राज्य (ACSM)', c_uk:'🇬🇧 यूनाइटेड किंगडम (NHS)', c_ca:'🇨🇦 कनाडा (CSEP)', c_au:'🇦🇺 ऑस्ट्रेलिया (ESSA)',
+    auth_note:'ACSM दिशानिर्देशों पर आधारित',
+    hero_title:'❤️ हृदय गति ज़ोन कैलकुलेटर',
+    hero_subtitle:'Karvonen सूत्र से 5 व्यक्तिगत प्रशिक्षण ज़ोन। भारत (ICMR-NIN 2024) + अंतर्राष्ट्रीय दिशानिर्देश, Talk Test, RPE, दवा चेतावनी और गर्मी समायोजन शामिल।',
+    hero_note:'Karvonen सूत्र · HRR विधि · लिंग-विशिष्ट',
+    privacy_text:'सभी गणनाएँ आपके ब्राउज़र में चलती हैं। डेटा कभी आपका डिवाइस नहीं छोड़ता।',
+    sec_profile:'आपकी प्रोफ़ाइल', sec_zones:'आपके प्रशिक्षण ज़ोन',
+    m_karvonen:'Karvonen (सटीक)', m_standard:'मानक (220−आयु)',
+    lbl_age:'आयु', lbl_rest:'विश्राम हृदय गति (bpm)', rest_hint:'सामान्य: 60–100 bpm। एथलीट: 40–60 bpm। सुबह मापें।',
+    lbl_gender:'लिंग', g_male:'पुरुष', g_female:'महिला',
+    lbl_fitness:'फिटनेस स्तर', f_beginner:'शुरुआती (0–6 महीने)', f_inter:'मध्यम (6म–2 वर्ष)', f_adv:'उन्नत (2+ वर्ष)', f_athlete:'एथलीट / एलीट',
+    lbl_goal:'मुख्य लक्ष्य', goal_fat:'🔥 वसा हानि / वजन घटाना', goal_cardio:'🏃 हृदय सहनशक्ति', goal_perf:'⚡ प्रदर्शन / गति', goal_gen:'🌟 सामान्य स्वास्थ्य और फिटनेस',
+    lbl_meds:'HR को प्रभावित करने वाली दवाएँ', med_none:'कोई नहीं / लागू नहीं', med_bb:'बीटा ब्लॉकर्स (मेटोप्रोलोल, एटेनोलोल आदि)', med_ccb:'कैल्शियम चैनल ब्लॉकर्स', med_other:'अन्य HR-प्रभावित दवा',
+    lbl_manual:'ज्ञात अधिकतम HR (वैकल्पिक)', manual_hint:'यदि आपने अधिकतम HR परीक्षण किया है, तो सीधे दर्ज करें।',
+    btn_calc:'मेरे ज़ोन कैलकुलेट करें', btn_reset:'रीसेट', btn_export:'निर्यात', btn_share:'शेयर',
+    max_hr_label:'अधिकतम हृदय गति (bpm)',
+    med_warning:'⚠️ <strong>बीटा ब्लॉकर अलर्ट:</strong> आपकी दवा हृदय गति को 15–30 bpm कम कर देती है। नीचे दिए ज़ोन <strong>कम सटीक</strong> होंगे। ज़ोन संख्याओं में +20 bpm जोड़ें या Talk Test/RPE का उपयोग करें।',
+    heat_note:'☀️ <strong>भारत गर्मी/नमी:</strong> भारतीय गर्मियों (अप्रैल–जून) में HR समान कार्यभार पर 5–15 bpm बढ़ जाता है। सुबह 5–7 बजे प्रशिक्षण करें, हाइड्रेटेड रहें, और RPE का उपयोग करें।',
+    talk_title:'🗣️ Talk Test', talk_body:'<strong>ज़ोन 2:</strong> पूरी बातचीत<br><strong>ज़ोन 3:</strong> छोटे वाक्य<br><strong>ज़ोन 4:</strong> कुछ शब्द<br><strong>ज़ोन 5:</strong> बात नहीं कर सकते',
+    rpe_title:'📊 RPE स्केल (1-10)', rpe_body:'<strong>ज़ोन 2:</strong> RPE 3-4 (आसान)<br><strong>ज़ोन 3:</strong> RPE 5-6 (मध्यम)<br><strong>ज़ोन 4:</strong> RPE 7-8 (कठिन)<br><strong>ज़ोन 5:</strong> RPE 9-10 (अधिकतम)',
+    ai_title:'हृदय गति AI कोच', ai_online:'ऑनलाइन',
+    ai_welcome:'<strong>नमस्ते! 👋</strong><br>मैं आपका हृदय गति AI कोच हूँ — भारतीय (ICMR) और अंतर्राष्ट्रीय (ACSM/NHS) दिशानिर्देशों पर प्रशिक्षित। वसा हानि, योग ज़ोन, बीटा ब्लॉकर, गर्मी प्रशिक्षण या HIIT के बारे में पूछें।',
+    ai_disc:'⚠️ केवल शैक्षिक। यदि आपको हृदय रोग है तो हृदय रोग विशेषज्ञ से परामर्श करें।',
+    hist_title:'इतिहास', btn_clear:'साफ़ करें', no_hist:'अभी तक कोई गणना नहीं।',
+    footer_tag:'मुफ़्त हृदय गति प्रशिक्षण उपकरण', footer_privacy:'गोपनीयता', footer_terms:'शर्तें', footer_report:'समस्या रिपोर्ट करें',
+    footer_note:'केवल शैक्षिक · हृदय रोग विशेषज्ञ से परामर्श करें · बीटा ब्लॉकर HR ज़ोन बदलते हैं',
+    faq_title:'अक्सर पूछे जाने वाले प्रश्न',
+    faq_q1:'भारतीयों के लिए सबसे अच्छा हृदय गति सूत्र कौनसा है?',
+    faq_a1:'भारतीयों के लिए, पुराने 220−आयु के बजाय <strong>Tanaka</strong> (208 − 0.7 × आयु) या <strong>Nes</strong> (211 − 0.64 × आयु) का उपयोग करें। भारतीय महिलाएं <strong>Gulati सूत्र</strong> (206 − 0.88 × आयु) का उपयोग करें। यदि आप क्षेत्र या लैब परीक्षण कर सकते हैं, तो वह सबसे सटीक है। 220−आयु ±10–12 bpm तक गलत हो सकता है।',
+    faq_q2:'बीटा ब्लॉकर हृदय गति ज़ोन को कैसे प्रभावित करते हैं?',
+    faq_a2:'<strong>बीटा ब्लॉकर्स (मेटोप्रोलोल, एटेनोलोल, प्रोप्रानोलोल, बिसोप्रोलोल)</strong> विश्राम और अधिकतम HR को <strong>15–30 bpm</strong> कम कर देते हैं। मानक सूत्र आपके ज़ोन को गंभीर रूप से कम आँकेंगे। गणना किए गए ज़ोन में +20–30 bpm जोड़ें या <strong>RPE और Talk Test</strong> का उपयोग करें। लाखों भारतीय उच्च रक्तचाप के लिए बीटा ब्लॉकर्स लेते हैं — यह जानना महत्वपूर्ण है।',
+    faq_q3:'भारतीयों के लिए ICMR शारीरिक गतिविधि दिशानिर्देश क्या हैं?',
+    faq_a3:'<strong>ICMR-NIN 2024 रोज़ 60 मिनट मध्यम-तीव्रता गतिविधि की सिफारिश करता है</strong> (ACSM के 30 मिनट × 5 दिन से अधिक)। इसमें योग (सूर्य नमस्कार), तेज़ चलना, साइकिलिंग, घरेलू गतिविधियाँ शामिल हैं। वजन घटाने और मधुमेह की रोकथाम के लिए 60–90 मिनट/दिन आदर्श है। भारत में मधुमेह और हृदय रोग दरें अधिक हैं — दैनिक गतिविधि महत्वपूर्ण है।',
+    faq_q4:'भारतीय गर्मियों में मेरी हृदय गति अधिक क्यों है?',
+    faq_a4:'गर्म/नम भारतीय मौसम में, HR समान कार्यभार पर स्वाभाविक रूप से <strong>5–15 bpm</strong> बढ़ जाता है क्योंकि शरीर को खुद को ठंडा करने के लिए अधिक मेहनत करनी पड़ती है (कार्डियक ड्रिफ्ट)। सुबह (5–7 बजे) या शाम को प्रशिक्षण करें, हाइड्रेटेड रहें, और अत्यधिक गर्मी में गणना किए गए ज़ोन को न धकेलें — RPE का उपयोग करें।',
+    faq_q5:'Talk Test क्या है?',
+    faq_a5:'<strong>Talk Test</strong> हृदय गति मॉनिटर के बिना अपना ज़ोन पहचानने का व्यावहारिक तरीका है। <strong>ज़ोन 2:</strong> पूरी बातचीत। <strong>ज़ोन 3:</strong> छोटे वाक्य। <strong>ज़ोन 4:</strong> कुछ शब्द। <strong>ज़ोन 5:</strong> बात नहीं कर सकते। विशेष रूप से उपयोगी यदि दवाओं, गर्मी, या डिवाइस सटीकता के कारण HR अविश्वसनीय है।',
+    faq_q6:'योग / सूर्य नमस्कार हृदय गति ज़ोन में कैसे फिट होता है?',
+    faq_a6:'अधिकांश योग (हठ, अयंगर) <strong>ज़ोन 1-2</strong> है। तेज़ गति से सूर्य नमस्कार <strong>ज़ोन 2-3</strong> है। पावर योग या विन्यासा फ्लो <strong>ज़ोन 3</strong> हो सकता है। पारंपरिक हठ योग ज़ोन 1-2 रिकवरी और लचीलेपन के लिए उत्कृष्ट है। पूर्ण फिटनेस के लिए योग को तेज़ चलने या साइकिलिंग के साथ जोड़ें।',
+    faq_q7:'Karvonen सूत्र क्या है?',
+    faq_a7:'<strong>लक्ष्य HR = विश्राम HR + (अधिकतम HR − विश्राम HR) × तीव्रता %</strong>। 220−आयु से अधिक सटीक क्योंकि यह व्यक्तिगत विश्राम HR को ध्यान में रखता है। यह ACSM/NHS/CSEP/ESSA दिशानिर्देशों के लिए मानक है।',
+    faq_q8:'क्या ज़ोन 5 में व्यायाम करना सुरक्षित है?',
+    faq_a8:'ज़ोन 5 (90–100% अधिकतम HR) बहुत तीव्र है — केवल <strong>छोटे विस्फोट (30s–2min)</strong> के लिए। शुरुआती, 50 से अधिक लोग, और हृदय रोग वाले लोग इसे टालें। चिकित्सीय मंजूरी लें। <strong>मधुमेह, उच्च रक्तचाप, या हृदय रोग के पारिवारिक इतिहास वाले भारतीयों</strong> को ज़ोन 5 प्रशिक्षण से पहले हृदय रोग विशेषज्ञ से परामर्श करना चाहिए।',
+    disc_title:'चिकित्सीय अस्वीकरण',
+    disc_1:'यह हृदय गति ज़ोन कैलकुलेटर <strong>केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए</strong> है। अनुमानित अधिकतम हृदय गति सूत्र (Karvonen, 220-आयु, Tanaka, Nes, Gulati) अनुमान प्रदान करते हैं — वास्तविक अधिकतम HR अधिकांश लोगों के लिए <strong>±10-12 bpm</strong> तक भिन्न हो सकता है। सबसे सटीक विधि पर्यवेक्षित लैब परीक्षण है।',
+    disc_2:'यह उपकरण पेशेवर चिकित्सीय सलाह, हृदय तनाव परीक्षण, या किसी भी हृदय-वाहिका स्थिति के निदान का <strong>विकल्प नहीं</strong> है। यदि आपको हृदय रोग, उच्च रक्तचाप, अतालता है, या आप बीटा-ब्लॉकर्स या अन्य हृदय-गति-परिवर्तनशील दवाओं पर हैं, तो किसी भी व्यायाम कार्यक्रम से पहले अपने <strong>हृदय रोग विशेषज्ञ</strong> से परामर्श करें।',
+    disc_3:'यदि आपको सीने में दर्द, गंभीर सांस की तकलीफ, चक्कर, बेहोशी, या अनियमित धड़कन का अनुभव हो, तो <strong>तुरंत व्यायाम रोक दें</strong>। यदि लक्षण बने रहें तो आपातकालीन सेवाओं को कॉल करें (भारत: 112, US: 911, UK: 999)।',
+    z1_name:'ज़ोन 1 · बहुत हल्का', z1_desc:'रिकवरी और वार्म-अप', z1_dur:'5-10 मिनट वार्म-अप', z1_talk:'पूरी बातचीत, बहुत आसान',
+    z2_name:'ज़ोन 2 · हल्का', z2_desc:'एरोबिक बेस', z2_dur:'30-60 मिनट स्थिर', z2_talk:'पूरी बातचीत, आरामदायक',
+    z3_name:'ज़ोन 3 · मध्यम', z3_desc:'एरोबिक सहनशक्ति', z3_dur:'20-40 मिनट', z3_talk:'छोटे वाक्य, अधिक सांस',
+    z4_name:'ज़ोन 4 · कठिन', z4_desc:'लैक्टेट थ्रेशोल्ड', z4_dur:'3-8 मिनट अंतराल', z4_talk:'कुछ शब्द एक बार में',
+    z5_name:'ज़ोन 5 · अधिकतम', z5_desc:'एनारोबिक शिखर', z5_dur:'30s-2 मिनट अंतराल', z5_talk:'बात नहीं कर सकते, हाँफना',
+    based_on:'आधारित', guidelines:'दिशानिर्देश',
+    hrr_label:'हृदय गति आरक्षित (HRR)', std_label:'मानक गणना (220 − आयु)',
+    goal_fat_desc:'<strong>वसा हानि:</strong> ज़ोन 2 में 30–45 मिनट (4–5 दिन/सप्ताह) + ज़ोन 4 में 1–2 HIIT सत्र। 300–500 kcal दैनिक घाटे के साथ जोड़ें।',
+    goal_cardio_desc:'<strong>हृदय सहनशक्ति:</strong> ज़ोन 2 + ज़ोन 3 अंतराल में 40–60 मिनट।',
+    goal_perf_desc:'<strong>प्रदर्शन:</strong> ज़ोन 4–5 में HIIT 1:2 या 1:3 कार्य-विश्राम अनुपात के साथ। 2–3 सत्र/सप्ताह तक सीमित रखें।',
+    goal_gen_desc:'<strong>सामान्य स्वास्थ्य:</strong>',
+    med_bb_alert:'बीटा ब्लॉकर अलर्ट:',
+    med_bb_short:'आपकी दवा हृदय गति को 15–30 bpm कम कर देती है।',
+    heat_short:'भारतीय गर्मियों में, HR समान कार्यभार पर 5–15 bpm बढ़ जाता है।',
+    years_short:'वर्ष'
+  },
+  bn: {
+    nav_home:'হোম', nav_hr:'হার্ট রেট', nav_cal:'ক্যালরি',
+    lbl_guidelines:'নির্দেশিকা:',
+    c_in:'🇮🇳 ভারত (ICMR-NIN 2024)', c_us:'🇺🇸 যুক্তরাষ্ট্র (ACSM)', c_uk:'🇬🇧 যুক্তরাজ্য (NHS)', c_ca:'🇨🇦 কানাডা (CSEP)', c_au:'🇦🇺 অস্ট্রেলিয়া (ESSA)',
+    auth_note:'ACSM নির্দেশিকার উপর ভিত্তি করে',
+    hero_title:'❤️ হার্ট রেট জোন ক্যালকুলেটর',
+    hero_subtitle:'Karvonen সূত্র ব্যবহার করে 5টি ব্যক্তিগতকৃত প্রশিক্ষণ জোন। ভারত (ICMR-NIN 2024) + আন্তর্জাতিক নির্দেশিকা, Talk Test, RPE, ওষুধ সতর্কতা এবং তাপ সমন্বয় অন্তর্ভুক্ত।',
+    hero_note:'Karvonen সূত্র · HRR পদ্ধতি · লিঙ্গ-নির্দিষ্ট',
+    privacy_text:'সব গণনা আপনার ব্রাউজারে চলে। ডেটা কখনও আপনার ডিভাইস ছেড়ে যায় না।',
+    sec_profile:'আপনার প্রোফাইল', sec_zones:'আপনার প্রশিক্ষণ জোন',
+    m_karvonen:'Karvonen (সঠিক)', m_standard:'স্ট্যান্ডার্ড (220−বয়স)',
+    lbl_age:'বয়স', lbl_rest:'বিশ্রাম হার্ট রেট (bpm)', rest_hint:'স্বাভাবিক: 60–100 bpm। ক্রীড়াবিদ: 40–60 bpm। সকালে মাপুন।',
+    lbl_gender:'লিঙ্গ', g_male:'পুরুষ', g_female:'মহিলা',
+    lbl_fitness:'ফিটনেস স্তর', f_beginner:'শুরুর দিকে (0–6 মাস)', f_inter:'মধ্যম (6ম–2 বছর)', f_adv:'উন্নত (2+ বছর)', f_athlete:'ক্রীড়াবিদ / এলিট',
+    lbl_goal:'প্রধান লক্ষ্য', goal_fat:'🔥 চর্বি হ্রাস / ওজন হ্রাস', goal_cardio:'🏃 কার্ডিওভাসকুলার সহনশীলতা', goal_perf:'⚡ কর্মক্ষমতা / গতি', goal_gen:'🌟 সাধারণ স্বাস্থ্য ও ফিটনেস',
+    lbl_meds:'HR প্রভাবিত ওষুধ', med_none:'কোনটিই নয় / প্রযোজ্য নয়', med_bb:'বিটা ব্লকার (মেটোপ্রোলল, অ্যাটেনোলল ইত্যাদি)', med_ccb:'ক্যালসিয়াম চ্যানেল ব্লকার', med_other:'অন্যান্য HR-প্রভাবিত ওষুধ',
+    lbl_manual:'জ্ঞাত সর্বোচ্চ HR (ঐচ্ছিক)', manual_hint:'যদি আপনি সর্বোচ্চ HR পরীক্ষা করেছেন, সরাসরি লিখুন।',
+    btn_calc:'আমার জোন গণনা করুন', btn_reset:'রিসেট', btn_export:'রপ্তানি', btn_share:'শেয়ার',
+    max_hr_label:'সর্বোচ্চ হার্ট রেট (bpm)',
+    med_warning:'⚠️ <strong>বিটা ব্লকার সতর্কতা:</strong> আপনার ওষুধ হার্ট রেট 15–30 bpm কমায়। নিচের জোনগুলো <strong>কম সঠিক</strong> হবে। জোন সংখ্যায় +20 bpm যোগ করুন বা Talk Test/RPE ব্যবহার করুন।',
+    heat_note:'☀️ <strong>ভারতের গরম/আর্দ্রতা:</strong> ভারতীয় গ্রীষ্মে (এপ্রিল–জুন), HR একই কাজের চাপে 5–15 bpm বাড়ে। ভোর 5–7 টায় প্রশিক্ষণ করুন, হাইড্রেটেড থাকুন এবং RPE ব্যবহার করুন।',
+    talk_title:'🗣️ Talk Test', talk_body:'<strong>জোন 2:</strong> পূর্ণ কথোপকথন<br><strong>জোন 3:</strong> ছোট বাক্য<br><strong>জোন 4:</strong> কয়েকটি শব্দ<br><strong>জোন 5:</strong> কথা বলতে পারবেন না',
+    rpe_title:'📊 RPE স্কেল (1-10)', rpe_body:'<strong>জোন 2:</strong> RPE 3-4 (সহজ)<br><strong>জোন 3:</strong> RPE 5-6 (মধ্যম)<br><strong>জোন 4:</strong> RPE 7-8 (কঠিন)<br><strong>জোন 5:</strong> RPE 9-10 (সর্বোচ্চ)',
+    ai_title:'হার্ট রেট AI কোচ', ai_online:'অনলাইন',
+    ai_welcome:'<strong>নমস্কার! 👋</strong><br>আমি আপনার হার্ট রেট AI কোচ — ভারতীয় (ICMR) এবং আন্তর্জাতিক (ACSM/NHS) নির্দেশিকায় প্রশিক্ষিত। চর্বি হ্রাস, যোগ জোন, বিটা ব্লকার, গরম প্রশিক্ষণ বা HIIT সম্পর্কে জিজ্ঞাসা করুন।',
+    ai_disc:'⚠️ শুধুমাত্র শিক্ষামূলক। আপনার হার্টের রোগ থাকলে কার্ডিওলজিস্টের সাথে পরামর্শ করুন।',
+    hist_title:'ইতিহাস', btn_clear:'মুছুন', no_hist:'এখনও কোনো গণনা নেই।',
+    footer_tag:'বিনামূল্যে হার্ট রেট প্রশিক্ষণ টুল', footer_privacy:'গোপনীয়তা', footer_terms:'শর্তাবলী', footer_report:'সমস্যা রিপোর্ট',
+    footer_note:'শুধুমাত্র শিক্ষামূলক · কার্ডিওলজিস্টের সাথে পরামর্শ করুন · বিটা ব্লকার HR জোন পরিবর্তন করে',
+    faq_title:'সাধারণ প্রশ্নোত্তর',
+    faq_q1:'ভারতীয়দের জন্য সেরা হার্ট রেট সূত্র কোনটি?',
+    faq_a1:'ভারতীয়দের জন্য পুরানো 220−বয়সের বদলে <strong>Tanaka</strong> (208 − 0.7 × বয়স) বা <strong>Nes</strong> (211 − 0.64 × বয়স) ব্যবহার করুন। ভারতীয় মহিলারা <strong>Gulati সূত্র</strong> (206 − 0.88 × বয়স) ব্যবহার করুন। ফিল্ড বা ল্যাব পরীক্ষা সবচেয়ে সঠিক। 220−বয়স ±10–12 bpm পর্যন্ত ভুল হতে পারে।',
+    faq_q2:'বিটা ব্লকার হার্ট রেট জোনকে কীভাবে প্রভাবিত করে?',
+    faq_a2:'<strong>বিটা ব্লকার (মেটোপ্রোলল, অ্যাটেনোলল, প্রোপ্রানোলল, বিসোপ্রোলল)</strong> বিশ্রাম এবং সর্বোচ্চ HR <strong>15–30 bpm</strong> কমায়। স্ট্যান্ডার্ড সূত্র আপনার জোনকে 심하게 কম অনুমান করবে। গণনাকৃত জোনে +20–30 bpm যোগ করুন বা <strong>RPE এবং Talk Test</strong> ব্যবহার করুন। লক্ষ লক্ষ ভারতীয় উচ্চ রক্তচাপের জন্য বিটা ব্লকার নেন — এটি জানা গুরুত্বপূর্ণ।',
+    faq_q3:'ভারতীয়দের জন্য ICMR শারীরিক কার্যকলাপ নির্দেশিকা কী?',
+    faq_a3:'<strong>ICMR-NIN 2024 প্রতিদিন 60 মিনিট মধ্যম-তীব্রতা কার্যকলাপ সুপারিশ করে</strong> (ACSM এর 30 মিনিট × 5 দিনের চেয়ে বেশি)। যোগ (সূর্য নমস্কার), দ্রুত হাঁটা, সাইক্লিং, গৃহস্থালী কাজ অন্তর্ভুক্ত। ওজন হ্রাস এবং ডায়াবেটিস প্রতিরোধের জন্য 60–90 মিনিট/দিন আদর্শ। ভারতে ডায়াবেটিস ও হৃদরোগের হার বেশি — দৈনিক কার্যকলাপ গুরুত্বপূর্ণ।',
+    faq_q4:'ভারতীয় গ্রীষ্মে আমার হার্ট রেট বেশি কেন?',
+    faq_a4:'গরম/আর্দ্র ভারতীয় আবহাওয়ায়, HR একই কাজের চাপে স্বাভাবিকভাবে <strong>5–15 bpm</strong> বাড়ে কারণ শরীরকে ঠান্ডা করতে বেশি পরিশ্রম করতে হয় (কার্ডিয়াক ড্রিফট)। ভোর (5–7 AM) বা সন্ধ্যায় প্রশিক্ষণ করুন, হাইড্রেটেড থাকুন, এবং চরম গরমে গণনাকৃত জোন ঠেলবেন না — RPE ব্যবহার করুন।',
+    faq_q5:'Talk Test কী?',
+    faq_a5:'<strong>Talk Test</strong> হার্ট রেট মনিটর ছাড়াই জোন শনাক্ত করার ব্যবহারিক উপায়। <strong>জোন 2:</strong> পূর্ণ কথোপকথন। <strong>জোন 3:</strong> ছোট বাক্য। <strong>জোন 4:</strong> কয়েকটি শব্দ। <strong>জোন 5:</strong> কথা বলতে পারবেন না। ওষুধ, গরম বা ডিভাইসের নির্ভুলতার কারণে HR অবিশ্বস্ত হলে বিশেষভাবে উপযোগী।',
+    faq_q6:'যোগ / সূর্য নমস্কার হার্ট রেট জোনে কীভাবে ফিট করে?',
+    faq_a6:'বেশিরভাগ যোগ (হঠ, আইয়েঙ্গার) <strong>জোন 1-2</strong>। দ্রুত গতিতে সূর্য নমস্কার <strong>জোন 2-3</strong>। পাওয়ার যোগ বা বিন্যাসা ফ্লো <strong>জোন 3</strong> হতে পারে। ঐতিহ্যবাহী হঠ যোগ জোন 1-2 পুনরুদ্ধার এবং নমনীয়তার জন্য চমৎকার। সম্পূর্ণ ফিটনেসের জন্য যোগকে দ্রুত হাঁটা বা সাইক্লিংয়ের সাথে মেলান।',
+    faq_q7:'Karvonen সূত্র কী?',
+    faq_a7:'<strong>লক্ষ্য HR = বিশ্রাম HR + (সর্বোচ্চ HR − বিশ্রাম HR) × তীব্রতা %</strong>। 220−বয়সের চেয়ে বেশি সঠিক কারণ এটি ব্যক্তিগত বিশ্রাম HR বিবেচনা করে। এটি ACSM/NHS/CSEP/ESSA নির্দেশিকার মানক।',
+    faq_q8:'জোন 5 এ ব্যায়াম করা কি নিরাপদ?',
+    faq_a8:'জোন 5 (90–100% সর্বোচ্চ HR) অত্যন্ত তীব্র — শুধুমাত্র <strong>সংক্ষিপ্ত বিস্ফোরণ (30s–2min)</strong> এর জন্য। শিক্ষানবিশ, 50+ বয়সী এবং হৃদরোগীদের এড়িয়ে চলা উচিত। চিকিৎসা ছাড়পত্র নিন। <strong>ডায়াবেটিস, উচ্চ রক্তচাপ বা হৃদরোগের পারিবারিক ইতিহাস সহ ভারতীয়রা</strong> জোন 5 প্রশিক্ষণের আগে কার্ডিওলজিস্টের সাথে পরামর্শ করুন।',
+    disc_title:'চিকিৎসা দাবিত্যাগ',
+    disc_1:'এই হার্ট রেট জোন ক্যালকুলেটর <strong>শুধুমাত্র শিক্ষামূলক এবং তথ্যমূলক উদ্দেশ্যে</strong>। পূর্বাভাসিত সর্বোচ্চ হার্ট রেট সূত্র (Karvonen, 220-বয়স, Tanaka, Nes, Gulati) অনুমান দেয় — প্রকৃত সর্বোচ্চ HR বেশিরভাগ মানুষের জন্য <strong>±10-12 bpm</strong> পর্যন্ত পরিবর্তিত হতে পারে। সবচেয়ে সঠিক পদ্ধতি তত্ত্বাবধানে ল্যাব পরীক্ষা।',
+    disc_2:'এই টুল পেশাদার চিকিৎসা পরামর্শ, কার্ডিয়াক স্ট্রেস টেস্টিং বা কোনো কার্ডিওভাসকুলার অবস্থার রোগ নির্ণয়ের <strong>বিকল্প নয়</strong>। আপনার হৃদরোগ, উচ্চ রক্তচাপ, অ্যারিদমিয়া থাকলে বা আপনি বিটা-ব্লকার বা অন্যান্য হার্ট-রেট-পরিবর্তনকারী ওষুধে থাকলে, কোনো ব্যায়াম প্রোগ্রাম শুরু করার আগে আপনার <strong>কার্ডিওলজিস্ট</strong> এর সাথে পরামর্শ করুন।',
+    disc_3:'বুকে ব্যথা, তীব্র শ্বাসকষ্ট, মাথা ঘোরা, অজ্ঞান হওয়া বা অনিয়মিত হৃদস্পন্দন অনুভব করলে <strong>অবিলম্বে ব্যায়াম বন্ধ করুন</strong>। উপসর্গ চলতে থাকলে ইমার্জেন্সি সার্ভিসে কল করুন (ভারত: 112, US: 911, UK: 999)।',
+    z1_name:'জোন 1 · খুব হালকা', z1_desc:'পুনরুদ্ধার ও ওয়ার্ম-আপ', z1_dur:'5-10 মিনিট ওয়ার্ম-আপ', z1_talk:'পূর্ণ কথোপকথন, খুব সহজ',
+    z2_name:'জোন 2 · হালকা', z2_desc:'এরোবিক বেস', z2_dur:'30-60 মিনিট স্থির', z2_talk:'পূর্ণ কথোপকথন, আরামদায়ক',
+    z3_name:'জোন 3 · মধ্যম', z3_desc:'এরোবিক সহনশীলতা', z3_dur:'20-40 মিনিট', z3_talk:'ছোট বাক্য, বেশি শ্বাস',
+    z4_name:'জোন 4 · কঠিন', z4_desc:'ল্যাকটেট থ্রেশহোল্ড', z4_dur:'3-8 মিনিট বিরতি', z4_talk:'একবারে কয়েকটি শব্দ',
+    z5_name:'জোন 5 · সর্বোচ্চ', z5_desc:'অ্যানেরোবিক শিখর', z5_dur:'30s-2 মিনিট বিরতি', z5_talk:'কথা বলতে পারবেন না, হাঁপাচ্ছেন',
+    based_on:'ভিত্তি', guidelines:'নির্দেশিকা',
+    hrr_label:'হার্ট রেট রিজার্ভ (HRR)', std_label:'স্ট্যান্ডার্ড গণনা (220 − বয়স)',
+    goal_fat_desc:'<strong>চর্বি হ্রাস:</strong> জোন 2 এ 30–45 মিনিট (4–5 দিন/সপ্তাহ) + জোন 4 এ 1–2 HIIT সেশন। 300–500 kcal দৈনিক ঘাটতি সহ।',
+    goal_cardio_desc:'<strong>কার্ডিও সহনশীলতা:</strong> জোন 2 + জোন 3 বিরতিতে 40–60 মিনিট।',
+    goal_perf_desc:'<strong>কর্মক্ষমতা:</strong> জোন 4–5 এ HIIT 1:2 বা 1:3 কাজ-বিশ্রাম অনুপাত সহ। 2–3 সেশন/সপ্তাহ সীমিত রাখুন।',
+    goal_gen_desc:'<strong>সাধারণ স্বাস্থ্য:</strong>',
+    med_bb_alert:'বিটা ব্লকার সতর্কতা:',
+    med_bb_short:'আপনার ওষুধ হার্ট রেট 15–30 bpm কমায়।',
+    heat_short:'ভারতীয় গ্রীষ্মে, HR একই কাজের চাপে 5–15 bpm বাড়ে।',
+    years_short:'বছর'
+  },
+  ta: {
+    nav_home:'முகப்பு', nav_hr:'இதயத் துடிப்பு', nav_cal:'கலோரிகள்',
+    lbl_guidelines:'வழிகாட்டுதல்கள்:',
+    c_in:'🇮🇳 இந்தியா (ICMR-NIN 2024)', c_us:'🇺🇸 அமெரிக்கா (ACSM)', c_uk:'🇬🇧 UK (NHS)', c_ca:'🇨🇦 கனடா (CSEP)', c_au:'🇦🇺 ஆஸ்திரேலியா (ESSA)',
+    auth_note:'ACSM வழிகாட்டுதல்களின் அடிப்படையில்',
+    hero_title:'❤️ இதயத் துடிப்பு மண்டல கால்குலேட்டர்',
+    hero_subtitle:'Karvonen சூத்திரத்தைப் பயன்படுத்தி 5 தனிப்பயன் பயிற்சி மண்டலங்கள். இந்தியா (ICMR-NIN 2024) + சர்வதேச வழிகாட்டுதல்கள், Talk Test, RPE, மருந்து எச்சரிக்கைகள் மற்றும் வெப்ப சரிசெய்தல்.',
+    hero_note:'Karvonen சூத்திரம் · HRR முறை · பாலினம்-குறிப்பிட்ட',
+    privacy_text:'அனைத்து கணக்கீடுகளும் உங்கள் உலாவியில் இயங்குகின்றன. தரவு உங்கள் சாதனத்தை விட்டு வெளியேறாது.',
+    sec_profile:'உங்கள் சுயவிவரம்', sec_zones:'உங்கள் பயிற்சி மண்டலங்கள்',
+    m_karvonen:'Karvonen (துல்லியம்)', m_standard:'நிலையானது (220−வயது)',
+    lbl_age:'வயது', lbl_rest:'ஓய்வு இதயத் துடிப்பு (bpm)', rest_hint:'சாதாரணம்: 60–100 bpm. விளையாட்டு வீரர்கள்: 40–60 bpm. காலையில் அளவிடவும்.',
+    lbl_gender:'பாலினம்', g_male:'ஆண்', g_female:'பெண்',
+    lbl_fitness:'உடற்தகுதி நிலை', f_beginner:'தொடக்கம் (0–6 மாதங்கள்)', f_inter:'இடைநிலை (6ம–2 ஆண்டுகள்)', f_adv:'மேம்பட்டது (2+ ஆண்டுகள்)', f_athlete:'விளையாட்டு வீரர் / எலைட்',
+    lbl_goal:'முதன்மை இலக்கு', goal_fat:'🔥 கொழுப்பு இழப்பு / எடை இழப்பு', goal_cardio:'🏃 இதய சகிப்புத்தன்மை', goal_perf:'⚡ செயல்திறன் / வேகம்', goal_gen:'🌟 பொது ஆரோக்கியம் & உடற்தகுதி',
+    lbl_meds:'HR ஐ பாதிக்கும் மருந்துகள்', med_none:'எதுவுமில்லை / பொருந்தாது', med_bb:'பீட்டா பிளாக்கர்கள் (மெட்டோப்ரோலோல், அட்டெனோலோல் போன்றவை)', med_ccb:'கால்சியம் சேனல் பிளாக்கர்கள்', med_other:'மற்ற HR-பாதிக்கும் மருந்து',
+    lbl_manual:'அறியப்பட்ட அதிகபட்ச HR (விருப்பம்)', manual_hint:'நீங்கள் அதிகபட்ச HR சோதனை செய்திருந்தால், நேரடியாக உள்ளிடவும்.',
+    btn_calc:'என் மண்டலங்களைக் கணக்கிடுங்கள்', btn_reset:'மீட்டமை', btn_export:'ஏற்றுமதி', btn_share:'பகிர்',
+    max_hr_label:'அதிகபட்ச இதயத் துடிப்பு (bpm)',
+    med_warning:'⚠️ <strong>பீட்டா பிளாக்கர் எச்சரிக்கை:</strong> உங்கள் மருந்து இதயத் துடிப்பை 15–30 bpm குறைக்கிறது. கீழே உள்ள மண்டலங்கள் <strong>குறைவாகத் துல்லியமாக</strong> இருக்கும். மண்டல எண்களில் +20 bpm சேர்க்கவும் அல்லது Talk Test/RPE ஐப் பயன்படுத்தவும்.',
+    heat_note:'☀️ <strong>இந்திய வெப்பம்/ஈரப்பதம்:</strong> இந்திய கோடைகாலத்தில் (ஏப்ரல்–ஜூன்), HR அதே வேலையில் 5–15 bpm அதிகரிக்கிறது. அதிகாலை 5–7 மணிக்கு பயிற்சி செய்யுங்கள், நீரேற்றமாக இருங்கள், RPE ஐப் பயன்படுத்தவும்.',
+    talk_title:'🗣️ Talk Test', talk_body:'<strong>மண்டலம் 2:</strong> முழு உரையாடல்<br><strong>மண்டலம் 3:</strong> குறுகிய வாக்கியங்கள்<br><strong>மண்டலம் 4:</strong> சில வார்த்தைகள்<br><strong>மண்டலம் 5:</strong> பேச முடியாது',
+    rpe_title:'📊 RPE அளவு (1-10)', rpe_body:'<strong>மண்டலம் 2:</strong> RPE 3-4 (எளிது)<br><strong>மண்டலம் 3:</strong> RPE 5-6 (மிதமானது)<br><strong>மண்டலம் 4:</strong> RPE 7-8 (கடினம்)<br><strong>மண்டலம் 5:</strong> RPE 9-10 (அதிகபட்சம்)',
+    ai_title:'இதயத் துடிப்பு AI பயிற்சியாளர்', ai_online:'ஆன்லைன்',
+    ai_welcome:'<strong>வணக்கம்! 👋</strong><br>நான் உங்கள் இதயத் துடிப்பு AI பயிற்சியாளர் — இந்திய (ICMR) மற்றும் சர்வதேச (ACSM/NHS) வழிகாட்டுதல்களில் பயிற்சி பெற்றவர். கொழுப்பு இழப்பு, யோகா மண்டலங்கள், பீட்டா பிளாக்கர்கள், வெப்பப் பயிற்சி அல்லது HIIT பற்றி கேளுங்கள்.',
+    ai_disc:'⚠️ கல்வி நோக்கத்திற்கு மட்டும். இதய நோய் இருந்தால் இதய நிபுணரை அணுகவும்.',
+    hist_title:'வரலாறு', btn_clear:'அழி', no_hist:'இன்னும் கணக்கீடுகள் இல்லை.',
+    footer_tag:'இலவச இதயத் துடிப்பு பயிற்சி கருவி', footer_privacy:'தனியுரிமை', footer_terms:'விதிமுறைகள்', footer_report:'சிக்கலைப் புகாரளிக்கவும்',
+    footer_note:'கல்வி மட்டும் · இதய நிபுணரை அணுகவும் · பீட்டா பிளாக்கர்கள் HR மண்டலங்களை மாற்றுகின்றன',
+    faq_title:'அடிக்கடி கேட்கப்படும் கேள்விகள்',
+    faq_q1:'இந்தியர்களுக்கு சிறந்த இதயத் துடிப்பு சூத்திரம் எது?',
+    faq_a1:'இந்தியர்களுக்கு, பழைய 220−வயதுக்கு பதிலாக <strong>Tanaka</strong> (208 − 0.7 × வயது) அல்லது <strong>Nes</strong> (211 − 0.64 × வயது) பயன்படுத்தவும். இந்திய பெண்கள் <strong>Gulati சூத்திரம்</strong> (206 − 0.88 × வயது) பயன்படுத்தவும். கள அல்லது ஆய்வக சோதனை மிகவும் துல்லியமானது. 220−வயது ±10–12 bpm வரை தவறாக இருக்கலாம்.',
+    faq_q2:'பீட்டா பிளாக்கர்கள் இதயத் துடிப்பு மண்டலங்களை எவ்வாறு பாதிக்கின்றன?',
+    faq_a2:'<strong>பீட்டா பிளாக்கர்கள் (மெட்டோப்ரோலோல், அட்டெனோலோல், ப்ரோப்ரானோலோல், பிஸோப்ரோலோல்)</strong> ஓய்வு மற்றும் அதிகபட்ச HR ஐ <strong>15–30 bpm</strong> குறைக்கின்றன. நிலையான சூத்திரங்கள் உங்கள் மண்டலங்களை 심மாக குறைவாக மதிப்பிடும். கணக்கிடப்பட்ட மண்டலங்களில் +20–30 bpm சேர்க்கவும் அல்லது <strong>RPE மற்றும் Talk Test</strong> பயன்படுத்தவும். லட்சக்கணக்கான இந்தியர்கள் உயர் இரத்த அழுத்தத்திற்கு பீட்டா பிளாக்கர்கள் எடுக்கிறார்கள் — இதை அறிவது முக்கியம்.',
+    faq_q3:'இந்தியர்களுக்கான ICMR உடல் செயல்பாடு வழிகாட்டுதல்கள் என்ன?',
+    faq_a3:'<strong>ICMR-NIN 2024 தினமும் 60 நிமிடம் மிதமான-தீவிரம் உடல் செயல்பாட்டை பரிந்துரைக்கிறது</strong> (ACSM இன் 30 நிமிடம் × 5 நாட்களை விட அதிகம்). யோகா (சூரிய நமஸ்காரம்), விரைவாக நடப்பது, சைக்கிள் ஓட்டுதல், வீட்டு வேலைகள் அடங்கும். எடை இழப்பு மற்றும் நீரிழிவு தடுப்புக்கு 60–90 நிமிடம்/நாள் சிறந்தது. இந்தியாவில் நீரிழிவு மற்றும் இதய நோய் விகிதங்கள் அதிகம் — தினசரி செயல்பாடு முக்கியம்.',
+    faq_q4:'இந்திய கோடையில் என் இதயத் துடிப்பு அதிகமாக இருப்பது ஏன்?',
+    faq_a4:'சூடான/ஈரப்பதமான இந்திய வானிலையில், HR அதே வேலையில் இயற்கையாகவே <strong>5–15 bpm</strong> அதிகரிக்கிறது, ஏனெனில் உடல் தன்னை குளிர்விக்க கடினமாக உழைக்க வேண்டும் (கார்டியாக் டிரிஃப்ட்). அதிகாலை (5–7 AM) அல்லது மாலையில் பயிற்சி செய்யுங்கள், நீரேற்றமாக இருங்கள், தீவிர வெப்பத்தில் கணக்கிடப்பட்ட மண்டலங்களை தள்ள வேண்டாம் — RPE பயன்படுத்தவும்.',
+    faq_q5:'Talk Test என்றால் என்ன?',
+    faq_a5:'<strong>Talk Test</strong> இதயத் துடிப்பு மானிட்டர் இல்லாமல் உங்கள் மண்டலத்தை அடையாளம் காண்பதற்கான நடைமுறை வழி. <strong>மண்டலம் 2:</strong> முழு உரையாடல். <strong>மண்டலம் 3:</strong> குறுகிய வாக்கியங்கள். <strong>மண்டலம் 4:</strong> சில வார்த்தைகள். <strong>மண்டலம் 5:</strong> பேச முடியாது. மருந்துகள், வெப்பம் அல்லது சாதனத்தின் துல்லியம் காரணமாக HR நம்பகத்தன்மையற்றதாக இருந்தால் குறிப்பாக பயனுள்ளது.',
+    faq_q6:'யோகா / சூரிய நமஸ்காரம் இதயத் துடிப்பு மண்டலங்களில் எவ்வாறு பொருந்துகிறது?',
+    faq_a6:'பெரும்பாலான யோகா (ஹதா, அய்யங்கார்) <strong>மண்டலம் 1-2</strong>. விரைவான வேகத்தில் சூரிய நமஸ்காரம் <strong>மண்டலம் 2-3</strong>. பவர் யோகா அல்லது வின்யாசா ஃப்ளோ <strong>மண்டலம் 3</strong> ஆக இருக்கலாம். பாரம்பரிய ஹதா யோகா மண்டலம் 1-2 மீட்பு மற்றும் நெகிழ்வுத்தன்மைக்கு சிறந்தது. முழுமையான உடற்தகுதிக்கு யோகாவை விரைவாக நடப்பது அல்லது சைக்கிள் ஓட்டுதலுடன் இணைக்கவும்.',
+    faq_q7:'Karvonen சூத்திரம் என்ன?',
+    faq_a7:'<strong>இலக்கு HR = ஓய்வு HR + (அதிகபட்ச HR − ஓய்வு HR) × தீவிரம் %</strong>. 220−வயதை விட துல்லியமானது, ஏனெனில் இது தனிப்பட்ட ஓய்வு HR ஐ கணக்கில் எடுத்துக்கொள்கிறது. இது ACSM/NHS/CSEP/ESSA வழிகாட்டுதல்களுக்கான தரநிலை.',
+    faq_q8:'மண்டலம் 5 இல் உடற்பயிற்சி செய்வது பாதுகாப்பானதா?',
+    faq_a8:'மண்டலம் 5 (90–100% அதிகபட்ச HR) மிகவும் தீவிரமானது — <strong>குறுகிய வெடிப்புகளுக்கு மட்டும் (30s–2min)</strong>. தொடக்கநிலையாளர்கள், 50 வயதுக்கு மேற்பட்டவர்கள் மற்றும் இதய நோய் உள்ளவர்கள் தவிர்க்க வேண்டும். மருத்துவ அனுமதி பெறவும். <strong>நீரிழிவு, உயர் இரத்த அழுத்தம் அல்லது இதய நோய் குடும்ப வரலாறு உள்ள இந்தியர்கள்</strong> மண்டலம் 5 பயிற்சிக்கு முன் இதய நிபுணரை அணுக வேண்டும்.',
+    disc_title:'மருத்துவ மறுப்பு',
+    disc_1:'இந்த இதயத் துடிப்பு மண்டல கால்குலேட்டர் <strong>கல்வி மற்றும் தகவல் நோக்கங்களுக்கு மட்டுமே</strong>. கணிக்கப்பட்ட அதிகபட்ச இதயத் துடிப்பு சூத்திரங்கள் (Karvonen, 220-வயது, Tanaka, Nes, Gulati) மதிப்பீடுகளை வழங்குகின்றன — உண்மையான அதிகபட்ச HR பெரும்பாலான மக்களுக்கு <strong>±10-12 bpm</strong> வரை மாறலாம். மிகவும் துல்லியமான முறை மேற்பார்வையிடப்பட்ட ஆய்வக சோதனை.',
+    disc_2:'இந்தக் கருவி தொழில்முறை மருத்துவ ஆலோசனை, இதய அழுத்த சோதனை அல்லது எந்த இதய நாள நிலையின் நோய் கண்டறிதலுக்கும் <strong>மாற்றாக அல்ல</strong>. உங்களுக்கு இதய நோய், உயர் இரத்த அழுத்தம், அரித்மியா இருந்தால் அல்லது நீங்கள் பீட்டா-பிளாக்கர்கள் அல்லது பிற இதய-துடிப்பு-மாற்றும் மருந்துகளில் இருந்தால், எந்த உடற்பயிற்சி திட்டத்தையும் தொடங்குவதற்கு முன் உங்கள் <strong>இதய நிபுணரை</strong> அணுகவும்.',
+    disc_3:'மார்பு வலி, கடுமையான மூச்சுத் திணறல், தலைச்சுற்றல், மயக்கம் அல்லது ஒழுங்கற்ற இதயத் துடிப்பு ஏற்பட்டால் <strong>உடனடியாக உடற்பயிற்சியை நிறுத்தவும்</strong>. அறிகுறிகள் தொடர்ந்தால் அவசர சேவைகளை அழைக்கவும் (இந்தியா: 112, US: 911, UK: 999).',
+    z1_name:'மண்டலம் 1 · மிக இலகு', z1_desc:'மீட்பு & வார்ம்-அப்', z1_dur:'5-10 நிமிடம் வார்ம்-அப்', z1_talk:'முழு உரையாடல், மிக எளிது',
+    z2_name:'மண்டலம் 2 · இலகு', z2_desc:'ஏரோபிக் அடிப்படை', z2_dur:'30-60 நிமிடம் நிலையானது', z2_talk:'முழு உரையாடல், வசதியாக',
+    z3_name:'மண்டலம் 3 · மிதமானது', z3_desc:'ஏரோபிக் சகிப்புத்தன்மை', z3_dur:'20-40 நிமிடம்', z3_talk:'குறுகிய வாக்கியங்கள், அதிக மூச்சு',
+    z4_name:'மண்டலம் 4 · கடினம்', z4_desc:'லாக்டேட் நிலை', z4_dur:'3-8 நிமிடம் இடைவெளிகள்', z4_talk:'ஒரு நேரத்தில் சில வார்த்தைகள்',
+    z5_name:'மண்டலம் 5 · அதிகபட்சம்', z5_desc:'அனேரோபிக் உச்சம்', z5_dur:'30s-2 நிமிடம் இடைவெளிகள்', z5_talk:'பேச முடியாது, மூச்சிரைக்கும்',
+    based_on:'அடிப்படையில்', guidelines:'வழிகாட்டுதல்கள்',
+    hrr_label:'இதயத் துடிப்பு இருப்பு (HRR)', std_label:'நிலையான கணக்கீடு (220 − வயது)',
+    goal_fat_desc:'<strong>கொழுப்பு இழப்பு:</strong> மண்டலம் 2 இல் 30–45 நிமிடம் (4–5 நாட்கள்/வாரம்) + மண்டலம் 4 இல் 1–2 HIIT அமர்வுகள். 300–500 kcal தினசரி பற்றாக்குறையுடன் இணைக்கவும்.',
+    goal_cardio_desc:'<strong>இதய சகிப்புத்தன்மை:</strong> மண்டலம் 2 + மண்டலம் 3 இடைவெளிகளில் 40–60 நிமிடம்.',
+    goal_perf_desc:'<strong>செயல்திறன்:</strong> மண்டலம் 4–5 இல் HIIT 1:2 அல்லது 1:3 வேலை-ஓய்வு விகிதத்துடன். வாரம் 2–3 அமர்வுகளுக்கு மட்டும்.',
+    goal_gen_desc:'<strong>பொது ஆரோக்கியம்:</strong>',
+    med_bb_alert:'பீட்டா பிளாக்கர் எச்சரிக்கை:',
+    med_bb_short:'உங்கள் மருந்து இதயத் துடிப்பை 15–30 bpm குறைக்கிறது.',
+    heat_short:'இந்திய கோடையில், HR அதே வேலையில் 5–15 bpm அதிகரிக்கிறது.',
+    years_short:'ஆண்டுகள்'
+  },
+  te: {
+    nav_home:'హోమ్', nav_hr:'హార్ట్ రేట్', nav_cal:'కేలరీలు',
+    lbl_guidelines:'మార్గదర్శకాలు:',
+    c_in:'🇮🇳 భారతదేశం (ICMR-NIN 2024)', c_us:'🇺🇸 యునైటెడ్ స్టేట్స్ (ACSM)', c_uk:'🇬🇧 యునైటెడ్ కింగ్‌డమ్ (NHS)', c_ca:'🇨🇦 కెనడా (CSEP)', c_au:'🇦🇺 ఆస్ట్రేలియా (ESSA)',
+    auth_note:'ACSM మార్గదర్శకాల ఆధారంగా',
+    hero_title:'❤️ హార్ట్ రేట్ జోన్స్ కాలిక్యులేటర్',
+    hero_subtitle:'Karvonen సూత్రాన్ని ఉపయోగించి 5 వ్యక్తిగతీకరించిన శిక్షణ జోన్‌లు. భారతదేశం (ICMR-NIN 2024) + అంతర్జాతీయ మార్గదర్శకాలు, Talk Test, RPE, మందుల హెచ్చరికలు మరియు వేడి సర్దుబాటు.',
+    hero_note:'Karvonen సూత్రం · HRR పద్ధతి · లింగ-నిర్దిష్ట',
+    privacy_text:'అన్ని గణనలు మీ బ్రౌజర్‌లో నడుస్తాయి. డేటా మీ పరికరాన్ని ఎప్పుడూ వదిలిపోదు.',
+    sec_profile:'మీ ప్రొఫైల్', sec_zones:'మీ శిక్షణ జోన్‌లు',
+    m_karvonen:'Karvonen (ఖచ్చితమైనది)', m_standard:'ప్రామాణికం (220−వయస్సు)',
+    lbl_age:'వయస్సు', lbl_rest:'విశ్రాంత హార్ట్ రేట్ (bpm)', rest_hint:'సాధారణం: 60–100 bpm. అథ్లెట్లు: 40–60 bpm. ఉదయం కొలవండి.',
+    lbl_gender:'లింగం', g_male:'పురుషుడు', g_female:'స్త్రీ',
+    lbl_fitness:'ఫిట్‌నెస్ స్థాయి', f_beginner:'ప్రారంభకుడు (0–6 నెలలు)', f_inter:'మధ్యస్థం (6నె–2 సం)', f_adv:'అధునాతన (2+ సం)', f_athlete:'అథ్లెట్ / ఎలైట్',
+    lbl_goal:'ప్రధాన లక్ష్యం', goal_fat:'🔥 కొవ్వు నష్టం / బరువు తగ్గింపు', goal_cardio:'🏃 హృదయ సహనశక్తి', goal_perf:'⚡ పనితీరు / వేగం', goal_gen:'🌟 సాధారణ ఆరోగ్యం & ఫిట్‌నెస్',
+    lbl_meds:'HR ను ప్రభావితం చేసే మందులు', med_none:'ఏదీ కాదు / వర్తించదు', med_bb:'బీటా బ్లాకర్లు (మెటోప్రోలోల్, అటెనోలోల్ మొదలైనవి)', med_ccb:'కాల్షియం ఛానెల్ బ్లాకర్లు', med_other:'ఇతర HR-ప్రభావిత మందు',
+    lbl_manual:'తెలిసిన గరిష్ట HR (ఐచ్ఛికం)', manual_hint:'మీరు గరిష్ట HR పరీక్ష చేసి ఉంటే, నేరుగా నమోదు చేయండి.',
+    btn_calc:'నా జోన్‌లను లెక్కించండి', btn_reset:'రీసెట్', btn_export:'ఎగుమతి', btn_share:'షేర్',
+    max_hr_label:'గరిష్ట హృదయ స్పందన (bpm)',
+    med_warning:'⚠️ <strong>బీటా బ్లాకర్ హెచ్చరిక:</strong> మీ మందు హృదయ స్పందనను 15–30 bpm తగ్గిస్తుంది. క్రింది జోన్‌లు <strong>తక్కువ ఖచ్చితమైనవి</strong> అవుతాయి. జోన్ సంఖ్యలకు +20 bpm జోడించండి లేదా Talk Test/RPE ఉపయోగించండి.',
+    heat_note:'☀️ <strong>భారత వేడి/తేమ:</strong> భారత వేసవిలో (ఏప్రిల్–జూన్), HR అదే పనిలో 5–15 bpm పెరుగుతుంది. ఉదయం 5–7 గంటలకు శిక్షణ పొందండి, హైడ్రేటెడ్‌గా ఉండండి మరియు RPE ఉపయోగించండి.',
+    talk_title:'🗣️ Talk Test', talk_body:'<strong>జోన్ 2:</strong> పూర్తి సంభాషణ<br><strong>జోన్ 3:</strong> చిన్న వాక్యాలు<br><strong>జోన్ 4:</strong> కొన్ని పదాలు<br><strong>జోన్ 5:</strong> మాట్లాడలేరు',
+    rpe_title:'📊 RPE స్కేల్ (1-10)', rpe_body:'<strong>జోన్ 2:</strong> RPE 3-4 (సులభం)<br><strong>జోన్ 3:</strong> RPE 5-6 (మితం)<br><strong>జోన్ 4:</strong> RPE 7-8 (కష్టం)<br><strong>జోన్ 5:</strong> RPE 9-10 (గరిష్టం)',
+    ai_title:'హార్ట్ రేట్ AI కోచ్', ai_online:'ఆన్‌లైన్',
+    ai_welcome:'<strong>నమస్కారం! 👋</strong><br>నేను మీ హార్ట్ రేట్ AI కోచ్ — భారతీయ (ICMR) మరియు అంతర్జాతీయ (ACSM/NHS) మార్గదర్శకాలపై శిక్షణ పొందాను. కొవ్వు నష్టం, యోగా జోన్‌లు, బీటా బ్లాకర్లు, వేడి శిక్షణ లేదా HIIT గురించి అడగండి.',
+    ai_disc:'⚠️ విద్యా ప్రయోజనాల కోసం మాత్రమే. మీకు హృదయ సమస్య ఉంటే కార్డియాలజిస్ట్‌ను సంప్రదించండి.',
+    hist_title:'చరిత్ర', btn_clear:'తొలగించు', no_hist:'ఇంకా లెక్కలు లేవు.',
+    footer_tag:'ఉచిత హార్ట్ రేట్ శిక్షణ సాధనం', footer_privacy:'గోప్యత', footer_terms:'నిబంధనలు', footer_report:'సమస్యను నివేదించండి',
+    footer_note:'విద్యా మాత్రమే · కార్డియాలజిస్ట్‌ను సంప్రదించండి · బీటా బ్లాకర్లు HR జోన్‌లను మారుస్తాయి',
+    faq_title:'తరచుగా అడిగే ప్రశ్నలు',
+    faq_q1:'భారతీయులకు ఉత్తమ హృదయ స్పందన సూత్రం ఏది?',
+    faq_a1:'భారతీయులకు, పాత 220−వయస్సు కంటే <strong>Tanaka</strong> (208 − 0.7 × వయస్సు) లేదా <strong>Nes</strong> (211 − 0.64 × వయస్సు) ఉపయోగించండి. భారతీయ మహిళలు <strong>Gulati సూత్రం</strong> (206 − 0.88 × వయస్సు) ఉపయోగించాలి. ఫీల్డ్ లేదా ల్యాబ్ పరీక్ష చేయగలిగితే అది అత్యంత ఖచ్చితమైనది. 220−వయస్సు ±10–12 bpm వరకు తప్పుగా ఉండవచ్చు.',
+    faq_q2:'బీటా బ్లాకర్లు హృదయ స్పందన జోన్‌లను ఎలా ప్రభావితం చేస్తాయి?',
+    faq_a2:'<strong>బీటా బ్లాకర్లు (మెటోప్రోలోల్, అటెనోలోల్, ప్రోప్రానోలోల్, బిసోప్రోలోల్)</strong> విశ్రాంత మరియు గరిష్ట HR ను <strong>15–30 bpm</strong> తగ్గిస్తాయి. ప్రామాణిక సూత్రాలు మీ జోన్‌లను తీవ్రంగా తక్కువగా అంచనా వేస్తాయి. లెక్కించిన జోన్‌లకు +20–30 bpm జోడించండి లేదా <strong>RPE మరియు Talk Test</strong> ఉపయోగించండి. లక్షలాది భారతీయులు అధిక రక్తపోటు కోసం బీటా బ్లాకర్లు తీసుకుంటారు — ఇది తెలుసుకోవడం కీలకం.',
+    faq_q3:'భారతీయులకు ICMR శారీరక కార్యకలాప మార్గదర్శకాలు ఏమిటి?',
+    faq_a3:'<strong>ICMR-NIN 2024 రోజుకు 60 నిమిషాల మితమైన-తీవ్రత కార్యకలాపాన్ని సిఫార్సు చేస్తుంది</strong> (ACSM యొక్క 30 నిమిషాలు × 5 రోజుల కంటే ఎక్కువ). యోగా (సూర్య నమస్కారం), వేగంగా నడవడం, సైక్లింగ్, ఇంటి పనులు ఉన్నాయి. బరువు తగ్గింపు మరియు డయాబెటిస్ నివారణకు 60–90 నిమిషాలు/రోజు ఆదర్శం. భారతదేశంలో డయాబెటిస్ మరియు హృదయ వ్యాధి రేట్లు ఎక్కువ — రోజువారీ కార్యకలాపం కీలకం.',
+    faq_q4:'భారత వేసవిలో నా హృదయ స్పందన ఎక్కువ ఎందుకు?',
+    faq_a4:'వేడి/తేమ భారత వాతావరణంలో, HR అదే పనిలో సహజంగా <strong>5–15 bpm</strong> పెరుగుతుంది, ఎందుకంటే శరీరం తనను చల్లబరచుకోవడానికి కష్టపడాలి (కార్డియాక్ డ్రిఫ్ట్). ఉదయం (5–7 AM) లేదా సాయంత్రం శిక్షణ పొందండి, హైడ్రేటెడ్‌గా ఉండండి మరియు తీవ్ర వేడిలో లెక్కించిన జోన్‌లను నెట్టవద్దు — RPE ఉపయోగించండి.',
+    faq_q5:'Talk Test అంటే ఏమిటి?',
+    faq_a5:'<strong>Talk Test</strong> హృదయ స్పందన మానిటర్ లేకుండా మీ జోన్‌ను గుర్తించడానికి ఆచరణాత్మక మార్గం. <strong>జోన్ 2:</strong> పూర్తి సంభాషణ. <strong>జోన్ 3:</strong> చిన్న వాక్యాలు. <strong>జోన్ 4:</strong> కొన్ని పదాలు. <strong>జోన్ 5:</strong> మాట్లాడలేరు. మందులు, వేడి లేదా పరికర ఖచ్చితత్వం కారణంగా HR నమ్మదగనిది అయితే ప్రత్యేకంగా ఉపయోగకరం.',
+    faq_q6:'యోగా / సూర్య నమస్కారం హృదయ స్పందన జోన్‌లలో ఎలా సరిపోతుంది?',
+    faq_a6:'చాలా యోగా (హఠ, అయ్యంగార్) <strong>జోన్ 1-2</strong>. వేగవంతమైన సూర్య నమస్కారం <strong>జోన్ 2-3</strong>. పవర్ యోగా లేదా విన్యాస ఫ్లో <strong>జోన్ 3</strong> కావచ్చు. సాంప్రదాయ హఠ యోగా జోన్ 1-2 రికవరీ మరియు సౌలభ్యతకు అద్భుతం. పూర్తి ఫిట్‌నెస్ కోసం యోగాను వేగంగా నడవడం లేదా సైక్లింగ్‌తో కలపండి.',
+    faq_q7:'Karvonen సూత్రం ఏమిటి?',
+    faq_a7:'<strong>లక్ష్య HR = విశ్రాంత HR + (గరిష్ట HR − విశ్రాంత HR) × తీవ్రత %</strong>. 220−వయస్సు కంటే ఖచ్చితమైనది ఎందుకంటే ఇది వ్యక్తిగత విశ్రాంత HR ను పరిగణిస్తుంది. ఇది ACSM/NHS/CSEP/ESSA మార్గదర్శకాలకు ప్రమాణం.',
+    faq_q8:'జోన్ 5 లో వ్యాయామం చేయడం సురక్షితమా?',
+    faq_a8:'జోన్ 5 (90–100% గరిష్ట HR) చాలా తీవ్రమైనది — <strong>చిన్న పెట్టుబడులకు మాత్రమే (30s–2min)</strong>. ప్రారంభకులు, 50 ఏళ్లకు పైబడిన వారు మరియు హృదయ సమస్యలు ఉన్నవారు దీనిని నివారించాలి. వైద్య అనుమతి పొందండి. <strong>డయాబెటిస్, అధిక రక్తపోటు లేదా హృదయ వ్యాధి కుటుంబ చరిత్ర ఉన్న భారతీయులు</strong> జోన్ 5 శిక్షణకు ముందు కార్డియాలజిస్ట్‌ను సంప్రదించాలి.',
+    disc_title:'వైద్య నిరాకరణ',
+    disc_1:'ఈ హృదయ స్పందన జోన్ కాలిక్యులేటర్ <strong>విద్యా మరియు సమాచార ప్రయోజనాల కోసం మాత్రమే</strong>. అంచనా వేయబడిన గరిష్ట హృదయ స్పందన సూత్రాలు (Karvonen, 220-వయస్సు, Tanaka, Nes, Gulati) అంచనాలను అందిస్తాయి — వాస్తవ గరిష్ట HR చాలా మందికి <strong>±10-12 bpm</strong> వరకు మారవచ్చు. అత్యంత ఖచ్చితమైన పద్ధతి పర్యవేక్షణలో ల్యాబ్ పరీక్ష.',
+    disc_2:'ఈ సాధనం వృత్తిపరమైన వైద్య సలహా, కార్డియాక్ స్ట్రెస్ టెస్టింగ్ లేదా ఏదైనా కార్డియోవాస్కులర్ పరిస్థితి నిర్ధారణకు <strong>ప్రత్యామ్నాయం కాదు</strong>. మీకు హృదయ వ్యాధి, అధిక రక్తపోటు, అరిథ్మియా ఉంటే లేదా మీరు బీటా-బ్లాకర్లు లేదా ఇతర హృదయ-స్పందన-మార్పు మందులపై ఉంటే, ఏదైనా వ్యాయామ కార్యక్రమాన్ని ప్రారంభించే ముందు మీ <strong>కార్డియాలజిస్ట్</strong>ను సంప్రదించండి.',
+    disc_3:'ఛాతీ నొప్పి, తీవ్రమైన శ్వాస ఆడకపోవడం, తల తిరగడం, స్పృహ కోల్పోవడం లేదా అస్థిర హృదయ స్పందన అనుభవిస్తే <strong>వెంటనే వ్యాయామాన్ని ఆపండి</strong>. లక్షణాలు కొనసాగితే అత్యవసర సేవలకు కాల్ చేయండి (భారతదేశం: 112, US: 911, UK: 999).',
+    z1_name:'జోన్ 1 · చాలా తేలిక', z1_desc:'రికవరీ & వార్మ్-అప్', z1_dur:'5-10 నిమిషాల వార్మ్-అప్', z1_talk:'పూర్తి సంభాషణ, చాలా సులభం',
+    z2_name:'జోన్ 2 · తేలిక', z2_desc:'ఏరోబిక్ బేస్', z2_dur:'30-60 నిమిషాల స్థిరం', z2_talk:'పూర్తి సంభాషణ, సౌకర్యవంతం',
+    z3_name:'జోన్ 3 · మితం', z3_desc:'ఏరోబిక్ సహనశక్తి', z3_dur:'20-40 నిమిషాలు', z3_talk:'చిన్న వాక్యాలు, ఎక్కువ శ్వాస',
+    z4_name:'జోన్ 4 · కష్టం', z4_desc:'లాక్టేట్ థ్రెషోల్డ్', z4_dur:'3-8 నిమిషాల విరామాలు', z4_talk:'ఒకసారి కొన్ని పదాలు',
+    z5_name:'జోన్ 5 · గరిష్టం', z5_desc:'అనేరోబిక్ శిఖరం', z5_dur:'30s-2 నిమిషాల విరామాలు', z5_talk:'మాట్లాడలేరు, ఆయాసం',
+    based_on:'ఆధారంగా', guidelines:'మార్గదర్శకాలు',
+    hrr_label:'హృదయ స్పందన రిజర్వ్ (HRR)', std_label:'ప్రామాణిక గణన (220 − వయస్సు)',
+    goal_fat_desc:'<strong>కొవ్వు నష్టం:</strong> జోన్ 2 లో 30–45 నిమిషాలు (4–5 రోజులు/వారం) + జోన్ 4 లో 1–2 HIIT సెషన్లు. 300–500 kcal రోజువారీ లోటుతో కలపండి.',
+    goal_cardio_desc:'<strong>హృదయ సహనశక్తి:</strong> జోన్ 2 + జోన్ 3 విరామాలలో 40–60 నిమిషాలు.',
+    goal_perf_desc:'<strong>పనితీరు:</strong> జోన్ 4–5 లో HIIT 1:2 లేదా 1:3 పని-విశ్రాంతి నిష్పత్తితో. వారానికి 2–3 సెషన్లకు పరిమితం చేయండి.',
+    goal_gen_desc:'<strong>సాధారణ ఆరోగ్యం:</strong>',
+    med_bb_alert:'బీటా బ్లాకర్ హెచ్చరిక:',
+    med_bb_short:'మీ మందు హృదయ స్పందనను 15–30 bpm తగ్గిస్తుంది.',
+    heat_short:'భారత వేసవిలో, HR అదే పనిలో 5–15 bpm పెరుగుతుంది.',
+    years_short:'సంవత్సరాలు'
+  }
+};
+
+function applyTranslations(lang) {
+  var t = I18N[lang] || I18N.en;
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+}
+
+/* ==============================================
+   THEME
    ============================================== */
 function initTheme() {
-  var s = localStorage.getItem('hc_theme') || 'light';
+  var s = localStorage.getItem('hc_theme') || localStorage.getItem('healthcalc_theme') || 'light';
   document.body.classList.toggle('dark', s === 'dark');
   document.getElementById('themeIcon').className = s === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
 }
@@ -637,48 +985,74 @@ function toggleTheme() {
   var isDark = document.body.classList.contains('dark');
   var newTheme = isDark ? 'light' : 'dark';
   localStorage.setItem('hc_theme', newTheme);
+  localStorage.setItem('healthcalc_theme', newTheme);
   document.body.classList.toggle('dark', !isDark);
   document.getElementById('themeIcon').className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
 }
 document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
 initTheme();
 
+/* ==============================================
+   LANGUAGE
+   ============================================== */
 function setLanguage(lang) {
+  if (['en','hi','bn','ta','te'].indexOf(lang) === -1) lang = 'en';
   currentLang = lang;
   document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
-  document.body.classList.toggle('lang-hi', lang === 'hi');
+  document.body.classList.remove('lang-hi','lang-bn','lang-ta','lang-te');
+  if (lang !== 'en') document.body.classList.add('lang-' + lang);
+  document.documentElement.lang = lang;
   localStorage.setItem('hr_lang', lang);
+
+  if (window.HealthCalc && typeof HealthCalc.setLanguage === 'function') {
+    HealthCalc.setLanguage(lang);
+  } else {
+    localStorage.setItem('hc_lang_v1', lang);
+  }
+
+  applyTranslations(lang);
+
+  // Re-render dynamic parts
+  if (hrData) calculateZones();
+  renderHistory();
+  updateWelcome();
+  updateAuthorityNote();
 }
-if (localStorage.getItem('hr_lang') === 'hi') setLanguage('hi');
+
+function updateWelcome() {
+  var t = I18N[currentLang] || I18N.en;
+  var w = document.getElementById('aiWelcome');
+  if (w && !document.getElementById('aiChatMessages').querySelector('.ai-message-user')) {
+    w.innerHTML = t.ai_welcome;
+  }
+}
+
+function updateAuthorityNote() {
+  var t = I18N[currentLang] || I18N.en;
+  var cd = countryData[currentCountry];
+  document.getElementById('healthAuthorityNote').innerHTML = '<i class="fas fa-shield-halved"></i> ' + t.auth_note.replace('ACSM', cd.authority);
+}
 
 /* ==============================================
-   COUNTRY SET (with skipSync)
+   COUNTRY SYNC
    ============================================== */
 function setCountry(c, skipSync) {
   currentCountry = c;
   document.getElementById('countrySelect').value = c;
   localStorage.setItem('hr_country', c);
-  var cd = countryData[c];
-  document.getElementById('healthAuthorityNote').innerHTML = '<i class="fas fa-shield-halved"></i> Based on ' + cd.authority + ' guidelines';
-  // Show/hide India heat note
+  updateAuthorityNote();
   document.getElementById('indiaHeatNote').style.display = (c === 'in') ? 'block' : 'none';
 
-  // Sync with global widget (only when user manually changes)
-  if (!skipSync && window.HealthCalc) {
+  if (!skipSync && window.HealthCalc && typeof HealthCalc.setRegion === 'function') {
     HealthCalc.setRegion(countryToHealthCalc(c));
   }
-
   calculateZones();
 }
 
-// User explicitly changes country → save + sync widget
 document.getElementById('countrySelect').addEventListener('change', function(e){ setCountry(e.target.value); });
 
-/* ==============================================
-   WIDGET SYNC LISTENER
-   ============================================== */
 window.addEventListener('healthcalc:prefsChanged', function(e) {
-  if (e.detail.guideline) {
+  if (e.detail && e.detail.guideline) {
     var targetCountry = healthCalcToCountry(e.detail.guideline);
     if (targetCountry !== currentCountry && !localStorage.getItem('hr_country')) {
       setCountry(targetCountry, true);
@@ -687,14 +1061,14 @@ window.addEventListener('healthcalc:prefsChanged', function(e) {
 });
 
 /* ==============================================
-   ZONES CONFIG
+   ZONES CONFIG (multi-lang)
    ============================================== */
-var zones = [
-  { name: 'Zone 1 · Very Light', desc: 'Recovery & Warm-Up', percent: [0.50, 0.60], color: '#94a3b8', duration: '5-10 min warm-up', talk: 'Full conversation, very easy' },
-  { name: 'Zone 2 · Light', desc: 'Aerobic Base', percent: [0.60, 0.70], color: '#4ade80', duration: '30-60 min steady state', talk: 'Full conversation, comfortable' },
-  { name: 'Zone 3 · Moderate', desc: 'Aerobic Endurance', percent: [0.70, 0.80], color: '#fbbf24', duration: '20-40 min', talk: 'Short sentences, breathing harder' },
-  { name: 'Zone 4 · Hard', desc: 'Lactate Threshold', percent: [0.80, 0.90], color: '#f97316', duration: '3-8 min intervals', talk: 'A few words at a time' },
-  { name: 'Zone 5 · Maximum', desc: 'Anaerobic Peak', percent: [0.90, 1.00], color: '#ef4444', duration: '30s-2 min intervals', talk: 'Cannot talk, gasping' }
+var ZONES = [
+  { key: 1, percent: [0.50, 0.60], color: '#94a3b8' },
+  { key: 2, percent: [0.60, 0.70], color: '#4ade80' },
+  { key: 3, percent: [0.70, 0.80], color: '#fbbf24' },
+  { key: 4, percent: [0.80, 0.90], color: '#f97316' },
+  { key: 5, percent: [0.90, 1.00], color: '#ef4444' }
 ];
 
 /* ==============================================
@@ -705,7 +1079,6 @@ function calculateMaxHR() {
   if (manualHR && manualHR > 100 && manualHR < 230) {
     return { value: manualHR, formula: 'Manual (user tested)', isManual: true };
   }
-
   var age = parseInt(document.getElementById('age').value);
   var fitnessLevel = document.getElementById('fitness').value;
   var isFemale = document.getElementById('gender').value === 'female';
@@ -713,7 +1086,6 @@ function calculateMaxHR() {
   if (!useKarvonen) {
     return { value: Math.round(220 - age), formula: 'Standard 220−age', isManual: false };
   }
-
   if (isFemale && (fitnessLevel === 'intermediate' || fitnessLevel === 'advanced')) {
     return { value: Math.round(206 - (0.88 * age)), formula: 'Gulati (women-specific)', isManual: false };
   }
@@ -733,6 +1105,8 @@ function calculateMaxHR() {
    MAIN CALCULATION
    ============================================== */
 function calculateZones() {
+  var t = I18N[currentLang] || I18N.en;
+
   document.getElementById('ageValue').textContent = document.getElementById('age').value;
   document.getElementById('restingValue').textContent = document.getElementById('restingHr').value;
 
@@ -745,19 +1119,14 @@ function calculateZones() {
   document.getElementById('maxHr').textContent = maxHr;
   document.getElementById('formulaLabel').textContent = maxResult.formula;
   document.getElementById('reserveLabel').textContent = useKarvonen
-    ? '❤️ Heart Rate Reserve (HRR): ' + reserve + ' bpm'
-    : '📊 Standard calculation (220 − age)';
+    ? '❤️ ' + t.hrr_label + ': ' + reserve + ' bpm'
+    : '📊 ' + t.std_label;
 
-  var medWarn = document.getElementById('medicationWarning');
-  if (medication === 'beta_blocker') {
-    medWarn.style.display = 'block';
-  } else {
-    medWarn.style.display = 'none';
-  }
+  document.getElementById('medicationWarning').style.display = (medication === 'beta_blocker') ? 'block' : 'none';
 
   var html = '';
-  for (var i = 0; i < zones.length; i++) {
-    var z = zones[i];
+  for (var i = 0; i < ZONES.length; i++) {
+    var z = ZONES[i];
     var low, high;
     if (useKarvonen) {
       low = Math.round(resting + reserve * z.percent[0]);
@@ -766,25 +1135,25 @@ function calculateZones() {
       low = Math.round(maxHr * z.percent[0]);
       high = Math.round(maxHr * z.percent[1]);
     }
-
     var barLow = Math.round((low / maxHr) * 100);
     var barHigh = Math.round((high / maxHr) * 100);
     var barLeft = Math.max(0, barLow - 20);
     var barWidth = Math.max(15, Math.min(100, barHigh - barLeft));
 
+    var zk = 'z' + z.key;
     html += '<div class="zone-item">' +
       '<div class="zone-header">' +
-        '<span class="zone-name">' + z.name + '</span>' +
+        '<span class="zone-name">' + (t[zk + '_name'] || '') + '</span>' +
         '<span class="zone-range">' + low + ' – ' + high + ' bpm</span>' +
       '</div>' +
       '<div class="zone-bar-container">' +
         '<div class="zone-bar" style="width:' + barWidth + '%; margin-left:' + barLeft + '%; background:' + z.color + '"></div>' +
       '</div>' +
       '<div class="zone-desc">' +
-        '<span>' + z.desc + '</span>' +
-        '<span>' + z.duration + '</span>' +
+        '<span>' + (t[zk + '_desc'] || '') + '</span>' +
+        '<span>' + (t[zk + '_dur'] || '') + '</span>' +
       '</div>' +
-      '<div class="zone-talk">🗣️ ' + z.talk + '</div>' +
+      '<div class="zone-talk">🗣️ ' + (t[zk + '_talk'] || '') + '</div>' +
     '</div>';
   }
   document.getElementById('zonesContainer').innerHTML = html;
@@ -793,13 +1162,13 @@ function calculateZones() {
   var cd = countryData[currentCountry];
   var advice = '';
   if (goal === 'fatburn') {
-    advice = '<i class="fas fa-fire"></i> <strong>Fat Loss:</strong> 30–45 min in Zone 2 (4–5 days/week) + 1–2 HIIT sessions in Zone 4. Pair with 300–500 kcal daily deficit for best results.';
+    advice = '<i class="fas fa-fire"></i> ' + t.goal_fat_desc;
   } else if (goal === 'cardio') {
-    advice = '<i class="fas fa-heart-pulse"></i> <strong>Cardio Endurance:</strong> 40–60 min in Zone 2 + Zone 3 intervals. ' + cd.target + '.';
+    advice = '<i class="fas fa-heart-pulse"></i> ' + t.goal_cardio_desc + ' ' + cd.target + '.';
   } else if (goal === 'performance') {
-    advice = '<i class="fas fa-bolt"></i> <strong>Performance:</strong> HIIT in Zones 4–5 with 1:2 or 1:3 work-rest ratio. Limit to 2–3 sessions/week to avoid overtraining.';
+    advice = '<i class="fas fa-bolt"></i> ' + t.goal_perf_desc;
   } else {
-    advice = '<i class="fas fa-clock"></i> <strong>General Health:</strong> ' + cd.fullTarget + '. (' + cd.authority + ')';
+    advice = '<i class="fas fa-clock"></i> ' + t.goal_gen_desc + ' ' + cd.fullTarget + '. (' + cd.authority + ')';
   }
   document.getElementById('goalAdvice').innerHTML = advice;
 
@@ -812,7 +1181,6 @@ function calculateZones() {
     goal: goal, medication: medication,
     formula: maxResult.formula, isManual: maxResult.isManual
   };
-
   saveToHistory();
 }
 
@@ -849,7 +1217,7 @@ document.getElementById('calculateBtn').addEventListener('click', function() {
   var btn = this;
   btn.disabled = true;
   var orig = btn.innerHTML;
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Calculating...';
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + (currentLang === 'hi' ? 'गणना...' : currentLang === 'bn' ? 'গণনা...' : currentLang === 'ta' ? 'கணக்கிடுகிறது...' : currentLang === 'te' ? 'లెక్కిస్తోంది...' : 'Calculating...');
   setTimeout(function(){
     calculateZones();
     btn.disabled = false;
@@ -858,6 +1226,7 @@ document.getElementById('calculateBtn').addEventListener('click', function() {
 });
 
 function resetAll() {
+  var t = I18N[currentLang] || I18N.en;
   document.getElementById('age').value = 35;
   document.getElementById('restingHr').value = 70;
   document.getElementById('fitness').value = 'intermediate';
@@ -869,8 +1238,9 @@ function resetAll() {
   document.querySelectorAll('.method-btn').forEach(function(b) {
     b.classList.toggle('active', b.dataset.method === 'karvonen');
   });
+  aiConversationHistory = [];
   document.getElementById('aiChatMessages').innerHTML =
-    '<div class="ai-message ai-message-bot"><strong>Chat reset. 👋</strong><br>Calculate your zones above, then ask me about training, fat loss, or HIIT.</div>';
+    '<div class="ai-message ai-message-bot" id="aiWelcome">' + t.ai_welcome + '</div>';
   calculateZones();
 }
 
@@ -893,10 +1263,8 @@ async function shareResult() {
   } else {
     try {
       await navigator.clipboard.writeText(text + ' ' + window.location.href);
-      alert('✅ Copied to clipboard!');
-    } catch(e) {
-      prompt('Copy this result:', text + ' ' + window.location.href);
-    }
+      alert('✅ Copied!');
+    } catch(e) { prompt('Copy:', text + ' ' + window.location.href); }
   }
 }
 
@@ -924,14 +1292,15 @@ function saveToHistory() {
 }
 
 function renderHistory() {
+  var t = I18N[currentLang] || I18N.en;
   var list = document.getElementById('historyList');
   if (!hrHistory.length) {
-    list.innerHTML = '<p style="color:var(--text-muted); text-align:center; font-size:12px;">No calculations yet.</p>';
+    list.innerHTML = '<p style="color:var(--text-muted); text-align:center; font-size:12px;">' + t.no_hist + '</p>';
     return;
   }
   list.innerHTML = hrHistory.slice(0, 10).map(function(e) {
     var d = new Date(e.date);
-    var dateStr = d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' });
+    var dateStr = d.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : currentLang === 'bn' ? 'bn-IN' : currentLang === 'ta' ? 'ta-IN' : currentLang === 'te' ? 'te-IN' : 'en-IN', { month: 'short', day: 'numeric' });
     var timeStr = d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
     var flag = e.country === 'in' ? '🇮🇳' : e.country === 'us' ? '🇺🇸' : e.country === 'uk' ? '🇬🇧' : e.country === 'ca' ? '🇨🇦' : '🇦🇺';
     return '<div class="history-item">' +
@@ -943,7 +1312,8 @@ function renderHistory() {
 }
 
 function clearHistory() {
-  if (confirm('Clear all history?')) {
+  var t = I18N[currentLang] || I18N.en;
+  if (confirm(currentLang === 'hi' ? 'सारा इतिहास साफ़ करें?' : currentLang === 'bn' ? 'সব ইতিহাস মুছবেন?' : currentLang === 'ta' ? 'அனைத்து வரலாற்றையும் அழிக்கவா?' : currentLang === 'te' ? 'మొత్తం చరిత్రను తొలగించాలా?' : 'Clear all history?')) {
     hrHistory = [];
     localStorage.removeItem('hrHistory');
     renderHistory();
@@ -951,7 +1321,7 @@ function clearHistory() {
 }
 
 /* ==============================================
-   AI CHAT
+   AI CHAT — REAL WORKER
    ============================================== */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
@@ -992,16 +1362,24 @@ function getHRContext() {
   ctx += '- Goal: ' + hrData.goal + '\n';
   ctx += '- Medication: ' + hrData.medication + '\n';
   ctx += '- Guidelines: ' + cd.authority + ' (' + cd.fullName + ')\n';
+  ctx += '- Language: ' + currentLang + ' (respond in ' + ({en:'English',hi:'Hindi',bn:'Bengali',ta:'Tamil',te:'Telugu'}[currentLang] || 'English') + ')\n';
   if (currentCountry === 'in') {
-    ctx += '\n- IMPORTANT: User is in India. Reference ICMR-NIN 2024 (60 min/day activity). Discuss India heat/humidity (HR +5-15 bpm in summer). Mention yoga/Surya Namaskar. Address beta blocker prevalence (200M+ Indians on hypertension meds). Indian food/training culture context.\n';
-  } else {
-    ctx += '\n- User is using international context (' + cd.authority + ').\n';
+    ctx += '\n- IMPORTANT: User is in India. Reference ICMR-NIN 2024 (60 min/day activity). Discuss India heat/humidity (HR +5-15 bpm in summer). Mention yoga/Surya Namaskar. Address beta blocker prevalence. Indian food/training culture context.\n';
   }
   if (hrData.medication === 'beta_blocker') {
     ctx += '\n- WARNING: User is on beta blockers. HR-based zones are unreliable. Recommend Talk Test and RPE instead. Advise adding +20 bpm to calculated zones.\n';
   }
   return ctx;
 }
+
+var SYSTEM_PROMPT_HR = "You are an expert Heart Rate Training & Cardiovascular Fitness AI for HealthCalc.in.\n\n" +
+  "Provide evidence-based, structured training advice in bullet points.\n" +
+  "Reference the user's actual zones when relevant.\n" +
+  "Include specific workout durations and intensities.\n" +
+  "Use Indian context where relevant: ICMR guidelines, yoga, heat/humidity, beta blockers.\n" +
+  "Respond in the user's selected language (see context).\n" +
+  "Keep responses under 200 words. Use **bold** for key numbers.\n" +
+  "Never diagnose. Always end with: '⚠️ Consult a cardiologist before starting any exercise program if you have heart disease.'";
 
 async function sendAIMessage(prefilled) {
   if (isAIProcessing) return;
@@ -1010,41 +1388,53 @@ async function sendAIMessage(prefilled) {
   if (!msg) return;
 
   isAIProcessing = true;
+  var sendBtn = document.getElementById('aiSendBtn');
+  if (sendBtn) sendBtn.disabled = true;
+
   addChatMessage(msg, 'user');
   if (input && !prefilled) input.value = '';
   showTyping();
 
   var context = getHRContext();
-  var regionNote = currentCountry === 'in'
-    ? "Use Indian context: ICMR guidelines, yoga, heat/humidity, beta blockers.\n"
-    : "Use international context (" + countryData[currentCountry].authority + ").\n";
-  var fullPrompt = "You are an expert Heart Rate Training & Cardiovascular Fitness AI for HealthCalc.in.\n\n" +
-    "Provide evidence-based, structured training advice in bullet points.\n" +
-    "Reference the user's actual zones when relevant.\n" +
-    "Include specific workout durations and intensities.\n" +
-    regionNote +
-    "Keep responses under 200 words. Use **bold** for key numbers.\n" +
-    "Never diagnose. Always end with: '⚠️ Consult a cardiologist before starting any exercise program if you have heart disease.'\n\n" +
-    context + "\n\n[USER QUESTION]\n" + msg;
+  var messages = [
+    { role: 'system', content: SYSTEM_PROMPT_HR },
+    { role: 'system', content: context }
+  ];
+  aiConversationHistory.forEach(function(m) { messages.push(m); });
+  messages.push({ role: 'user', content: msg });
 
   try {
-    var response = await fetch('/api/chat', {
+    var response = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
+      body: JSON.stringify({ messages: messages })
     });
     if (!response.ok) throw new Error('HTTP ' + response.status);
     var data = await response.json();
+    var reply = '';
+    if (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) {
+      reply = data.choices[0].message.content;
+    } else if (data && data.reply) {
+      reply = data.reply;
+    } else if (data && data.message) {
+      reply = data.message;
+    }
     removeTyping();
-    if (data && data.reply && data.reply.trim()) addChatMessage(data.reply, 'bot');
-    else if (data && data.message && data.message.trim()) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
+    if (reply && reply.trim()) {
+      addChatMessage(reply, 'bot');
+      aiConversationHistory.push({ role: 'user', content: msg });
+      aiConversationHistory.push({ role: 'assistant', content: reply });
+      if (aiConversationHistory.length > 20) aiConversationHistory = aiConversationHistory.slice(-20);
+    } else {
+      throw new Error('Invalid response');
+    }
   } catch(e) {
     removeTyping();
     console.error('AI Error:', e);
     addChatMessage('❌ <strong>Connection Error</strong><br>AI coach se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: Zone 2 = easy pace 30-45 min; use Talk Test if HR is unreliable; India heat → train 5-7 AM.<br><br>⚠️ Consult a cardiologist if you have heart disease.', 'bot');
   } finally {
     isAIProcessing = false;
+    if (sendBtn) sendBtn.disabled = false;
   }
 }
 
@@ -1057,20 +1447,36 @@ document.getElementById('aiChatInput').addEventListener('keypress', function(e) 
 });
 
 /* ==============================================
-   INIT — synced with HealthCalc
+   INIT — synced with global.js
    ============================================== */
-// 1. Country: saved preference → HealthCalc locale → 'us' (international fallback)
 var savedCountry = localStorage.getItem('hr_country');
 if (savedCountry && countryData[savedCountry]) {
   setCountry(savedCountry, true);
-} else if (window.HealthCalc) {
+} else if (window.HealthCalc && typeof HealthCalc.getRegion === 'function') {
   setCountry(healthCalcToCountry(HealthCalc.getRegion()), true);
 } else {
   setCountry('us', true);
 }
 
-// 2. Render saved history
+(function initLang(){
+  var saved = null;
+  if (window.HealthCalc && typeof HealthCalc.getLanguage === 'function') saved = HealthCalc.getLanguage();
+  if (!saved) saved = localStorage.getItem('hr_lang') || localStorage.getItem('hc_lang_v1');
+  if (saved && ['en','hi','bn','ta','te'].indexOf(saved) !== -1) {
+    setLanguage(saved);
+  } else {
+    setLanguage('en');
+  }
+})();
+
+window.addEventListener('healthcalc:langChanged', function(e) {
+  if (e.detail && e.detail.lang && e.detail.lang !== currentLang) {
+    setLanguage(e.detail.lang);
+  }
+});
+
 renderHistory();
+calculateZones();
 </script>
 </body>
 </html>
