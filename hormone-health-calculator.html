@@ -7,15 +7,18 @@
 <meta name="theme-color" content="#8b5cf6">
 
 <title>Hormone Health Calculator 2026: India + International | PCOS, Thyroid, Testosterone, Cortisol | AI Coach | HealthCalc</title>
-<meta name="description" content="Free Hormone Health Calculator with India-specific context: PCOS/PCOD, thyroid-iodine, Vitamin D deficiency, anemia, Indian foods (methi, ashwagandha, amla). AI hormone coach for testosterone, estrogen, cortisol, thyroid. Bilingual EN/HI.">
+<meta name="description" content="Free Hormone Health Calculator with India-specific context: PCOS/PCOD, thyroid-iodine, Vitamin D deficiency, anemia, Indian foods (methi, ashwagandha, amla). AI hormone coach for testosterone, estrogen, cortisol, thyroid. 5-language support.">
 <meta name="keywords" content="hormone health calculator, PCOS india, thyroid calculator india, testosterone calculator, estrogen levels, cortisol test, ashwagandha hormones, shatavari, vitamin d india, hormone imbalance india, andropause, menopause india">
 <meta name="author" content="HealthCalc">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://healthcalc.in/hormone-health-calculator.html">
 
 <link rel="alternate" hreflang="en" href="https://healthcalc.in/hormone-health-calculator.html">
 <link rel="alternate" hreflang="en-in" href="https://healthcalc.in/hormone-health-calculator.html">
 <link rel="alternate" hreflang="hi-in" href="https://healthcalc.in/hormone-health-calculator.html">
+<link rel="alternate" hreflang="bn-in" href="https://healthcalc.in/hormone-health-calculator.html">
+<link rel="alternate" hreflang="ta-in" href="https://healthcalc.in/hormone-health-calculator.html">
+<link rel="alternate" hreflang="te-in" href="https://healthcalc.in/hormone-health-calculator.html">
 <link rel="alternate" hreflang="x-default" href="https://healthcalc.in/hormone-health-calculator.html">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +55,7 @@
       "browserRequirements": "Requires JavaScript",
       "description": "Hormone health assessment with India-specific context (PCOS, thyroid-iodine, Vitamin D, anemia) and international guidelines for testosterone, estrogen, cortisol, thyroid.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "bn", "ta", "te"],
       "featureList": [
         "Testosterone, estrogen, cortisol, thyroid analysis",
         "PCOS/PCOD context for Indian women",
@@ -60,7 +63,7 @@
         "Vitamin D deficiency link",
         "Indian foods and remedies (ashwagandha, shatavari, methi, amla)",
         "AI hormone health coach",
-        "Bilingual English / Hindi",
+        "5-language UI",
         "Progress history"
       ],
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.7", "ratingCount": "1200" }
@@ -71,7 +74,7 @@
       "url": "https://healthcalc.in/hormone-health-calculator.html",
       "name": "Hormone Health Calculator - India & International",
       "description": "Hormone health assessment with Indian PCOS, thyroid, and Vitamin D context.",
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "bn", "ta", "te"],
       "isPartOf": { "@type": "WebSite", "@id": "https://healthcalc.in/#website", "url": "https://healthcalc.in", "name": "HealthCalc" },
       "about": { "@type": "MedicalCondition", "name": "Hormonal Imbalance" },
       "audience": { "@type": "PeopleAudience", "audienceType": "Adults (18+)" },
@@ -132,7 +135,6 @@ body.dark {
 body { font-family: 'Inter', sans-serif; background: var(--bg-gradient); min-height: 100vh; padding: 20px; color: var(--text); line-height: 1.5; transition: background 0.3s, color 0.3s; }
 .container { max-width: 1400px; margin: 0 auto; background: var(--card-bg); border-radius: 32px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.15); }
 
-/* Right padding leaves space for global prefs widget at top-right */
 .international-bar { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; padding: 12px 240px 12px 30px; background: var(--gray-50); border-bottom: 1px solid var(--border); }
 @media (max-width: 768px) { .international-bar { padding: 10px 140px 10px 14px; } }
 @media (max-width: 480px) { .international-bar { padding: 10px 120px 10px 12px; } }
@@ -141,7 +143,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg-gradient); min-hei
 .region-selector { display: flex; gap: 8px; align-items: center; font-size: 13px; flex-wrap: wrap; }
 .controls-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .lang-toggle { display: flex; gap: 4px; }
-.lang-btn { padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; font-size: 12px; font-weight: 700; font-family: inherit; }
+.lang-btn { padding: 6px 10px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; font-size: 11px; font-weight: 700; font-family: inherit; }
 .lang-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 .theme-toggle { display: flex; gap: 6px; }
 .theme-option { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; font-size: 0.85rem; transition: all 0.2s; font-family: inherit; }
@@ -157,7 +159,7 @@ body.dark .privacy-badge { background: #052e16; color: #6ee7b7; border-color: #1
 .breadcrumb a:hover { text-decoration: underline; }
 
 .header { background: var(--card-bg); padding: 30px 30px 20px; text-align: center; }
-.header h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 800; background: linear-gradient(145deg, #8b5cf6, #ec4899, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 12px; }
+.header h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 800; background: linear-gradient(145deg, #8b5cf6, #ec4899, #f59e0b); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px; }
 .header p { font-size: 16px; color: var(--text-muted); max-width: 800px; margin: 0 auto 20px; }
 .badges { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 .badge { background: var(--primary-light); padding: 6px 14px; border-radius: 60px; font-weight: 600; color: var(--primary-dark); display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
@@ -196,8 +198,8 @@ body.dark .section-header { color: #a78bfa; }
 .input-label i { color: var(--primary); width: 16px; }
 select { width: 100%; padding: 10px 12px; border: 2px solid var(--border); border-radius: var(--radius-md); font-family: inherit; font-size: 13px; transition: all 0.2s; background: var(--card-bg); color: var(--text); }
 select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(139,92,246,0.1); }
-.hint-hi { display: none; font-size: 11px; color: var(--primary); margin-top: 3px; font-style: italic; }
-body.lang-hi .hint-hi { display: block; }
+.hint-hi, .hint-bn, .hint-ta, .hint-te { display: none; font-size: 11px; color: var(--primary); margin-top: 3px; font-style: italic; }
+body.lang-hi .hint-hi, body.lang-bn .hint-bn, body.lang-ta .hint-ta, body.lang-te .hint-te { display: block; }
 
 .symptoms-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 16px 0; }
 .symptom-item { background: var(--gray-50); border: 2px solid var(--gray-200); border-radius: var(--radius-md); padding: 10px 12px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px; font-size: 12px; }
@@ -271,6 +273,7 @@ body.dark .india-box h4 { color: #fcd34d; }
 .ai-chat-input:focus { border-color: var(--primary); }
 .ai-chat-send-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: white; border: none; cursor: pointer; font-size: 15px; flex-shrink: 0; }
 .ai-chat-send-btn:hover { background: var(--primary-dark); transform: scale(1.05); }
+.ai-chat-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .ai-chat-disclaimer { padding: 6px 12px; background: var(--gray-50); border-top: 1px solid var(--border); text-align: center; font-size: 9px; color: var(--text-muted); }
 
 .history-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 12px; flex-wrap: wrap; gap: 6px; }
@@ -301,47 +304,42 @@ footer { text-align: center; padding: 24px; color: var(--text-muted); border-top
 
 @keyframes messageSlideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 600px) { .ai-chat-messages { height: 180px; } .score-number { font-size: 44px; } }
+
+@media print {
+  .international-bar, .ai-chat-panel, .btn-group, .privacy-badge, footer, button, .breadcrumb { display: none !important; }
+  body { background: white; color: black; padding: 0; }
+  .container { box-shadow: none; }
+}
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 <div class="container">
 
   <nav class="international-bar" aria-label="Region and language selector">
     <div class="region-selector">
-      <label for="countrySelect" style="font-weight:600;"><i class="fas fa-globe-asia"></i> Region:</label>
+      <label for="countrySelect" style="font-weight:600;"><i class="fas fa-globe-asia"></i> <span data-i18n="lbl_region">Region:</span></label>
       <select id="countrySelect" aria-label="Select your country">
-        <option value="international" selected>🌍 International</option>
-        <option value="in">🇮🇳 India (PCOS, thyroid, Vitamin D)</option>
-        <option value="us">🇺🇸 United States</option>
-        <option value="uk">🇬🇧 United Kingdom</option>
-        <option value="ca">🇨🇦 Canada</option>
-        <option value="au">🇦🇺 Australia</option>
+        <option value="international" selected data-i18n="r_intl">🌍 International</option>
+        <option value="in" data-i18n="r_in">🇮🇳 India (PCOS, thyroid, Vitamin D)</option>
+        <option value="us" data-i18n="r_us">🇺🇸 United States</option>
+        <option value="uk" data-i18n="r_uk">🇬🇧 United Kingdom</option>
+        <option value="ca" data-i18n="r_ca">🇨🇦 Canada</option>
+        <option value="au" data-i18n="r_au">🇦🇺 Australia</option>
       </select>
     </div>
     <div class="controls-right">
       <div class="lang-toggle">
         <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
         <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिं</button>
+        <button class="lang-btn" data-lang="bn" onclick="setLanguage('bn')">বাং</button>
+        <button class="lang-btn" data-lang="ta" onclick="setLanguage('ta')">த</button>
+        <button class="lang-btn" data-lang="te" onclick="setLanguage('te')">తె</button>
       </div>
       <div class="theme-toggle">
         <button class="theme-option active" data-theme="light" aria-label="Light mode">☀️</button>
@@ -350,53 +348,53 @@ footer { text-align: center; padding: 24px; color: var(--text-muted); border-top
     </div>
   </nav>
 
-  <div id="healthAuthorityNote" class="health-authority-note">
+  <div id="healthAuthorityNote" class="health-authority-note" data-i18n="auth_note">
     🔬 Based on Endocrine Society + Indian PCOS/thyroid guidelines
   </div>
 
   <div class="privacy-badge">
-    <i class="fas fa-lock"></i> All calculations run in your browser. Data never leaves your device.
+    <i class="fas fa-lock"></i> <span data-i18n="priv_text">All calculations run in your browser. Data never leaves your device.</span>
   </div>
 
   <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="/"><i class="fas fa-home"></i> Home</a>
+    <a href="/"><i class="fas fa-home"></i> <span data-i18n="bc_home">Home</span></a>
     <span>›</span>
-    <a href="/#wellness">Wellness Tools</a>
+    <a href="/#wellness" data-i18n="bc_well">Wellness Tools</a>
     <span>›</span>
-    <span>Hormone Health Calculator</span>
+    <span data-i18n="bc_curr">Hormone Health Calculator</span>
   </nav>
 
   <header class="header">
-    <h1>🔬 Hormone Health Calculator</h1>
-    <p id="heroSubtitle">Complete hormone analysis for men and women with <strong>India-specific context</strong> (PCOS, thyroid-iodine, Vitamin D, anemia) + AI hormone coach. Bilingual EN/HI.</p>
+    <h1 data-i18n="hero_title">🔬 Hormone Health Calculator</h1>
+    <p id="heroSubtitle" data-i18n="hero_subtitle">Complete hormone analysis for men and women with <strong>India-specific context</strong> (PCOS, thyroid-iodine, Vitamin D, anemia) + AI hormone coach. Bilingual EN/HI.</p>
     <div class="badges">
-      <span class="badge"><i class="fas fa-flag"></i> India + International</span>
-      <span class="badge"><i class="fas fa-venus-mars"></i> Gender-Specific</span>
-      <span class="badge"><i class="fas fa-brain"></i> Cortisol Analysis</span>
-      <span class="badge"><i class="fas fa-robot"></i> AI Coach</span>
-      <span class="badge"><i class="fas fa-lock"></i> 100% Private</span>
+      <span class="badge"><i class="fas fa-flag"></i> <span data-i18n="b_region">India + International</span></span>
+      <span class="badge"><i class="fas fa-venus-mars"></i> <span data-i18n="b_gen">Gender-Specific</span></span>
+      <span class="badge"><i class="fas fa-brain"></i> <span data-i18n="b_cort">Cortisol Analysis</span></span>
+      <span class="badge"><i class="fas fa-robot"></i> <span data-i18n="b_ai">AI Coach</span></span>
+      <span class="badge"><i class="fas fa-lock"></i> <span data-i18n="b_priv">100% Private</span></span>
     </div>
   </header>
 
   <main class="grid">
     <div class="card">
-      <div class="card-title"><i class="fas fa-clipboard-list"></i> Your Hormone Profile</div>
+      <div class="card-title"><i class="fas fa-clipboard-list"></i> <span data-i18n="sec_profile">Your Hormone Profile</span></div>
 
       <div class="gender-selector">
         <div class="gender-option male" data-gender="male" onclick="setGender('male')">
           <div class="gender-icon">♂️</div>
-          <div class="gender-title">Male</div>
-          <div class="gender-desc">Testosterone, DHT, Andropause</div>
+          <div class="gender-title" data-i18n="g_male">Male</div>
+          <div class="gender-desc" data-i18n="g_male_desc">Testosterone, DHT, Andropause</div>
         </div>
         <div class="gender-option female active" data-gender="female" onclick="setGender('female')">
           <div class="gender-icon">♀️</div>
-          <div class="gender-title">Female</div>
-          <div class="gender-desc">Estrogen, Progesterone, Menopause</div>
+          <div class="gender-title" data-i18n="g_female">Female</div>
+          <div class="gender-desc" data-i18n="g_female_desc">Estrogen, Progesterone, Menopause</div>
         </div>
       </div>
 
       <div class="age-input">
-        <div class="age-label"><i class="fas fa-calendar-alt"></i> Your Age</div>
+        <div class="age-label"><i class="fas fa-calendar-alt"></i> <span data-i18n="lbl_age">Your Age</span></div>
         <div class="age-slider">
           <input type="range" id="age" min="18" max="80" value="35" step="1" aria-label="Age slider">
           <span class="age-value" id="ageValue">35</span>
@@ -404,161 +402,164 @@ footer { text-align: center; padding: 24px; color: var(--text-muted); border-top
       </div>
 
       <div id="femaleFields">
-        <div class="section-header"><i class="fas fa-female"></i> Women's Health</div>
+        <div class="section-header"><i class="fas fa-female"></i> <span data-i18n="sec_women">Women's Health</span></div>
         <div class="input-group">
-          <div class="input-label"><i class="fas fa-calendar-alt"></i> Menopause Status</div>
+          <div class="input-label"><i class="fas fa-calendar-alt"></i> <span data-i18n="lbl_meno">Menopause Status</span></div>
           <select id="menopause">
-            <option value="pre">Pre-menopause</option>
-            <option value="peri">Peri-menopause</option>
-            <option value="post">Post-menopause</option>
-            <option value="pregnant">Pregnant / Breastfeeding</option>
+            <option value="pre" data-i18n="mn_pre">Pre-menopause</option>
+            <option value="peri" data-i18n="mn_peri">Peri-menopause</option>
+            <option value="post" data-i18n="mn_post">Post-menopause</option>
+            <option value="pregnant" data-i18n="mn_preg">Pregnant / Breastfeeding</option>
           </select>
           <div class="hint-hi">गर्भावस्था में हार्मोन बदल जाते हैं।</div>
+          <div class="hint-bn">গর্ভাবস্থায় হরমোন পরিবর্তিত হয়।</div>
+          <div class="hint-ta">கர்ப்பத்தில் ஹார்மோன்கள் மாறுகின்றன.</div>
+          <div class="hint-te">గర్భధారణలో హార్మోన్లు మారుతాయి.</div>
         </div>
         <div class="input-group">
-          <div class="input-label"><i class="fas fa-calendar-check"></i> Cycle Regularity</div>
+          <div class="input-label"><i class="fas fa-calendar-check"></i> <span data-i18n="lbl_cycle">Cycle Regularity</span></div>
           <select id="cycleRegular">
-            <option value="0">Very regular</option>
-            <option value="1" selected>Mostly regular</option>
-            <option value="2">Sometimes irregular</option>
-            <option value="3">Very irregular</option>
-            <option value="4">No cycle</option>
+            <option value="0" data-i18n="cr_0">Very regular</option>
+            <option value="1" selected data-i18n="cr_1">Mostly regular</option>
+            <option value="2" data-i18n="cr_2">Sometimes irregular</option>
+            <option value="3" data-i18n="cr_3">Very irregular</option>
+            <option value="4" data-i18n="cr_4">No cycle</option>
           </select>
         </div>
         <div class="input-group">
-          <div class="input-label"><i class="fas fa-tint"></i> Menstrual Symptoms</div>
+          <div class="input-label"><i class="fas fa-tint"></i> <span data-i18n="lbl_cyclesym">Menstrual Symptoms</span></div>
           <select id="cycleSymptoms">
-            <option value="0">No symptoms</option>
-            <option value="1" selected>Mild PMS</option>
-            <option value="2">Moderate PMS</option>
-            <option value="3">Severe PMS/PMDD</option>
+            <option value="0" data-i18n="cs_0">No symptoms</option>
+            <option value="1" selected data-i18n="cs_1">Mild PMS</option>
+            <option value="2" data-i18n="cs_2">Moderate PMS</option>
+            <option value="3" data-i18n="cs_3">Severe PMS/PMDD</option>
           </select>
         </div>
       </div>
 
       <div id="maleFields" style="display: none;">
-        <div class="section-header"><i class="fas fa-male"></i> Men's Health</div>
+        <div class="section-header"><i class="fas fa-male"></i> <span data-i18n="sec_men">Men's Health</span></div>
         <div class="input-group">
-          <div class="input-label"><i class="fas fa-dumbbell"></i> Andropause Symptoms</div>
+          <div class="input-label"><i class="fas fa-dumbbell"></i> <span data-i18n="lbl_andro">Andropause Symptoms</span></div>
           <select id="andropause">
-            <option value="0">No symptoms</option>
-            <option value="1">Mild</option>
-            <option value="2" selected>Moderate</option>
-            <option value="3">Significant</option>
+            <option value="0" data-i18n="an_0">No symptoms</option>
+            <option value="1" data-i18n="an_1">Mild</option>
+            <option value="2" selected data-i18n="an_2">Moderate</option>
+            <option value="3" data-i18n="an_3">Significant</option>
           </select>
         </div>
       </div>
 
-      <div class="section-header"><i class="fas fa-heart"></i> Lifestyle Factors</div>
+      <div class="section-header"><i class="fas fa-heart"></i> <span data-i18n="sec_lifestyle">Lifestyle Factors</span></div>
       <div class="input-grid">
         <div class="input-group">
-          <div class="input-label"><i class="fas fa-bed"></i> Sleep Quality</div>
+          <div class="input-label"><i class="fas fa-bed"></i> <span data-i18n="lbl_sleep">Sleep Quality</span></div>
           <select id="sleep">
-            <option value="0">Excellent</option>
-            <option value="1">Good</option>
-            <option value="2" selected>Fair</option>
-            <option value="3">Poor</option>
+            <option value="0" data-i18n="sl_0">Excellent</option>
+            <option value="1" data-i18n="sl_1">Good</option>
+            <option value="2" selected data-i18n="sl_2">Fair</option>
+            <option value="3" data-i18n="sl_3">Poor</option>
           </select>
         </div>
         <div class="input-group">
-          <div class="input-label"><i class="fas fa-brain"></i> Stress Level</div>
+          <div class="input-label"><i class="fas fa-brain"></i> <span data-i18n="lbl_stress">Stress Level</span></div>
           <select id="stress">
-            <option value="0">Very Low</option>
-            <option value="1">Low</option>
-            <option value="2" selected>Moderate</option>
-            <option value="3">High</option>
-            <option value="4">Very High</option>
+            <option value="0" data-i18n="st_0">Very Low</option>
+            <option value="1" data-i18n="st_1">Low</option>
+            <option value="2" selected data-i18n="st_2">Moderate</option>
+            <option value="3" data-i18n="st_3">High</option>
+            <option value="4" data-i18n="st_4">Very High</option>
           </select>
         </div>
         <div class="input-group">
-          <div class="input-label"><i class="fas fa-running"></i> Exercise</div>
+          <div class="input-label"><i class="fas fa-running"></i> <span data-i18n="lbl_ex">Exercise</span></div>
           <select id="exercise">
-            <option value="0">Daily</option>
-            <option value="1">4-6x/week</option>
-            <option value="2" selected>2-3x/week</option>
-            <option value="3">1x/week</option>
-            <option value="4">Rarely</option>
+            <option value="0" data-i18n="ex_0">Daily</option>
+            <option value="1" data-i18n="ex_1">4-6x/week</option>
+            <option value="2" selected data-i18n="ex_2">2-3x/week</option>
+            <option value="3" data-i18n="ex_3">1x/week</option>
+            <option value="4" data-i18n="ex_4">Rarely</option>
           </select>
         </div>
         <div class="input-group">
-          <div class="input-label"><i class="fas fa-weight-scale"></i> Body Fat</div>
+          <div class="input-label"><i class="fas fa-weight-scale"></i> <span data-i18n="lbl_bf">Body Fat</span></div>
           <select id="bodyFat">
-            <option value="0">Athletic</option>
-            <option value="1">Healthy</option>
-            <option value="2" selected>Moderate</option>
-            <option value="3">High</option>
-            <option value="4">Very High</option>
+            <option value="0" data-i18n="bf_0">Athletic</option>
+            <option value="1" data-i18n="bf_1">Healthy</option>
+            <option value="2" selected data-i18n="bf_2">Moderate</option>
+            <option value="3" data-i18n="bf_3">High</option>
+            <option value="4" data-i18n="bf_4">Very High</option>
           </select>
         </div>
         <div class="input-group">
-          <div class="input-label"><i class="fas fa-utensils"></i> Diet Quality</div>
+          <div class="input-label"><i class="fas fa-utensils"></i> <span data-i18n="lbl_diet">Diet Quality</span></div>
           <select id="diet">
-            <option value="0">Excellent</option>
-            <option value="1">Good</option>
-            <option value="2" selected>Fair</option>
-            <option value="3">Poor</option>
+            <option value="0" data-i18n="dt_0">Excellent</option>
+            <option value="1" data-i18n="dt_1">Good</option>
+            <option value="2" selected data-i18n="dt_2">Fair</option>
+            <option value="3" data-i18n="dt_3">Poor</option>
           </select>
         </div>
         <div class="input-group">
-          <div class="input-label"><i class="fas fa-wine-bottle"></i> Alcohol</div>
+          <div class="input-label"><i class="fas fa-wine-bottle"></i> <span data-i18n="lbl_alc">Alcohol</span></div>
           <select id="alcohol">
-            <option value="0">None</option>
-            <option value="1">1-2/week</option>
-            <option value="2" selected>3-5/week</option>
-            <option value="3">Daily</option>
-            <option value="4">Heavy</option>
+            <option value="0" data-i18n="al_0">None</option>
+            <option value="1" data-i18n="al_1">1-2/week</option>
+            <option value="2" selected data-i18n="al_2">3-5/week</option>
+            <option value="3" data-i18n="al_3">Daily</option>
+            <option value="4" data-i18n="al_4">Heavy</option>
           </select>
         </div>
       </div>
 
-      <div class="section-header"><i class="fas fa-exclamation-triangle"></i> Hormone-Related Symptoms</div>
+      <div class="section-header"><i class="fas fa-exclamation-triangle"></i> <span data-i18n="sec_sym">Hormone-Related Symptoms</span></div>
       <div class="symptoms-grid" id="symptomsGrid"></div>
 
       <button class="btn-primary" id="calcBtn" onclick="calculateHormones(true)">
-        <i class="fas fa-calculator"></i> Analyze My Hormones
+        <i class="fas fa-calculator"></i> <span data-i18n="btn_calc">Analyze My Hormones</span>
       </button>
 
       <div class="btn-group">
-        <button class="btn-outline" onclick="resetAll()"><i class="fas fa-redo"></i> Reset</button>
-        <button class="btn-outline" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> Export</button>
-        <button class="btn-outline btn-share" onclick="shareResult()"><i class="fas fa-share-alt"></i> Share</button>
+        <button class="btn-outline" onclick="resetAll()"><i class="fas fa-redo"></i> <span data-i18n="btn_reset">Reset</span></button>
+        <button class="btn-outline" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> <span data-i18n="btn_exp">Export</span></button>
+        <button class="btn-outline btn-share" onclick="shareResult()"><i class="fas fa-share-alt"></i> <span data-i18n="btn_share">Share</span></button>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title"><i class="fas fa-chart-line"></i> Your Hormone Analysis</div>
+      <div class="card-title"><i class="fas fa-chart-line"></i> <span data-i18n="sec_analysis">Your Hormone Analysis</span></div>
 
       <div class="hormone-score-box">
         <div class="score-number" id="hormoneScore" aria-live="polite">--</div>
-        <div class="score-label">Overall Hormone Health Score</div>
-        <div class="score-category" id="hormoneStatus">Analyzing...</div>
+        <div class="score-label" data-i18n="score_label">Overall Hormone Health Score</div>
+        <div class="score-category" id="hormoneStatus" data-i18n="analyzing">Analyzing...</div>
       </div>
 
-      <div class="severe-warning" id="severeWarning">
+      <div class="severe-warning" id="severeWarning" data-i18n="severe_warn">
         🚨 <strong>Urgent medical attention recommended:</strong> You've reported multiple severe symptoms (e.g., palpitations, severe depression, extreme fatigue). Please consult an <strong>endocrinologist or doctor</strong> for blood tests (TSH, T3, T4, testosterone, estradiol, cortisol). Do not delay.
       </div>
 
       <div class="gauges-grid">
         <div class="gauge-item">
-          <div class="gauge-title"><i class="fas fa-bolt"></i> Testosterone</div>
+          <div class="gauge-title"><i class="fas fa-bolt"></i> <span data-i18n="g_test">Testosterone</span></div>
           <div class="gauge-bar"><div class="gauge-fill" id="testosteroneBar" style="width:0%; background:#3b82f6;"></div></div>
           <div class="gauge-value" id="testosteroneValue">--</div>
           <div class="gauge-desc" id="testosteroneDesc">--</div>
         </div>
         <div class="gauge-item">
-          <div class="gauge-title"><i class="fas fa-brain"></i> Cortisol</div>
+          <div class="gauge-title"><i class="fas fa-brain"></i> <span data-i18n="g_cort">Cortisol</span></div>
           <div class="gauge-bar"><div class="gauge-fill" id="cortisolBar" style="width:0%; background:#f59e0b;"></div></div>
           <div class="gauge-value" id="cortisolValue">--</div>
           <div class="gauge-desc" id="cortisolDesc">--</div>
         </div>
         <div class="gauge-item">
-          <div class="gauge-title"><i class="fas fa-venus"></i> Estrogen</div>
+          <div class="gauge-title"><i class="fas fa-venus"></i> <span data-i18n="g_estro">Estrogen</span></div>
           <div class="gauge-bar"><div class="gauge-fill" id="estrogenBar" style="width:0%; background:#ec4899;"></div></div>
           <div class="gauge-value" id="estrogenValue">--</div>
           <div class="gauge-desc" id="estrogenDesc">--</div>
         </div>
         <div class="gauge-item">
-          <div class="gauge-title"><i class="fas fa-shield-alt"></i> Thyroid</div>
+          <div class="gauge-title"><i class="fas fa-shield-alt"></i> <span data-i18n="g_thy">Thyroid</span></div>
           <div class="gauge-bar"><div class="gauge-fill" id="thyroidBar" style="width:0%; background:#8b5cf6;"></div></div>
           <div class="gauge-value" id="thyroidValue">--</div>
           <div class="gauge-desc" id="thyroidDesc">--</div>
@@ -566,17 +567,17 @@ footer { text-align: center; padding: 24px; color: var(--text-muted); border-top
       </div>
 
       <div class="findings-box">
-        <h4><i class="fas fa-info-circle"></i> Key Findings</h4>
+        <h4><i class="fas fa-info-circle"></i> <span data-i18n="findings_title">Key Findings</span></h4>
         <div id="keyFindings"></div>
       </div>
 
       <div class="recommendations-box">
-        <h4><i class="fas fa-lightbulb"></i> Personalized Recommendations</h4>
+        <h4><i class="fas fa-lightbulb"></i> <span data-i18n="rec_title">Personalized Recommendations</span></h4>
         <div id="recommendations"></div>
       </div>
 
       <div class="india-box" id="indiaBox" style="display:none;">
-        <h4><i class="fas fa-utensils"></i> Indian Hormone Health Essentials</h4>
+        <h4><i class="fas fa-utensils"></i> <span data-i18n="india_title">Indian Hormone Health Essentials</span></h4>
         <ul id="indiaTips"></ul>
       </div>
 
@@ -584,15 +585,12 @@ footer { text-align: center; padding: 24px; color: var(--text-muted); border-top
         <div class="ai-chat-header">
           <div style="display:flex; align-items:center; gap:8px;">
             <span>🔬</span>
-            <span>Hormone Health AI</span>
+            <span data-i18n="ai_title">Hormone Health AI</span>
           </div>
-          <span style="font-size:10px; background:rgba(16,185,129,0.2); padding:2px 8px; border-radius:20px;">🟢 Online</span>
+          <span style="font-size:10px; background:rgba(16,185,129,0.2); padding:2px 8px; border-radius:20px;">🟢 <span data-i18n="ai_online">Online</span></span>
         </div>
         <div class="ai-chat-messages" id="aiChatMessages" role="log">
-          <div class="ai-message-bot">
-            <strong>Namaste! 👋</strong><br>
-            I'm your Hormone AI — trained on Indian + international endocrinology. Ask me about PCOS, thyroid, ashwagandha, cortisol, or hormone-friendly Indian foods.
-          </div>
+          <div class="ai-message-bot" id="aiWelcome"><strong>Namaste! 👋</strong><br>I'm your Hormone AI — trained on Indian + international endocrinology. Ask me about PCOS, thyroid, ashwagandha, cortisol, or hormone-friendly Indian foods.</div>
         </div>
         <div class="ai-chat-suggestions">
           <span class="ai-suggestion-chip" data-msg="How to balance hormones naturally with Indian foods?">🌿 Indian foods</span>
@@ -605,66 +603,66 @@ footer { text-align: center; padding: 24px; color: var(--text-muted); border-top
           <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Ask about hormones..." aria-label="Ask a question" onkeypress="if(event.key==='Enter')sendAIMessage()">
           <button class="ai-chat-send-btn" id="aiSendBtn" onclick="sendAIMessage()" aria-label="Send">➤</button>
         </div>
-        <div class="ai-chat-disclaimer">⚠️ Educational only. Consult an endocrinologist.</div>
+        <div class="ai-chat-disclaimer" data-i18n="ai_disc">⚠️ Educational only. Consult an endocrinologist.</div>
       </div>
 
       <div style="margin-top:14px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <h4 style="font-size:13px; font-weight:800;"><i class="fas fa-history" style="color:var(--primary);"></i> History</h4>
-          <button onclick="clearHistory()" style="background:none; border:1px solid var(--primary); color:var(--primary); padding:4px 12px; border-radius:6px; cursor:pointer; font-size:11px; font-weight:600;">Clear</button>
+          <h4 style="font-size:13px; font-weight:800;"><i class="fas fa-history" style="color:var(--primary);"></i> <span data-i18n="hist_title">History</span></h4>
+          <button onclick="clearHistory()" style="background:none; border:1px solid var(--primary); color:var(--primary); padding:4px 12px; border-radius:6px; cursor:pointer; font-size:11px; font-weight:600; font-family:inherit;" data-i18n="btn_clear">Clear</button>
         </div>
-        <div id="historyList"><p style="color:var(--text-muted); text-align:center; font-size:12px;">No analyses yet.</p></div>
+        <div id="historyList"><p style="color:var(--text-muted); text-align:center; font-size:12px;" data-i18n="no_hist">No analyses yet.</p></div>
       </div>
 
-      <div class="disclaimer">
+      <div class="disclaimer" data-i18n="disclaimer">
         ⚕️ Estimates based on population averages. Not a diagnosis. Blood tests required for actual values.
       </div>
     </div>
   </main>
 
   <section class="faq-section">
-    <h2><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+    <h2><i class="fas fa-question-circle"></i> <span data-i18n="faq_title">Frequently Asked Questions</span></h2>
     <div class="faq-grid">
       <div class="faq-item">
-        <div class="faq-question">What is PCOS and why is it common in India?</div>
-        <div class="faq-answer"><strong>PCOS affects 1 in 5 Indian women</strong> — much higher than Western populations. Signs: irregular periods, acne, excess hair growth, belly weight gain, difficulty conceiving. Diagnosis needs 2 of 3: irregular ovulation, high androgens, polycystic ovaries on ultrasound. Blood tests: LH, FSH, testosterone, AMH + pelvic ultrasound.</div>
+        <div class="faq-question" data-i18n="faq_q1">What is PCOS and why is it common in India?</div>
+        <div class="faq-answer" data-i18n="faq_a1"><strong>PCOS affects 1 in 5 Indian women</strong> — much higher than Western populations. Signs: irregular periods, acne, excess hair growth, belly weight gain, difficulty conceiving. Diagnosis needs 2 of 3: irregular ovulation, high androgens, polycystic ovaries on ultrasound. Blood tests: LH, FSH, testosterone, AMH + pelvic ultrasound.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question">Why is thyroid disease so common in India?</div>
-        <div class="faq-answer"><strong>1 in 10 Indian adults has hypothyroidism</strong>. Causes: iodine deficiency, autoimmune Hashimoto's, genetics. Symptoms: fatigue, weight gain, cold intolerance, dry skin, hair loss, irregular periods. Get <strong>TSH, free T3, free T4, and anti-TPO antibodies</strong> tested annually if symptomatic.</div>
+        <div class="faq-question" data-i18n="faq_q2">Why is thyroid disease so common in India?</div>
+        <div class="faq-answer" data-i18n="faq_a2"><strong>1 in 10 Indian adults has hypothyroidism</strong>. Causes: iodine deficiency, autoimmune Hashimoto's, genetics. Symptoms: fatigue, weight gain, cold intolerance, dry skin, hair loss, irregular periods. Get <strong>TSH, free T3, free T4, and anti-TPO antibodies</strong> tested annually if symptomatic.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question">Why is Vitamin D important for hormones?</div>
-        <div class="faq-answer">Vitamin D acts as a hormone precursor affecting testosterone, estrogen, thyroid, and insulin. <strong>70-90% of Indians are deficient</strong> despite sunshine (dark skin, indoor work, pollution, clothing). Low Vitamin D worsens PCOS, thyroid, and fertility. Target 30-50 ng/mL. Supplement as prescribed.</div>
+        <div class="faq-question" data-i18n="faq_q3">Why is Vitamin D important for hormones?</div>
+        <div class="faq-answer" data-i18n="faq_a3">Vitamin D acts as a hormone precursor affecting testosterone, estrogen, thyroid, and insulin. <strong>70-90% of Indians are deficient</strong> despite sunshine (dark skin, indoor work, pollution, clothing). Low Vitamin D worsens PCOS, thyroid, and fertility. Target 30-50 ng/mL. Supplement as prescribed.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question">Are ashwagandha and shatavari effective for hormones?</div>
-        <div class="faq-answer"><strong>Limited but emerging evidence.</strong> Ashwagandha (300-600 mg/day standardized) may modestly improve testosterone and reduce cortisol in small studies. Shatavari is traditionally used for female reproductive health but human evidence is limited. <strong>Do not replace medical treatment. Avoid in pregnancy.</strong> Consult your doctor before starting.</div>
+        <div class="faq-question" data-i18n="faq_q4">Are ashwagandha and shatavari effective for hormones?</div>
+        <div class="faq-answer" data-i18n="faq_a4"><strong>Limited but emerging evidence.</strong> Ashwagandha (300-600 mg/day standardized) may modestly improve testosterone and reduce cortisol in small studies. Shatavari is traditionally used for female reproductive health but human evidence is limited. <strong>Do not replace medical treatment. Avoid in pregnancy.</strong> Consult your doctor before starting.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question">How can I improve my hormone health?</div>
-        <div class="faq-answer">Quality sleep (7-9 hrs), stress management (yoga, pranayama), strength training 2-3x/week, healthy fats (ghee, nuts, seeds), adequate protein (1.6g/kg), reducing alcohol/processed foods, daily sunlight (15-20 min), and correcting Vitamin D and iron deficiencies. Avoid endocrine disruptors (BPA, parabens).</div>
+        <div class="faq-question" data-i18n="faq_q5">How can I improve my hormone health?</div>
+        <div class="faq-answer" data-i18n="faq_a5">Quality sleep (7-9 hrs), stress management (yoga, pranayama), strength training 2-3x/week, healthy fats (ghee, nuts, seeds), adequate protein (1.6g/kg), reducing alcohol/processed foods, daily sunlight (15-20 min), and correcting Vitamin D and iron deficiencies. Avoid endocrine disruptors (BPA, parabens).</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question">How does age affect hormones?</div>
-        <div class="faq-answer">Testosterone declines ~1% per year after 30 (men). Estrogen drops sharply during menopause (45-55, women). Cortisol and thyroid can change with age, stress, and lifestyle. <strong>Regular blood tests after 40 are recommended.</strong></div>
+        <div class="faq-question" data-i18n="faq_q6">How does age affect hormones?</div>
+        <div class="faq-answer" data-i18n="faq_a6">Testosterone declines ~1% per year after 30 (men). Estrogen drops sharply during menopause (45-55, women). Cortisol and thyroid can change with age, stress, and lifestyle. <strong>Regular blood tests after 40 are recommended.</strong></div>
       </div>
       <div class="faq-item">
-        <div class="faq-question">What does cortisol do?</div>
-        <div class="faq-answer">Cortisol is your primary stress hormone. <strong>High cortisol disrupts sleep, increases belly fat, suppresses immune function, and lowers testosterone/estrogen.</strong> Chronic stress is harmful. Managing stress is critical for hormone health.</div>
+        <div class="faq-question" data-i18n="faq_q7">What does cortisol do?</div>
+        <div class="faq-answer" data-i18n="faq_a7">Cortisol is your primary stress hormone. <strong>High cortisol disrupts sleep, increases belly fat, suppresses immune function, and lowers testosterone/estrogen.</strong> Chronic stress is harmful. Managing stress is critical for hormone health.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question">Is my hormone data private?</div>
-        <div class="faq-answer">Yes. All calculations happen entirely in your browser. We never store, log, or transmit any health data to any server. 100% private and anonymous.</div>
+        <div class="faq-question" data-i18n="faq_q8">Is my hormone data private?</div>
+        <div class="faq-answer" data-i18n="faq_a8">Yes. All calculations happen entirely in your browser. We never store, log, or transmit any health data to any server. 100% private and anonymous.</div>
       </div>
     </div>
   </section>
 
   <div class="medical-disclaimer">
-    <h3><i class="fas fa-triangle-exclamation" style="color:var(--warning);"></i> Medical Disclaimer</h3>
-    <p>This hormone health calculator is for <strong>educational and informational purposes only</strong>. Hormone levels cannot be accurately determined without a blood test. This tool uses questionnaire-based estimates correlated with lifestyle factors and does <strong>not replace clinical blood work</strong> (testosterone, estradiol, cortisol, TSH, T3, T4, anti-TPO).</p>
-    <p>This tool is <strong>not a substitute</strong> for professional medical advice, endocrinologist consultation, or diagnosis of hormonal disorders (hypothyroidism, PCOS, hypogonadism, Cushing's syndrome, menopause). <strong>Do not start, stop, or change hormone therapy</strong> based on these results.</p>
-    <p>If you are <strong>pregnant or breastfeeding</strong>, hormone levels change dramatically — consult your OB-GYN. If you experience <strong>palpitations, severe depression, or extreme fatigue</strong>, seek medical care immediately.</p>
+    <h3><i class="fas fa-triangle-exclamation" style="color:var(--warning);"></i> <span data-i18n="disc_title">Medical Disclaimer</span></h3>
+    <p data-i18n="disc_1">This hormone health calculator is for <strong>educational and informational purposes only</strong>. Hormone levels cannot be accurately determined without a blood test. This tool uses questionnaire-based estimates correlated with lifestyle factors and does <strong>not replace clinical blood work</strong> (testosterone, estradiol, cortisol, TSH, T3, T4, anti-TPO).</p>
+    <p data-i18n="disc_2">This tool is <strong>not a substitute</strong> for professional medical advice, endocrinologist consultation, or diagnosis of hormonal disorders (hypothyroidism, PCOS, hypogonadism, Cushing's syndrome, menopause). <strong>Do not start, stop, or change hormone therapy</strong> based on these results.</p>
+    <p data-i18n="disc_3">If you are <strong>pregnant or breastfeeding</strong>, hormone levels change dramatically — consult your OB-GYN. If you experience <strong>palpitations, severe depression, or extreme fatigue</strong>, seek medical care immediately.</p>
     <p><strong>Sources:</strong> Endocrine Society Clinical Practice Guidelines. | ICMR Guidelines for PCOS and Thyroid. | Journal of Clinical Endocrinology & Metabolism. | Indian Journal of Endocrinology and Metabolism. | FNB (Food and Nutrition Board) IOM.</p>
     <p><strong>Last reviewed:</strong> January 2026 | <strong>Reviewed by:</strong> HealthCalc Medical Review Team</p>
   </div>
@@ -672,10 +670,10 @@ footer { text-align: center; padding: 24px; color: var(--text-muted); border-top
   <footer role="contentinfo">
     <p>© 2026 HealthCalc.in — Hormone Health Calculator | Endocrine Society + ICMR Guidelines</p>
     <div class="footer-links">
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="terms-of-service.html">Terms of Service</a>
-      <a href="report-problem.html">Report Issue</a>
-      <a href="index.html">All Health Tools</a>
+      <a href="privacy-policy.html" data-i18n="f_priv">Privacy Policy</a>
+      <a href="terms-of-service.html" data-i18n="f_terms">Terms of Service</a>
+      <a href="report-problem.html" data-i18n="f_report">Report Issue</a>
+      <a href="index.html" data-i18n="f_all">All Health Tools</a>
     </div>
   </footer>
 </div>
@@ -691,9 +689,11 @@ var currentLang = 'en';
 var isAIProcessing = false;
 var hormoneData = null;
 var hormoneHistory = JSON.parse(localStorage.getItem('hormoneHistory') || '[]');
+var aiConversationHistory = [];
+var WORKER_URL = 'https://health-chat.cscneolikhurd.workers.dev/';
 
 /* ==============================================
-   REGION MAPPING (page ↔ HealthCalc)
+   REGION MAPPING
    ============================================== */
 function regionToHealthCalc(r) {
   var map = { 'international':'US', 'in':'IN', 'us':'US', 'uk':'UK', 'ca':'CA', 'au':'AU' };
@@ -712,16 +712,474 @@ function escapeHTML(str) {
 }
 
 /* ==============================================
+   TRANSLATIONS — 5 LANGUAGES
+   ============================================== */
+var I18N = {
+  en: {
+    lbl_region:'Region:', r_intl:'🌍 International', r_in:'🇮🇳 India (PCOS, thyroid, Vitamin D)', r_us:'🇺🇸 United States', r_uk:'🇬🇧 United Kingdom', r_ca:'🇨🇦 Canada', r_au:'🇦🇺 Australia',
+    auth_note:'🔬 Based on Endocrine Society + Indian PCOS/thyroid guidelines',
+    priv_text:'All calculations run in your browser. Data never leaves your device.',
+    bc_home:'Home', bc_well:'Wellness Tools', bc_curr:'Hormone Health Calculator',
+    hero_title:'🔬 Hormone Health Calculator',
+    hero_subtitle:'Complete hormone analysis for men and women with <strong>India-specific context</strong> (PCOS, thyroid-iodine, Vitamin D, anemia) + AI hormone coach. Bilingual EN/HI.',
+    b_region:'India + International', b_gen:'Gender-Specific', b_cort:'Cortisol Analysis', b_ai:'AI Coach', b_priv:'100% Private',
+    sec_profile:'Your Hormone Profile',
+    g_male:'Male', g_male_desc:'Testosterone, DHT, Andropause',
+    g_female:'Female', g_female_desc:'Estrogen, Progesterone, Menopause',
+    lbl_age:'Your Age',
+    sec_women:'Women\'s Health',
+    lbl_meno:'Menopause Status', mn_pre:'Pre-menopause', mn_peri:'Peri-menopause', mn_post:'Post-menopause', mn_preg:'Pregnant / Breastfeeding',
+    lbl_cycle:'Cycle Regularity',
+    cr_0:'Very regular', cr_1:'Mostly regular', cr_2:'Sometimes irregular', cr_3:'Very irregular', cr_4:'No cycle',
+    lbl_cyclesym:'Menstrual Symptoms',
+    cs_0:'No symptoms', cs_1:'Mild PMS', cs_2:'Moderate PMS', cs_3:'Severe PMS/PMDD',
+    sec_men:'Men\'s Health',
+    lbl_andro:'Andropause Symptoms', an_0:'No symptoms', an_1:'Mild', an_2:'Moderate', an_3:'Significant',
+    sec_lifestyle:'Lifestyle Factors',
+    lbl_sleep:'Sleep Quality', sl_0:'Excellent', sl_1:'Good', sl_2:'Fair', sl_3:'Poor',
+    lbl_stress:'Stress Level', st_0:'Very Low', st_1:'Low', st_2:'Moderate', st_3:'High', st_4:'Very High',
+    lbl_ex:'Exercise', ex_0:'Daily', ex_1:'4-6x/week', ex_2:'2-3x/week', ex_3:'1x/week', ex_4:'Rarely',
+    lbl_bf:'Body Fat', bf_0:'Athletic', bf_1:'Healthy', bf_2:'Moderate', bf_3:'High', bf_4:'Very High',
+    lbl_diet:'Diet Quality', dt_0:'Excellent', dt_1:'Good', dt_2:'Fair', dt_3:'Poor',
+    lbl_alc:'Alcohol', al_0:'None', al_1:'1-2/week', al_2:'3-5/week', al_3:'Daily', al_4:'Heavy',
+    sec_sym:'Hormone-Related Symptoms',
+    btn_calc:'Analyze My Hormones', btn_reset:'Reset', btn_exp:'Export', btn_share:'Share',
+    sec_analysis:'Your Hormone Analysis', score_label:'Overall Hormone Health Score', analyzing:'Analyzing...',
+    severe_warn:'🚨 <strong>Urgent medical attention recommended:</strong> You\'ve reported multiple severe symptoms (e.g., palpitations, severe depression, extreme fatigue). Please consult an <strong>endocrinologist or doctor</strong> for blood tests (TSH, T3, T4, testosterone, estradiol, cortisol). Do not delay.',
+    g_test:'Testosterone', g_cort:'Cortisol', g_estro:'Estrogen', g_thy:'Thyroid',
+    findings_title:'Key Findings', rec_title:'Personalized Recommendations', india_title:'Indian Hormone Health Essentials',
+    ai_title:'Hormone Health AI', ai_online:'Online',
+    ai_welcome:'<strong>Namaste! 👋</strong><br>I\'m your Hormone AI — trained on Indian + international endocrinology. Ask me about PCOS, thyroid, ashwagandha, cortisol, or hormone-friendly Indian foods.',
+    ai_disc:'⚠️ Educational only. Consult an endocrinologist.',
+    hist_title:'History', btn_clear:'Clear', no_hist:'No analyses yet.',
+    disclaimer:'⚕️ Estimates based on population averages. Not a diagnosis. Blood tests required for actual values.',
+    faq_title:'Frequently Asked Questions',
+    faq_q1:'What is PCOS and why is it common in India?',
+    faq_a1:'<strong>PCOS affects 1 in 5 Indian women</strong> — much higher than Western populations. Signs: irregular periods, acne, excess hair growth, belly weight gain, difficulty conceiving. Diagnosis needs 2 of 3: irregular ovulation, high androgens, polycystic ovaries on ultrasound. Blood tests: LH, FSH, testosterone, AMH + pelvic ultrasound.',
+    faq_q2:'Why is thyroid disease so common in India?',
+    faq_a2:'<strong>1 in 10 Indian adults has hypothyroidism</strong>. Causes: iodine deficiency, autoimmune Hashimoto\'s, genetics. Symptoms: fatigue, weight gain, cold intolerance, dry skin, hair loss, irregular periods. Get <strong>TSH, free T3, free T4, and anti-TPO antibodies</strong> tested annually if symptomatic.',
+    faq_q3:'Why is Vitamin D important for hormones?',
+    faq_a3:'Vitamin D acts as a hormone precursor affecting testosterone, estrogen, thyroid, and insulin. <strong>70-90% of Indians are deficient</strong> despite sunshine (dark skin, indoor work, pollution, clothing). Low Vitamin D worsens PCOS, thyroid, and fertility. Target 30-50 ng/mL. Supplement as prescribed.',
+    faq_q4:'Are ashwagandha and shatavari effective for hormones?',
+    faq_a4:'<strong>Limited but emerging evidence.</strong> Ashwagandha (300-600 mg/day standardized) may modestly improve testosterone and reduce cortisol in small studies. Shatavari is traditionally used for female reproductive health but human evidence is limited. <strong>Do not replace medical treatment. Avoid in pregnancy.</strong> Consult your doctor before starting.',
+    faq_q5:'How can I improve my hormone health?',
+    faq_a5:'Quality sleep (7-9 hrs), stress management (yoga, pranayama), strength training 2-3x/week, healthy fats (ghee, nuts, seeds), adequate protein (1.6g/kg), reducing alcohol/processed foods, daily sunlight (15-20 min), and correcting Vitamin D and iron deficiencies. Avoid endocrine disruptors (BPA, parabens).',
+    faq_q6:'How does age affect hormones?',
+    faq_a6:'Testosterone declines ~1% per year after 30 (men). Estrogen drops sharply during menopause (45-55, women). Cortisol and thyroid can change with age, stress, and lifestyle. <strong>Regular blood tests after 40 are recommended.</strong>',
+    faq_q7:'What does cortisol do?',
+    faq_a7:'Cortisol is your primary stress hormone. <strong>High cortisol disrupts sleep, increases belly fat, suppresses immune function, and lowers testosterone/estrogen.</strong> Chronic stress is harmful. Managing stress is critical for hormone health.',
+    faq_q8:'Is my hormone data private?',
+    faq_a8:'Yes. All calculations happen entirely in your browser. We never store, log, or transmit any health data to any server. 100% private and anonymous.',
+    disc_title:'Medical Disclaimer',
+    disc_1:'This hormone health calculator is for <strong>educational and informational purposes only</strong>. Hormone levels cannot be accurately determined without a blood test. This tool uses questionnaire-based estimates correlated with lifestyle factors and does <strong>not replace clinical blood work</strong> (testosterone, estradiol, cortisol, TSH, T3, T4, anti-TPO).',
+    disc_2:'This tool is <strong>not a substitute</strong> for professional medical advice, endocrinologist consultation, or diagnosis of hormonal disorders (hypothyroidism, PCOS, hypogonadism, Cushing\'s syndrome, menopause). <strong>Do not start, stop, or change hormone therapy</strong> based on these results.',
+    disc_3:'If you are <strong>pregnant or breastfeeding</strong>, hormone levels change dramatically — consult your OB-GYN. If you experience <strong>palpitations, severe depression, or extreme fatigue</strong>, seek medical care immediately.',
+    f_priv:'Privacy Policy', f_terms:'Terms of Service', f_report:'Report Issue', f_all:'All Health Tools',
+    // Symptoms
+    sym_male: ['Low Libido', 'Erectile Dysfunction', 'Fatigue', 'Muscle Loss', 'Mood Swings', 'Belly Fat', 'Hair Loss', 'Poor Focus', 'Palpitations', 'Severe Fatigue'],
+    sym_female: ['Irregular Periods', 'Heavy Periods', 'Severe PMS', 'Hot Flashes', 'Night Sweats', 'Fatigue', 'Weight Gain', 'Low Libido', 'Mood Swings', 'Hair Loss', 'Acne', 'Excess Facial Hair'],
+    // Gauge descs
+    desc_optimal:'Optimal', desc_normal:'Normal', desc_low:'Low', desc_high_stress:'High (stressed)', desc_moderate:'Moderate',
+    // Categories
+    cat_exc:'Excellent', cat_good:'Good', cat_fair:'Fair', cat_need:'Needs Attention',
+    // Findings
+    f_test_low_m:'⚠️ Testosterone may be below optimal for men',
+    f_test_low_f:'⚠️ Low testosterone in women (may affect libido/energy)',
+    f_cort_high:'⚠️ Cortisol (stress hormone) is elevated',
+    f_estro_low:'⚠️ Estrogen below optimal for age',
+    f_estro_high:'⚠️ Elevated estrogen (may affect testosterone balance)',
+    f_thy_low:'⚠️ Thyroid function may be suboptimal — consider TSH/T3/T4 test',
+    f_pcos:'🚩 <strong>PCOS/PCOD risk:</strong> irregular cycle + androgenic signs — 1 in 5 Indian women. Get LH, FSH, testosterone, AMH + ultrasound.',
+    f_balanced:'✓ Your key hormone markers appear balanced',
+    // Recs
+    r_stress_t:'Stress Management', r_stress_d:'Yoga, pranayama, meditation, deep breathing',
+    r_sleep_t:'Improve Sleep', r_sleep_d:'7-9 hours; avoid screens 1 hr before bed',
+    r_ex_t:'Strength Training', r_ex_d:'2-3 times per week',
+    r_diet_t:'Healthy Fats', r_diet_d:'Ghee, nuts, seeds, coconut, avocado',
+    r_alc_t:'Reduce Alcohol', r_alc_d:'Disrupts hormone balance',
+    r_bf_t:'Body Composition', r_bf_d:'Reduce fat via diet + exercise',
+    r_exc_t:'Excellent!', r_exc_d:'Continue your healthy habits',
+    // India tips
+    it_vd:'<strong>Vitamin D:</strong> 70-90% of Indians deficient — get sunlight 15-20 min/day + supplement as prescribed',
+    it_iod:'<strong>Iodized salt:</strong> essential for thyroid — never skip',
+    it_iron:'<strong>Iron-rich:</strong> palak, methi, gur (jaggery), dates — anemia worsens thyroid/PCOS',
+    it_ash:'<strong>Ashwagandha</strong> (300-600 mg): may reduce cortisol, improve testosterone (consult doctor)',
+    it_shat:'<strong>Shatavari:</strong> traditional for female hormones (limited evidence)',
+    it_methi:'<strong>Methi (fenugreek)</strong> + <strong>amla</strong> — hormone-friendly foods',
+    it_avoid:'<strong>Avoid</strong> BPA plastics, parabens, excessive soy — endocrine disruptors'
+  },
+  hi: {
+    lbl_region:'क्षेत्र:', r_intl:'🌍 अंतर्राष्ट्रीय', r_in:'🇮🇳 भारत (PCOS, थायरॉइड, विटामिन D)', r_us:'🇺🇸 संयुक्त राज्य', r_uk:'🇬🇧 यूनाइटेड किंगडम', r_ca:'🇨🇦 कनाडा', r_au:'🇦🇺 ऑस्ट्रेलिया',
+    auth_note:'🔬 एंडोक्राइन सोसाइटी + भारतीय PCOS/थायरॉइड दिशानिर्देशों पर आधारित',
+    priv_text:'सभी गणनाएँ आपके ब्राउज़र में चलती हैं। डेटा कभी आपका डिवाइस नहीं छोड़ता।',
+    bc_home:'होम', bc_well:'वेलनेस टूल्स', bc_curr:'हार्मोन स्वास्थ्य कैलकुलेटर',
+    hero_title:'🔬 हार्मोन स्वास्थ्य कैलकुलेटर',
+    hero_subtitle:'पुरुषों और महिलाओं के लिए <strong>भारत-विशिष्ट संदर्भ</strong> (PCOS, थायरॉइड-आयोडीन, विटामिन D, एनीमिया) के साथ हार्मोन विश्लेषण + AI हार्मोन कोच।',
+    b_region:'भारत + अंतर्राष्ट्रीय', b_gen:'लिंग-विशिष्ट', b_cort:'कॉर्टिसोल विश्लेषण', b_ai:'AI कोच', b_priv:'100% निजी',
+    sec_profile:'आपकी हार्मोन प्रोफ़ाइल',
+    g_male:'पुरुष', g_male_desc:'टेस्टोस्टेरोन, DHT, एंड्रोपॉज़',
+    g_female:'महिला', g_female_desc:'एस्ट्रोजन, प्रोजेस्टेरोन, रजोनिवृत्ति',
+    lbl_age:'आपकी आयु',
+    sec_women:'महिला स्वास्थ्य',
+    lbl_meno:'रजोनिवृत्ति स्थिति', mn_pre:'पूर्व-रजोनिवृत्ति', mn_peri:'पेरिमेनोपॉज़', mn_post:'पोस्ट-मेनोपॉज़', mn_preg:'गर्भवती / स्तनपान',
+    lbl_cycle:'चक्र नियमितता',
+    cr_0:'बहुत नियमित', cr_1:'अधिकतर नियमित', cr_2:'कभी-कभी अनियमित', cr_3:'बहुत अनियमित', cr_4:'कोई चक्र नहीं',
+    lbl_cyclesym:'मासिक धर्म लक्षण',
+    cs_0:'कोई लक्षण नहीं', cs_1:'हल्का PMS', cs_2:'मध्यम PMS', cs_3:'गंभीर PMS/PMDD',
+    sec_men:'पुरुष स्वास्थ्य',
+    lbl_andro:'एंड्रोपॉज़ लक्षण', an_0:'कोई लक्षण नहीं', an_1:'हल्का', an_2:'मध्यम', an_3:'महत्वपूर्ण',
+    sec_lifestyle:'जीवनशैली कारक',
+    lbl_sleep:'नींद की गुणवत्ता', sl_0:'उत्कृष्ट', sl_1:'अच्छी', sl_2:'ठीक', sl_3:'खराब',
+    lbl_stress:'तनाव स्तर', st_0:'बहुत कम', st_1:'कम', st_2:'मध्यम', st_3:'उच्च', st_4:'बहुत उच्च',
+    lbl_ex:'व्यायाम', ex_0:'दैनिक', ex_1:'4-6x/सप्ताह', ex_2:'2-3x/सप्ताह', ex_3:'1x/सप्ताह', ex_4:'शायद ही कभी',
+    lbl_bf:'शरीर वसा', bf_0:'एथलेटिक', bf_1:'स्वस्थ', bf_2:'मध्यम', bf_3:'उच्च', bf_4:'बहुत उच्च',
+    lbl_diet:'आहार गुणवत्ता', dt_0:'उत्कृष्ट', dt_1:'अच्छा', dt_2:'ठीक', dt_3:'खराब',
+    lbl_alc:'शराब', al_0:'कोई नहीं', al_1:'1-2/सप्ताह', al_2:'3-5/सप्ताह', al_3:'दैनिक', al_4:'भारी',
+    sec_sym:'हार्मोन-संबंधी लक्षण',
+    btn_calc:'मेरे हार्मोन का विश्लेषण करें', btn_reset:'रीसेट', btn_exp:'निर्यात', btn_share:'शेयर',
+    sec_analysis:'आपका हार्मोन विश्लेषण', score_label:'समग्र हार्मोन स्वास्थ्य स्कोर', analyzing:'विश्लेषण...',
+    severe_warn:'🚨 <strong>तत्काल चिकित्सीय ध्यान की सिफारिश:</strong> आपने कई गंभीर लक्षण (धड़कन, गंभीर अवसाद, अत्यधिक थकान) बताए हैं। कृपया रक्त परीक्षण (TSH, T3, T4, टेस्टोस्टेरोन, एस्ट्राडियोल, कॉर्टिसोल) के लिए <strong>एंडोक्रिनोलॉजिस्ट या डॉक्टर</strong> से परामर्श करें। देरी न करें।',
+    g_test:'टेस्टोस्टेरोन', g_cort:'कॉर्टिसोल', g_estro:'एस्ट्रोजन', g_thy:'थायरॉइड',
+    findings_title:'मुख्य निष्कर्ष', rec_title:'व्यक्तिगत सुझाव', india_title:'भारतीय हार्मोन स्वास्थ्य आवश्यकताएँ',
+    ai_title:'हार्मोन स्वास्थ्य AI', ai_online:'ऑनलाइन',
+    ai_welcome:'<strong>नमस्ते! 👋</strong><br>मैं आपका हार्मोन AI हूँ — भारतीय + अंतर्राष्ट्रीय एंडोक्रिनोलॉजी पर प्रशिक्षित। PCOS, थायरॉइड, अश्वगंधा, कॉर्टिसोल, या हार्मोन-अनुकूल भारतीय खाद्य पदार्थों के बारे में पूछें।',
+    ai_disc:'⚠️ केवल शैक्षिक। एंडोक्रिनोलॉजिस्ट से परामर्श करें।',
+    hist_title:'इतिहास', btn_clear:'साफ़ करें', no_hist:'अभी तक कोई विश्लेषण नहीं।',
+    disclaimer:'⚕️ जनसंख्या औसत पर आधारित अनुमान। निदान नहीं। वास्तविक मूल्यों के लिए रक्त परीक्षण आवश्यक।',
+    faq_title:'अक्सर पूछे जाने वाले प्रश्न',
+    faq_q1:'PCOS क्या है और भारत में यह सामान्य क्यों है?',
+    faq_a1:'<strong>PCOS 5 में से 1 भारतीय महिला को प्रभावित करता है</strong> — पश्चिमी आबादी से बहुत अधिक। संकेत: अनियमित मासिक धर्म, मुँहासे, अतिरिक्त बाल, पेट की चर्बी, गर्भधारण में कठिनाई। निदान के लिए 3 में से 2: अनियमित ओव्यूलेशन, उच्च एंड्रोजन, अल्ट्रासाउंड पर पॉलीसिस्टिक अंडाशय। रक्त परीक्षण: LH, FSH, टेस्टोस्टेरोन, AMH + पेल्विक अल्ट्रासाउंड।',
+    faq_q2:'भारत में थायरॉइड रोग इतना सामान्य क्यों है?',
+    faq_a2:'<strong>10 में से 1 भारतीय वयस्क को हाइपोथायरॉइडिज़्म है</strong>। कारण: आयोडीन की कमी, ऑटोइम्यून हाशिमोटो, आनुवंशिकी। लक्षण: थकान, वजन बढ़ना, ठंड सहन न करना, सूखी त्वचा, बाल झड़ना, अनियमित मासिक धर्म। लक्षण होने पर सालाना <strong>TSH, फ्री T3, फ्री T4, और एंटी-TPO एंटीबॉडी</strong> की जाँच कराएं।',
+    faq_q3:'हार्मोन के लिए विटामिन D क्यों महत्वपूर्ण है?',
+    faq_a3:'विटामिन D एक हार्मोन अग्रदूत के रूप में कार्य करता है जो टेस्टोस्टेरोन, एस्ट्रोजन, थायरॉइड और इंसुलिन को प्रभावित करता है। धूप के बावजूद <strong>70-90% भारतीयों में कमी है</strong> (गहरी त्वचा, इनडोर काम, प्रदूषण, कपड़े)। कम विटामिन D PCOS, थायरॉइड और प्रजनन क्षमता को बिगाड़ता है। लक्ष्य 30-50 ng/mL। निर्धारित अनुसार सप्लीमेंट लें।',
+    faq_q4:'क्या अश्वगंधा और शतावरी हार्मोन के लिए प्रभावी हैं?',
+    faq_a4:'<strong>सीमित लेकिन उभरते सबूत।</strong> अश्वगंधा (300-600 mg/दिन मानकीकृत) छोटे अध्ययनों में टेस्टोस्टेरोन में मामूली सुधार और कॉर्टिसोल कम कर सकता है। शतावरी पारंपरिक रूप से महिला प्रजनन स्वास्थ्य के लिए उपयोग की जाती है लेकिन मानव सबूत सीमित हैं। <strong>चिकित्सा उपचार का विकल्प नहीं। गर्भावस्था में बचें।</strong> शुरू करने से पहले अपने डॉक्टर से परामर्श करें।',
+    faq_q5:'मैं अपने हार्मोन स्वास्थ्य को कैसे सुधार सकता हूँ?',
+    faq_a5:'गुणवत्तापूर्ण नींद (7-9 घंटे), तनाव प्रबंधन (योग, प्राणायाम), शक्ति प्रशिक्षण 2-3x/सप्ताह, स्वस्थ वसा (घी, मेवे, बीज), पर्याप्त प्रोटीन (1.6g/kg), शराब/प्रसंस्कृत खाद्य कम करना, दैनिक धूप (15-20 मिनट), और विटामिन D व आयरन की कमी को ठीक करना। एंडोक्राइन डिसरप्टर (BPA, पैराबेंस) से बचें।',
+    faq_q6:'आयु हार्मोन को कैसे प्रभावित करती है?',
+    faq_a6:'टेस्टोस्टेरोन 30 के बाद ~1%/वर्ष गिरता है (पुरुष)। एस्ट्रोजन रजोनिवृत्ति (45-55, महिलाएं) के दौरान तेजी से गिरता है। कॉर्टिसोल और थायरॉइड आयु, तनाव और जीवनशैली के साथ बदल सकते हैं। <strong>40 के बाद नियमित रक्त परीक्षण की सिफारिश की जाती है।</strong>',
+    faq_q7:'कॉर्टिसोल क्या करता है?',
+    faq_a7:'कॉर्टिसोल आपका प्राथमिक तनाव हार्मोन है। <strong>उच्च कॉर्टिसोल नींद को बाधित करता है, पेट की चर्बी बढ़ाता है, प्रतिरक्षा को दबाता है, और टेस्टोस्टेरोन/एस्ट्रोजन को कम करता है।</strong> पुराना तनाव हानिकारक है। तनाव प्रबंधन हार्मोन स्वास्थ्य के लिए महत्वपूर्ण है।',
+    faq_q8:'क्या मेरा हार्मोन डेटा निजी है?',
+    faq_a8:'हाँ। सभी गणनाएँ पूरी तरह से आपके ब्राउज़र में होती हैं। हम कभी भी किसी सर्वर पर स्वास्थ्य डेटा संग्रहीत, लॉग या प्रसारित नहीं करते। 100% निजी और गुमनाम।',
+    disc_title:'चिकित्सीय अस्वीकरण',
+    disc_1:'यह हार्मोन स्वास्थ्य कैलकुलेटर <strong>केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए</strong> है। रक्त परीक्षण के बिना हार्मोन स्तर सटीक रूप से निर्धारित नहीं किए जा सकते। यह उपकरण प्रश्नावली-आधारित अनुमानों का उपयोग करता है और <strong>नैदानिक रक्त कार्य को प्रतिस्थापित नहीं करता</strong> (टेस्टोस्टेरोन, एस्ट्राडियोल, कॉर्टिसोल, TSH, T3, T4, एंटी-TPO)।',
+    disc_2:'यह उपकरण पेशेवर चिकित्सीय सलाह, एंडोक्रिनोलॉजिस्ट परामर्श, या हार्मोनल विकारों (हाइपोथायरॉइडिज़्म, PCOS, हाइपोगोनाडिज़्म, कुशिंग सिंड्रोम, रजोनिवृत्ति) के निदान का <strong>विकल्प नहीं</strong> है। <strong>इन परिणामों के आधार पर हार्मोन थेरेपी शुरू, बंद या बदलें नहीं।</strong>',
+    disc_3:'यदि आप <strong>गर्भवती या स्तनपान करा रही हैं</strong>, तो हार्मोन स्तर नाटकीय रूप से बदलते हैं — अपने OB-GYN से परामर्श करें। यदि आप <strong>धड़कन, गंभीर अवसाद, या अत्यधिक थकान</strong> का अनुभव करते हैं, तो तुरंत चिकित्सीय देखभाल लें।',
+    f_priv:'गोपनीयता नीति', f_terms:'सेवा की शर्तें', f_report:'समस्या रिपोर्ट करें', f_all:'सभी स्वास्थ्य उपकरण',
+    sym_male: ['कम कामेच्छा', 'स्तंभन दोष', 'थकान', 'मांसपेशी हानि', 'मनोदशा में बदलाव', 'पेट की चर्बी', 'बाल झड़ना', 'खराब एकाग्रता', 'धड़कन', 'गंभीर थकान'],
+    sym_female: ['अनियमित मासिक धर्म', 'भारी मासिक धर्म', 'गंभीर PMS', 'गर्म चमक', 'रात पसीना', 'थकान', 'वजन बढ़ना', 'कम कामेच्छा', 'मनोदशा में बदलाव', 'बाल झड़ना', 'मुँहासे', 'अतिरिक्त चेहरे के बाल'],
+    desc_optimal:'इष्टतम', desc_normal:'सामान्य', desc_low:'कम', desc_high_stress:'उच्च (तनावग्रस्त)', desc_moderate:'मध्यम',
+    cat_exc:'उत्कृष्ट', cat_good:'अच्छा', cat_fair:'ठीक', cat_need:'ध्यान देने की आवश्यकता',
+    f_test_low_m:'⚠️ पुरुषों के लिए टेस्टोस्टेरोन इष्टतम से कम हो सकता है',
+    f_test_low_f:'⚠️ महिलाओं में कम टेस्टोस्टेरोन (कामेच्छा/ऊर्जा को प्रभावित कर सकता है)',
+    f_cort_high:'⚠️ कॉर्टिसोल (तनाव हार्मोन) बढ़ा हुआ है',
+    f_estro_low:'⚠️ आयु के अनुसार एस्ट्रोजन इष्टतम से कम',
+    f_estro_high:'⚠️ बढ़ा हुआ एस्ट्रोजन (टेस्टोस्टेरोन संतुलन को प्रभावित कर सकता है)',
+    f_thy_low:'⚠️ थायरॉइड फ़ंक्शन उप-इष्टतम हो सकता है — TSH/T3/T4 परीक्षण पर विचार करें',
+    f_pcos:'🚩 <strong>PCOS/PCOD जोखिम:</strong> अनियमित चक्र + एंड्रोजेनिक संकेत — 5 में से 1 भारतीय महिला। LH, FSH, टेस्टोस्टेरोन, AMH + अल्ट्रासाउंड कराएं।',
+    f_balanced:'✓ आपके मुख्य हार्मोन मार्कर संतुलित दिखते हैं',
+    r_stress_t:'तनाव प्रबंधन', r_stress_d:'योग, प्राणायाम, ध्यान, गहरी सांस',
+    r_sleep_t:'नींद सुधारें', r_sleep_d:'7-9 घंटे; सोने से 1 घंटा पहले स्क्रीन से बचें',
+    r_ex_t:'शक्ति प्रशिक्षण', r_ex_d:'सप्ताह में 2-3 बार',
+    r_diet_t:'स्वस्थ वसा', r_diet_d:'घी, मेवे, बीज, नारियल, एवोकैडो',
+    r_alc_t:'शराब कम करें', r_alc_d:'हार्मोन संतुलन को बाधित करता है',
+    r_bf_t:'शरीर संरचना', r_bf_d:'आहार + व्यायाम से वसा कम करें',
+    r_exc_t:'उत्कृष्ट!', r_exc_d:'अपनी स्वस्थ आदतें जारी रखें',
+    it_vd:'<strong>विटामिन D:</strong> 70-90% भारतीयों में कमी — रोज़ 15-20 मिनट धूप + निर्धारित अनुसार सप्लीमेंट',
+    it_iod:'<strong>आयोडीन युक्त नमक:</strong> थायरॉइड के लिए आवश्यक — कभी न छोड़ें',
+    it_iron:'<strong>आयरन-युक्त:</strong> पालक, मेथी, गुड़, खजूर — एनीमिया थायरॉइड/PCOS को बिगाड़ता है',
+    it_ash:'<strong>अश्वगंधा</strong> (300-600 mg): कॉर्टिसोल कम कर सकता है, टेस्टोस्टेरोन सुधार सकता है (डॉक्टर से परामर्श)',
+    it_shat:'<strong>शतावरी:</strong> महिला हार्मोन के लिए पारंपरिक (सीमित सबूत)',
+    it_methi:'<strong>मेथी</strong> + <strong>आंवला</strong> — हार्मोन-अनुकूल खाद्य पदार्थ',
+    it_avoid:'<strong>बचें</strong> BPA प्लास्टिक, पैराबेंस, अत्यधिक सोया — एंडोक्राइन डिसरप्टर'
+  },
+  bn: {
+    lbl_region:'অঞ্চল:', r_intl:'🌍 আন্তর্জাতিক', r_in:'🇮🇳 ভারত (PCOS, থাইরয়েড, ভিটামিন D)', r_us:'🇺🇸 যুক্তরাষ্ট্র', r_uk:'🇬🇧 যুক্তরাজ্য', r_ca:'🇨🇦 কানাডা', r_au:'🇦🇺 অস্ট্রেলিয়া',
+    auth_note:'🔬 এন্ডোক্রাইন সোসাইটি + ভারতীয় PCOS/থাইরয়েড নির্দেশিকার উপর ভিত্তি করে',
+    priv_text:'সব গণনা আপনার ব্রাউজারে চলে। ডেটা কখনও আপনার ডিভাইস ছেড়ে যায় না।',
+    bc_home:'হোম', bc_well:'ওয়েলনেস টুলস', bc_curr:'হরমোন স্বাস্থ্য ক্যালকুলেটর',
+    hero_title:'🔬 হরমোন স্বাস্থ্য ক্যালকুলেটর',
+    hero_subtitle:'পুরুষ ও মহিলাদের জন্য <strong>ভারত-নির্দিষ্ট প্রসঙ্গ</strong> (PCOS, থাইরয়েড-আয়োডিন, ভিটামিন D, রক্তাল্পতা) সহ হরমোন বিশ্লেষণ + AI হরমোন কোচ।',
+    b_region:'ভারত + আন্তর্জাতিক', b_gen:'লিঙ্গ-নির্দিষ্ট', b_cort:'কর্টিসল বিশ্লেষণ', b_ai:'AI কোচ', b_priv:'১০০% ব্যক্তিগত',
+    sec_profile:'আপনার হরমোন প্রোফাইল',
+    g_male:'পুরুষ', g_male_desc:'টেস্টোস্টেরন, DHT, অ্যান্ড্রোপজ',
+    g_female:'মহিলা', g_female_desc:'ইস্ট্রোজেন, প্রোজেস্টেরন, মেনোপজ',
+    lbl_age:'আপনার বয়স',
+    sec_women:'মহিলাদের স্বাস্থ্য',
+    lbl_meno:'মেনোপজ অবস্থা', mn_pre:'প্রি-মেনোপজ', mn_peri:'পেরিমেনোপজ', mn_post:'পোস্ট-মেনোপজ', mn_preg:'গর্ভবতী / স্তন্যদান',
+    lbl_cycle:'চক্রের নিয়মিততা',
+    cr_0:'খুব নিয়মিত', cr_1:'বেশিরভাগ নিয়মিত', cr_2:'কখনও অনিয়মিত', cr_3:'খুব অনিয়মিত', cr_4:'কোনো চক্র নেই',
+    lbl_cyclesym:'মাসিকের উপসর্গ',
+    cs_0:'কোনো উপসর্গ নেই', cs_1:'হালকা PMS', cs_2:'মধ্যম PMS', cs_3:'গুরুতর PMS/PMDD',
+    sec_men:'পুরুষদের স্বাস্থ্য',
+    lbl_andro:'অ্যান্ড্রোপজ উপসর্গ', an_0:'কোনো উপসর্গ নেই', an_1:'হালকা', an_2:'মধ্যম', an_3:'উল্লেখযোগ্য',
+    sec_lifestyle:'জীবনধারা কারণ',
+    lbl_sleep:'ঘুমের গুণমান', sl_0:'চমৎকার', sl_1:'ভালো', sl_2:'মোটামুটি', sl_3:'খারাপ',
+    lbl_stress:'স্ট্রেস স্তর', st_0:'খুব কম', st_1:'কম', st_2:'মধ্যম', st_3:'উচ্চ', st_4:'খুব উচ্চ',
+    lbl_ex:'ব্যায়াম', ex_0:'দৈনিক', ex_1:'4-6x/সপ্তাহ', ex_2:'2-3x/সপ্তাহ', ex_3:'1x/সপ্তাহ', ex_4:'কদাচিৎ',
+    lbl_bf:'শরীরের চর্বি', bf_0:'অ্যাথলেটিক', bf_1:'স্বাস্থ্যকর', bf_2:'মধ্যম', bf_3:'উচ্চ', bf_4:'খুব উচ্চ',
+    lbl_diet:'খাদ্যের গুণমান', dt_0:'চমৎকার', dt_1:'ভালো', dt_2:'মোটামুটি', dt_3:'খারাপ',
+    lbl_alc:'মদ', al_0:'কোনোটিই নয়', al_1:'1-2/সপ্তাহ', al_2:'3-5/সপ্তাহ', al_3:'দৈনিক', al_4:'ভারী',
+    sec_sym:'হরমোন-সম্পর্কিত উপসর্গ',
+    btn_calc:'আমার হরমোন বিশ্লেষণ করুন', btn_reset:'রিসেট', btn_exp:'রপ্তানি', btn_share:'শেয়ার',
+    sec_analysis:'আপনার হরমোন বিশ্লেষণ', score_label:'সামগ্রিক হরমোন স্বাস্থ্য স্কোর', analyzing:'বিশ্লেষণ...',
+    severe_warn:'🚨 <strong>জরুরি চিকিৎসা মনোযোগ সুপারিশ:</strong> আপনি একাধিক গুরুতর উপসর্গ (ধড়ফড়, গুরুতর বিষণ্নতা, চরম ক্লান্তি) রিপোর্ট করেছেন। রক্ত পরীক্ষার (TSH, T3, T4, টেস্টোস্টেরন, এস্ট্রাডিওল, কর্টিসল) জন্য <strong>এন্ডোক্রিনোলজিস্ট বা ডাক্তার</strong> এর সাথে পরামর্শ করুন। বিলম্ব করবেন না।',
+    g_test:'টেস্টোস্টেরন', g_cort:'কর্টিসল', g_estro:'ইস্ট্রোজেন', g_thy:'থাইরয়েড',
+    findings_title:'মূল ফলাফল', rec_title:'ব্যক্তিগতকৃত সুপারিশ', india_title:'ভারতীয় হরমোন স্বাস্থ্য প্রয়োজনীয়তা',
+    ai_title:'হরমোন স্বাস্থ্য AI', ai_online:'অনলাইন',
+    ai_welcome:'<strong>নমস্কার! 👋</strong><br>আমি আপনার হরমোন AI — ভারতীয় + আন্তর্জাতিক এন্ডোক্রিনোলজিতে প্রশিক্ষিত। PCOS, থাইরয়েড, অশ্বগন্ধা, কর্টিসল বা হরমোন-বান্ধব ভারতীয় খাবার সম্পর্কে জিজ্ঞাসা করুন।',
+    ai_disc:'⚠️ শুধুমাত্র শিক্ষামূলক। এন্ডোক্রিনোলজিস্টের সাথে পরামর্শ করুন।',
+    hist_title:'ইতিহাস', btn_clear:'মুছুন', no_hist:'এখনও কোনো বিশ্লেষণ নেই।',
+    disclaimer:'⚕️ জনসংখ্যার গড়ের উপর ভিত্তি করে অনুমান। রোগ নির্ণয় নয়। প্রকৃত মানের জন্য রক্ত পরীক্ষা প্রয়োজন।',
+    faq_title:'সাধারণ প্রশ্নোত্তর',
+    faq_q1:'PCOS কী এবং ভারতে এটি সাধারণ কেন?',
+    faq_a1:'<strong>PCOS ৫ জন ভারতীয় মহিলার মধ্যে ১ জনকে প্রভাবিত করে</strong> — পশ্চিমা জনগণের চেয়ে অনেক বেশি। লক্ষণ: অনিয়মিত মাসিক, ব্রণ, অতিরিক্ত লোম, পেটের চর্বি, গর্ভধারণে অসুবিধা। রোগ নির্ণয়ের জন্য 3 এর মধ্যে 2: অনিয়মিত ওভুলেশন, উচ্চ অ্যান্ড্রোজেন, আল্ট্রাসাউন্ডে পলিসিস্টিক ডিম্বাশয়। রক্ত পরীক্ষা: LH, FSH, টেস্টোস্টেরন, AMH + পেলভিক আল্ট্রাসাউন্ড।',
+    faq_q2:'ভারতে থাইরয়েড রোগ এত সাধারণ কেন?',
+    faq_a2:'<strong>১০ জন ভারতীয় প্রাপ্তবয়স্কের মধ্যে ১ জনের হাইপোথাইরয়েডিজম আছে</strong>। কারণ: আয়োডিনের ঘাটতি, অটোইমিউন হাশিমোটো, জিনetics। লক্ষণ: ক্লান্তি, ওজন বৃদ্ধি, ঠান্ডা অসহিষ্ণুতা, শুষ্ক ত্বক, চুল পড়া, অনিয়মিত মাসিক। উপসর্গ থাকলে বার্ষিক <strong>TSH, ফ্রি T3, ফ্রি T4 এবং অ্যান্টি-TPO অ্যান্টিবডি</strong> পরীক্ষা করুন।',
+    faq_q3:'হরমোনের জন্য ভিটামিন D কেন গুরুত্বপূর্ণ?',
+    faq_a3:'ভিটামিন D একটি হরমোন অগ্রদূত হিসাবে কাজ করে যা টেস্টোস্টেরন, ইস্ট্রোজেন, থাইরয়েড এবং ইনসুলিনকে প্রভাবিত করে। রোদ থাকা সত্ত্বেও <strong>৭০-৯০% ভারতীয়দের ঘাটতি আছে</strong> (গাঢ় ত্বক, ইনডোর কাজ, দূষণ, পোশাক)। কম ভিটামিন D PCOS, থাইরয়েড এবং উর্বরতা worsening. লক্ষ্য 30-50 ng/mL। নির্ধারিত হিসাবে সাপ্লিমেন্ট নিন।',
+    faq_q4:'অশ্বগন্ধা এবং শাতাবরি কি হরমোনের জন্য কার্যকর?',
+    faq_a4:'<strong>সীমিত কিন্তু উদীয়মান প্রমাণ।</strong> অশ্বগন্ধা (300-600 mg/দিন স্ট্যান্ডার্ডাইজড) ছোট গবেষণায় টেস্টোস্টেরন সামান্য উন্নতি করতে পারে এবং কর্টিসল কমাতে পারে। শাতাবরি ঐতিহ্যগতভাবে মহিলা প্রজনন স্বাস্থ্যের জন্য ব্যবহৃত হয় তবে মানব প্রমাণ সীমিত। <strong>চিকিৎসা চিকিৎসার বিকল্প নয়। গর্ভাবস্থায় এড়িয়ে চলুন।</strong> শুরু করার আগে ডাক্তারের সাথে পরামর্শ করুন।',
+    faq_q5:'আমি কীভাবে আমার হরমোন স্বাস্থ্য উন্নত করতে পারি?',
+    faq_a5:'গুণমান ঘুম (7-9 ঘন্টা), স্ট্রেস ম্যানেজমেন্ট (যোগ, প্রাণায়াম), শক্তি প্রশিক্ষণ 2-3x/সপ্তাহ, স্বাস্থ্যকর চর্বি (ঘি, বাদাম, বীজ), পর্যাপ্ত প্রোটিন (1.6g/kg), অ্যালকোহল/প্রক্রিয়াজাত খাবার কমানো, দৈনিক রোদ (15-20 মিনিট), এবং ভিটামিন D ও আয়রনের ঘাটতি সংশোধন। এন্ডোক্রাইন ডিসরপ্টর (BPA, প্যারাবেন) এড়িয়ে চলুন।',
+    faq_q6:'বয়স হরমোনকে কীভাবে প্রভাবিত করে?',
+    faq_a6:'টেস্টোস্টেরন 30 এর পরে ~1%/বছর হ্রাস পায় (পুরুষ)। ইস্ট্রোজেন মেনোপজের সময় (45-55, মহিলা) তীব্রভাবে হ্রাস পায়। কর্টিসল এবং থাইরয়েড বয়স, স্ট্রেস এবং জীবনধারার সাথে পরিবর্তিত হতে পারে। <strong>40 এর পরে নিয়মিত রক্ত পরীক্ষা সুপারিশ করা হয়।</strong>',
+    faq_q7:'কর্টিসল কী করে?',
+    faq_a7:'কর্টিসল আপনার প্রাথমিক স্ট্রেস হরমোন। <strong>উচ্চ কর্টিসল ঘুম ব্যাহত করে, পেটের চর্বি বাড়ায়, প্রতিরোধ ক্ষমতা দমন করে এবং টেস্টোস্টেরন/ইস্ট্রোজেন কমায়।</strong> দীর্ঘস্থায়ী স্ট্রেস ক্ষতিকর। হরমোন স্বাস্থ্যের জন্য স্ট্রেস ম্যানেজমেন্ট গুরুত্বপূর্ণ।',
+    faq_q8:'আমার হরমোন ডেটা কি ব্যক্তিগত?',
+    faq_a8:'হ্যাঁ। সমস্ত গণনা সম্পূর্ণভাবে আপনার ব্রাউজারে ঘটে। আমরা কখনও কোনো সার্ভারে স্বাস্থ্য ডেটা সংরক্ষণ, লগ বা প্রেরণ করি না। ১০০% ব্যক্তিগত এবং বেনামী।',
+    disc_title:'চিকিৎসা দাবিত্যাগ',
+    disc_1:'এই হরমোন স্বাস্থ্য ক্যালকুলেটর <strong>শুধুমাত্র শিক্ষামূলক এবং তথ্যমূলক উদ্দেশ্যে</strong>। রক্ত পরীক্ষা ছাড়া হরমোনের মাত্রা সঠিকভাবে নির্ধারণ করা যায় না। এই টুল প্রশ্নাবলী-ভিত্তিক অনুমান ব্যবহার করে এবং <strong>ক্লিনিক্যাল রক্ত পরীক্ষার বিকল্প নয়</strong> (টেস্টোস্টেরন, এস্ট্রাডিওল, কর্টিসল, TSH, T3, T4, অ্যান্টি-TPO)।',
+    disc_2:'এই টুল পেশাদার চিকিৎসা পরামর্শ, এন্ডোক্রিনোলজিস্ট পরামর্শ বা হরমোনাল ব্যাধি (হাইপোথাইরয়েডিজম, PCOS, হাইপোগোনাডিজম, কুশিং সিন্ড্রোম, মেনোপজ) নির্ণয়ের <strong>বিকল্প নয়</strong>। <strong>এই ফলাফলের ভিত্তিতে হরমোন থেরাপি শুরু, বন্ধ বা পরিবর্তন করবেন না।</strong>',
+    disc_3:'আপনি যদি <strong>গর্ভবতী বা স্তন্যদান করছেন</strong>, হরমোনের মাত্রা নাটকীয়ভাবে পরিবর্তিত হয় — আপনার OB-GYN এর সাথে পরামর্শ করুন। আপনি যদি <strong>ধড়ফড়, গুরুতর বিষণ্নতা বা চরম ক্লান্তি</strong> অনুভব করেন, অবিলম্বে চিকিৎসা যত্ন নিন।',
+    f_priv:'গোপনীয়তা নীতি', f_terms:'পরিষেবার শর্তাবলী', f_report:'সমস্যা রিপোর্ট', f_all:'সমস্ত স্বাস্থ্য সরঞ্জাম',
+    sym_male: ['কম লিবিডো', 'ইরেক্টাইল ডিসফাংশন', 'ক্লান্তি', 'পেশী ক্ষতি', 'মেজাজ পরিবর্তন', 'পেটের চর্বি', 'চুল পড়া', 'দুর্বল ফোকাস', 'ধড়ফড়', 'গুরুতর ক্লান্তি'],
+    sym_female: ['অনিয়মিত মাসিক', 'ভারী মাসিক', 'গুরুতর PMS', 'গরম ঝলক', 'রাতের ঘাম', 'ক্লান্তি', 'ওজন বৃদ্ধি', 'কম লিবিডো', 'মেজাজ পরিবর্তন', 'চুল পড়া', 'ব্রণ', 'অতিরিক্ত মুখের লোম'],
+    desc_optimal:'ইष्টতਮ', desc_normal:'স্বাভাবিক', desc_low:'কম', desc_high_stress:'উচ্চ (স্ট্রেসড)', desc_moderate:'মধ্যম',
+    cat_exc:'চমৎকার', cat_good:'ভালো', cat_fair:'মোটামুটি', cat_need:'মনোযোগ প্রয়োজন',
+    f_test_low_m:'⚠️ পুরুষদের জন্য টেস্টোস্টেরন ইष्টতਮের নিচে হতে পারে',
+    f_test_low_f:'⚠️ মহিলাদের কম টেস্টোস্টেরন (লিবিডো/শক্তি প্রভাবিত করতে পারে)',
+    f_cort_high:'⚠️ কর্টিসল (স্ট্রেস হরমোন) উন্নত',
+    f_estro_low:'⚠️ বয়সের জন্য ইস্ট্রোজেন ইष्টতਮের নিচে',
+    f_estro_high:'⚠️ উন্নত ইস্ট্রোজেন (টেস্টোস্টেরন ভারসাম্য প্রভাবিত করতে পারে)',
+    f_thy_low:'⚠️ থাইরয়েড ফাংশন সাবঅপটিমাল হতে পারে — TSH/T3/T4 পরীক্ষা বিবেচনা করুন',
+    f_pcos:'🚩 <strong>PCOS/PCOD ঝুঁকি:</strong> অনিয়মিত চক্র + অ্যান্ড্রোজেনিক লক্ষণ — ৫ জন ভারতীয় মহিলার মধ্যে ১ জন। LH, FSH, টেস্টোস্টেরন, AMH + আল্ট্রাসাউন্ড করান।',
+    f_balanced:'✓ আপনার মূল হরমোন মার্কার ভারসাম্যপূর্ণ দেখাচ্ছে',
+    r_stress_t:'স্ট্রেস ম্যানেজমেন্ট', r_stress_d:'যোগ, প্রাণায়াম, ধ্যান, গভীর শ্বাস',
+    r_sleep_t:'ঘুম উন্নত করুন', r_sleep_d:'7-9 ঘন্টা; ঘুমের 1 ঘন্টা আগে স্ক্রিন এড়িয়ে চলুন',
+    r_ex_t:'শক্তি প্রশিক্ষণ', r_ex_d:'সপ্তাহে 2-3 বার',
+    r_diet_t:'স্বাস্থ্যকর চর্বি', r_diet_d:'ঘি, বাদাম, বীজ, নারকেল, অ্যাভোকাডো',
+    r_alc_t:'অ্যালকোহল কমান', r_alc_d:'হরমোন ভারসাম্য ব্যাহত করে',
+    r_bf_t:'শরীরের গঠন', r_bf_d:'খাদ্য + ব্যায়ামের মাধ্যমে চর্বি কমান',
+    r_exc_t:'চমৎকার!', r_exc_d:'আপনার স্বাস্থ্যকর অভ্যাস চালিয়ে যান',
+    it_vd:'<strong>ভিটামিন D:</strong> ৭০-৯০% ভারতীয়দের ঘাটতি — দৈনিক 15-20 মিনিট রোদ + নির্ধারিত হিসাবে সাপ্লিমেন্ট',
+    it_iod:'<strong>আয়োডিনযুক্ত লবণ:</strong> থাইরয়েডের জন্য অপরিহার্য — কখনও এড়িয়ে যাবেন না',
+    it_iron:'<strong>আয়রন-সমৃদ্ধ:</strong> পালং, মেথি, গুড়, খেজুর — রক্তাল্পতা থাইরয়েড/PCOS worsening',
+    it_ash:'<strong>অশ্বগন্ধা</strong> (300-600 mg): কর্টিসল কমাতে পারে, টেস্টোস্টেরন উন্নত করতে পারে (ডাক্তারের সাথে পরামর্শ)',
+    it_shat:'<strong>শাতাবরি:</strong> মহিলা হরমোনের জন্য ঐতিহ্যগত (সীমিত প্রমাণ)',
+    it_methi:'<strong>মেথি</strong> + <strong>আমলকী</strong> — হরমোন-বান্ধব খাবার',
+    it_avoid:'<strong>এড়িয়ে চলুন</strong> BPA প্লাস্টিক, প্যারাবেন, অতিরিক্ত সয়া — এন্ডোক্রাইন ডিসরপ্টর'
+  },
+  ta: {
+    lbl_region:'பிராந்தியம்:', r_intl:'🌍 சர்வதேசம்', r_in:'🇮🇳 இந்தியா (PCOS, தைராய்டு, வைட்டமின் D)', r_us:'🇺🇸 அமெரிக்கா', r_uk:'🇬🇧 UK', r_ca:'🇨🇦 கனடா', r_au:'🇦🇺 ஆஸ்திரேலியா',
+    auth_note:'🔬 எண்டோகிரைன் சொசைட்டி + இந்திய PCOS/தைராய்டு வழிகாட்டுதல்களின் அடிப்படையில்',
+    priv_text:'அனைத்து கணக்கீடுகளும் உங்கள் உலாவியில் இயங்குகின்றன. தரவு உங்கள் சாதனத்தை விட்டு வெளியேறாது.',
+    bc_home:'முகப்பு', bc_well:'வெல்னஸ் கருவிகள்', bc_curr:'ஹார்மோன் ஆரோக்கிய கால்குலேட்டர்',
+    hero_title:'🔬 ஹார்மோன் ஆரோக்கிய கால்குலேட்டர்',
+    hero_subtitle:'ஆண்கள் மற்றும் பெண்களுக்கு <strong>இந்தியா-குறிப்பிட்ட சூழல்</strong> (PCOS, தைராய்டு-அயோடின், வைட்டமின் D, இரத்த சோகை) உடன் ஹார்மோன் பகுப்பாய்வு + AI ஹார்மோன் பயிற்சியாளர்.',
+    b_region:'இந்தியா + சர்வதேசம்', b_gen:'பாலினம்-குறிப்பிட்ட', b_cort:'கார்டிசோல் பகுப்பாய்வு', b_ai:'AI பயிற்சியாளர்', b_priv:'100% தனிப்பட்டது',
+    sec_profile:'உங்கள் ஹார்மோன் சுயவிவரம்',
+    g_male:'ஆண்', g_male_desc:'டெஸ்டோஸ்டிரோன், DHT, ஆண்ட்ரோபாஸ்',
+    g_female:'பெண்', g_female_desc:'ஈஸ்ட்ரோஜன், புரோஜெஸ்டிரோன், மெனோபாஸ்',
+    lbl_age:'உங்கள் வயது',
+    sec_women:'பெண்கள் ஆரோக்கியம்',
+    lbl_meno:'மெனோபாஸ் நிலை', mn_pre:'முன்-மெனோபாஸ்', mn_peri:'பெரி-மெனோபாஸ்', mn_post:'பின்-மெனோபாஸ்', mn_preg:'கர்ப்பமாக / தாய்ப்பால்',
+    lbl_cycle:'சுழற்சி ஒழுங்குமுறை',
+    cr_0:'மிகவும் ஒழுங்கானது', cr_1:'பெரும்பாலும் ஒழுங்கானது', cr_2:'சில சமயம் ஒழுங்கற்றது', cr_3:'மிகவும் ஒழுங்கற்றது', cr_4:'சுழற்சி இல்லை',
+    lbl_cyclesym:'மாதவிடாய் அறிகுறிகள்',
+    cs_0:'அறிகுறிகள் இல்லை', cs_1:'லேசான PMS', cs_2:'மிதமான PMS', cs_3:'தீவிர PMS/PMDD',
+    sec_men:'ஆண்கள் ஆரோக்கியம்',
+    lbl_andro:'ஆண்ட்ரோபாஸ் அறிகுறிகள்', an_0:'அறிகுறிகள் இல்லை', an_1:'லேசானது', an_2:'மிதமானது', an_3:'கணிசமானது',
+    sec_lifestyle:'வாழ்க்கை முறை காரணிகள்',
+    lbl_sleep:'தூக்க தரம்', sl_0:'சிறப்பு', sl_1:'நல்லது', sl_2:'சராசரி', sl_3:'மோசம்',
+    lbl_stress:'மன அழுத்த நிலை', st_0:'மிகக் குறைவு', st_1:'குறைவு', st_2:'மிதமானது', st_3:'அதிகம்', st_4:'மிக அதிகம்',
+    lbl_ex:'உடற்பயிற்சி', ex_0:'தினமும்', ex_1:'4-6x/வாரம்', ex_2:'2-3x/வாரம்', ex_3:'1x/வாரம்', ex_4:'அரிதாக',
+    lbl_bf:'உடல் கொழுப்பு', bf_0:'விளையாட்டு', bf_1:'ஆரோக்கியம்', bf_2:'மிதமானது', bf_3:'அதிகம்', bf_4:'மிக அதிகம்',
+    lbl_diet:'உணவு தரம்', dt_0:'சிறப்பு', dt_1:'நல்லது', dt_2:'சராசரி', dt_3:'மோசம்',
+    lbl_alc:'மது', al_0:'இல்லை', al_1:'1-2/வாரம்', al_2:'3-5/வாரம்', al_3:'தினமும்', al_4:'அதிகம்',
+    sec_sym:'ஹார்மோன் தொடர்பான அறிகுறிகள்',
+    btn_calc:'என் ஹார்மோன்களை பகுப்பாய்வு செய்யுங்கள்', btn_reset:'மீட்டமை', btn_exp:'ஏற்றுமதி', btn_share:'பகிர்',
+    sec_analysis:'உங்கள் ஹார்மோன் பகுப்பாய்வு', score_label:'ஒட்டுமொத்த ஹார்மோன் ஆரோக்கிய மதிப்பெண்', analyzing:'பகுப்பாய்வு...',
+    severe_warn:'🚨 <strong>அவசர மருத்துவ கவனம் பரிந்துரைக்கப்படுகிறது:</strong> நீங்கள் பல தீவிர அறிகுறிகளை (இதயத் துடிப்பு, தீவிர மனச்சோர்வு, தீவிர சோர்வு) தெரிவித்துள்ளீர்கள். இரத்த பரிசோதனைகளுக்கு (TSH, T3, T4, டெஸ்டோஸ்டிரோன், எஸ்ட்ராடியோல், கார்டிசோல்) <strong>எண்டோகிரைனாலஜிஸ்ட் அல்லது மருத்துவரை</strong> அணுகவும். தாமதிக்க வேண்டாம்.',
+    g_test:'டெஸ்டோஸ்டிரோன்', g_cort:'கார்டிசோல்', g_estro:'ஈஸ்ட்ரோஜன்', g_thy:'தைராய்டு',
+    findings_title:'முக்கிய கண்டுபிடிப்புகள்', rec_title:'தனிப்பயன் பரிந்துரைகள்', india_title:'இந்திய ஹார்மோன் ஆரோக்கிய அத்தியாவசியங்கள்',
+    ai_title:'ஹார்மோன் ஆரோக்கிய AI', ai_online:'ஆன்லைன்',
+    ai_welcome:'<strong>வணக்கம்! 👋</strong><br>நான் உங்கள் ஹார்மோன் AI — இந்திய + சர்வதேச எண்டோகிரைனாலஜியில் பயிற்சி பெற்றவர். PCOS, தைராய்டு, அஷ்வகந்தா, கார்டிசோல் அல்லது ஹார்மோன்-நட்பு இந்திய உணவுகள் பற்றி கேளுங்கள்.',
+    ai_disc:'⚠️ கல்வி நோக்கத்திற்கு மட்டும். எண்டோகிரைனாலஜிஸ்ட்டை அணுகவும்.',
+    hist_title:'வரலாறு', btn_clear:'அழி', no_hist:'இன்னும் பகுப்பாய்வுகள் இல்லை.',
+    disclaimer:'⚕️ மக்கள்தொகை சராசரிகளின் அடிப்படையில் மதிப்பீடுகள். நோய் கண்டறிதல் அல்ல. உண்மையான மதிப்புகளுக்கு இரத்த பரிசோதனை தேவை.',
+    faq_title:'அடிக்கடி கேட்கப்படும் கேள்விகள்',
+    faq_q1:'PCOS என்றால் என்ன, இந்தியாவில் ஏன் பொதுவானது?',
+    faq_a1:'<strong>PCOS 5 இந்திய பெண்களில் 1 பேரை பாதிக்கிறது</strong> — மேற்கத்திய மக்களை விட மிக அதிகம். அறிகுறிகள்: ஒழுங்கற்ற மாதவிடாய், முகப்பரு, அதிக ரோமம், வயிற்று கொழுப்பு, கருத்தரிப்பதில் சிரமம். நோய் கண்டறிதலுக்கு 3 இல் 2: ஒழுங்கற்ற அண்டவிடுப்பு, அதிக ஆண்ட்ரோஜன்கள், அல்ட்ராசவுண்டில் பாலிசிஸ்டிக் கருப்பைகள். இரத்த பரிசோதனை: LH, FSH, டெஸ்டோஸ்டிரோன், AMH + பельвик அல்ட்ராசவுண்ட்.',
+    faq_q2:'இந்தியாவில் தைராய்டு நோய் ஏன் பொதுவானது?',
+    faq_a2:'<strong>10 இந்திய பெரியவர்களில் 1 பேருக்கு ஹைபோதைராய்டிசம் உள்ளது</strong>. காரணங்கள்: அயோடின் குறைபாடு, ஆட்டோஇம்யூன் ஹாஷிமோட்டோ, மரபணு. அறிகுறிகள்: சோர்வு, எடை அதிகரிப்பு, குளிர் சகிக்காமை, வறண்ட சருமம், முடி உதிர்தல், ஒழுங்கற்ற மாதவிடாய். அறிகுறிகள் இருந்தால் ஆண்டுதோறும் <strong>TSH, ஃப்ரீ T3, ஃப்ரீ T4 மற்றும் ஆன்டி-TPO ஆன்டிபாடிகள்</strong> பரிசோதிக்கவும்.',
+    faq_q3:'ஹார்மோன்களுக்கு வைட்டமின் D ஏன் முக்கியம்?',
+    faq_a3:'வைட்டமின் D ஒரு ஹார்மோன் முன்னோடியாக செயல்பட்டு டெஸ்டோஸ்டிரோன், ஈஸ்ட்ரோஜன், தைராய்டு மற்றும் இன்சுலினை பாதிக்கிறது. வெயிலிருந்தும் <strong>70-90% இந்தியர்களுக்கு குறைபாடு உள்ளது</strong> (கருமையான சருமம், உட்புற வேலை, மாசு, ஆடைகள்). குறைந்த வைட்டமின் D PCOS, தைராய்டு மற்றும் கருவுறுதலை மோசமாக்குகிறது. இலக்கு 30-50 ng/mL. பரிந்துரைத்தபடி சப்ளிமெண்ட் எடுக்கவும்.',
+    faq_q4:'அஷ்வகந்தா மற்றும் ஷடாவரி ஹார்மோன்களுக்கு பயனுள்ளதா?',
+    faq_a4:'<strong>வரம்புக்குட்பட்ட ஆனால் வளர்ந்து வரும் ஆதாரங்கள்.</strong> அஷ்வகந்தா (300-600 mg/நாள் தரப்படுத்தப்பட்டது) சிறிய ஆய்வுகளில் டெஸ்டோஸ்டிரோனை மிதமாக மேம்படுத்தி கார்டிசோலைக் குறைக்கலாம். ஷடாவரி பாரம்பரியமாக பெண் இனப்பெருக்க ஆரோக்கியத்திற்கு பயன்படுத்தப்படுகிறது ஆனால் மனித ஆதாரங்கள் வரம்புக்குட்பட்டவை. <strong>மருத்துவ சிகிச்சைக்கு மாற்றாக அல்ல. கர்ப்பத்தில் தவிர்க்கவும்.</strong> தொடங்குவதற்கு முன் மருத்துவரை அணுகவும்.',
+    faq_q5:'என் ஹார்மோன் ஆரோக்கியத்தை எப்படி மேம்படுத்துவது?',
+    faq_a5:'தரமான தூக்கம் (7-9 மணி), மன அழுத்த நிர்வாகம் (யோகா, பிராணாயாமம்), வலிமை பயிற்சி 2-3x/வாரம், ஆரோக்கியமான கொழுப்புகள் (நெய், கொட்டைகள், விதைகள்), போதுமான புரதம் (1.6g/kg), மது/பதப்படுத்தப்பட்ட உணவுகளைக் குறைப்பது, தினசரி வெயில் (15-20 நிமிடம்), மற்றும் வைட்டமின் D மற்றும் இரும்பு குறைபாடுகளை சரிசெய்வது. எண்டோகிரைன் டிஸ்ரப்டர்களை (BPA, பாராபென்ஸ்) தவிர்க்கவும்.',
+    faq_q6:'வயது ஹார்மோன்களை எவ்வாறு பாதிக்கிறது?',
+    faq_a6:'டெஸ்டோஸ்டிரோன் 30 க்குப் பிறகு ~1%/ஆண்டு குறைகிறது (ஆண்கள்). ஈஸ்ட்ரோஜன் மெனோபாஸின் போது (45-55, பெண்கள்) கூர்மையாக குறைகிறது. கார்டிசோல் மற்றும் தைராய்டு வயது, மன அழுத்தம் மற்றும் வாழ்க்கை முறையுடன் மாறலாம். <strong>40 க்குப் பிறகு வழக்கமான இரத்த பரிசோதனைகள் பரிந்துரைக்கப்படுகின்றன.</strong>',
+    faq_q7:'கார்டிசோல் என்ன செய்கிறது?',
+    faq_a7:'கார்டிசோல் உங்கள் முதன்மை மன அழுத்த ஹார்மோன். <strong>அதிக கார்டிசோல் தூக்கத்தை சீர்குலைக்கிறது, வயிற்று கொழுப்பை அதிகரிக்கிறது, நோய் எதிர்ப்பு செயல்பாட்டை அடக்குகிறது, மற்றும் டெஸ்டோஸ்டிரோன்/ஈஸ்ட்ரோஜனைக் குறைக்கிறது.</strong> நாள்பட்ட மன அழுத்தம் தீங்கானது. ஹார்மோன் ஆரோக்கியத்திற்கு மன அழுத்த நிர்வாகம் முக்கியம்.',
+    faq_q8:'என் ஹார்மோன் தரவு தனிப்பட்டதா?',
+    faq_a8:'ஆம். அனைத்து கணக்கீடுகளும் முழுவதுமாக உங்கள் உலாவியில் நடக்கின்றன. எந்த சர்வருக்கும் சுகாதார தரவை நாங்கள் ஒருபோதும் சேமிக்க, பதிவு செய்ய அல்லது அனுப்ப மாட்டோம். 100% தனிப்பட்டது மற்றும் அநாமதேயம்.',
+    disc_title:'மருத்துவ மறுப்பு',
+    disc_1:'இந்த ஹார்மோன் ஆரோக்கிய கால்குலேட்டர் <strong>கல்வி மற்றும் தகவல் நோக்கங்களுக்கு மட்டுமே</strong>. இரத்த பரிசோதனை இல்லாமல் ஹார்மோன் அளவுகளை துல்லியமாக தீர்மானிக்க முடியாது. இந்த கருவி கேள்வித்தாள் அடிப்படையிலான மதிப்பீடுகளைப் பயன்படுத்துகிறது மற்றும் <strong>மருத்துவ இரத்த பரிசோதனைக்கு மாற்றாக அல்ல</strong> (டெஸ்டோஸ்டிரோன், எஸ்ட்ராடியோல், கார்டிசோல், TSH, T3, T4, ஆன்டி-TPO).',
+    disc_2:'இந்த கருவி தொழில்முறை மருத்துவ ஆலோசனை, எண்டோகிரைனாலஜிஸ்ட் ஆலோசனை, அல்லது ஹார்மோன் கோளாறுகள் (ஹைபோதைராய்டிசம், PCOS, ஹைபோகோனாடிசம், குஷிங் நோய்க்குறி, மெனோபாஸ்) நோய் கண்டறிதலுக்கு <strong>மாற்றாக அல்ல</strong>. <strong>இந்த முடிவுகளின் அடிப்படையில் ஹார்மோன் சிகிச்சையைத் தொடங்க, நிறுத்த அல்லது மாற்ற வேண்டாம்.</strong>',
+    disc_3:'நீங்கள் <strong>கர்ப்பமாக அல்லது தாய்ப்பால் கொடுத்தால்</strong>, ஹார்மோன் அளவுகள் வியத்தகு முறையில் மாறும் — உங்கள் OB-GYN ஐ அணுகவும். நீங்கள் <strong>இதயத் துடிப்பு, தீவிர மனச்சோர்வு அல்லது தீவிர சோர்வு</strong> அனுபவித்தால், உடனடியாக மருத்துவ பராமரிப்பை நாடவும்.',
+    f_priv:'தனியுரிமைக் கொள்கை', f_terms:'சேவை விதிமுறைகள்', f_report:'சிக்கலைப் புகாரளிக்கவும்', f_all:'அனைத்து சுகாதார கருவிகள்',
+    sym_male: ['குறைந்த லிபிடோ', 'விறைப்பு கோளாறு', 'சோர்வு', 'தசை இழப்பு', 'மனநிலை மாற்றங்கள்', 'வயிற்று கொழுப்பு', 'முடி உதிர்தல்', 'மோசமான கவனம்', 'இதயத் துடிப்பு', 'தீவிர சோர்வு'],
+    sym_female: ['ஒழுங்கற்ற மாதவிடாய்', 'அதிக மாதவிடாய்', 'தீவிர PMS', 'வெப்ப ஜ்வாலைகள்', 'இரவு வியர்வை', 'சோர்வு', 'எடை அதிகரிப்பு', 'குறைந்த லிபிடோ', 'மனநிலை மாற்றங்கள்', 'முடி உதிர்தல்', 'முகப்பரு', 'அதிக முக ரோமம்'],
+    desc_optimal:'உகந்தது', desc_normal:'சாதாரணம்', desc_low:'குறைவு', desc_high_stress:'அதிகம் (மன அழுத்தம்)', desc_moderate:'மிதமானது',
+    cat_exc:'சிறப்பு', cat_good:'நல்லது', cat_fair:'சராசரி', cat_need:'கவனம் தேவை',
+    f_test_low_m:'⚠️ ஆண்களுக்கு டெஸ்டோஸ்டிரோன் உகந்ததை விட குறைவாக இருக்கலாம்',
+    f_test_low_f:'⚠️ பெண்களில் குறைந்த டெஸ்டோஸ்டிரோன் (லிபிடோ/ஆற்றலை பாதிக்கலாம்)',
+    f_cort_high:'⚠️ கார்டிசோல் (மன அழுத்த ஹார்மோன்) உயர்ந்துள்ளது',
+    f_estro_low:'⚠️ வயதுக்கு ஈஸ்ட்ரோஜன் உகந்ததை விட குறைவு',
+    f_estro_high:'⚠️ உயர்ந்த ஈஸ்ட்ரோஜன் (டெஸ்டோஸ்டிரோன் சமநிலையை பாதிக்கலாம்)',
+    f_thy_low:'⚠️ தைராய்டு செயல்பாடு துணை-உகந்ததாக இருக்கலாம் — TSH/T3/T4 பரிசோதனையை பரிசீலிக்கவும்',
+    f_pcos:'🚩 <strong>PCOS/PCOD ஆபத்து:</strong> ஒழுங்கற்ற சுழற்சி + ஆண்ட்ரோஜெனிக் அறிகுறிகள் — 5 இந்திய பெண்களில் 1. LH, FSH, டெஸ்டோஸ்டிரோன், AMH + அல்ட்ராசவுண்ட் செய்யுங்கள்.',
+    f_balanced:'✓ உங்கள் முக்கிய ஹார்மோன் மார்க்கர்கள் சமநிலையாக தெரிகின்றன',
+    r_stress_t:'மன அழுத்த நிர்வாகம்', r_stress_d:'யோகா, பிராணாயாமம், தியானம், ஆழ்ந்த சுவாசம்',
+    r_sleep_t:'தூக்கத்தை மேம்படுத்தவும்', r_sleep_d:'7-9 மணி; படுக்கைக்கு 1 மணி நேரம் முன் திரைகளைத் தவிர்க்கவும்',
+    r_ex_t:'வலிமை பயிற்சி', r_ex_d:'வாரத்திற்கு 2-3 முறை',
+    r_diet_t:'ஆரோக்கியமான கொழுப்புகள்', r_diet_d:'நெய், கொட்டைகள், விதைகள், தேங்காய், வocado',
+    r_alc_t:'மதுவைக் குறைக்கவும்', r_alc_d:'ஹார்மோன் சமநிலையை சீர்குலைக்கிறது',
+    r_bf_t:'உடல் அமைப்பு', r_bf_d:'உணவு + உடற்பயிற்சி மூலம் கொழுப்பைக் குறைக்கவும்',
+    r_exc_t:'சிறப்பு!', r_exc_d:'உங்கள் ஆரோக்கியமான பழக்கங்களைத் தொடரவும்',
+    it_vd:'<strong>வைட்டமின் D:</strong> 70-90% இந்தியர்களுக்கு குறைபாடு — தினமும் 15-20 நிமிடம் வெயில் + பரிந்துரைத்தபடி சப்ளிமெண்ட்',
+    it_iod:'<strong>அயோடின் கலந்த உப்பு:</strong> தைராய்டுக்கு அவசியம் — ஒருபோதும் தவிர்க்க வேண்டாம்',
+    it_iron:'<strong>இரும்பு சமૃద్ధம்:</strong> பசலை, வெந்தயம், வெல்லம், பேரீச்சை — இரத்த சோகை தைராய்டு/PCOS ஐ மோசமாக்குகிறது',
+    it_ash:'<strong>அஷ்வகந்தா</strong> (300-600 mg): கார்டிசோலைக் குறைக்கலாம், டெஸ்டோஸ்டிரோனை மேம்படுத்தலாம் (மருத்துவரை அணுகவும்)',
+    it_shat:'<strong>ஷடாவரி:</strong> பெண் ஹார்மோன்களுக்கு பாரம்பரியமானது (வரம்புக்குட்பட்ட ஆதாரம்)',
+    it_methi:'<strong>வெந்தயம்</strong> + <strong>நெல்லி</strong> — ஹார்மோன்-நட்பு உணவுகள்',
+    it_avoid:'<strong>தவிர்க்கவும்</strong> BPA பிளாஸ்டிக், பாராபென்ஸ், அதிக சோயா — எண்டோகிரைன் டிஸ்ரப்டர்கள்'
+  },
+  te: {
+    lbl_region:'ప్రాంతం:', r_intl:'🌍 అంతర్జాతీయ', r_in:'🇮🇳 భారతదేశం (PCOS, థైరాయిడ్, విటమిన్ D)', r_us:'🇺🇸 యునైటెడ్ స్టేట్స్', r_uk:'🇬🇧 UK', r_ca:'🇨🇦 కెనడా', r_au:'🇦🇺 ఆస్ట్రేలియా',
+    auth_note:'🔬 ఎండోక్రైన్ సొసైటీ + భారతీయ PCOS/థైరాయిడ్ మార్గదర్శకాల ఆధారంగా',
+    priv_text:'అన్ని గణనలు మీ బ్రౌజర్‌లో నడుస్తాయి. డేటా మీ పరికరాన్ని ఎప్పుడూ వదిలిపోదు.',
+    bc_home:'హోమ్', bc_well:'వెల్నెస్ సాధనాలు', bc_curr:'హార్మోన్ ఆరోగ్య కాలిక్యులేటర్',
+    hero_title:'🔬 హార్మోన్ ఆరోగ్య కాలిక్యులేటర్',
+    hero_subtitle:'పురుషులు మరియు మహిళలకు <strong>భారతదేశ-నిర్దిష్ట సందర్భం</strong> (PCOS, థైరాయిడ్-అయోడిన్, విటమిన్ D, రక్తహీనత) తో హార్మోన్ విశ్లేషణ + AI హార్మోన్ కోచ్.',
+    b_region:'భారతదేశం + అంతర్జాతీయ', b_gen:'లింగ-నిర్దిష్ట', b_cort:'కార్టిసాల్ విశ్లేషణ', b_ai:'AI కోచ్', b_priv:'100% ప్రైవేట్',
+    sec_profile:'మీ హార్మోన్ ప్రొఫైల్',
+    g_male:'పురుషుడు', g_male_desc:'టెస్టోస్టెరాన్, DHT, ఆండ్రోపాజ్',
+    g_female:'స్త్రీ', g_female_desc:'ఈస్ట్రోజెన్, ప్రోజెస్టెరాన్, మెనోపాజ్',
+    lbl_age:'మీ వయస్సు',
+    sec_women:'మహిళల ఆరోగ్యం',
+    lbl_meno:'మెనోపాజ్ స్థితి', mn_pre:'ప్రీ-మెనోపాజ్', mn_peri:'పెరి-మెనోపాజ్', mn_post:'పోస్ట్-మెనోపాజ్', mn_preg:'గర్భవతి / తల్లిపాలు',
+    lbl_cycle:'చక్ర క్రమబద్ధత',
+    cr_0:'చాలా క్రమమైనది', cr_1:'ఎక్కువగా క్రమమైనది', cr_2:'కొన్నిసార్లు అస్థిరం', cr_3:'చాలా అస్థిరం', cr_4:'చక్రం లేదు',
+    lbl_cyclesym:'రుతుస్రావ లక్షణాలు',
+    cs_0:'లక్షణాలు లేవు', cs_1:'తేలికపాటి PMS', cs_2:'మితమైన PMS', cs_3:'తీవ్రమైన PMS/PMDD',
+    sec_men:'పురుషుల ఆరోగ్యం',
+    lbl_andro:'ఆండ్రోపాజ్ లక్షణాలు', an_0:'లక్షణాలు లేవు', an_1:'తేలికపాటి', an_2:'మితమైన', an_3:'గణనీయమైన',
+    sec_lifestyle:'జీవనశైలి కారకాలు',
+    lbl_sleep:'నిద్ర నాణ్యత', sl_0:'అద్భుతం', sl_1:'మంచి', sl_2:'సాధారణం', sl_3:'చెడు',
+    lbl_stress:'ఒత్తిడి స్థాయి', st_0:'చాలా తక్కువ', st_1:'తక్కువ', st_2:'మితమైన', st_3:'అధికం', st_4:'చాలా అధికం',
+    lbl_ex:'వ్యాయామం', ex_0:'రోజూ', ex_1:'4-6x/వారం', ex_2:'2-3x/వారం', ex_3:'1x/వారం', ex_4:'అరుదుగా',
+    lbl_bf:'శరీర కొవ్వు', bf_0:'అథ్లెటిక్', bf_1:'ఆరోగ్యకరం', bf_2:'మితమైన', bf_3:'అధికం', bf_4:'చాలా అధికం',
+    lbl_diet:'ఆహార నాణ్యత', dt_0:'అద్భుతం', dt_1:'మంచి', dt_2:'సాధారణం', dt_3:'చెడు',
+    lbl_alc:'మద్యం', al_0:'ఏదీ కాదు', al_1:'1-2/వారం', al_2:'3-5/వారం', al_3:'రోజూ', al_4:'అధికం',
+    sec_sym:'హార్మోన్-సంబంధిత లక్షణాలు',
+    btn_calc:'నా హార్మోన్‌లను విశ్లేషించండి', btn_reset:'రీసెట్', btn_exp:'ఎగుమతి', btn_share:'షేర్',
+    sec_analysis:'మీ హార్మోన్ విశ్లేషణ', score_label:'మొత్తం హార్మోన్ ఆరోగ్య స్కోరు', analyzing:'విశ్లేషిస్తోంది...',
+    severe_warn:'🚨 <strong>అత్యవసర వైద్య శ్రద్ధ సిఫార్సు చేయబడింది:</strong> మీరు అనేక తీవ్ర లక్షణాలను (గుండె దడ, తీవ్ర నిరాశ, తీవ్ర అలసట) నివేదించారు. రక్త పరీక్షల కోసం (TSH, T3, T4, టెస్టోస్టెరాన్, ఎస్ట్రాడియోల్, కార్టిసాల్) <strong>ఎండోక్రైనాలజిస్ట్ లేదా వైద్యుడిని</strong> సంప్రదించండి. ఆలస్యం చేయవద్దు.',
+    g_test:'టెస్టోస్టెరాన్', g_cort:'కార్టిసాల్', g_estro:'ఈస్ట్రోజెన్', g_thy:'థైరాయిడ్',
+    findings_title:'ప్రధాన కనుగొన్నవి', rec_title:'వ్యక్తిగత సిఫార్సులు', india_title:'భారతీయ హార్మోన్ ఆరోగ్య అవసరాలు',
+    ai_title:'హార్మోన్ ఆరోగ్య AI', ai_online:'ఆన్‌లైన్',
+    ai_welcome:'<strong>నమస్కారం! 👋</strong><br>నేను మీ హార్మోన్ AI — భారతీయ + అంతర్జాతీయ ఎండోక్రైనాలజీపై శిక్షణ పొందాను. PCOS, థైరాయిడ్, అశ్వగంధ, కార్టిసాల్ లేదా హార్మోన్-అనుకూల భారతీయ ఆహారాల గురించి అడగండి.',
+    ai_disc:'⚠️ విద్యా ప్రయోజనాల కోసం మాత్రమే. ఎండోక్రైనాలజిస్ట్‌ను సంప్రదించండి.',
+    hist_title:'చరిత్ర', btn_clear:'తొలగించు', no_hist:'ఇంకా విశ్లేషణలు లేవు.',
+    disclaimer:'⚕️ జనాభా సగటుల ఆధారంగా అంచనాలు. నిర్ధారణ కాదు. వాస్తవ విలువలకు రక్త పరీక్షలు అవసరం.',
+    faq_title:'తరచుగా అడిగే ప్రశ్నలు',
+    faq_q1:'PCOS అంటే ఏమిటి మరియు భారతదేశంలో ఇది సాధారణం ఎందుకు?',
+    faq_a1:'<strong>PCOS 5 భారతీయ మహిళల్లో 1 ని ప్రభావితం చేస్తుంది</strong> — పాశ్చాత్య జనాభా కంటే చాలా ఎక్కువ. లక్షణాలు: అస్థిర రుతుస్రావం, మొటిమలు, అధిక వెంట్రుకలు, కడుపు కొవ్వు, గర్భధారణలో ఇబ్బంది. రోగ నిర్ధారణకు 3 లో 2: అస్థిర అండోత్సర్గం, అధిక ఆండ్రోజెన్‌లు, అల్ట్రాసౌండ్‌లో పాలిసిస్టిక్ అండాశయాలు. రక్త పరీక్షలు: LH, FSH, టెస్టోస్టెరాన్, AMH + పెల్విక్ అల్ట్రాసౌండ్.',
+    faq_q2:'భారతదేశంలో థైరాయిడ్ వ్యాధి ఎందుకు సాధారణం?',
+    faq_a2:'<strong>10 భారతీయ పెద్దలలో 1 కి హైపోథైరాయిడిజం ఉంది</strong>. కారణాలు: అయోడిన్ లోపం, ఆటోఇమ్యూన్ హషిమోటో, జన్యువులు. లక్షణాలు: అలసట, బరువు పెరుగుదల, చలి సహించలేకపోవడం, పొడి చర్మం, జుట్టు రాలడం, అస్థిర రుతుస్రావం. లక్షణాలు ఉంటే సంవత్సరానికి <strong>TSH, ఫ్రీ T3, ఫ్రీ T4 మరియు యాంటీ-TPO యాంటీబాడీలు</strong> పరీక్షించుకోండి.',
+    faq_q3:'హార్మోన్‌లకు విటమిన్ D ఎందుకు ముఖ్యం?',
+    faq_a3:'విటమిన్ D ఒక హార్మోన్ ముందస్తుగా పనిచేసి టెస్టోస్టెరాన్, ఈస్ట్రోజెన్, థైరాయిడ్ మరియు ఇన్సులిన్‌ను ప్రభావితం చేస్తుంది. ఎండ ఉన్నప్పటికీ <strong>70-90% భారతీయులకు లోపం ఉంది</strong> (నల్లటి చర్మం, ఇండోర్ పని, కాలుష్యం, దుస్తులు). తక్కువ విటమిన్ D PCOS, థైరాయిడ్ మరియు సంతానోత్పత్తిని మరింత దూషిస్తుంది. లక్ష్యం 30-50 ng/mL. సూచించినట్లు సప్లిమెంట్ తీసుకోండి.',
+    faq_q4:'అశ్వగంధ మరియు శతావరి హార్మోన్‌లకు ప్రభావవంతమా?',
+    faq_a4:'<strong>పరిమితమైన కానీ అభివృద్ధి చెందుతున్న ఆధారాలు.</strong> అశ్వగంధ (300-600 mg/రోజు ప్రామాణీకరించబడినది) చిన్న అధ్యయనాలలో టెస్టోస్టెరాన్‌ను కొద్దిగా మెరుగుపరచి కార్టిసాల్‌ను తగ్గించవచ్చు. శతావరి సాంప్రదాయకంగా స్త్రీ ప్రత్యుత్పత్తి ఆరోగ్యానికి ఉపయోగించబడుతుంది కానీ మానవ ఆధారాలు పరిమితం. <strong>వైద్య చికిత్సకు ప్రత్యామ్నాయం కాదు. గర్భధారణలో నివారించండి.</strong> ప్రారంభించే ముందు మీ వైద్యుడిని సంప్రదించండి.',
+    faq_q5:'నా హార్మోన్ ఆరోగ్యాన్ని ఎలా మెరుగుపరచగలను?',
+    faq_a5:'నాణ్యమైన నిద్ర (7-9 గంటలు), ఒత్తిడి నిర్వహణ (యోగా, ప్రాణాయామం), శక్తి శిక్షణ 2-3x/వారం, ఆరోగ్యకర కొవ్వులు (నెయ్యి, గింజలు, విత్తనాలు), తగినంత ప్రోటీన్ (1.6g/kg), మద్యం/ప్రాసెస్ చేసిన ఆహారాలను తగ్గించడం, రోజువారీ ఎండ (15-20 నిమిషాలు), మరియు విటమిన్ D మరియు ఇనుము లోపాలను సరిచేయడం. ఎండోక్రైన్ డిస్‌రప్టర్‌లను (BPA, పారాబెన్‌లు) నివారించండి.',
+    faq_q6:'వయస్సు హార్మోన్‌లను ఎలా ప్రభావితం చేస్తుంది?',
+    faq_a6:'టెస్టోస్టెరాన్ 30 తర్వాత ~1%/సంవత్సరం తగ్గుతుంది (పురుషులు). ఈస్ట్రోజెన్ మెనోపాజ్ సమయంలో (45-55, మహిళలు) పదునుగా తగ్గుతుంది. కార్టిసాల్ మరియు థైరాయిడ్ వయస్సు, ఒత్తిడి మరియు జీవనశైలితో మారవచ్చు. <strong>40 తర్వాత క్రమమైన రక్త పరీక్షలు సిఫార్సు చేయబడతాయి.</strong>',
+    faq_q7:'కార్టిసాల్ ఏమి చేస్తుంది?',
+    faq_a7:'కార్టిసాల్ మీ ప్రాథమిక ఒత్తిడి హార్మోన్. <strong>అధిక కార్టిసాల్ నిద్రను భంగం చేస్తుంది, కడుపు కొవ్వును పెంచుతుంది, రోగనిరోధక శక్తిని అణిచివేస్తుంది మరియు టెస్టోస్టెరాన్/ఈస్ట్రోజెన్‌ను తగ్గిస్తుంది.</strong> దీర్ఘకాలిక ఒత్తిడి హానికరం. హార్మోన్ ఆరోగ్యానికి ఒత్తిడి నిర్వహణ కీలకం.',
+    faq_q8:'నా హార్మోన్ డేటా ప్రైవేట్‌గా ఉందా?',
+    faq_a8:'అవును. అన్ని గణనలు పూర్తిగా మీ బ్రౌజర్‌లో జరుగుతాయి. ఏ సర్వర్‌కు కూడా ఆరోగ్య డేటాను మేము ఎప్పుడూ నిల్వ చేయము, లాగ్ చేయము లేదా ప్రసారం చేయము. 100% ప్రైవేట్ మరియు అనామకం.',
+    disc_title:'వైద్య నిరాకరణ',
+    disc_1:'ఈ హార్మోన్ ఆరోగ్య కాలిక్యులేటర్ <strong>విద్యా మరియు సమాచార ప్రయోజనాల కోసం మాత్రమే</strong>. రక్త పరీక్ష లేకుండా హార్మోన్ స్థాయిలను ఖచ్చితంగా నిర్ణయించలేము. ఈ సాధనం ప్రశ్నావళి ఆధారిత అంచనాలను ఉపయోగిస్తుంది మరియు <strong>క్లినికల్ రక్త పనికి ప్రత్యామ్నాయం కాదు</strong> (టెస్టోస్టెరాన్, ఎస్ట్రాడియోల్, కార్టిసాల్, TSH, T3, T4, యాంటీ-TPO).',
+    disc_2:'ఈ సాధనం వృత్తిపరమైన వైద్య సలహా, ఎండోక్రైనాలజిస్ట్ సంప్రదింపు లేదా హార్మోనల్ రుగ్మతల (హైపోథైరాయిడిజం, PCOS, హైపోగోనాడిజం, కుషింగ్ సిండ్రోమ్, మెనోపాజ్) నిర్ధారణకు <strong>ప్రత్యామ్నాయం కాదు</strong>. <strong>ఈ ఫలితాల ఆధారంగా హార్మోన్ చికిత్సను ప్రారంభించవద్దు, ఆపవద్దు లేదా మార్చవద్దు.</strong>',
+    disc_3:'మీరు <strong>గర్భవతి లేదా తల్లిపాలు ఇస్తుంటే</strong>, హార్మోన్ స్థాయిలు నాటకీయంగా మారుతాయి — మీ OB-GYN ని సంప్రదించండి. మీరు <strong>గుండె దడ, తీవ్ర నిరాశ లేదా తీవ్ర అలసట</strong> అనుభవిస్తే, వెంటనే వైద్య సంరక్షణ పొందండి.',
+    f_priv:'గోప్యతా విధానం', f_terms:'సేవా నిబంధనలు', f_report:'సమస్యను నివేదించండి', f_all:'అన్ని ఆరోగ్య సాధనాలు',
+    sym_male: ['తక్కువ లిబిడో', 'స్తంభన రుగ్మత', 'అలసట', 'కండరాల నష్టం', 'మూడ్ మార్పులు', 'కడుపు కొవ్వు', 'జుట్టు రాలడం', 'బలహీనమైన ఏకాగ్రత', 'గుండె దడ', 'తీవ్ర అలసట'],
+    sym_female: ['అస్థిర రుతుస్రావం', 'అధిక రుతుస్రావం', 'తీవ్ర PMS', 'వేడి జ్వాలలు', 'రాత్రి చెమట', 'అలసట', 'బరువు పెరుగుదల', 'తక్కువ లిబిడో', 'మూడ్ మార్పులు', 'జుట్టు రాలడం', 'మొటిమలు', 'అధిక ముఖ వెంట్రుకలు'],
+    desc_optimal:'ఉత్తమం', desc_normal:'సాధారణం', desc_low:'తక్కువ', desc_high_stress:'అధికం (ఒత్తిడి)', desc_moderate:'మితమైన',
+    cat_exc:'అద్భుతం', cat_good:'మంచి', cat_fair:'సాధారణం', cat_need:'శ్రద్ధ అవసరం',
+    f_test_low_m:'⚠️ పురుషులకు టెస్టోస్టెరాన్ ఉత్తమం కంటే తక్కువగా ఉండవచ్చు',
+    f_test_low_f:'⚠️ మహిళల్లో తక్కువ టెస్టోస్టెరాన్ (లిబిడో/శక్తిని ప్రభావితం చేయవచ్చు)',
+    f_cort_high:'⚠️ కార్టిసాల్ (ఒత్తిడి హార్మోన్) పెరిగింది',
+    f_estro_low:'⚠️ వయస్సుకు ఈస్ట్రోజెన్ ఉత్తమం కంటే తక్కువ',
+    f_estro_high:'⚠️ పెరిగిన ఈస్ట్రోజెన్ (టెస్టోస్టెరాన్ సమతుల్యతను ప్రభావితం చేయవచ్చు)',
+    f_thy_low:'⚠️ థైరాయిడ్ పనితీరు సబ్‌ఆప్టిమల్ కావచ్చు — TSH/T3/T4 పరీక్షను పరిగణించండి',
+    f_pcos:'🚩 <strong>PCOS/PCOD ప్రమాదం:</strong> అస్థిర చక్రం + ఆండ్రోజెనిక్ సంకేతాలు — 5 భారతీయ మహిళల్లో 1. LH, FSH, టెస్టోస్టెరాన్, AMH + అల్ట్రాసౌండ్ చేయించుకోండి.',
+    f_balanced:'✓ మీ ప్రధాన హార్మోన్ మార్కర్లు సమతుల్యంగా కనిపిస్తున్నాయి',
+    r_stress_t:'ఒత్తిడి నిర్వహణ', r_stress_d:'యోగా, ప్రాణాయామం, ధ్యానం, లోతైన శ్వాస',
+    r_sleep_t:'నిద్రను మెరుగుపరచండి', r_sleep_d:'7-9 గంటలు; పడుకునే 1 గంట ముందు స్క్రీన్‌లను నివారించండి',
+    r_ex_t:'శక్తి శిక్షణ', r_ex_d:'వారానికి 2-3 సార్లు',
+    r_diet_t:'ఆరోగ్యకర కొవ్వులు', r_diet_d:'నెయ్యి, గింజలు, విత్తనాలు, కొబ్బరి, అవోకాడో',
+    r_alc_t:'మద్యాన్ని తగ్గించండి', r_alc_d:'హార్మోన్ సమతుల్యతను భంగం చేస్తుంది',
+    r_bf_t:'శరీర కూర్పు', r_bf_d:'ఆహారం + వ్యాయామం ద్వారా కొవ్వును తగ్గించండి',
+    r_exc_t:'అద్భుతం!', r_exc_d:'మీ ఆరోగ్యకర అలవాట్లను కొనసాగించండి',
+    it_vd:'<strong>విటమిన్ D:</strong> 70-90% భారతీయులకు లోపం — రోజుకు 15-20 నిమిషాలు ఎండ + సూచించినట్లు సప్లిమెంట్',
+    it_iod:'<strong>అయోడిన్ ఉప్పు:</strong> థైరాయిడ్‌కు అవసరం — ఎప్పుడూ దాటవేయవద్దు',
+    it_iron:'<strong>ఇనుము సమృద్ధం:</strong> పాలకూర, మెంతులు, బెల్లం, ఖర్జూరం — రక్తహీనత థైరాయిడ్/PCOS ను మరింత దూషిస్తుంది',
+    it_ash:'<strong>అశ్వగంధ</strong> (300-600 mg): కార్టిసాల్‌ను తగ్గించవచ్చు, టెస్టోస్టెరాన్‌ను మెరుగుపరచవచ్చు (వైద్యుడిని సంప్రదించండి)',
+    it_shat:'<strong>శతావరి:</strong> స్త్రీ హార్మోన్‌లకు సాంప్రదాయకం (పరిమిత ఆధారం)',
+    it_methi:'<strong>మెంతులు</strong> + <strong>ఉసిరి</strong> — హార్మోన్-అనుకూల ఆహారాలు',
+    it_avoid:'<strong>నివారించండి</strong> BPA ప్లాస్టిక్‌లు, పారాబెన్‌లు, అధిక సోయా — ఎండోక్రైన్ డిస్‌రప్టర్‌లు'
+  }
+};
+
+function applyTranslations(lang) {
+  var t = I18N[lang] || I18N.en;
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+  // Update symptoms grid labels based on gender
+  updateSymptoms(true);
+}
+
+/* ==============================================
    THEME
    ============================================== */
 function initTheme() {
-  var s = localStorage.getItem('healthcalc_theme') || 'light';
+  var s = localStorage.getItem('hc_theme') || localStorage.getItem('healthcalc_theme') || 'light';
   document.body.classList.toggle('dark', s === 'dark');
   document.querySelectorAll('.theme-option').forEach(function(b) {
     b.classList.toggle('active', b.dataset.theme === s);
   });
 }
 function setTheme(t) {
+  localStorage.setItem('hc_theme', t);
   localStorage.setItem('healthcalc_theme', t);
   document.body.classList.toggle('dark', t === 'dark');
   document.querySelectorAll('.theme-option').forEach(function(b) {
@@ -734,40 +1192,66 @@ document.querySelectorAll('.theme-option').forEach(function(b) {
 initTheme();
 
 /* ==============================================
-   LANGUAGE + REGION
+   LANGUAGE
    ============================================== */
 function setLanguage(lang) {
+  if (['en','hi','bn','ta','te'].indexOf(lang) === -1) lang = 'en';
   currentLang = lang;
   document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
-  document.body.classList.toggle('lang-hi', lang === 'hi');
+  document.body.classList.remove('lang-hi','lang-bn','lang-ta','lang-te');
+  if (lang !== 'en') document.body.classList.add('lang-' + lang);
+  document.documentElement.lang = lang;
   localStorage.setItem('hormone_lang', lang);
-  var subtitle = document.getElementById('heroSubtitle');
-  if (lang === 'hi') {
-    subtitle.innerHTML = 'पुरुषों और महिलाओं के लिए हार्मोन विश्लेषण, <strong>भारत-विशिष्ट संदर्भ</strong> (PCOS, थायरॉइड-आयोडीन, विटामिन D, एनीमिया) + AI हार्मोन कोच।';
+
+  if (window.HealthCalc && typeof HealthCalc.setLanguage === 'function') {
+    HealthCalc.setLanguage(lang);
   } else {
-    subtitle.innerHTML = 'Complete hormone analysis for men and women with <strong>India-specific context</strong> (PCOS, thyroid-iodine, Vitamin D, anemia) + AI hormone coach. Bilingual EN/HI.';
+    localStorage.setItem('hc_lang_v1', lang);
+  }
+
+  applyTranslations(lang);
+  updateSymptoms(true);
+  if (hormoneData) calculateHormones(false);
+  renderHistory();
+  updateWelcome();
+}
+
+function updateWelcome() {
+  var t = I18N[currentLang] || I18N.en;
+  var w = document.getElementById('aiWelcome');
+  if (w && !document.getElementById('aiChatMessages').querySelector('.ai-message-user')) {
+    w.innerHTML = t.ai_welcome;
   }
 }
-if (localStorage.getItem('hormone_lang') === 'hi') setLanguage('hi');
 
+/* ==============================================
+   REGION
+   ============================================== */
 function setRegion(region, skipSync) {
   currentRegion = region;
   document.getElementById('countrySelect').value = region;
   var indiaBox = document.getElementById('indiaBox');
-  if (indiaBox) indiaBox.style.display = (region === 'india') ? 'block' : 'none';
+  if (indiaBox) indiaBox.style.display = (region === 'in') ? 'block' : 'none';
 
-  // Sync with global prefs widget (skip when called from widget listener / init)
-  if (!skipSync && window.HealthCalc) {
+  if (!skipSync && window.HealthCalc && typeof HealthCalc.setRegion === 'function') {
     HealthCalc.setRegion(regionToHealthCalc(region));
   }
-
   if (hormoneData) calculateHormones(false);
 }
 
-// User explicitly changes region → save preference + sync widget
 document.getElementById('countrySelect').addEventListener('change', function(e) {
   setRegion(e.target.value);
   localStorage.setItem('hormone_region', e.target.value);
+});
+
+window.addEventListener('healthcalc:prefsChanged', function(e) {
+  if (e.detail && e.detail.guideline) {
+    var targetRegion = healthCalcToRegion(e.detail.guideline);
+    if (targetRegion !== currentRegion && !localStorage.getItem('hormone_region')) {
+      setRegion(targetRegion, true);
+      if (hormoneData) calculateHormones(false);
+    }
+  }
 });
 
 /* ==============================================
@@ -787,13 +1271,18 @@ function setGender(gender) {
 /* ==============================================
    SYMPTOMS
    ============================================== */
-var maleSymptoms = ['Low Libido', 'Erectile Dysfunction', 'Fatigue', 'Muscle Loss', 'Mood Swings', 'Belly Fat', 'Hair Loss', 'Poor Focus', 'Palpitations', 'Severe Fatigue'];
-var femaleSymptoms = ['Irregular Periods', 'Heavy Periods', 'Severe PMS', 'Hot Flashes', 'Night Sweats', 'Fatigue', 'Weight Gain', 'Low Libido', 'Mood Swings', 'Hair Loss', 'Acne', 'Excess Facial Hair'];
+var SEVERE_SYMPTOMS = { en: ['Palpitations', 'Severe Fatigue', 'Hot Flashes', 'Night Sweats'], hi: ['धड़कन', 'गंभीर थकान', 'गर्म चमक', 'रात पसीना'], bn: ['ধড়ফড়', 'গুরুতর ক্লান্তি', 'গরম ঝলক', 'রাতের ঘাম'], ta: ['இதயத் துடிப்பு', 'தீவிர சோர்வு', 'வெப்ப ஜ్వాలைகள்', 'இரவு வியர்வை'], te: ['గుండె దడ', 'తీవ్ర అలసట', 'వేడి జ్వాలలు', 'రాత్రి చెమట'] };
 
-var SEVERE_SYMPTOMS = ['Palpitations', 'Severe Fatigue', 'Hot Flashes', 'Night Sweats'];
+function getSymptomList() {
+  var t = I18N[currentLang] || I18N.en;
+  return currentGender === 'male' ? t.sym_male : t.sym_female;
+}
+function getSevereList() {
+  return SEVERE_SYMPTOMS[currentLang] || SEVERE_SYMPTOMS.en;
+}
 
 function updateSymptoms(preserve) {
-  var labels = currentGender === 'male' ? maleSymptoms : femaleSymptoms;
+  var labels = getSymptomList();
   var existing = {};
   if (preserve) {
     document.querySelectorAll('.symptom-item input').forEach(function(cb) {
@@ -819,11 +1308,12 @@ document.getElementById('age').addEventListener('input', function(e) {
    MAIN CALCULATION
    ============================================== */
 function calculateHormones(fromButton) {
+  var t = I18N[currentLang] || I18N.en;
   if (fromButton) {
     var btn = document.getElementById('calcBtn');
     btn.disabled = true;
     var orig = btn.innerHTML;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + (currentLang === 'hi' ? 'विश्लेषण...' : currentLang === 'bn' ? 'বিশ্লেষণ...' : currentLang === 'ta' ? 'பகுப்பாய்வு...' : currentLang === 'te' ? 'విశ్లేషిస్తోంది...' : 'Analyzing...');
     setTimeout(function(){ btn.disabled = false; btn.innerHTML = orig; }, 350);
   }
 
@@ -839,9 +1329,10 @@ function calculateHormones(fromButton) {
 
   var symptomCount = 0;
   var severeCount = 0;
+  var severeList = getSevereList();
   document.querySelectorAll('.symptom-item input:checked').forEach(function(cb) {
     symptomCount++;
-    if (SEVERE_SYMPTOMS.indexOf(cb.value) > -1) severeCount++;
+    if (severeList.indexOf(cb.value) > -1) severeCount++;
   });
 
   var testosterone, estrogen;
@@ -905,79 +1396,81 @@ function calculateHormones(fromButton) {
   totalScore = Math.max(0, Math.min(100, totalScore));
 
   document.getElementById('hormoneScore').textContent = totalScore;
-  var category = totalScore >= 80 ? 'Excellent' : (totalScore >= 60 ? 'Good' : (totalScore >= 40 ? 'Fair' : 'Needs Attention'));
+  var category = totalScore >= 80 ? t.cat_exc : (totalScore >= 60 ? t.cat_good : (totalScore >= 40 ? t.cat_fair : t.cat_need));
   document.getElementById('hormoneStatus').textContent = category;
 
   document.getElementById('testosteroneValue').textContent = testosterone;
   document.getElementById('testosteroneBar').style.width = testosterone + '%';
-  document.getElementById('testosteroneDesc').textContent = testosterone > 70 ? 'Optimal' : (testosterone > 50 ? 'Normal' : 'Low');
+  document.getElementById('testosteroneDesc').textContent = testosterone > 70 ? t.desc_optimal : (testosterone > 50 ? t.desc_normal : t.desc_low);
 
   document.getElementById('cortisolValue').textContent = cortisol;
   document.getElementById('cortisolBar').style.width = cortisol + '%';
-  document.getElementById('cortisolDesc').textContent = cortisol > 70 ? 'High (stressed)' : (cortisol > 40 ? 'Moderate' : 'Optimal');
+  document.getElementById('cortisolDesc').textContent = cortisol > 70 ? t.desc_high_stress : (cortisol > 40 ? t.desc_moderate : t.desc_optimal);
 
   document.getElementById('estrogenValue').textContent = estrogen;
   document.getElementById('estrogenBar').style.width = estrogen + '%';
-  document.getElementById('estrogenDesc').textContent = estrogen > 70 ? 'Optimal' : (estrogen > 50 ? 'Normal' : 'Low');
+  document.getElementById('estrogenDesc').textContent = estrogen > 70 ? t.desc_optimal : (estrogen > 50 ? t.desc_normal : t.desc_low);
 
   document.getElementById('thyroidValue').textContent = thyroid;
   document.getElementById('thyroidBar').style.width = thyroid + '%';
-  document.getElementById('thyroidDesc').textContent = thyroid > 70 ? 'Optimal' : (thyroid > 50 ? 'Normal' : 'Low');
+  document.getElementById('thyroidDesc').textContent = thyroid > 70 ? t.desc_optimal : (thyroid > 50 ? t.desc_normal : t.desc_low);
 
   var severeEl = document.getElementById('severeWarning');
-  if (severeCount >= 2) {
-    severeEl.classList.add('show');
-  } else {
-    severeEl.classList.remove('show');
-  }
+  if (severeCount >= 2) severeEl.classList.add('show');
+  else severeEl.classList.remove('show');
 
   var findings = [];
-  if (currentGender === 'male' && testosterone < 50) findings.push('⚠️ Testosterone may be below optimal for men');
-  if (currentGender === 'female' && testosterone < 30) findings.push('⚠️ Low testosterone in women (may affect libido/energy)');
-  if (cortisol > 70) findings.push('⚠️ Cortisol (stress hormone) is elevated');
-  if (currentGender === 'female' && estrogen < 50) findings.push('⚠️ Estrogen below optimal for age');
-  if (currentGender === 'male' && estrogen > 40) findings.push('⚠️ Elevated estrogen (may affect testosterone balance)');
-  if (thyroid < 50) findings.push('⚠️ Thyroid function may be suboptimal — consider TSH/T3/T4 test');
+  if (currentGender === 'male' && testosterone < 50) findings.push(t.f_test_low_m);
+  if (currentGender === 'female' && testosterone < 30) findings.push(t.f_test_low_f);
+  if (cortisol > 70) findings.push(t.f_cort_high);
+  if (currentGender === 'female' && estrogen < 50) findings.push(t.f_estro_low);
+  if (currentGender === 'male' && estrogen > 40) findings.push(t.f_estro_high);
+  if (thyroid < 50) findings.push(t.f_thy_low);
 
   var pcosRisk = false;
-  if (currentRegion === 'india' && currentGender === 'female' && age >= 18 && age <= 45) {
+  if (currentRegion === 'in' && currentGender === 'female' && age >= 18 && age <= 45) {
     var irregular = document.getElementById('cycleRegular') && parseInt(document.getElementById('cycleRegular').value) >= 2;
-    var excessHair = document.querySelector('.symptom-item input[value="Excess Facial Hair"]:checked');
-    var acne = document.querySelector('.symptom-item input[value="Acne"]:checked');
+    var excessHair = false, acne = false;
+    document.querySelectorAll('.symptom-item input:checked').forEach(function(cb) {
+      var v = cb.value;
+      var t2 = I18N[currentLang] || I18N.en;
+      if (v === t2.sym_female[11] || v === 'Excess Facial Hair') excessHair = true;
+      if (v === t2.sym_female[10] || v === 'Acne') acne = true;
+    });
     if (irregular && (excessHair || acne)) {
       pcosRisk = true;
-      findings.push('🚩 <strong>PCOS/PCOD risk:</strong> irregular cycle + androgenic signs — 1 in 5 Indian women. Get LH, FSH, testosterone, AMH + ultrasound.');
+      findings.push(t.f_pcos);
     }
   }
 
-  if (findings.length === 0) findings.push('✓ Your key hormone markers appear balanced');
+  if (findings.length === 0) findings.push(t.f_balanced);
 
   document.getElementById('keyFindings').innerHTML = findings.map(function(f) {
     return '<div class="finding-item"><div class="finding-icon"><i class="fas fa-info"></i></div><div>' + f + '</div></div>';
   }).join('');
 
   var recs = [];
-  if (stress > 2) recs.push({icon:'🧘', title:'Stress Management', desc:'Yoga, pranayama, meditation, deep breathing'});
-  if (sleep > 1) recs.push({icon:'😴', title:'Improve Sleep', desc:'7-9 hours; avoid screens 1 hr before bed'});
-  if (exercise > 2) recs.push({icon:'🏋️', title:'Strength Training', desc:'2-3 times per week'});
-  if (diet > 1) recs.push({icon:'🥗', title:'Healthy Fats', desc:'Ghee, nuts, seeds, coconut, avocado'});
-  if (alcohol > 2) recs.push({icon:'🍷', title:'Reduce Alcohol', desc:'Disrupts hormone balance'});
-  if (bodyFat > 2) recs.push({icon:'🏃', title:'Body Composition', desc:'Reduce fat via diet + exercise'});
-  if (recs.length === 0) recs.push({icon:'🎉', title:'Excellent!', desc:'Continue your healthy habits'});
+  if (stress > 2) recs.push({icon:'🧘', title:t.r_stress_t, desc:t.r_stress_d});
+  if (sleep > 1) recs.push({icon:'😴', title:t.r_sleep_t, desc:t.r_sleep_d});
+  if (exercise > 2) recs.push({icon:'🏋️', title:t.r_ex_t, desc:t.r_ex_d});
+  if (diet > 1) recs.push({icon:'🥗', title:t.r_diet_t, desc:t.r_diet_d});
+  if (alcohol > 2) recs.push({icon:'🍷', title:t.r_alc_t, desc:t.r_alc_d});
+  if (bodyFat > 2) recs.push({icon:'🏃', title:t.r_bf_t, desc:t.r_bf_d});
+  if (recs.length === 0) recs.push({icon:'🎉', title:t.r_exc_t, desc:t.r_exc_d});
 
   document.getElementById('recommendations').innerHTML = recs.slice(0, 5).map(function(rec) {
-    return '<div class="rec-item"><div class="rec-icon">' + rec.icon + '</div><div class="rec-content"><div class="rec-title">' + rec.title + '</div><div class="rec-desc">' + rec.desc + '</div></div></div>';
+    return '<div class="rec-item"><div class="rec-icon">' + rec.icon + '</div><div class="rec-content"><div class="rec-title">' + escapeHTML(rec.title) + '</div><div class="rec-desc">' + escapeHTML(rec.desc) + '</div></div></div>';
   }).join('');
 
-  if (currentRegion === 'india') {
+  if (currentRegion === 'in') {
     document.getElementById('indiaTips').innerHTML =
-      '<li><strong>Vitamin D:</strong> 70-90% of Indians deficient — get sunlight 15-20 min/day + supplement as prescribed</li>' +
-      '<li><strong>Iodized salt:</strong> essential for thyroid — never skip</li>' +
-      '<li><strong>Iron-rich:</strong> palak, methi, gur (jaggery), dates — anemia worsens thyroid/PCOS</li>' +
-      '<li><strong>Ashwagandha</strong> (300-600 mg): may reduce cortisol, improve testosterone (consult doctor)</li>' +
-      '<li><strong>Shatavari:</strong> traditional for female hormones (limited evidence)</li>' +
-      '<li><strong>Methi (fenugreek)</strong> + <strong>amla</strong> — hormone-friendly foods</li>' +
-      '<li><strong>Avoid</strong> BPA plastics, parabens, excessive soy — endocrine disruptors</li>';
+      '<li>' + t.it_vd + '</li>' +
+      '<li>' + t.it_iod + '</li>' +
+      '<li>' + t.it_iron + '</li>' +
+      '<li>' + t.it_ash + '</li>' +
+      '<li>' + t.it_shat + '</li>' +
+      '<li>' + t.it_methi + '</li>' +
+      '<li>' + t.it_avoid + '</li>';
   }
 
   hormoneData = {
@@ -1004,6 +1497,7 @@ function calculateHormones(fromButton) {
    RESET
    ============================================== */
 function resetAll() {
+  var t = I18N[currentLang] || I18N.en;
   document.getElementById('age').value = '35';
   document.getElementById('ageValue').textContent = '35';
   document.getElementById('menopause').value = 'pre';
@@ -1018,9 +1512,12 @@ function resetAll() {
   document.getElementById('alcohol').value = '2';
   document.querySelectorAll('.symptom-item input').forEach(function(cb){ cb.checked = false; });
   document.getElementById('severeWarning').classList.remove('show');
-  calculateHormones(false);
+
+  aiConversationHistory = [];
   document.getElementById('aiChatMessages').innerHTML =
-    '<div class="ai-message-bot"><strong>Chat reset. 👋</strong><br>Analyze your hormones above, then ask me about PCOS, thyroid, ashwagandha, or Indian hormone foods.</div>';
+    '<div class="ai-message-bot" id="aiWelcome">' + t.ai_welcome + '</div>';
+
+  calculateHormones(false);
 }
 
 /* ==============================================
@@ -1044,10 +1541,8 @@ async function shareResult() {
   } else {
     try {
       await navigator.clipboard.writeText(text + ' ' + window.location.href);
-      alert('✅ Copied to clipboard!');
-    } catch(e) {
-      prompt('Copy this result:', text + ' ' + window.location.href);
-    }
+      alert('✅ Copied!');
+    } catch(e) { prompt('Copy:', text + ' ' + window.location.href); }
   }
 }
 
@@ -1076,24 +1571,26 @@ function saveToHistory() {
 }
 
 function renderHistory() {
+  var t = I18N[currentLang] || I18N.en;
   var list = document.getElementById('historyList');
   if (!hormoneHistory.length) {
-    list.innerHTML = '<p style="color:var(--text-muted); text-align:center; font-size:12px;">No analyses yet.</p>';
+    list.innerHTML = '<p style="color:var(--text-muted); text-align:center; font-size:12px;">' + t.no_hist + '</p>';
     return;
   }
+  var locale = currentLang === 'hi' ? 'hi-IN' : currentLang === 'bn' ? 'bn-IN' : currentLang === 'ta' ? 'ta-IN' : currentLang === 'te' ? 'te-IN' : 'en-IN';
   list.innerHTML = hormoneHistory.slice(0, 10).map(function(e) {
     var d = new Date(e.date);
-    var dateStr = d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' });
+    var dateStr = d.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
     return '<div class="history-item">' +
-      '<div><div style="font-weight:600;">' + e.score + '/100 · ' + e.category + '</div>' +
-      '<div class="history-date">' + e.gender + ' · ' + dateStr + (e.pcosRisk ? ' · PCOS flag' : '') + '</div></div>' +
+      '<div><div style="font-weight:600;">' + e.score + '/100 · ' + escapeHTML(e.category) + '</div>' +
+      '<div class="history-date">' + escapeHTML(e.gender) + ' · ' + dateStr + (e.pcosRisk ? ' · PCOS flag' : '') + '</div></div>' +
       '<div class="history-value">T ' + e.testosterone + ' · C ' + e.cortisol + '</div>' +
       '</div>';
   }).join('');
 }
 
 function clearHistory() {
-  if (confirm('Clear all history?')) {
+  if (confirm(currentLang === 'hi' ? 'सारा इतिहास साफ़ करें?' : currentLang === 'bn' ? 'সব ইতিহাস মুছবেন?' : currentLang === 'ta' ? 'அனைத்து வரலாற்றையும் அழிக்கவா?' : currentLang === 'te' ? 'మొత్తం చరిత్రను తొలగించాలా?' : 'Clear all history?')) {
     hormoneHistory = [];
     localStorage.removeItem('hormoneHistory');
     renderHistory();
@@ -1101,7 +1598,7 @@ function clearHistory() {
 }
 
 /* ==============================================
-   AI CHAT (XSS-safe)
+   AI CHAT — REAL WORKER
    ============================================== */
 function addChatMessage(text, sender) {
   var md = document.getElementById('aiChatMessages');
@@ -1124,8 +1621,8 @@ function showTyping() {
 function hideTyping() { var t = document.getElementById('aiTyping'); if (t) t.remove(); }
 
 function getHormoneContext() {
-  if (!hormoneData) return '[User is on Hormone Health page — no analysis yet. Gender: ' + currentGender + ', Region: ' + currentRegion + ']';
-  var ctx = '[HORMONE PROFILE — ' + (currentRegion === 'india' ? 'Indian context' : 'International') + ']\n';
+  if (!hormoneData) return '[User is on Hormone Health page — no analysis yet. Gender: ' + currentGender + ', Region: ' + currentRegion + ', Language: ' + currentLang + ']';
+  var ctx = '[HORMONE PROFILE — ' + (currentRegion === 'in' ? 'Indian context' : 'International') + ']\n';
   ctx += '- Gender: ' + hormoneData.gender + '\n';
   ctx += '- Age: ' + hormoneData.age + '\n';
   ctx += '- Overall score: ' + hormoneData.score + '/100 (' + hormoneData.category + ')\n';
@@ -1134,12 +1631,11 @@ function getHormoneContext() {
   ctx += '- Cortisol: ' + hormoneData.cortisol + '\n';
   ctx += '- Thyroid: ' + hormoneData.thyroid + '\n';
   ctx += '- Symptoms reported: ' + hormoneData.symptomCount + '\n';
+  ctx += '- Language: ' + currentLang + ' (respond in ' + ({en:'English',hi:'Hindi',bn:'Bengali',ta:'Tamil',te:'Telugu'}[currentLang] || 'English') + ')\n';
   if (hormoneData.pcosRisk) ctx += '- PCOS RISK FLAG: YES (irregular cycle + androgenic signs)\n';
   if (hormoneData.severeCount >= 2) ctx += '- SEVERE SYMPTOMS: YES (advise urgent medical care)\n';
-  if (currentRegion === 'india') {
+  if (currentRegion === 'in') {
     ctx += '\n- IMPORTANT: User is in India. Context: PCOS affects 1 in 5 Indian women; hypothyroidism 1 in 10 adults; Vitamin D deficiency 70-90%; anemia in 57% of women. Mention ashwagandha (limited evidence), shatavari, methi, amla. Recommend blood tests: TSH/T3/T4/anti-TPO, testosterone, estradiol, LH/FSH/AMH (for PCOS), Vitamin D, ferritin.\n';
-  } else {
-    ctx += '\n- User is using international context.\n';
   }
   if (currentGender === 'female' && document.getElementById('menopause').value === 'pregnant') {
     ctx += '- PREGNANT/BREASTFEEDING: Do not recommend hormone-altering supplements. Consult OB-GYN.\n';
@@ -1147,46 +1643,70 @@ function getHormoneContext() {
   return ctx;
 }
 
+var SYSTEM_PROMPT_HORMONE = "You are an expert Hormone Health AI for HealthCalc.in.\n\n" +
+  "Provide evidence-based, structured hormone advice in bullet points.\n" +
+  "Reference the user's actual hormone profile when relevant.\n" +
+  "Use Indian context where relevant: PCOS (1 in 5 women), thyroid-iodine, Vitamin D deficiency, anemia, ashwagandha/shatavari (evidence caveat), Indian foods (methi, palak, gur, amla, til).\n" +
+  "Respond in the user's selected language (see context).\n" +
+  "Never recommend hormone therapy without medical supervision.\n" +
+  "Warn about ashwagandha in pregnancy (contraindicated).\n" +
+  "Keep responses under 200 words. Use **bold** for key facts.\n" +
+  "Never diagnose. Always end with: '⚠️ Consult an endocrinologist for blood tests and personalized medical advice.'";
+
 async function sendAIMessage(prefilled) {
   if (isAIProcessing) return;
   var input = document.getElementById('aiChatInput');
   var msg = prefilled || (input ? input.value.trim() : '');
   if (!msg) return;
+
   isAIProcessing = true;
+  var sendBtn = document.getElementById('aiSendBtn');
+  if (sendBtn) sendBtn.disabled = true;
+
   addChatMessage(msg, 'user');
   if (input && !prefilled) input.value = '';
   showTyping();
+
   var context = getHormoneContext();
-  var fullPrompt = "You are an expert Hormone Health AI for HealthCalc.in.\n\n" +
-    "Provide evidence-based, structured hormone advice in bullet points.\n" +
-    "Reference the user's actual hormone profile when relevant.\n" +
-    (currentRegion === 'india'
-      ? "Use Indian context: PCOS (1 in 5 women), thyroid-iodine, Vitamin D deficiency, anemia, ashwagandha/shatavari (evidence caveat), Indian foods (methi, palak, gur, amla, til).\n"
-      : "Use international context.\n") +
-    "Never recommend hormone therapy without medical supervision.\n" +
-    "Warn about ashwagandha in pregnancy (contraindicated).\n" +
-    "Keep responses under 200 words. Use **bold** for key facts.\n" +
-    "Never diagnose. Always end with: '⚠️ Consult an endocrinologist for blood tests and personalized medical advice.'\n\n" +
-    context + "\n\n[USER QUESTION]\n" + msg;
+  var messages = [
+    { role: 'system', content: SYSTEM_PROMPT_HORMONE },
+    { role: 'system', content: context }
+  ];
+  aiConversationHistory.forEach(function(m) { messages.push(m); });
+  messages.push({ role: 'user', content: msg });
 
   try {
-    var response = await fetch('/api/chat', {
+    var response = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
+      body: JSON.stringify({ messages: messages })
     });
     if (!response.ok) throw new Error('HTTP ' + response.status);
     var data = await response.json();
+    var reply = '';
+    if (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) {
+      reply = data.choices[0].message.content;
+    } else if (data && data.reply) {
+      reply = data.reply;
+    } else if (data && data.message) {
+      reply = data.message;
+    }
     hideTyping();
-    if (data && data.reply && data.reply.trim()) addChatMessage(data.reply, 'bot');
-    else if (data && data.message && data.message.trim()) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
+    if (reply && reply.trim()) {
+      addChatMessage(reply, 'bot');
+      aiConversationHistory.push({ role: 'user', content: msg });
+      aiConversationHistory.push({ role: 'assistant', content: reply });
+      if (aiConversationHistory.length > 20) aiConversationHistory = aiConversationHistory.slice(-20);
+    } else {
+      throw new Error('Invalid response');
+    }
   } catch(e) {
     hideTyping();
     console.error('AI Error:', e);
     addChatMessage('🔬 <strong>Connection Error</strong><br>AI assistant se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: sleep 7-9 hrs, manage stress, strength train, eat Indian hormone foods (methi, gur, amla, til), correct Vitamin D, get blood tests (TSH, testosterone, estradiol).<br><br>⚠️ Consult an endocrinologist.', 'bot');
   } finally {
     isAIProcessing = false;
+    if (sendBtn) sendBtn.disabled = false;
   }
 }
 
@@ -1196,20 +1716,18 @@ document.querySelectorAll('.ai-suggestion-chip').forEach(function(chip) {
 document.getElementById('aiSendBtn').addEventListener('click', function() { sendAIMessage(); });
 
 /* ==============================================
-   INIT — synced with HealthCalc
+   INIT — synced with global.js
    ============================================== */
-// 1. Region: saved preference → HealthCalc locale → 'international' fallback
 if (localStorage.getItem('hormone_region')) {
   setRegion(localStorage.getItem('hormone_region'), true);
-} else if (window.HealthCalc) {
+} else if (window.HealthCalc && typeof HealthCalc.getRegion === 'function') {
   setRegion(healthCalcToRegion(HealthCalc.getRegion()), true);
 } else {
   setRegion('international', true);
 }
 
-// 2. Sync on widget changes (only if user hasn't explicitly chosen)
 window.addEventListener('healthcalc:prefsChanged', function(e) {
-  if (e.detail.guideline) {
+  if (e.detail && e.detail.guideline) {
     var targetRegion = healthCalcToRegion(e.detail.guideline);
     if (targetRegion !== currentRegion && !localStorage.getItem('hormone_region')) {
       setRegion(targetRegion, true);
@@ -1218,7 +1736,23 @@ window.addEventListener('healthcalc:prefsChanged', function(e) {
   }
 });
 
-// 3. Init symptoms + initial calculation
+(function initLang(){
+  var saved = null;
+  if (window.HealthCalc && typeof HealthCalc.getLanguage === 'function') saved = HealthCalc.getLanguage();
+  if (!saved) saved = localStorage.getItem('hormone_lang') || localStorage.getItem('hc_lang_v1');
+  if (saved && ['en','hi','bn','ta','te'].indexOf(saved) !== -1) {
+    setLanguage(saved);
+  } else {
+    setLanguage('en');
+  }
+})();
+
+window.addEventListener('healthcalc:langChanged', function(e) {
+  if (e.detail && e.detail.lang && e.detail.lang !== currentLang) {
+    setLanguage(e.detail.lang);
+  }
+});
+
 updateSymptoms(false);
 calculateHormones(false);
 renderHistory();
