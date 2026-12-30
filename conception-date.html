@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f43f5e">
 
 <title>Conception Calculator 2026: Due Date, Fertility Window, Trimesters | India + International | HealthCalc</title>
-<meta name="description" content="Free conception calculator with due date, fertility window, trimester tracker, fetal growth chart, and AI maternity assistant. Includes Indian pregnancy care (IFA tablets, PMMVY, JSY, PCPNDT compliance), danger signs, and bilingual English/Hindi hints.">
+<meta name="description" content="Free conception calculator with due date, fertility window, trimester tracker, fetal growth chart, and AI maternity assistant. Includes Indian pregnancy care (IFA tablets, PMMVY, JSY, PCPNDT compliance), danger signs, and 5 languages (EN/HI/ES/FR/AR).">
 <meta name="keywords" content="conception calculator, due date calculator india, fertility window calculator, pregnancy week calculator, LMP calculator, trimester tracker, fetal growth chart, indian pregnancy diet, ifa tablets pregnancy, pcpndt act, pmmvy, janani suraksha yojana">
 <meta name="author" content="HealthCalc">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -16,6 +16,9 @@
 <link rel="alternate" hreflang="en" href="https://healthcalc.in/conception-calculator.html">
 <link rel="alternate" hreflang="en-in" href="https://healthcalc.in/conception-calculator.html">
 <link rel="alternate" hreflang="hi-in" href="https://healthcalc.in/conception-calculator.html">
+<link rel="alternate" hreflang="es" href="https://healthcalc.in/conception-calculator.html">
+<link rel="alternate" hreflang="fr" href="https://healthcalc.in/conception-calculator.html">
+<link rel="alternate" hreflang="ar" href="https://healthcalc.in/conception-calculator.html">
 <link rel="alternate" hreflang="x-default" href="https://healthcalc.in/conception-calculator.html">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +27,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 
 <meta property="og:title" content="Conception Calculator | Due Date + Fertility Window (India + International)">
-<meta property="og:description" content="Due date, fertility window, trimester tracker, fetal growth, Indian pregnancy care, danger signs, AI assistant.">
+<meta property="og:description" content="Due date, fertility window, trimester tracker, fetal growth, Indian pregnancy care, danger signs, 5 languages, AI assistant.">
 <meta property="og:url" content="https://healthcalc.in/conception-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HealthCalc">
@@ -36,7 +39,7 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Conception Calculator | Due Date + Fertility Window">
-<meta name="twitter:description" content="Due date, fertility window, trimesters, Indian pregnancy care, AI maternity assistant.">
+<meta name="twitter:description" content="Due date, fertility window, trimesters, Indian pregnancy care, 5 languages, AI maternity assistant.">
 <meta name="twitter:image" content="https://healthcalc.in/assets/conception-calculator-og.jpg">
 
 <script type="application/ld+json">
@@ -52,7 +55,7 @@
       "operatingSystem": "Any (Web-based)",
       "description": "Conception calculator with due date, fertility window, trimester tracker, fetal growth, Indian pregnancy care context, and AI maternity assistant.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "es", "fr", "ar"],
       "featureList": [
         "Due date, conception date, LMP calculations",
         "Fertility window (ovulation ±5 days)",
@@ -62,7 +65,7 @@
         "Danger signs warnings",
         "PCPNDT Act compliance",
         "AI maternity assistant",
-        "Bilingual English / Hindi",
+        "5 languages (EN/HI/ES/FR/AR)",
         "Progress history"
       ],
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "1876" }
@@ -73,7 +76,7 @@
       "url": "https://healthcalc.in/conception-calculator.html",
       "name": "Conception Calculator - Due Date & Fertility Window",
       "description": "Calculate conception date, due date, and fertility window using LMP, known conception, or EDD with Indian pregnancy care context.",
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "es", "fr", "ar"],
       "isPartOf": { "@type": "WebSite", "@id": "https://healthcalc.in/#website", "url": "https://healthcalc.in", "name": "HealthCalc" },
       "about": { "@type": "MedicalCondition", "name": "Pregnancy" },
       "audience": { "@type": "PeopleAudience", "audienceType": "Adults (18+)" },
@@ -128,6 +131,8 @@ body.dark {
 }
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
 body { background: var(--bg); color: var(--text); padding: 20px; transition: all 0.3s ease; min-height: 100vh; }
+body.lang-ar { font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif; }
+body.lang-ar .top-controls-inline, body.lang-ar .international-bar { direction: rtl; }
 .container { max-width: 1300px; margin: 0 auto; }
 
 /* Inline top controls (was fixed, now flows inside container to avoid widget overlap) */
@@ -153,10 +158,10 @@ body { background: var(--bg); color: var(--text); padding: 20px; transition: all
   display: flex; align-items: center; justify-content: center; color: var(--text);
 }
 .theme-toggle:hover { transform: scale(1.1); box-shadow: var(--shadow-lg); }
-.lang-toggle { display: flex; gap: 4px; }
+.lang-toggle { display: flex; gap: 3px; flex-wrap: wrap; }
 .lang-btn {
-  padding: 6px 12px; border: 1px solid var(--border); border-radius: 50px;
-  font-size: 12px; font-weight: 700; cursor: pointer; background: var(--card);
+  padding: 5px 9px; border: 1px solid var(--border); border-radius: 50px;
+  font-size: 11px; font-weight: 700; cursor: pointer; background: var(--card);
   color: var(--text-secondary); transition: all 0.2s;
 }
 .lang-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
@@ -511,36 +516,26 @@ footer a { color: var(--primary); text-decoration: none; }
   .metrics-grid { grid-template-columns: 1fr; }
   .tabs { flex-direction: column; }
   body { padding: 15px; }
+  .lang-btn { padding: 4px 8px; font-size: 10px; }
 }
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 
 <div class="container">
   <div class="top-controls-inline">
-    <div class="lang-toggle">
+    <div class="lang-toggle" id="langToggle">
       <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
       <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिं</button>
+      <button class="lang-btn" data-lang="es" onclick="setLanguage('es')">ES</button>
+      <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+      <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">عر</button>
     </div>
     <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode" aria-label="Toggle dark mode">
       <i class="fas fa-moon" id="themeIcon"></i>
@@ -549,19 +544,19 @@ footer a { color: var(--primary); text-decoration: none; }
 
   <div class="header">
     <h1>👶 Conception Calculator Pro</h1>
-    <p>Due date, fertility window, trimesters, fetal growth, Indian pregnancy care, danger signs, and AI maternity assistant.</p>
+    <p id="heroSubtitle">Due date, fertility window, trimesters, fetal growth, Indian pregnancy care, danger signs, and AI maternity assistant.</p>
     <div class="badges">
-      <span class="badge"><i class="fas fa-flag"></i> India + International</span>
-      <span class="badge"><i class="fas fa-calendar-check"></i> Conception Date</span>
-      <span class="badge"><i class="fas fa-baby"></i> Fetal Growth</span>
-      <span class="badge"><i class="fas fa-robot"></i> AI Assistant</span>
-      <span class="badge"><i class="fas fa-lock"></i> 100% Private</span>
+      <span class="badge"><i class="fas fa-flag"></i> <span id="badge1">India + International</span></span>
+      <span class="badge"><i class="fas fa-calendar-check"></i> <span id="badge2">Conception Date</span></span>
+      <span class="badge"><i class="fas fa-baby"></i> <span id="badge3">Fetal Growth</span></span>
+      <span class="badge"><i class="fas fa-robot"></i> <span id="badge4">AI Assistant</span></span>
+      <span class="badge"><i class="fas fa-lock"></i> <span id="badge5">100% Private</span></span>
     </div>
   </div>
 
   <div class="international-bar">
     <div class="region-selector">
-      <label for="regionSelect" style="font-weight:600; font-size:13px; margin-right:8px;"><i class="fas fa-globe-asia"></i> Region:</label>
+      <label for="regionSelect" style="font-weight:600; font-size:13px; margin-right:8px;"><i class="fas fa-globe-asia"></i> <span id="regionLabel">Region:</span></label>
       <select id="regionSelect" onchange="setRegion(this.value)">
         <option value="india">🇮🇳 India (IFA, PMMVY, JSY, PCPNDT)</option>
         <option value="international" selected>🌍 International</option>
@@ -573,10 +568,10 @@ footer a { color: var(--primary); text-decoration: none; }
     <div>
       <div class="card">
         <div class="privacy-badge">
-          <i class="fas fa-lock"></i> All calculations run in your browser. Data never leaves your device.
+          <i class="fas fa-lock"></i> <span id="privacyText">All calculations run in your browser. Data never leaves your device.</span>
         </div>
 
-        <div class="card-title"><i class="fas fa-calculator"></i> Calculate Your Dates</div>
+        <div class="card-title"><i class="fas fa-calculator"></i> <span id="inputTitle">Calculate Your Dates</span></div>
 
         <div class="calc-toggle" role="tablist">
           <button class="calc-option active" data-type="dueDate" onclick="switchCalcType('dueDate', this)" role="tab" aria-selected="true">
@@ -622,17 +617,17 @@ footer a { color: var(--primary); text-decoration: none; }
 
         <div class="error-banner" id="errorBanner" style="display:none; background:#fee2e2; border:1px solid #dc2626; color:#991b1b; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:600; margin-bottom:12px;"></div>
 
-        <button class="btn" onclick="calculateDates()"><i class="fas fa-calculator"></i> Calculate All Dates</button>
+        <button class="btn" onclick="calculateDates()"><i class="fas fa-calculator"></i> <span id="calcBtnText">Calculate All Dates</span></button>
 
         <div class="btn-group">
-          <button class="btn btn-outline" onclick="resetForm()"><i class="fas fa-redo"></i> Reset</button>
-          <button class="btn btn-outline" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> Export</button>
-          <button class="btn btn-outline btn-share" onclick="shareResult()"><i class="fas fa-share-alt"></i> Share</button>
+          <button class="btn btn-outline" onclick="resetForm()"><i class="fas fa-redo"></i> <span id="resetText">Reset</span></button>
+          <button class="btn btn-outline" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> <span id="exportText">Export</span></button>
+          <button class="btn btn-outline btn-share" onclick="shareResult()"><i class="fas fa-share-alt"></i> <span id="shareText">Share</span></button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title"><i class="fas fa-info-circle"></i> Understanding Your Cycle</div>
+        <div class="card-title"><i class="fas fa-info-circle"></i> <span id="cycleInfoTitle">Understanding Your Cycle</span></div>
         <div class="tips-grid">
           <div class="tip-card"><i class="fas fa-egg"></i><h4>Ovulation</h4><p>~14 days before next period</p></div>
           <div class="tip-card"><i class="fas fa-calendar-week"></i><h4>Fertile Window</h4><p>5 days before + ovulation day</p></div>
@@ -673,19 +668,19 @@ footer a { color: var(--primary); text-decoration: none; }
     <div>
       <div class="card" id="resultsCard" style="display:none;">
         <div class="tabs">
-          <button class="tab active" data-tab="overview" onclick="switchResultsTab('overview', this)">📋 Overview</button>
-          <button class="tab" data-tab="timeline" onclick="switchResultsTab('timeline', this)">📅 Timeline</button>
-          <button class="tab" data-tab="trimesters" onclick="switchResultsTab('trimesters', this)">🤰 Trimesters</button>
-          <button class="tab" data-tab="baby" onclick="switchResultsTab('baby', this)">👶 Growth</button>
+          <button class="tab active" data-tab="overview" onclick="switchResultsTab('overview', this)">📋 <span id="tabOverview">Overview</span></button>
+          <button class="tab" data-tab="timeline" onclick="switchResultsTab('timeline', this)">📅 <span id="tabTimeline">Timeline</span></button>
+          <button class="tab" data-tab="trimesters" onclick="switchResultsTab('trimesters', this)">🤰 <span id="tabTrimesters">Trimesters</span></button>
+          <button class="tab" data-tab="baby" onclick="switchResultsTab('baby', this)">👶 <span id="tabBaby">Growth</span></button>
         </div>
 
         <div id="overview-tab" class="results-content">
           <div class="result-box">
-            <div class="result-label">Estimated Conception Date</div>
+            <div class="result-label" id="conceptionLabel">Estimated Conception Date</div>
             <div class="date-value" id="conceptionDate" aria-live="polite">—</div>
             <div style="position:relative;z-index:1;margin-top:10px;">
               <span style="background:var(--primary-light);padding:8px 20px;border-radius:20px;font-weight:600;color:var(--primary);font-size:13px;">
-                Fertile Window: <span id="fertileWindow">—</span>
+                <span id="fertileLabel">Fertile Window:</span> <span id="fertileWindow">—</span>
               </span>
             </div>
           </div>
@@ -694,41 +689,41 @@ footer a { color: var(--primary); text-decoration: none; }
             <div class="metric-card">
               <div class="metric-icon">📅</div>
               <div class="metric-value" id="dueDateDisplay">—</div>
-              <div class="metric-label">Due Date</div>
+              <div class="metric-label" id="dueDateLabel">Due Date</div>
             </div>
             <div class="metric-card">
               <div class="metric-icon">🤰</div>
               <div class="metric-value" id="gestationalAge">—</div>
-              <div class="metric-label">Gestational Age</div>
+              <div class="metric-label" id="gestAgeLabel">Gestational Age</div>
             </div>
             <div class="metric-card">
               <div class="metric-icon">📆</div>
               <div class="metric-value" id="daysRemaining">—</div>
-              <div class="metric-label">Days Remaining</div>
+              <div class="metric-label" id="daysRemainingLabel">Days Remaining</div>
             </div>
             <div class="metric-card">
               <div class="metric-icon">🎯</div>
               <div class="metric-value" id="currentTrimester">—</div>
-              <div class="metric-label">Current Trimester</div>
+              <div class="metric-label" id="trimesterLabel">Current Trimester</div>
             </div>
           </div>
 
           <div class="week-counter">
             <div>
-              <div class="week-label">Current Week</div>
+              <div class="week-label" id="weekLabel">Current Week</div>
               <div class="week-number" id="currentWeek">—</div>
-              <div class="week-label">of 40 weeks</div>
+              <div class="week-label" id="ofWeekLabel">of 40 weeks</div>
             </div>
           </div>
         </div>
 
         <div id="timeline-tab" class="results-content" style="display:none;">
-          <h3 style="margin-bottom:20px;">Pregnancy Milestones</h3>
+          <h3 style="margin-bottom:20px;" id="timelineHeading">Pregnancy Milestones</h3>
           <div class="timeline" id="milestoneTimeline"></div>
         </div>
 
         <div id="trimesters-tab" class="results-content" style="display:none;">
-          <h3 style="margin-bottom:20px;">Trimester Breakdown</h3>
+          <h3 style="margin-bottom:20px;" id="trimesterHeading">Trimester Breakdown</h3>
           <div class="trimester-grid" id="trimesterGrid"></div>
           <div class="chart-wrapper"><canvas id="trimesterChart"></canvas></div>
         </div>
@@ -737,7 +732,7 @@ footer a { color: var(--primary); text-decoration: none; }
           <div class="baby-size-visual">
             <div class="baby-icon" id="babyIcon">🍇</div>
             <div class="baby-size-text" id="babySize">—</div>
-            <p style="color:var(--text-secondary);margin-top:5px;font-size:13px;">Approximate size at your current stage</p>
+            <p style="color:var(--text-secondary);margin-top:5px;font-size:13px;" id="babySizeNote">Approximate size at your current stage</p>
           </div>
           <div class="chart-wrapper"><canvas id="fetalGrowthChart"></canvas></div>
         </div>
@@ -747,11 +742,11 @@ footer a { color: var(--primary); text-decoration: none; }
         <div class="ai-header">
           <div class="ai-header-left">
             <i class="fas fa-robot"></i>
-            <span>Maternity AI Assistant</span>
+            <span id="aiHeaderText">Maternity AI Assistant</span>
           </div>
           <span style="font-size:11px; opacity:0.9;">🟢 Online</span>
         </div>
-        <div class="ai-messages" id="chatMessages">
+        <div class="ai-messages" id="chatMessages" role="log">
           <div class="msg-bot">
             <strong>Namaste! 👋</strong><br>
             I'm your Maternity AI Assistant — trained on Indian & international pregnancy care. Ask me about:
@@ -774,12 +769,12 @@ footer a { color: var(--primary); text-decoration: none; }
           <input type="text" id="chatInput" placeholder="Ask about pregnancy, care, or schemes..." aria-label="Ask a question" onkeypress="if(event.key==='Enter')sendAI()">
           <button onclick="sendAI()" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
         </div>
-        <div class="ai-chat-disclaimer">⚠️ Not a substitute for doctor. For emergencies, call 108 (India) / local emergency.</div>
+        <div class="ai-chat-disclaimer" id="aiDisclaimer">⚠️ Not a substitute for doctor. For emergencies, call 108 (India) / local emergency.</div>
       </div>
 
       <div class="card" style="margin-top:20px;">
         <div class="card-title">
-          <i class="fas fa-history"></i> History
+          <i class="fas fa-history"></i> <span id="historyTitle">History</span>
           <button onclick="clearHistory()" style="margin-left:auto;background:none;border:1px solid var(--primary);color:var(--primary);padding:5px 12px;border-radius:8px;cursor:pointer;font-size:11px;font-weight:600;">Clear</button>
         </div>
         <div id="historyList"><p style="color:var(--text-secondary);text-align:center;font-size:13px;">No calculations yet.</p></div>
@@ -867,6 +862,18 @@ var trimesterChart = null;
 var fetalGrowthChart = null;
 var isAIProcessing = false;
 var pregHistory = JSON.parse(localStorage.getItem('pregHistory') || '[]');
+var aiConversationHistory = [];
+var WORKER_URL = "https://health-chat.cscneolikhurd.workers.dev/";
+
+var SYSTEM_PROMPT = "You are a Maternity & Prenatal Care AI Assistant for HealthCalc.in. " +
+    "Provide evidence-based, structured advice in bullet points. " +
+    "Reference the user's current pregnancy week/trimester when relevant. " +
+    "When user is in India: use Indian context — IFA tablets, calcium, folic acid, TT/Td vaccination, PMMVY, JSY, Ayushman Bharat, ASHA/ANM. Indian dietary examples (dal, roti, sabzi, paneer, curd, greens, ragi). Emergency: call 108. PCPNDT Act compliance. " +
+    "When user is international: use ACOG/NHS/WHO context. " +
+    "Keep responses under 200 words. Use **bold** for key facts. " +
+    "Never diagnose. Never predict fetal sex (illegal in India under PCPNDT Act). " +
+    "For danger signs (bleeding, severe pain, reduced fetal movement, severe headache), advise immediate medical attention. " +
+    "Always end with: '⚠️ This is educational only. Consult your obstetrician for personalized care.'";
 
 /* ==============================================
    REGION MAPPING (page ↔ HealthCalc)
@@ -879,45 +886,167 @@ function healthCalcToRegion(r) {
 }
 
 /* ==============================================
-   THEME
+   HELPERS
    ============================================== */
+function escapeHTML(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+function formatDate(date) {
+  return date.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : currentLang === 'ar' ? 'ar-EG' : currentLang, { month: 'short', day: 'numeric', year: 'numeric' });
+}
+function formatDateShort(date) {
+  return date.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : currentLang === 'ar' ? 'ar-EG' : currentLang, { month: 'short', day: 'numeric' });
+}
+
+/* ==============================================
+   THEME — synced with global widget (preg_theme + hc_theme + healthcalc_theme)
+   ============================================== */
+function applyTheme(t) {
+  document.body.classList.toggle('dark', t === 'dark');
+  var icon = document.getElementById('themeIcon');
+  if (icon) icon.className = t === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  try {
+    localStorage.setItem('preg_theme', t);
+    localStorage.setItem('hc_theme', t);
+    localStorage.setItem('healthcalc_theme', t);
+  } catch(e) {}
+}
 function initTheme() {
-  var s = localStorage.getItem('preg_theme') || 'light';
-  document.body.classList.toggle('dark', s === 'dark');
-  document.getElementById('themeIcon').className = s === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  var s = localStorage.getItem('preg_theme') || localStorage.getItem('hc_theme') || localStorage.getItem('healthcalc_theme') || 'light';
+  applyTheme(s);
 }
 function toggleTheme() {
   var isDark = document.body.classList.contains('dark');
-  var newTheme = isDark ? 'light' : 'dark';
-  localStorage.setItem('preg_theme', newTheme);
-  document.body.classList.toggle('dark', !isDark);
-  document.getElementById('themeIcon').className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  applyTheme(isDark ? 'light' : 'dark');
   if (pregnancyData) setTimeout(redrawCharts, 100);
 }
 initTheme();
 
 /* ==============================================
-   LANGUAGE + REGION
+   5-LANGUAGE TRANSLATIONS (EN / HI / ES / FR / AR)
    ============================================== */
+var TRANSLATIONS = {
+  en: {
+    heroSubtitle: 'Due date, fertility window, trimesters, fetal growth, Indian pregnancy care, danger signs, and AI maternity assistant.',
+    badge1: 'India + International', badge2: 'Conception Date', badge3: 'Fetal Growth', badge4: 'AI Assistant', badge5: '100% Private',
+    regionLabel: 'Region:',
+    privacyText: 'All calculations run in your browser. Data never leaves your device.',
+    inputTitle: 'Calculate Your Dates',
+    calcBtnText: 'Calculate All Dates', resetText: 'Reset', exportText: 'Export', shareText: 'Share',
+    cycleInfoTitle: 'Understanding Your Cycle',
+    tabOverview: 'Overview', tabTimeline: 'Timeline', tabTrimesters: 'Trimesters', tabBaby: 'Growth',
+    conceptionLabel: 'Estimated Conception Date', fertileLabel: 'Fertile Window:',
+    dueDateLabel: 'Due Date', gestAgeLabel: 'Gestational Age', daysRemainingLabel: 'Days Remaining', trimesterLabel: 'Current Trimester',
+    weekLabel: 'Current Week', ofWeekLabel: 'of 40 weeks',
+    timelineHeading: 'Pregnancy Milestones', trimesterHeading: 'Trimester Breakdown',
+    babySizeNote: 'Approximate size at your current stage',
+    aiHeaderText: 'Maternity AI Assistant', historyTitle: 'History',
+    aiDisclaimer: '⚠️ Not a substitute for doctor. For emergencies, call 108 (India) / local emergency.'
+  },
+  hi: {
+    heroSubtitle: 'नियत तिथि, उपजाऊ खिड़की, तिमाहियाँ, भ्रूण विकास, भारतीय गर्भावस्था देखभाल, खतरे के संकेत, और AI मातृत्व सहायक।',
+    badge1: 'भारत + अंतर्राष्ट्रीय', badge2: 'गर्भाधान तिथि', badge3: 'भ्रूण विकास', badge4: 'AI सहायक', badge5: '100% निजी',
+    regionLabel: 'क्षेत्र:',
+    privacyText: 'सभी गणनाएँ ब्राउज़र में। डेटा सुरक्षित।',
+    inputTitle: 'अपनी तिथियां कैलकुलेट करें',
+    calcBtnText: 'सभी तिथियां कैलकुलेट करें', resetText: 'रीसेट', exportText: 'निर्यात', shareText: 'शेयर',
+    cycleInfoTitle: 'अपने चक्र को समझें',
+    tabOverview: 'अवलोकन', tabTimeline: 'समयरेखा', tabTrimesters: 'तिमाहियाँ', tabBaby: 'विकास',
+    conceptionLabel: 'अनुमानित गर्भाधान तिथि', fertileLabel: 'उपजाऊ खिड़की:',
+    dueDateLabel: 'नियत तिथि', gestAgeLabel: 'गर्भकालीन आयु', daysRemainingLabel: 'शेष दिन', trimesterLabel: 'वर्तमान तिमाही',
+    weekLabel: 'वर्तमान सप्ताह', ofWeekLabel: '40 सप्ताह में से',
+    timelineHeading: 'गर्भावस्था के पड़ाव', trimesterHeading: 'तिमाही विवरण',
+    babySizeNote: 'आपके वर्तमान चरण में अनुमानित आकार',
+    aiHeaderText: 'मातृत्व AI सहायक', historyTitle: 'इतिहास',
+    aiDisclaimer: '⚠️ डॉक्टर का विकल्प नहीं। आपातकाल में 108 (भारत) पर कॉल करें।'
+  },
+  es: {
+    heroSubtitle: 'Fecha de parto, ventana fértil, trimestres, crecimiento fetal, cuidado del embarazo en India, señales de peligro y asistente IA de maternidad.',
+    badge1: 'India + Internacional', badge2: 'Fecha de concepción', badge3: 'Crecimiento fetal', badge4: 'Asistente IA', badge5: '100% Privado',
+    regionLabel: 'Región:',
+    privacyText: 'Todos los cálculos se ejecutan en tu navegador. Los datos nunca salen de tu dispositivo.',
+    inputTitle: 'Calcula tus fechas',
+    calcBtnText: 'Calcular todas las fechas', resetText: 'Reiniciar', exportText: 'Exportar', shareText: 'Compartir',
+    cycleInfoTitle: 'Entendiendo tu ciclo',
+    tabOverview: 'Resumen', tabTimeline: 'Cronología', tabTrimesters: 'Trimestres', tabBaby: 'Crecimiento',
+    conceptionLabel: 'Fecha de concepción estimada', fertileLabel: 'Ventana fértil:',
+    dueDateLabel: 'Fecha de parto', gestAgeLabel: 'Edad gestacional', daysRemainingLabel: 'Días restantes', trimesterLabel: 'Trimestre actual',
+    weekLabel: 'Semana actual', ofWeekLabel: 'de 40 semanas',
+    timelineHeading: 'Hitos del embarazo', trimesterHeading: 'Desglose por trimestre',
+    babySizeNote: 'Tamaño aproximado en tu etapa actual',
+    aiHeaderText: 'Asistente IA de Maternidad', historyTitle: 'Historial',
+    aiDisclaimer: '⚠️ No sustituye al médico. En emergencias, llama al 108 (India) / número local.'
+  },
+  fr: {
+    heroSubtitle: 'Date d\'accouchement, fenêtre fertile, trimestres, croissance fœtale, soins de grossesse en Inde, signes de danger et assistant IA de maternité.',
+    badge1: 'Inde + International', badge2: 'Date de conception', badge3: 'Croissance fœtale', badge4: 'Assistant IA', badge5: '100% Privé',
+    regionLabel: 'Région :',
+    privacyText: 'Tous les calculs s\'exécutent dans votre navigateur. Les données ne quittent jamais votre appareil.',
+    inputTitle: 'Calculez vos dates',
+    calcBtnText: 'Calculer toutes les dates', resetText: 'Réinitialiser', exportText: 'Exporter', shareText: 'Partager',
+    cycleInfoTitle: 'Comprendre votre cycle',
+    tabOverview: 'Aperçu', tabTimeline: 'Chronologie', tabTrimesters: 'Trimestres', tabBaby: 'Croissance',
+    conceptionLabel: 'Date de conception estimée', fertileLabel: 'Fenêtre fertile :',
+    dueDateLabel: 'Date d\'accouchement', gestAgeLabel: 'Âge gestationnel', daysRemainingLabel: 'Jours restants', trimesterLabel: 'Trimestre actuel',
+    weekLabel: 'Semaine actuelle', ofWeekLabel: 'sur 40 semaines',
+    timelineHeading: 'Jalons de la grossesse', trimesterHeading: 'Répartition par trimestre',
+    babySizeNote: 'Taille approximative à votre stade actuel',
+    aiHeaderText: 'Assistant IA Maternité', historyTitle: 'Historique',
+    aiDisclaimer: '⚠️ Ne remplace pas le médecin. En cas d\'urgence, appelez le 108 (Inde) / numéro local.'
+  },
+  ar: {
+    heroSubtitle: 'تاريخ الولادة، نافذة الخصوبة، الثلاثيات، نمو الجنين، رعاية الحمل في الهند، علامات الخطر، ومساعد الذكاء الاصطناعي للأمومة.',
+    badge1: 'الهند + دولي', badge2: 'تاريخ الحمل', badge3: 'نمو الجنين', badge4: 'مساعد AI', badge5: '100% خاص',
+    regionLabel: 'المنطقة:',
+    privacyText: 'جميع الحسابات تتم في متصفحك. البيانات لا تغادر جهازك أبداً.',
+    inputTitle: 'احسب تواريخك',
+    calcBtnText: 'احسب جميع التواريخ', resetText: 'إعادة تعيين', exportText: 'تصدير', shareText: 'مشاركة',
+    cycleInfoTitle: 'فهم دورتك',
+    tabOverview: 'نظرة عامة', tabTimeline: 'الجدول الزمني', tabTrimesters: 'الثلاثيات', tabBaby: 'النمو',
+    conceptionLabel: 'تاريخ الحمل المقدر', fertileLabel: 'نافذة الخصوبة:',
+    dueDateLabel: 'تاريخ الولادة', gestAgeLabel: 'العمر الحملي', daysRemainingLabel: 'الأيام المتبقية', trimesterLabel: 'الثلث الحالي',
+    weekLabel: 'الأسبوع الحالي', ofWeekLabel: 'من 40 أسبوعاً',
+    timelineHeading: 'معالم الحمل', trimesterHeading: 'تفصيل الثلاثيات',
+    babySizeNote: 'الحجم التقريبي في مرحلتك الحالية',
+    aiHeaderText: 'مساعد الأمومة AI', historyTitle: 'السجل',
+    aiDisclaimer: '⚠️ ليس بديلاً عن الطبيب. في حالات الطوارئ، اتصل بالرقم 108 (الهند) / رقم الطوارئ المحلي.'
+  }
+};
+
 function setLanguage(lang) {
   currentLang = lang;
   document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
   document.body.classList.toggle('lang-hi', lang === 'hi');
-  localStorage.setItem('preg_lang', lang);
+  document.body.classList.toggle('lang-ar', lang === 'ar');
+  document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  try { localStorage.setItem('preg_lang', lang); } catch(e) {}
+
+  var t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+  var ids = ['heroSubtitle','badge1','badge2','badge3','badge4','badge5','regionLabel','privacyText','inputTitle','calcBtnText','resetText','exportText','shareText','cycleInfoTitle','tabOverview','tabTimeline','tabTrimesters','tabBaby','conceptionLabel','fertileLabel','dueDateLabel','gestAgeLabel','daysRemainingLabel','trimesterLabel','weekLabel','ofWeekLabel','timelineHeading','trimesterHeading','babySizeNote','aiHeaderText','historyTitle','aiDisclaimer'];
+  ids.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el && t[id]) el.innerHTML = t[id];
+  });
+  if (pregnancyData) displayResults(pregnancyData);
+  renderHistory();
 }
-if (localStorage.getItem('preg_lang') === 'hi') setLanguage('hi');
+if (localStorage.getItem('preg_lang')) setLanguage(localStorage.getItem('preg_lang'));
 
 function setRegion(region, skipSync) {
   currentRegion = region;
   document.getElementById('regionSelect').value = region;
-  localStorage.setItem('preg_region', region);
+  try { localStorage.setItem('preg_region', region); } catch(e) {}
   var indiaBox = document.getElementById('indiaCareBox');
   if (region === 'india') {
     indiaBox.style.display = 'block';
   } else {
     indiaBox.style.display = 'none';
   }
-  // Sync with global widget
   if (!skipSync && window.HealthCalc) {
     HealthCalc.setRegion(regionToHealthCalc(region));
   }
@@ -939,20 +1068,6 @@ function addDays(date, days) {
   var d = new Date(date);
   d.setDate(d.getDate() + days);
   return d;
-}
-function formatDate(date) {
-  return date.toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' });
-}
-function formatDateShort(date) {
-  return date.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' });
-}
-function escapeHTML(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
 }
 
 /* ==============================================
@@ -1306,6 +1421,7 @@ function resetForm() {
   switchCalcType('dueDate', null);
   document.getElementById('chatMessages').innerHTML =
     '<div class="msg-bot"><strong>Chat reset. 👋</strong><br>Calculate your dates above, then ask me anything about pregnancy, care, or government schemes.</div>';
+  aiConversationHistory = [];
 }
 
 function exportPDF() {
@@ -1346,7 +1462,7 @@ function saveToHistory(data) {
     trimester: data.trimester
   });
   if (pregHistory.length > 20) pregHistory = pregHistory.slice(0, 20);
-  localStorage.setItem('pregHistory', JSON.stringify(pregHistory));
+  try { localStorage.setItem('pregHistory', JSON.stringify(pregHistory)); } catch(e) {}
   renderHistory();
 }
 
@@ -1358,8 +1474,8 @@ function renderHistory() {
   }
   list.innerHTML = pregHistory.map(function(e) {
     var d = new Date(e.date);
-    var dateStr = d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' });
-    var timeStr = d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    var dateStr = d.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : currentLang === 'ar' ? 'ar-EG' : currentLang, { month: 'short', day: 'numeric', year: 'numeric' });
+    var timeStr = d.toLocaleTimeString(currentLang === 'hi' ? 'hi-IN' : currentLang === 'ar' ? 'ar-EG' : currentLang, { hour: '2-digit', minute: '2-digit' });
     return '<div class="history-item">' +
       '<div><div style="font-weight:600;">Week ' + e.currentWeek + ' · ' + e.trimester + '</div>' +
       '<div class="history-date">Due: ' + e.dueDate + ' · Saved: ' + dateStr + ' ' + timeStr + '</div></div>' +
@@ -1370,13 +1486,13 @@ function renderHistory() {
 function clearHistory() {
   if (confirm('Clear all history?')) {
     pregHistory = [];
-    localStorage.removeItem('pregHistory');
+    try { localStorage.removeItem('pregHistory'); } catch(e) {}
     renderHistory();
   }
 }
 
 /* ==============================================
-   AI CHAT
+   AI CHAT — Connected to Cloudflare Worker + Groq
    ============================================== */
 function addChatMessage(text, sender) {
   var md = document.getElementById('chatMessages');
@@ -1412,66 +1528,64 @@ function getPregnancyContext() {
     ctx += '- No calculation yet\n';
   }
   if (currentRegion === 'india') {
-    ctx += '\n- IMPORTANT: User is in India. Prefer Indian context: IFA tablets, calcium, folic acid, TT/Td vaccination, PMMVY, JSY, Ayushman Bharat, ASHA/ANM. Indian dietary examples (dal, roti, sabzi, paneer, curd, greens, ragi). Emergency: call 108.\n';
+    ctx += '\n- IMPORTANT: User is in India. Prefer Indian context: IFA tablets, calcium, folic acid, TT/Td vaccination, PMMVY, JSY, Ayushman Bharat, ASHA/ANM. Indian dietary examples (dal, roti, sabzi, paneer, curd, greens, ragi). Emergency: call 108. PCPNDT Act — NEVER predict fetal sex.\n';
   } else {
-    ctx += '\n- User is using international context.\n';
+    ctx += '\n- User is using international (ACOG/NHS/WHO) context.\n';
   }
   return ctx;
 }
 
-async function sendAI() {
+async function sendAI(prefilled) {
   if (isAIProcessing) return;
   var input = document.getElementById('chatInput');
-  var message = input.value.trim();
+  var message = prefilled || (input ? input.value.trim() : '');
   if (!message) return;
 
   isAIProcessing = true;
   addChatMessage(message, 'user');
-  input.value = '';
+  if (input && !prefilled) input.value = '';
   showTyping();
 
-  var context = getPregnancyContext();
-  var fullPrompt = "You are a Maternity & Prenatal Care AI Assistant for HealthCalc.in.\n\n" +
-    "Provide evidence-based, structured advice in bullet points.\n" +
-    "Reference the user's current pregnancy week/trimester when relevant.\n" +
-    "Keep responses under 200 words. Use **bold** for key facts.\n" +
-    "Never diagnose. Never predict fetal sex (illegal in India under PCPNDT Act).\n" +
-    "For danger signs (bleeding, severe pain, reduced fetal movement, severe headache), advise immediate medical attention.\n" +
-    "Always end with: '⚠️ This is educational only. Consult your obstetrician for personalized care.'\n\n" +
-    context + "\n\n[USER QUESTION]\n" + message;
+  var contextMessage = getPregnancyContext() + '\n\n[USER QUESTION]\n' + message;
+
+  aiConversationHistory.push({ role: 'user', content: contextMessage });
+  var trimmed = aiConversationHistory.slice(-10);
+  var messagesPayload = [{ role: 'system', content: SYSTEM_PROMPT }].concat(trimmed);
 
   try {
-    var response = await fetch('/api/chat', {
+    var response = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
+      body: JSON.stringify({ messages: messagesPayload })
     });
-    if (!response.ok) throw new Error('HTTP ' + response.status);
+    if (!response.ok) throw new Error('Worker HTTP ' + response.status);
     var data = await response.json();
+    var reply = data && data.choices && data.choices[0] && data.choices[0].message
+      ? data.choices[0].message.content
+      : "Sorry, koi jawab nahi mila. Kripya dobara try karein.";
+
+    aiConversationHistory.push({ role: 'assistant', content: reply });
     hideTyping();
-    if (data && data.reply) addChatMessage(data.reply, 'bot');
-    else if (data && data.message) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
+    addChatMessage(reply, 'bot');
   } catch(e) {
     hideTyping();
+    aiConversationHistory.pop();
     console.error('AI Error:', e);
-    addChatMessage('❌ <strong>Connection Error</strong><br>AI assistant se connect nahi ho pa raha. Please try again.<br><br>💡 For urgent concerns: call 108 (India) or consult your OB immediately.', 'bot');
+    addChatMessage('❌ **Connection Error** — AI assistant se connect nahi ho pa raha. Please try again.\n\n💡 For urgent concerns: call 108 (India) or consult your OB immediately.', 'bot');
   } finally {
     isAIProcessing = false;
   }
 }
 
 document.querySelectorAll('.ai-chip').forEach(function(chip) {
-  chip.addEventListener('click', function() { 
-    document.getElementById('chatInput').value = this.dataset.msg;
-    sendAI();
+  chip.addEventListener('click', function() {
+    sendAI(this.dataset.msg);
   });
 });
 
 /* ==============================================
    INIT — synced with HealthCalc
    ============================================== */
-// 1. Region: saved preference → HealthCalc locale → 'international' fallback
 if (localStorage.getItem('preg_region')) {
   setRegion(localStorage.getItem('preg_region'), true);
 } else if (window.HealthCalc) {
@@ -1481,7 +1595,6 @@ if (localStorage.getItem('preg_region')) {
   setRegion('international', true);
 }
 
-// 2. Sync on widget changes
 window.addEventListener('healthcalc:prefsChanged', function(e) {
   if (e.detail.guideline) {
     var targetRegion = healthCalcToRegion(e.detail.guideline);
@@ -1492,7 +1605,6 @@ window.addEventListener('healthcalc:prefsChanged', function(e) {
   }
 });
 
-// 3. Init date defaults (today-relative, so inputs are sensible)
 (function initDates() {
   var today = new Date();
   var dueDate = addDays(today, 180);
@@ -1501,7 +1613,6 @@ window.addEventListener('healthcalc:prefsChanged', function(e) {
   document.getElementById('conceptionDateInput').value = addDays(today, -45).toISOString().slice(0, 10);
 })();
 
-// 4. Render history
 renderHistory();
 </script>
 </body>
