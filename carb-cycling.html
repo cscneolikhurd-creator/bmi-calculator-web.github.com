@@ -7,11 +7,19 @@
 <meta name="theme-color" content="#0ea5e9">
 
 <title>Carb Cycling Planner 2026: Indian + International Meal Plans | AI Coach | HealthCalc</title>
-<meta name="description" content="Free carb cycling planner with Indian food plans (poha, dal, paneer, millets), 4 protocols (Standard, Aggressive Cut, Maintenance, Keto), veg/egg/non-veg/vegan diet types, protein-per-kg targets, and AI nutrition coach.">
+<meta name="description" content="Free carb cycling planner with Indian food plans (poha, dal, paneer, millets), 4 protocols (Standard, Aggressive Cut, Maintenance, Keto), veg/egg/non-veg/vegan diet types, protein-per-kg targets, 5 languages (EN/HI/ES/FR/AR), and AI nutrition coach.">
 <meta name="keywords" content="carb cycling planner, indian carb cycling, carb cycling india, high low carb days, veg carb cycling, paneer carb cycling, millets, poha, carb cycling vegetarian, AI nutrition coach">
 <meta name="author" content="HealthCalc">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://healthcalc.in/carb-cycling-planner.html">
+
+<link rel="alternate" hreflang="en" href="https://healthcalc.in/carb-cycling-planner.html">
+<link rel="alternate" hreflang="en-in" href="https://healthcalc.in/carb-cycling-planner.html">
+<link rel="alternate" hreflang="hi-in" href="https://healthcalc.in/carb-cycling-planner.html">
+<link rel="alternate" hreflang="es" href="https://healthcalc.in/carb-cycling-planner.html">
+<link rel="alternate" hreflang="fr" href="https://healthcalc.in/carb-cycling-planner.html">
+<link rel="alternate" hreflang="ar" href="https://healthcalc.in/carb-cycling-planner.html">
+<link rel="alternate" hreflang="x-default" href="https://healthcalc.in/carb-cycling-planner.html">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +27,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 
 <meta property="og:title" content="Carb Cycling Planner | Indian + International">
-<meta property="og:description" content="4 protocols, Indian food plans per diet type, protein/kg targets, AI coach.">
+<meta property="og:description" content="4 protocols, Indian food plans per diet type, protein/kg targets, 5 languages, AI coach.">
 <meta property="og:url" content="https://healthcalc.in/carb-cycling-planner.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HealthCalc">
@@ -31,7 +39,7 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Carb Cycling Planner | India + International">
-<meta name="twitter:description" content="Indian food plans, 4 protocols, protein/kg, AI coach.">
+<meta name="twitter:description" content="Indian food plans, 4 protocols, protein/kg, 5 languages, AI coach.">
 <meta name="twitter:image" content="https://healthcalc.in/assets/carb-cycling-og.jpg">
 
 <script type="application/ld+json">
@@ -55,7 +63,7 @@
         "Weekly macro scheduling",
         "Workout matching (incl. cricket, kabaddi)",
         "AI nutrition coach",
-        "Bilingual English / Hindi",
+        "5 languages (EN/HI/ES/FR/AR)",
         "Progress history"
       ],
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.7", "ratingCount": "876" }
@@ -66,7 +74,7 @@
       "url": "https://healthcalc.in/carb-cycling-planner.html",
       "name": "Carb Cycling Planner - India & International",
       "description": "Plan weekly carb cycling with Indian and international food plans.",
-      "inLanguage": ["en", "hi"],
+      "inLanguage": ["en", "hi", "es", "fr", "ar"],
       "isPartOf": { "@type": "WebSite", "@id": "https://healthcalc.in/#website", "url": "https://healthcalc.in", "name": "HealthCalc" },
       "about": { "@type": "MedicalCondition", "name": "Nutrition and Metabolism" },
       "audience": { "@type": "PeopleAudience", "audienceType": "Adults" },
@@ -122,6 +130,8 @@ body.dark {
 }
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
 body { background: var(--bg); color: var(--text); padding: 20px; transition: all 0.3s ease; min-height: 100vh; }
+body.lang-ar { font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif; }
+body.lang-ar .top-nav, body.lang-ar .international-bar { direction: rtl; }
 .container { max-width: 1300px; margin: 0 auto; }
 
 /* Right padding leaves space for global prefs widget at top-right */
@@ -133,8 +143,8 @@ body.dark .top-nav { background: rgba(30,41,59,0.9); }
 .nav-tools { display: flex; gap: 8px; align-items: center; }
 .theme-toggle-btn { background: var(--card); border: 1px solid var(--border); width: 42px; height: 42px; border-radius: 50%; color: var(--text); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
 .theme-toggle-btn:hover { background: var(--primary-light); }
-.lang-toggle { display: flex; gap: 4px; }
-.lang-btn { padding: 6px 12px; border: 1px solid var(--border); border-radius: 50px; font-size: 12px; font-weight: 700; cursor: pointer; background: var(--card); color: var(--text-secondary); transition: all 0.2s; }
+.lang-toggle { display: flex; gap: 3px; flex-wrap: wrap; }
+.lang-btn { padding: 5px 9px; border: 1px solid var(--border); border-radius: 50px; font-size: 11px; font-weight: 700; cursor: pointer; background: var(--card); color: var(--text-secondary); transition: all 0.2s; }
 .lang-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
 .header { text-align: center; margin-bottom: 30px; }
@@ -249,7 +259,7 @@ body.dark .day-card.rest-day { background: linear-gradient(135deg, #5f1e1e, #991
 .ai-messages { height: 350px; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; background: var(--bg); }
 .ai-messages::-webkit-scrollbar { width: 6px; }
 .ai-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
-.msg-bot, .msg-user { padding: 12px 16px; border-radius: 16px; max-width: 85%; font-size: 14px; line-height: 1.5; animation: slideIn 0.3s ease; }
+.msg-bot, .msg-user { padding: 12px 16px; border-radius: 16px; max-width: 85%; font-size: 14px; line-height: 1.5; animation: slideIn 0.3s ease; word-wrap: break-word; }
 @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 .msg-bot { background: var(--card); border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 4px; }
 .msg-user { background: var(--gradient-1); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
@@ -298,31 +308,18 @@ footer a { color: var(--primary); text-decoration: none; }
   .header h1 { font-size: 28px; }
   .weekly-summary { grid-template-columns: repeat(2, 1fr); }
   .top-nav { padding: 10px 140px 10px 14px; }
+  .lang-btn { padding: 4px 8px; font-size: 10px; }
 }
 @media(max-width: 480px) {
   .top-nav { padding: 10px 120px 10px 12px; }
 }
 </style>
 
-<!-- Favicon & PWA -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 
@@ -335,9 +332,12 @@ footer a { color: var(--primary); text-decoration: none; }
       <a href="carb-cycling-planner.html" class="active"><i class="fas fa-sync-alt"></i> Carb Cycling</a>
     </div>
     <div class="nav-tools">
-      <div class="lang-toggle">
+      <div class="lang-toggle" id="langToggle">
         <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
         <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिं</button>
+        <button class="lang-btn" data-lang="es" onclick="setLanguage('es')">ES</button>
+        <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+        <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">عر</button>
       </div>
       <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle theme"><i class="fas fa-moon" id="themeIcon"></i></button>
     </div>
@@ -345,19 +345,19 @@ footer a { color: var(--primary); text-decoration: none; }
 
   <div class="header">
     <h1>🔄 Carb Cycling Planner Pro</h1>
-    <p>Weekly carb cycling with <strong>Indian food plans</strong> per diet type, protein-per-kg targets, workout matching, and AI nutrition coaching.</p>
+    <p id="heroSubtitle">Weekly carb cycling with <strong>Indian food plans</strong> per diet type, protein-per-kg targets, workout matching, and AI nutrition coaching.</p>
     <div class="badges">
-      <span class="badge"><i class="fas fa-flag"></i> India + International</span>
-      <span class="badge"><i class="fas fa-calendar-week"></i> Weekly Planner</span>
-      <span class="badge"><i class="fas fa-utensils"></i> Diet-Typed Foods</span>
-      <span class="badge"><i class="fas fa-robot"></i> AI Coach</span>
-      <span class="badge"><i class="fas fa-lock"></i> 100% Private</span>
+      <span class="badge"><i class="fas fa-flag"></i> <span id="badge1">India + International</span></span>
+      <span class="badge"><i class="fas fa-calendar-week"></i> <span id="badge2">Weekly Planner</span></span>
+      <span class="badge"><i class="fas fa-utensils"></i> <span id="badge3">Diet-Typed Foods</span></span>
+      <span class="badge"><i class="fas fa-robot"></i> <span id="badge4">AI Coach</span></span>
+      <span class="badge"><i class="fas fa-lock"></i> <span id="badge5">100% Private</span></span>
     </div>
   </div>
 
   <div class="international-bar">
     <div class="region-selector">
-      <label for="regionSelect" style="font-weight:600; font-size:13px;"><i class="fas fa-globe-asia"></i> Diet Region:</label>
+      <label for="regionSelect" style="font-weight:600; font-size:13px;"><i class="fas fa-globe-asia"></i> <span id="regionLabel">Diet Region:</span></label>
       <select id="regionSelect" onchange="setRegion(this.value)">
         <option value="international" selected>🌍 International (Western)</option>
         <option value="india">🇮🇳 India (poha, dal, paneer, millets)</option>
@@ -369,10 +369,10 @@ footer a { color: var(--primary); text-decoration: none; }
     <div>
       <div class="card">
         <div class="privacy-badge">
-          <i class="fas fa-lock"></i> All calculations run in your browser. Data never leaves your device.
+          <i class="fas fa-lock"></i> <span id="privacyText">All calculations run in your browser. Data never leaves your device.</span>
         </div>
 
-        <div class="card-title"><i class="fas fa-sliders-h"></i> Configure Your Cycle</div>
+        <div class="card-title"><i class="fas fa-sliders-h"></i> <span id="inputTitle">Configure Your Cycle</span></div>
 
         <div class="preset-grid">
           <div class="preset-card selected" data-preset="standard" onclick="selectPreset('standard')">
@@ -398,40 +398,40 @@ footer a { color: var(--primary); text-decoration: none; }
         </div>
 
         <div class="unit-toggle">
-          <button class="unit-btn active" data-unit="metric" onclick="switchUnit('metric')">📏 Metric (kg)</button>
-          <button class="unit-btn" data-unit="imperial" onclick="switchUnit('imperial')">🇺🇸 Imperial (lbs)</button>
+          <button class="unit-btn active" data-unit="metric" onclick="switchUnit('metric')">📏 <span id="metricLabel">Metric (kg)</span></button>
+          <button class="unit-btn" data-unit="imperial" onclick="switchUnit('imperial')">🇺🇸 <span id="imperialLabel">Imperial (lbs)</span></button>
         </div>
 
         <div id="metric-inputs">
           <div class="input-group">
-            <label for="weight"><i class="fas fa-weight-scale"></i> Body Weight (kg)</label>
+            <label for="weight"><i class="fas fa-weight-scale"></i> <span id="weightLabel">Body Weight (kg)</span></label>
             <input type="number" id="weight" value="75" step="0.1" min="30" max="300">
             <div class="hint-hi">वजन किलोग्राम में।</div>
           </div>
         </div>
         <div id="imperial-inputs" style="display:none;">
           <div class="input-group">
-            <label for="weightLbs"><i class="fas fa-weight-scale"></i> Body Weight (lbs)</label>
+            <label for="weightLbs"><i class="fas fa-weight-scale"></i> <span id="weightLabelImp">Body Weight (lbs)</span></label>
             <input type="number" id="weightLbs" value="165" step="0.1" min="60" max="660">
           </div>
         </div>
 
         <div class="input-group">
-          <label for="tdee"><i class="fas fa-fire"></i> Maintenance Calories (TDEE)</label>
+          <label for="tdee"><i class="fas fa-fire"></i> <span id="tdeeLabel">Maintenance Calories (TDEE)</span></label>
           <input type="number" id="tdee" value="2500" step="10" min="1000" max="6000">
           <div class="input-hint">Use our <a href="calorie-calculator.html" style="color:var(--primary);">TDEE Calculator</a> to find this</div>
         </div>
 
         <div class="row-2">
           <div class="input-group">
-            <label for="gender"><i class="fas fa-venus-mars"></i> Gender</label>
+            <label for="gender"><i class="fas fa-venus-mars"></i> <span id="genderLabel">Gender</span></label>
             <select id="gender">
               <option value="male">Male</option>
               <option value="female">Female</option>
             </select>
           </div>
           <div class="input-group">
-            <label for="dietType"><i class="fas fa-leaf"></i> Diet Type</label>
+            <label for="dietType"><i class="fas fa-leaf"></i> <span id="dietTypeLabel">Diet Type</span></label>
             <select id="dietType" onchange="onDietTypeChange()">
               <option value="veg" selected>🥬 Vegetarian</option>
               <option value="egg">🥚 Eggetarian</option>
@@ -443,7 +443,7 @@ footer a { color: var(--primary); text-decoration: none; }
 
         <div class="row-2">
           <div class="input-group">
-            <label for="goal"><i class="fas fa-bullseye"></i> Goal</label>
+            <label for="goal"><i class="fas fa-bullseye"></i> <span id="goalLabel">Goal</span></label>
             <select id="goal">
               <option value="cut" selected>Fat Loss / Cut</option>
               <option value="maintain">Maintenance</option>
@@ -451,7 +451,7 @@ footer a { color: var(--primary); text-decoration: none; }
             </select>
           </div>
           <div class="input-group">
-            <label for="carbSensitivity"><i class="fas fa-chart-line"></i> Carb Sensitivity</label>
+            <label for="carbSensitivity"><i class="fas fa-chart-line"></i> <span id="carbSensLabel">Carb Sensitivity</span></label>
             <select id="carbSensitivity">
               <option value="high">High (tolerate carbs well)</option>
               <option value="moderate" selected>Moderate</option>
@@ -460,17 +460,17 @@ footer a { color: var(--primary); text-decoration: none; }
           </div>
         </div>
 
-        <button class="btn" id="generateBtn"><i class="fas fa-sync-alt"></i> Generate Carb Cycle</button>
+        <button class="btn" id="generateBtn"><i class="fas fa-sync-alt"></i> <span id="generateBtnText">Generate Carb Cycle</span></button>
 
         <div class="btn-group">
-          <button class="btn btn-outline" id="resetBtn" onclick="resetAll()"><i class="fas fa-redo"></i> Reset</button>
-          <button class="btn btn-outline" id="exportBtn" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> Export</button>
-          <button class="btn btn-outline btn-share" id="shareBtn" onclick="shareResult()"><i class="fas fa-share-alt"></i> Share</button>
+          <button class="btn btn-outline" id="resetBtn" onclick="resetAll()"><i class="fas fa-redo"></i> <span id="resetText">Reset</span></button>
+          <button class="btn btn-outline" id="exportBtn" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> <span id="exportText">Export</span></button>
+          <button class="btn btn-outline btn-share" id="shareBtn" onclick="shareResult()"><i class="fas fa-share-alt"></i> <span id="shareText">Share</span></button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title"><i class="fas fa-info-circle"></i> How Carb Cycling Works</div>
+        <div class="card-title"><i class="fas fa-info-circle"></i> <span id="howTitle">How Carb Cycling Works</span></div>
         <div style="font-size:14px;color:var(--text-secondary);line-height:1.8;">
           <p><strong>🔵 High Carb Days:</strong> Fuel intense workouts, replenish glycogen, boost metabolism</p>
           <p><strong>🟡 Low Carb Days:</strong> Moderate activity, maintain insulin sensitivity, higher fat</p>
@@ -482,11 +482,11 @@ footer a { color: var(--primary); text-decoration: none; }
     <div>
       <div class="card" id="resultsCard" style="display:none;">
         <div class="tabs">
-          <button class="tab active" data-tab="week" onclick="switchTab('week')">📅 Week</button>
-          <button class="tab" data-tab="details" onclick="switchTab('details')">📊 Macros</button>
-          <button class="tab" data-tab="meals" onclick="switchTab('meals')">🍽️ Foods</button>
-          <button class="tab" data-tab="workout" onclick="switchTab('workout')">🏋️ Workouts</button>
-          <button class="tab" data-tab="chart" onclick="switchTab('chart')">📈 Charts</button>
+          <button class="tab active" data-tab="week" onclick="switchTab('week')">📅 <span id="tabWeek">Week</span></button>
+          <button class="tab" data-tab="details" onclick="switchTab('details')">📊 <span id="tabDetails">Macros</span></button>
+          <button class="tab" data-tab="meals" onclick="switchTab('meals')">🍽️ <span id="tabMeals">Foods</span></button>
+          <button class="tab" data-tab="workout" onclick="switchTab('workout')">🏋️ <span id="tabWorkout">Workouts</span></button>
+          <button class="tab" data-tab="chart" onclick="switchTab('chart')">📈 <span id="tabChart">Charts</span></button>
         </div>
 
         <div id="week-tab" class="tab-content">
@@ -520,7 +520,7 @@ footer a { color: var(--primary); text-decoration: none; }
       <div class="ai-panel">
         <div class="ai-header">
           <div style="display:flex; align-items:center; gap:10px;">
-            <i class="fas fa-robot"></i><span>Carb Cycling AI Coach</span>
+            <i class="fas fa-robot"></i><span id="aiHeaderText">Carb Cycling AI Coach</span>
           </div>
           <span style="font-size:12px; opacity:0.9; background:rgba(16,185,129,0.2); padding:4px 10px; border-radius:20px;">🟢 Online</span>
         </div>
@@ -544,7 +544,7 @@ footer a { color: var(--primary); text-decoration: none; }
 
       <div class="card" style="margin-top:20px;">
         <div class="card-title">
-          <i class="fas fa-history"></i> Cycle History
+          <i class="fas fa-history"></i> <span id="historyTitle">Cycle History</span>
           <button id="clearHistoryBtn" style="margin-left:auto;background:none;border:1px solid var(--danger);color:var(--danger);padding:5px 15px;border-radius:8px;cursor:pointer;font-size:12px;">Clear</button>
         </div>
         <div id="historyList">
@@ -642,6 +642,17 @@ var currentCycleData = null;
 var cycleHistory = JSON.parse(localStorage.getItem('carbCycleHistory') || '[]');
 var macroComparisonChart = null, weeklyCalorieChart = null, macroDistributionChart = null;
 var isAIProcessing = false;
+var aiConversationHistory = [];
+var WORKER_URL = "https://health-chat.cscneolikhurd.workers.dev/";
+
+var SYSTEM_PROMPT = "You are an expert Carb Cycling & Nutrition AI Coach for HealthCalc.in. " +
+    "Provide evidence-based, structured advice in bullet points. " +
+    "Reference the user's actual carb cycling protocol (preset, day macros, schedule, goal) when relevant. " +
+    "When user is in India: use Indian food examples (poha, idli, millets, dal, paneer, curd, soya chunks, khichdi, rajma, sabzi), address the Indian protein-gap issue, reference ICMR 2024. " +
+    "When user is international: use Western food examples. " +
+    "Include specific food examples and quantities when suggesting meals. " +
+    "Keep responses under 200 words. Use **bold** for key numbers. " +
+    "Never diagnose. Always end with: '⚠️ Consult a registered dietitian for personalized nutrition.'";
 
 /* ==============================================
    REGION MAPPING (page ↔ HealthCalc)
@@ -726,51 +737,139 @@ var WORKOUT_DB = {
 };
 
 /* ==============================================
-   THEME
+   HELPERS
    ============================================== */
+function escapeHTML(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function formatDate(date) {
+  return new Date(date).toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : currentLang === 'ar' ? 'ar-EG' : currentLang, { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+/* ==============================================
+   THEME — synced with global widget
+   ============================================== */
+function applyTheme(t) {
+  document.body.classList.toggle('dark', t === 'dark');
+  var icon = document.getElementById('themeIcon');
+  if (icon) icon.className = t === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  try { localStorage.setItem('hc_theme', t); localStorage.setItem('healthcalc_theme', t); } catch(e) {}
+}
 function initTheme() {
-  var s = localStorage.getItem('hc_theme') || 'light';
-  document.body.classList.toggle('dark', s === 'dark');
-  document.getElementById('themeIcon').className = s === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  var s = localStorage.getItem('hc_theme') || localStorage.getItem('healthcalc_theme') || 'light';
+  applyTheme(s);
 }
 function toggleTheme() {
   var isDark = document.body.classList.contains('dark');
-  var newTheme = isDark ? 'light' : 'dark';
-  localStorage.setItem('hc_theme', newTheme);
-  document.body.classList.toggle('dark', !isDark);
-  document.getElementById('themeIcon').className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  applyTheme(isDark ? 'light' : 'dark');
   if (currentCycleData) setTimeout(function() { redrawAllCharts(); }, 50);
 }
 document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
 initTheme();
 
 /* ==============================================
-   LANGUAGE + REGION
+   5-LANGUAGE TRANSLATIONS (EN / HI / ES / FR / AR)
    ============================================== */
+var TRANSLATIONS = {
+  en: {
+    heroSubtitle: 'Weekly carb cycling with <strong>Indian food plans</strong> per diet type, protein-per-kg targets, workout matching, and AI nutrition coaching.',
+    badge1: 'India + International', badge2: 'Weekly Planner', badge3: 'Diet-Typed Foods', badge4: 'AI Coach', badge5: '100% Private',
+    regionLabel: 'Diet Region:', metricLabel: 'Metric (kg)', imperialLabel: 'Imperial (lbs)',
+    privacyText: 'All calculations run in your browser. Data never leaves your device.',
+    inputTitle: 'Configure Your Cycle', weightLabel: 'Body Weight (kg)', weightLabelImp: 'Body Weight (lbs)',
+    tdeeLabel: 'Maintenance Calories (TDEE)', genderLabel: 'Gender', dietTypeLabel: 'Diet Type',
+    goalLabel: 'Goal', carbSensLabel: 'Carb Sensitivity', generateBtnText: 'Generate Carb Cycle',
+    resetText: 'Reset', exportText: 'Export', shareText: 'Share',
+    howTitle: 'How Carb Cycling Works', tabWeek: 'Week', tabDetails: 'Macros', tabMeals: 'Foods', tabWorkout: 'Workouts', tabChart: 'Charts',
+    aiHeaderText: 'Carb Cycling AI Coach', historyTitle: 'Cycle History'
+  },
+  hi: {
+    heroSubtitle: 'साप्ताहिक कार्ब साइक्लिंग <strong>भारतीय भोजन योजनाओं</strong> के साथ, प्रोटीन-प्रति-किग्रा लक्ष्य, वर्कआउट मिलान, और AI पोषण कोचिंग।',
+    badge1: 'भारत + अंतर्राष्ट्रीय', badge2: 'साप्ताहिक योजनाकार', badge3: 'डाइट-प्रकार भोजन', badge4: 'AI कोच', badge5: '100% निजी',
+    regionLabel: 'डाइट क्षेत्र:', metricLabel: 'मीट्रिक (कि.ग्रा.)', imperialLabel: 'इम्पीरियल (पाउंड)',
+    privacyText: 'सभी गणनाएँ ब्राउज़र में। डेटा सुरक्षित।',
+    inputTitle: 'अपना चक्र कॉन्फ़िगर करें', weightLabel: 'शरीर का वजन (कि.ग्रा.)', weightLabelImp: 'शरीर का वजन (पाउंड)',
+    tdeeLabel: 'रखरखाव कैलोरी (TDEE)', genderLabel: 'लिंग', dietTypeLabel: 'डाइट प्रकार',
+    goalLabel: 'लक्ष्य', carbSensLabel: 'कार्ब संवेदनशीलता', generateBtnText: 'कार्ब चक्र बनाएं',
+    resetText: 'रीसेट', exportText: 'निर्यात', shareText: 'शेयर',
+    howTitle: 'कार्ब साइक्लिंग कैसे काम करती है', tabWeek: 'सप्ताह', tabDetails: 'मैक्रो', tabMeals: 'भोजन', tabWorkout: 'वर्कआउट', tabChart: 'चार्ट',
+    aiHeaderText: 'कार्ब साइक्लिंग AI कोच', historyTitle: 'चक्र इतिहास'
+  },
+  es: {
+    heroSubtitle: 'Ciclismo de carbohidratos semanal con <strong>planes de comida india</strong> por tipo de dieta, objetivos de proteína por kg, coincidencia de entrenamientos y entrenamiento nutricional con IA.',
+    badge1: 'India + Internacional', badge2: 'Planificador semanal', badge3: 'Alimentos por dieta', badge4: 'Entrenador IA', badge5: '100% Privado',
+    regionLabel: 'Región de dieta:', metricLabel: 'Métrico (kg)', imperialLabel: 'Imperial (lbs)',
+    privacyText: 'Todos los cálculos se ejecutan en tu navegador. Los datos nunca salen de tu dispositivo.',
+    inputTitle: 'Configura tu ciclo', weightLabel: 'Peso corporal (kg)', weightLabelImp: 'Peso corporal (lbs)',
+    tdeeLabel: 'Calorías de mantenimiento (TDEE)', genderLabel: 'Género', dietTypeLabel: 'Tipo de dieta',
+    goalLabel: 'Objetivo', carbSensLabel: 'Sensibilidad a carbohidratos', generateBtnText: 'Generar ciclo de carbohidratos',
+    resetText: 'Reiniciar', exportText: 'Exportar', shareText: 'Compartir',
+    howTitle: 'Cómo funciona el ciclismo de carbohidratos', tabWeek: 'Semana', tabDetails: 'Macros', tabMeals: 'Comidas', tabWorkout: 'Entrenamientos', tabChart: 'Gráficos',
+    aiHeaderText: 'Entrenador IA de Ciclismo de Carbohidratos', historyTitle: 'Historial de ciclos'
+  },
+  fr: {
+    heroSubtitle: 'Cyclisme glucidique hebdomadaire avec <strong>plans alimentaires indiens</strong> par type de régime, objectifs de protéines par kg, correspondance des entraînements et coaching nutritionnel IA.',
+    badge1: 'Inde + International', badge2: 'Planificateur hebdomadaire', badge3: 'Aliments par régime', badge4: 'Coach IA', badge5: '100% Privé',
+    regionLabel: 'Région alimentaire :', metricLabel: 'Métrique (kg)', imperialLabel: 'Impérial (lbs)',
+    privacyText: 'Tous les calculs s\'exécutent dans votre navigateur. Les données ne quittent jamais votre appareil.',
+    inputTitle: 'Configurer votre cycle', weightLabel: 'Poids corporel (kg)', weightLabelImp: 'Poids corporel (lbs)',
+    tdeeLabel: 'Calories de maintien (TDEE)', genderLabel: 'Genre', dietTypeLabel: 'Type de régime',
+    goalLabel: 'Objectif', carbSensLabel: 'Sensibilité aux glucides', generateBtnText: 'Générer le cycle glucidique',
+    resetText: 'Réinitialiser', exportText: 'Exporter', shareText: 'Partager',
+    howTitle: 'Comment fonctionne le cyclisme glucidique', tabWeek: 'Semaine', tabDetails: 'Macros', tabMeals: 'Aliments', tabWorkout: 'Entraînements', tabChart: 'Graphiques',
+    aiHeaderText: 'Coach IA Cyclisme Glucidique', historyTitle: 'Historique des cycles'
+  },
+  ar: {
+    heroSubtitle: 'دورة الكربوهيدرات الأسبوعية مع <strong>خطط الطعام الهندية</strong> حسب نوع النظام الغذائي، أهداف البروتين لكل كجم، مطابقة التمارين، وتدريب التغذية بالذكاء الاصطناعي.',
+    badge1: 'الهند + دولي', badge2: 'مخطط أسبوعي', badge3: 'أطعمة حسب النظام', badge4: 'مدرب AI', badge5: '100% خاص',
+    regionLabel: 'منطقة النظام الغذائي:', metricLabel: 'متري (كجم)', imperialLabel: 'إمبراطوري (رطل)',
+    privacyText: 'جميع الحسابات تتم في متصفحك. البيانات لا تغادر جهازك أبداً.',
+    inputTitle: 'تكوين دورتك', weightLabel: 'وزن الجسم (كجم)', weightLabelImp: 'وزن الجسم (رطل)',
+    tdeeLabel: 'سعرات الصيانة (TDEE)', genderLabel: 'الجنس', dietTypeLabel: 'نوع النظام الغذائي',
+    goalLabel: 'الهدف', carbSensLabel: 'حساسية الكربوهيدرات', generateBtnText: 'توليد دورة الكربوهيدرات',
+    resetText: 'إعادة تعيين', exportText: 'تصدير', shareText: 'مشاركة',
+    howTitle: 'كيف تعمل دورة الكربوهيدرات', tabWeek: 'أسبوع', tabDetails: 'ماكرو', tabMeals: 'أطعمة', tabWorkout: 'تمارين', tabChart: 'رسوم بيانية',
+    aiHeaderText: 'مدرب AI لدورة الكربوهيدرات', historyTitle: 'سجل الدورات'
+  }
+};
+
 function setLanguage(lang) {
   currentLang = lang;
   document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
   document.body.classList.toggle('lang-hi', lang === 'hi');
-  localStorage.setItem('carbLang', lang);
+  document.body.classList.toggle('lang-ar', lang === 'ar');
+  document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  try { localStorage.setItem('carbLang', lang); } catch(e) {}
+
+  var t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+  var ids = ['heroSubtitle','badge1','badge2','badge3','badge4','badge5','regionLabel','metricLabel','imperialLabel','privacyText','inputTitle','weightLabel','weightLabelImp','tdeeLabel','genderLabel','dietTypeLabel','goalLabel','carbSensLabel','generateBtnText','resetText','exportText','shareText','howTitle','tabWeek','tabDetails','tabMeals','tabWorkout','tabChart','aiHeaderText','historyTitle'];
+  ids.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el && t[id]) el.innerHTML = t[id];
+  });
+  if (currentCycleData) displayResults(currentCycleData);
+  displayHistory();
 }
-if (localStorage.getItem('carbLang') === 'hi') setLanguage('hi');
+if (localStorage.getItem('carbLang')) setLanguage(localStorage.getItem('carbLang'));
 
 function setRegion(region, skipSync) {
   currentRegion = region;
   document.getElementById('regionSelect').value = region;
 
-  // Sync with global prefs widget (skip when from widget listener / init)
   if (!skipSync && window.HealthCalc) {
     HealthCalc.setRegion(regionToHealthCalc(region));
   }
 
-  if (currentCycleData) { updateFoodGuide(); updateWorkoutGrid(); }
+  if (currentCycleData) {
+    currentCycleData.region = region;
+    updateFoodGuide();
+    updateWorkoutGrid();
+  }
 }
 
-// User explicitly changes region → save preference + sync widget
 document.getElementById('regionSelect').addEventListener('change', function(e) {
   setRegion(e.target.value);
-  localStorage.setItem('carbRegion', e.target.value);
+  try { localStorage.setItem('carbRegion', e.target.value); } catch(err) {}
 });
 
 /* ==============================================
@@ -1136,7 +1235,7 @@ function saveToHistory(data) {
     avgCalories: Math.round(data.weeklyPlan.reduce(function(s,d){ return s+d.calories; }, 0) / 7)
   });
   if (cycleHistory.length > 20) cycleHistory = cycleHistory.slice(0, 20);
-  localStorage.setItem('carbCycleHistory', JSON.stringify(cycleHistory));
+  try { localStorage.setItem('carbCycleHistory', JSON.stringify(cycleHistory)); } catch(e) {}
   displayHistory();
 }
 
@@ -1150,7 +1249,7 @@ function displayHistory() {
     var flag = entry.region === 'india' ? '🇮🇳' : '🌍';
     return '<div class="history-item">' +
       '<div><div style="font-weight:600;">' + flag + ' ' + entry.preset.toUpperCase() + ' · ' + (entry.dietType || 'veg') + '</div>' +
-      '<div style="font-size:12px;color:var(--text-secondary);">' + new Date(entry.date).toLocaleDateString() + ' · ' + entry.weight.toFixed(1) + 'kg · ' + entry.tdee + ' TDEE</div></div>' +
+      '<div style="font-size:12px;color:var(--text-secondary);">' + formatDate(entry.date) + ' · ' + entry.weight.toFixed(1) + 'kg · ' + entry.tdee + ' TDEE</div></div>' +
       '<div style="text-align:right;"><div style="font-weight:700;">~' + entry.avgCalories + ' kcal/day</div>' +
       '<button data-history-id="' + entry.id + '" style="width:auto;padding:5px 12px;font-size:12px;background:var(--primary);color:white;border:none;border-radius:8px;cursor:pointer;margin-top:5px;">Load</button></div>' +
       '</div>';
@@ -1182,7 +1281,7 @@ function loadHistoryCycle(id) {
 document.getElementById('clearHistoryBtn').addEventListener('click', function() {
   if (confirm('Clear all cycle history?')) {
     cycleHistory = [];
-    localStorage.removeItem('carbCycleHistory');
+    try { localStorage.removeItem('carbCycleHistory'); } catch(e) {}
     displayHistory();
   }
 });
@@ -1206,6 +1305,7 @@ function resetAll() {
   selectPreset('standard');
   document.getElementById('chatMessages').innerHTML =
     '<div class="msg-bot"><strong>Chat reset. 👋</strong><br>Generate your carb cycle above, then ask me anything about carb timing, meals, or workouts.</div>';
+  aiConversationHistory = [];
 }
 
 function exportPDF() {
@@ -1228,20 +1328,20 @@ document.getElementById('generateBtn').addEventListener('click', function() {
   var btn = this;
   btn.disabled = true;
   var orig = btn.innerHTML;
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + (currentLang === 'hi' ? 'बना रहे हैं...' : currentLang === 'es' ? 'Generando...' : currentLang === 'fr' ? 'Génération...' : currentLang === 'ar' ? 'جاري الإنشاء...' : 'Generating...');
   setTimeout(function() { generateCycle(); btn.disabled = false; btn.innerHTML = orig; }, 300);
 });
 
 /* ==============================================
-   AI CHAT
+   AI CHAT — Connected to Cloudflare Worker + Groq
    ============================================== */
 function addChatMessage(text, sender) {
   var md = document.getElementById('chatMessages');
   if (!md) return;
   var div = document.createElement('div');
   div.className = sender === 'user' ? 'msg-user' : 'msg-bot';
-  text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
-  div.innerHTML = text;
+  var safe = escapeHTML(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+  div.innerHTML = safe;
   md.appendChild(div);
   md.scrollTop = md.scrollHeight;
 }
@@ -1249,7 +1349,7 @@ function showTyping() {
   var md = document.getElementById('chatMessages');
   var d = document.createElement('div');
   d.id = 'aiTyping'; d.className = 'msg-bot';
-  d.innerHTML = '<span style="font-size:12px;color:var(--text-secondary);">AI thinking...</span>';
+  d.textContent = 'AI thinking...';
   md.appendChild(d);
   md.scrollTop = md.scrollHeight;
 }
@@ -1274,7 +1374,7 @@ function getCycleContext() {
   ctx += '- Protein per kg: ' + (dm.high.protein / currentCycleData.weight).toFixed(2) + ' g/kg\n';
   ctx += '- Carbs per kg (low day): ' + (dm.low.carbs / currentCycleData.weight).toFixed(2) + ' g/kg\n';
   if (currentRegion === 'india') {
-    ctx += '\n- IMPORTANT: User is in India. Prefer Indian food suggestions (poha, idli, millets, dal, paneer, curd, soya chunks, khichdi, rajma). Address the Indian protein-gap problem.\n';
+    ctx += '\n- IMPORTANT: User is in India. Prefer Indian food suggestions (poha, idli, millets, dal, paneer, curd, soya chunks, khichdi, rajma, sabzi). Address the Indian protein-gap problem. Reference ICMR 2024.\n';
   } else {
     ctx += '\n- User is using international (Western) context.\n';
   }
@@ -1290,34 +1390,31 @@ async function sendAI(prefilled) {
   addChatMessage(message, 'user');
   if (input && !prefilled) input.value = '';
   showTyping();
-  var context = getCycleContext();
-  var regionNote = currentRegion === 'india'
-    ? "Use Indian food examples (poha, idli, millets, dal, paneer, curd, soya chunks, khichdi, rajma, sabzi). Address Indian protein-gap.\n"
-    : "Use international food examples.\n";
-  var fullPrompt = "You are an expert Carb Cycling & Nutrition AI Coach for HealthCalc.in.\n\n" +
-    "Provide evidence-based, structured advice in bullet points.\n" +
-    "Reference the user's actual carb cycling protocol when relevant.\n" +
-    regionNote +
-    "Include specific food examples when suggesting meals.\n" +
-    "Keep responses under 200 words. Use **bold** for key numbers.\n" +
-    "Never diagnose. Always end with: '⚠️ Consult a registered dietitian for personalized nutrition.'\n\n" +
-    context + "\n\n[USER QUESTION]\n" + message;
+
+  var contextMessage = getCycleContext() + '\n\n[USER QUESTION]\n' + message;
+  aiConversationHistory.push({ role: 'user', content: contextMessage });
+  var trimmed = aiConversationHistory.slice(-10);
+  var messagesPayload = [{ role: 'system', content: SYSTEM_PROMPT }].concat(trimmed);
+
   try {
-    var response = await fetch('/api/chat', {
+    var response = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMessage: fullPrompt })
+      body: JSON.stringify({ messages: messagesPayload })
     });
-    if (!response.ok) throw new Error('HTTP ' + response.status);
+    if (!response.ok) throw new Error('Worker HTTP ' + response.status);
     var data = await response.json();
+    var reply = data && data.choices && data.choices[0] && data.choices[0].message
+      ? data.choices[0].message.content
+      : "Sorry, koi jawab nahi mila. Kripya dobara try karein.";
+    aiConversationHistory.push({ role: 'assistant', content: reply });
     hideTyping();
-    if (data && data.reply) addChatMessage(data.reply, 'bot');
-    else if (data && data.message) addChatMessage(data.message, 'bot');
-    else throw new Error('Invalid response');
+    addChatMessage(reply, 'bot');
   } catch(e) {
     hideTyping();
+    aiConversationHistory.pop();
     console.error('AI Error:', e);
-    addChatMessage('❌ <strong>Connection Error</strong><br>AI coach se connect nahi ho pa raha. Please try again.<br><br>💡 Meanwhile: high-carb days for hard workouts, low-carb days for cardio, rest days for recovery. Protein 1.8-2.2g/kg on all days.<br><br>⚠️ Consult a registered dietitian.', 'bot');
+    addChatMessage('❌ **Connection Error** — AI coach se connect nahi ho pa raha. Please try again.\n\n💡 Meanwhile: high-carb days for hard workouts, low-carb days for cardio, rest days for recovery. Protein 1.8-2.2g/kg on all days.\n\n⚠️ Consult a registered dietitian.', 'bot');
   } finally {
     isAIProcessing = false;
   }
@@ -1331,7 +1428,6 @@ document.getElementById('aiSendBtn').addEventListener('click', function() { send
 /* ==============================================
    INIT — synced with HealthCalc
    ============================================== */
-// 1. Region: saved preference → HealthCalc locale → 'international' fallback
 if (localStorage.getItem('carbRegion')) {
   setRegion(localStorage.getItem('carbRegion'), true);
 } else if (window.HealthCalc) {
@@ -1340,7 +1436,6 @@ if (localStorage.getItem('carbRegion')) {
   setRegion('international', true);
 }
 
-// 2. Sync on widget changes (only if user hasn't explicitly chosen)
 window.addEventListener('healthcalc:prefsChanged', function(e) {
   if (e.detail.guideline) {
     var targetRegion = healthCalcToRegion(e.detail.guideline);
@@ -1351,7 +1446,6 @@ window.addEventListener('healthcalc:prefsChanged', function(e) {
   }
 });
 
-// 3. Render init
 displayHistory();
 updateWorkoutGrid();
 </script>
