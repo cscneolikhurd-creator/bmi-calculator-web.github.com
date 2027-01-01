@@ -1,8 +1,10 @@
 # ============================================
 # ROBOTS.TXT for HealthCalc.in
-# Last Updated: 2026-11-05
+# Last Updated: 2026-02-06
 # Total Tools: 37 Health Calculators
-# Total Pages: 43 (37 tools + 6 static pages)
+# Total Blog Articles: 37
+# Total Static Pages: 6
+# Total URLs: 81 (Home + Blog Index + 37 Tools + 37 Blogs + 5 Static)
 # Languages: English (primary)
 # AI Chat: Available on all calculator pages
 # ============================================
@@ -15,6 +17,14 @@ Allow: /
 # SITEMAP LOCATION
 # ============================================
 Sitemap: https://healthcalc.in/sitemap.xml
+
+# ============================================
+# EXPLICIT ALLOW (priority sections)
+# ============================================
+Allow: /$
+Allow: /blog/
+Allow: /blog/*.html
+Allow: /*.html
 
 # ============================================
 # DISALLOW RULES (prevent crawling of non-content)
@@ -37,11 +47,11 @@ Disallow: /*?print=
 Disallow: /api/
 
 # Temporary/backup files
-Disallow: /*.tmp$
-Disallow: /*.temp$
-Disallow: /*.bak$
-Disallow: /*.old$
-Disallow: /*.log$
+Disallow: *.tmp
+Disallow: *.temp
+Disallow: *.bak
+Disallow: *.old
+Disallow: *.log
 
 # Server & dev files
 Disallow: /cgi-bin/
@@ -49,20 +59,23 @@ Disallow: /.git/
 Disallow: /.github/
 Disallow: /node_modules/
 Disallow: /.env
-
-# ============================================
-# EXPLICIT ALLOW (for priority pages if needed)
-# ============================================
-# Homepage (highest priority)
-Allow: /$
+Disallow: /inject.py
+Disallow: /package.json
+Disallow: /package-lock.json
+Disallow: /vercel.json
 
 # ============================================
 # SEO SUMMARY
 # ============================================
-# Total Indexed: 37 Tools + 6 Static = 43 Pages
+# Total Indexed: 81 URLs
+# - 1 Home
+# - 1 Blog Index
+# - 37 Health Tools
+# - 37 Blog Articles
+# - 5 Static Pages (about, contact, report-problem, privacy, terms)
 # AI Chat: Available on all calculator pages
 # International: USA, UK, Canada, Australia, India & 45+ countries
-# Schemas: MedicalWebPage, FAQPage, WebApplication on all pages
+# Schemas: MedicalWebPage, FAQPage, WebApplication, BlogPosting on all pages
 # Privacy: 100% browser-based, no data stored
 # Google Verification: 0IEZPyTwWA5T34zV_F9iwPc5RxK8fH8wZ91Cx7zzyQo
 # ============================================
