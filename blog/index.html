@@ -141,7 +141,7 @@ body {
   display: flex;
   gap: 12px;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   flex-wrap: wrap;
 }
 .nav-inner a {
@@ -161,6 +161,39 @@ body {
   background: var(--primary);
   color: white;
   box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+/* ============================================
+   COUNTRY PICKER
+   ============================================ */
+.region-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary-light);
+  padding: 6px 14px;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+}
+.region-picker select {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+.region-banner {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
 }
 
 /* ============================================
@@ -357,6 +390,17 @@ body {
 body.dark .blog-thumb {
   background: linear-gradient(135deg, #450a0a, #7f1d1d);
 }
+.new-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #16a34a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
 .blog-content {
   padding: 24px;
   flex: 1;
@@ -500,6 +544,43 @@ body.dark .blog-thumb {
 }
 
 /* ============================================
+   SMART OFFER BOX
+   ============================================ */
+.smart-offer-box {
+  background: var(--card-bg);
+  border: 2px solid #dbeafe;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin: 30px 0;
+  box-shadow: var(--shadow-md);
+}
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.offer-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  background: #f8fafc;
+}
+body.dark .offer-card { background: #0f172a; }
+.offer-card h4 { font-size: 15px; margin-bottom: 6px; }
+.offer-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+.offer-btn {
+  display: inline-block;
+  background: var(--secondary);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ============================================
    PAGINATION
    ============================================ */
 .pagination {
@@ -626,6 +707,74 @@ footer a:hover {
 }
 
 /* ============================================
+   AI WIDGET
+   ============================================ */
+.hc-ai-fab {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: linear-gradient(135deg, var(--primary), #991b1b);
+  color: #fff;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(220, 38, 38, 0.35);
+  z-index: 2000;
+}
+.hc-ai-modal {
+  display: none;
+  position: fixed;
+  bottom: 80px;
+  right: 22px;
+  width: 350px;
+  max-width: calc(100vw - 44px);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.2);
+  z-index: 2000;
+  overflow: hidden;
+}
+.hc-ai-header {
+  background: linear-gradient(135deg, var(--primary), #991b1b);
+  color: #fff;
+  padding: 14px 16px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.hc-ai-body {
+  padding: 14px;
+  max-height: 280px;
+  overflow-y: auto;
+  font-size: 13px;
+}
+.hc-ai-input {
+  display: flex;
+  border-top: 1px solid var(--border);
+}
+.hc-ai-input input {
+  flex: 1;
+  border: none;
+  padding: 12px;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+}
+.hc-ai-input button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 0 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ============================================
    RESPONSIVE
    ============================================ */
 @media(max-width: 768px) {
@@ -651,6 +800,17 @@ footer a:hover {
     <a href="../ascvd-risk-calculator.html"><i class="fas fa-heartbeat"></i> ASCVD</a>
     <a href="../calorie-calculator.html"><i class="fas fa-utensils"></i> Calorie</a>
     <a href="index.html" class="active"><i class="fas fa-newspaper"></i> Blog</a>
+    <div class="region-picker">
+      <span>🌍</span>
+      <select id="countrySelector" onchange="setHcRegion(this.value)" aria-label="Select Country">
+        <option value="IN">India (ICMR · kg/cm)</option>
+        <option value="US">United States (CDC · lbs/ft)</option>
+        <option value="UK">United Kingdom (NHS · kg/cm)</option>
+        <option value="CA">Canada (Health Canada)</option>
+        <option value="AU">Australia (CSANZ)</option>
+        <option value="GLOBAL">Global / Other (WHO)</option>
+      </select>
+    </div>
   </div>
 </nav>
 
@@ -658,6 +818,7 @@ footer a:hover {
   <header class="hero">
     <h1>📚 HealthCalc Blog</h1>
     <p>Evidence-based health guides, calculator tips, and medical insights — WHO + International guidelines.</p>
+    <div class="region-banner" id="activeRegionBanner">Active Standard: India (ICMR / API Cutoffs · kg / cm / mg/dL)</div>
     <div class="stats-row">
       <div class="stat-item"><div class="stat-number">37</div><div class="stat-label">Articles</div></div>
       <div class="stat-item"><div class="stat-number">37</div><div class="stat-label">Health Tools</div></div>
@@ -694,6 +855,8 @@ footer a:hover {
 
   <div class="blog-grid" id="blogGrid"></div>
 
+  <section class="smart-offer-box" id="countryOfferSection"></section>
+
   <div class="ad-slot">📢 AdSense 728x90 — Mid Content</div>
 
   <div class="pagination" id="pagination">
@@ -717,12 +880,26 @@ footer a:hover {
   <p style="margin-top:8px;font-size:11px;">Medical Disclaimer: HealthCalc content is educational only. Always consult a qualified healthcare provider.</p>
 </footer>
 
+<button class="hc-ai-fab" onclick="toggleHcAi()">✨ Ask AI Health Router</button>
+<div class="hc-ai-modal" id="hcAiModal">
+  <div class="hc-ai-header">
+    <span>🤖 HealthCalc 37-Tools AI</span>
+    <button onclick="toggleHcAi()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button>
+  </div>
+  <div class="hc-ai-body" id="hcAiMessages">
+    <p>Hi! Apna health goal ya sawal likhein (e.g., <em>"Mera belly fat zyada hai"</em> ya <em>"Weight loss calories"</em>) — main aapke desh ke standards ke hisaab se best calculator suggest karunga.</p>
+  </div>
+  <div class="hc-ai-input">
+    <input type="text" id="hcAiQuery" placeholder="Ask about BMI, belly fat, diet..." onkeydown="if(event.key==='Enter')sendHcAi()">
+    <button onclick="sendHcAi()">Ask</button>
+  </div>
+</div>
+
 <script>
 /* ============================================
    BLOG ARTICLES DATA — ALL 37 BLOGS
    ============================================ */
 var blogArticles = [
-  // ===== WEIGHT (7 articles) =====
   { id: 1, slug: 'bmi-complete-guide.html',
     title: 'BMI Calculator: Complete Guide (2026)',
     excerpt: 'BMI formula, WHO vs Asian cutoffs, what a BMI of 25 means, limitations, and how to improve your BMI — complete detail.',
@@ -751,8 +928,6 @@ var blogArticles = [
     title: 'Ideal Body Weight: 4 Formulas Explained',
     excerpt: 'Ideal weight formulas (Devine, Hamwi, Robinson), height-based targets, healthy weight ranges, and limitations.',
     category: 'weight', catLabel: 'Weight', icon: '🎯', date: '2026-01-19', readTime: '8 min' },
-
-  // ===== HEART (4 articles) =====
   { id: 2, slug: 'ascvd-risk-explained.html',
     title: 'ASCVD Risk Score: 10-Year Heart Attack Risk',
     excerpt: 'ACC/AHA Pooled Cohort Equations, thresholds, South Asian calibration, and statin decision — complete guide.',
@@ -769,8 +944,6 @@ var blogArticles = [
     title: 'Heart Rate Zones: Fat Burn vs Cardio vs Peak',
     excerpt: '5 heart rate zones, fat burn zone, cardio zone, peak zone, and fitness context.',
     category: 'heart', catLabel: 'Heart', icon: '💓', date: '2026-01-12', readTime: '8 min' },
-
-  // ===== NUTRITION (7 articles) =====
   { id: 17, slug: 'calorie-calculator-guide.html',
     title: 'Calorie Calculator: TDEE, BMR & Daily Needs',
     excerpt: 'BMR formula (Mifflin-St Jeor), TDEE calculation, activity multipliers, and food calorie guide.',
@@ -799,8 +972,6 @@ var blogArticles = [
     title: 'Water Intake Calculator: How Much Water Daily?',
     excerpt: 'Water intake formula, climate adjustments, hydration tips, and summer water needs.',
     category: 'nutrition', catLabel: 'Nutrition', icon: '💧', date: '2026-01-17', readTime: '6 min' },
-
-  // ===== PREGNANCY (6 articles) =====
   { id: 24, slug: 'pregnancy-calculator-guide.html',
     title: 'Pregnancy First Trimester: ICMR + ACOG Guide',
     excerpt: 'Week 1-13 changes, IFA tablets, folic acid, PCPNDT Act, and danger signs — complete guide.',
@@ -825,8 +996,6 @@ var blogArticles = [
     title: 'Hormone Health Calculator: Thyroid, Estrogen, Testosterone',
     excerpt: 'Hormone levels, thyroid function, estrogen/testosterone balance, and hormonal health.',
     category: 'pregnancy', catLabel: 'Pregnancy', icon: '🔬', date: '2026-01-04', readTime: '9 min' },
-
-  // ===== FITNESS (5 articles) =====
   { id: 12, slug: 'ffmi-calculator-guide.html',
     title: 'FFMI vs BMI: Which Is Better for Athletes?',
     excerpt: 'FFMI measures muscle mass, BMI does not. Kouri formula, natural limits, and vegetarian bulking — complete comparison.',
@@ -847,8 +1016,6 @@ var blogArticles = [
     title: 'Vegetarian Bulking Guide: Weight Gain Plan',
     excerpt: 'Paneer, soya, sattu, budget bulking, 4 protocols, and meal plans — complete weight gain guide.',
     category: 'fitness', catLabel: 'Fitness', icon: '📈', date: '2026-01-01', readTime: '10 min' },
-
-  // ===== LIFESTYLE (8 articles) =====
   { id: 30, slug: 'bac-calculator.html',
     title: 'Alcohol BAC: Legal Limits & BAC Guide',
     excerpt: 'Legal limit 0.03%, peg alcohol content, BAC calculation, sober time, and penalties.',
@@ -889,7 +1056,8 @@ var currentSearch = '';
 function renderArticles() {
   var grid = document.getElementById('blogGrid');
   var filtered = blogArticles.filter(function(a) {
-    if (currentCategory !== 'all' && a.category !== currentCategory) return false;
+    if (currentCategory === 'new' && !a.isNew) return false;
+    if (currentCategory !== 'all' && currentCategory !== 'new' && a.category !== currentCategory) return false;
     if (currentSearch && !a.title.toLowerCase().includes(currentSearch) && !a.excerpt.toLowerCase().includes(currentSearch)) return false;
     return true;
   });
@@ -900,8 +1068,9 @@ function renderArticles() {
   }
 
   grid.innerHTML = filtered.map(function(a, index) {
+    var badge = a.isNew ? '<span class="new-tag">✨ NEW</span>' : '';
     return '<article class="blog-card" style="animation-delay:' + (index * 0.03) + 's">' +
-      '<div class="blog-thumb">' + a.icon + '</div>' +
+      '<div class="blog-thumb">' + a.icon + badge + '</div>' +
       '<div class="blog-content">' +
       '<span class="blog-category">' + a.catLabel + '</span>' +
       '<h3 class="blog-title">' + a.title + '</h3>' +
@@ -924,8 +1093,179 @@ function filterArticles() {
   renderArticles();
 }
 
+/* ============================================
+   COUNTRY-BASED OFFERS + AI WIDGET
+   ============================================ */
+var HC_REGIONS = {
+  IN: {
+    banner: 'Active Standard: India (ICMR / API Cutoffs · kg / cm / mg/dL)',
+    offerTitle: '🇮🇳 Recommended Tracking Gear & Diet Guides for India',
+    offers: [
+      { title: 'Digital Body Composition Weighing Scale', desc: 'Track weight, body fat % & BMI accurately at home.', btn: 'Check on Amazon.in →', url: 'https://amazon.in' },
+      { title: 'Upper Arm Digital BP Monitor', desc: 'Essential for tracking heart & vascular age at home.', btn: 'Check on Amazon.in →', url: 'https://amazon.in' },
+      { title: '30-Day Indian Calorie & Macro Meal Plan', desc: 'Vegetarian & Non-Veg ICMR balanced diet charts.', btn: 'Calculate Your Macros →', url: '../calorie-deficit.html' }
+    ]
+  },
+  US: {
+    banner: 'Active Standard: United States (CDC / ACC-AHA · lbs / ft-in / mg/dL)',
+    offerTitle: '🇺🇸 Recommended Health Gear & Programs (US)',
+    offers: [
+      { title: 'Smart Body Fat & BMI Scale', desc: 'Syncs with Apple Health & Google Fit for daily tracking.', btn: 'View on Amazon.com →', url: 'https://amazon.com' },
+      { title: 'Custom Keto & Macro Diet Program', desc: 'Personalized meal plans tailored to your TDEE & goals.', btn: 'View Digital Plan →', url: 'https://YOUR_CLICKBANK_OR_DIGISTORE_HOPLINK' },
+      { title: 'Home Blood Pressure & Heart Monitor', desc: 'Clinically validated accuracy for ACC/AHA tracking.', btn: 'View on Amazon.com →', url: 'https://amazon.com' }
+    ]
+  },
+  UK: {
+    banner: 'Active Standard: United Kingdom (NHS / NICE · kg / cm / mmol/L)',
+    offerTitle: '🇬🇧 Recommended Health Gear & Programs (UK)',
+    offers: [
+      { title: 'Smart Body Composition Scale', desc: 'Monitor weight, muscle mass & visceral fat.', btn: 'View on Amazon →', url: 'https://amazon.com' },
+      { title: 'Custom Keto & Fat Loss Digital Guide', desc: 'Step-by-step nutrition plan matched to your macros.', btn: 'Explore Program →', url: 'https://YOUR_CLICKBANK_OR_DIGISTORE_HOPLINK' }
+    ]
+  },
+  CA: {
+    banner: 'Active Standard: Canada (Health Canada / CCS · kg / cm / mmol/L)',
+    offerTitle: '🇨🇦 Recommended Health Gear & Programs (Canada)',
+    offers: [
+      { title: 'Smart Body Fat & BMI Scale', desc: 'Track body composition trends accurately.', btn: 'View on Amazon →', url: 'https://amazon.com' },
+      { title: 'Custom Keto & Fitness Digital Plan', desc: 'Tailored calorie & macro meal blueprint.', btn: 'Explore Program →', url: 'https://YOUR_CLICKBANK_OR_DIGISTORE_HOPLINK' }
+    ]
+  },
+  AU: {
+    banner: 'Active Standard: Australia (CSANZ / ESSA · kg / cm / mmol/L)',
+    offerTitle: '🇦🇺 Recommended Health Gear & Programs (Australia)',
+    offers: [
+      { title: 'Smart Body Composition Scale', desc: 'Track weight, FFMI & body fat progress.', btn: 'View on Amazon →', url: 'https://amazon.com' },
+      { title: 'Custom Keto & Fitness Digital Plan', desc: 'Tailored calorie & macro meal blueprint.', btn: 'Explore Program →', url: 'https://YOUR_CLICKBANK_OR_DIGISTORE_HOPLINK' }
+    ]
+  },
+  GLOBAL: {
+    banner: 'Active Standard: Global / International (WHO Guidelines · Metric kg/cm)',
+    offerTitle: '🌐 Recommended Global Health Gear & Digital Plans',
+    offers: [
+      { title: 'Smart Body Composition Scale', desc: 'Track weight, body fat % & BMI worldwide.', btn: 'Check on Amazon →', url: 'https://amazon.com' },
+      { title: 'Custom Keto & Calorie Deficit Digital Guide', desc: 'Instant global digital download for sustainable fat loss.', btn: 'Explore Program →', url: 'https://YOUR_CLICKBANK_OR_DIGISTORE_HOPLINK' }
+    ]
+  }
+};
+
+function setHcRegion(code) {
+  if (!HC_REGIONS[code]) code = 'IN';
+  localStorage.setItem('hc_region', code);
+  var sel = document.getElementById('countrySelector');
+  if (sel) sel.value = code;
+  var cfg = HC_REGIONS[code];
+  document.getElementById('activeRegionBanner').textContent = cfg.banner;
+
+  var offerBox = document.getElementById('countryOfferSection');
+  offerBox.innerHTML =
+    '<h3 style="font-size:18px;font-weight:800;">' + cfg.offerTitle + '</h3>' +
+    '<p style="font-size:13px;color:var(--text-muted);">Tools & guides matched to your selected region:</p>' +
+    '<div class="offer-grid">' +
+    cfg.offers.map(function(o) {
+      var isExternal = o.url.startsWith('http');
+      var attrs = isExternal ? ' target="_blank" rel="sponsored nofollow noopener"' : '';
+      return '<div class="offer-card"><h4>' + o.title + '</h4><p>' + o.desc + '</p><a href="' + o.url + '" class="offer-btn"' + attrs + '>' + o.btn + '</a></div>';
+    }).join('') +
+    '</div>';
+}
+
+function loadDynamicN8nPosts() {
+  fetch('posts.json?v=' + Date.now())
+    .then(function(res) { return res.ok ? res.json() : []; })
+    .then(function(autoPosts) {
+      if (!Array.isArray(autoPosts) || autoPosts.length === 0) return;
+      var existingSlugs = new Set(blogArticles.map(function(a) { return a.slug; }));
+      var newOnes = [];
+
+      autoPosts.forEach(function(p, idx) {
+        if (!existingSlugs.has(p.slug)) {
+          newOnes.push({
+            id: 1000 + idx,
+            slug: p.slug,
+            title: p.title,
+            excerpt: p.excerpt || 'Latest evidence-based health & calculator guide from HealthCalc.',
+            category: p.category || 'weight',
+            catLabel: p.catLabel || 'New Guide',
+            icon: p.icon || '✨',
+            date: p.date || '2027-01-01',
+            readTime: p.readTime || '7 min',
+            isNew: true
+          });
+        }
+      });
+
+      if (newOnes.length > 0) {
+        blogArticles = newOnes.concat(blogArticles);
+        renderArticles();
+      }
+    })
+    .catch(function() {});
+}
+
+var HC_TOOLS_MAP = [
+  { keys: ['bmi', 'weight', 'motapa', 'vajan', 'overweight'], name: 'BMI Calculator (Indian + WHO Cutoffs)', url: '../bmi-calculator.html' },
+  { keys: ['belly', 'waist', 'hip', 'whr', 'tofi', 'skinny fat', 'pet'], name: 'WHR Calculator Pro', url: '../whr-calculator.html' },
+  { keys: ['body fat', 'fat %', 'charbi'], name: 'Body Fat Calculator', url: '../body-fat-calculator.html' },
+  { keys: ['army', 'military'], name: 'Army Body Fat Test', url: '../army-body-fat.html' },
+  { keys: ['calorie', 'deficit', 'weight loss', 'fat loss', 'diet'], name: 'Calorie Deficit Pro', url: '../calorie-deficit.html' },
+  { keys: ['tdee', 'bmr', 'maintenance'], name: 'Calorie & TDEE Guide', url: '../calorie-calculator.html' },
+  { keys: ['macro', 'protein', 'carb'], name: 'Macro Calculator Pro', url: '../macro-calculator.html' },
+  { keys: ['keto', 'ketosis'], name: 'Keto Calculator Pro', url: '../keto-calculator.html' },
+  { keys: ['heart', 'ascvd', 'cholesterol', 'bp', 'dil'], name: 'ASCVD Risk Calculator', url: '../ascvd-risk-calculator.html' },
+  { keys: ['pregnancy', 'due date', 'pregnant', 'garbh'], name: 'Pregnancy Calculator Pro', url: '../pregnancy-calculator.html' },
+  { keys: ['ovulation', 'fertile', 'period', 'pcos', 'cycle'], name: 'Ovulation Calculator Pro', url: '../ovulation-calculator.html' },
+  { keys: ['sleep', 'neend', 'insomnia'], name: 'Sleep Cycle Engine', url: '../sleep-cycle-calculator.html' },
+  { keys: ['water', 'hydration', 'pani'], name: 'Daily Water Intake', url: '../water-intake-calculator.html' },
+  { keys: ['muscle', 'ffmi', 'bulk', 'gym'], name: 'FFMI Calculator', url: '../ffmi-calculator.html' }
+];
+
+function toggleHcAi() {
+  var m = document.getElementById('hcAiModal');
+  m.style.display = (m.style.display === 'block') ? 'none' : 'block';
+}
+
+function sendHcAi() {
+  var input = document.getElementById('hcAiQuery');
+  var q = input.value.trim();
+  if (!q) return;
+  input.value = '';
+
+  var box = document.getElementById('hcAiMessages');
+  var region = localStorage.getItem('hc_region') || 'IN';
+  box.innerHTML += '<p style="margin-top:10px;"><strong>You:</strong> ' + q + '</p>';
+
+  var lower = q.toLowerCase();
+  var matches = HC_TOOLS_MAP.filter(function(t) {
+    return t.keys.some(function(k) { return lower.includes(k); });
+  }).slice(0, 2);
+
+  if (matches.length === 0) {
+    matches = [
+      { name: 'BMI Calculator', url: '../bmi-calculator.html' },
+      { name: 'Calorie Deficit Pro', url: '../calorie-deficit.html' }
+    ];
+  }
+
+  var standardNote = (region === 'IN')
+    ? 'Indian (ICMR / Asian cutoffs)'
+    : (region === 'US' ? 'US (CDC / ACC-AHA standards)' : 'International (WHO / NHS standards)');
+
+  var linksHtml = matches.map(function(m) {
+    return '<a href="' + m.url + '" style="display:inline-block;margin:6px 6px 0 0;padding:6px 10px;background:#fef2f2;color:#dc2626;border-radius:8px;font-weight:700;text-decoration:none;">Open ' + m.name + ' →</a>';
+  }).join('');
+
+  box.innerHTML += '<div style="margin-top:8px;padding:10px;background:#f8fafc;border-radius:10px;color:#1e293b;">' +
+    '<strong>AI Assistant (' + standardNote + '):</strong><br>' +
+    'Aapke sawal ke hisaab se in evidence-based tools se apna exact score check karein:<br>' + linksHtml +
+    '</div>';
+  box.scrollTop = box.scrollHeight;
+}
+
 /* INIT */
 renderArticles();
+setHcRegion(localStorage.getItem('hc_region') || 'IN');
+loadDynamicN8nPosts();
 </script>
 </body>
 </html>
