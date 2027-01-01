@@ -1,0 +1,53 @@
+name: Auto Update Blog Index
+on:
+  push:
+    paths:
+      - 'blog/*.html'
+
+permissions:
+  contents: write
+
+jobs:
+  build-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate blog/posts.json from new HTML files
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const blogDir = "./blog";
+            const files = fs.readdirSync(blogDir)
+              .filter(f => f.endsWith(".html") && f !== "index.html")
+              .sort()
+              .reverse();
+
+            const posts = files.map(file => {
+              const html = fs.readFileSync(path.join(blogDir, file), "utf8");
+              const titleMatch = html.match(/<h1[^>]*>(.*?)<\/h1>/i) || html.match(/<title[^>]*>(.*?)<\/title>/i);
+              const title = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, "").trim() : file;
+              const pMatch = html.match(/<p[^>]*>(.*?)<\/p>/i);
+              const excerpt = pMatch ? pMatch[1].replace(/<[^>]+>/g, "").slice(0, 155).trim() + "..." : "";
+              const dateMatch = file.match(/(\d{4}-\d{2}-\d{2})/);
+              return {
+                slug: file,
+                title,
+                excerpt,
+                category: "weight",
+                catLabel: "New Guide",
+                icon: "✨",
+                date: dateMatch ? dateMatch[1] : new Date().toISOString().slice(0, 10),
+                readTime: "7 min"
+              };
+            });
+
+            fs.writeFileSync(path.join(blogDir, "posts.json"), JSON.stringify(posts, null, 2));
+          '
+      - name: Commit updated posts.json
+        run: |
+          git config user.name "HealthCalc Bot"
+          git config user.email "bot@healthcalc.in"
+          git add blog/posts.json
+          git diff --staged --quiet || git commit -m "Auto-update blog posts.json"
+          git push
