@@ -7,7 +7,7 @@
     <!-- ========== SEO META (International) ========== -->
     <title>Contact Us | HealthCalc.in — Get in Touch | USA, UK, Canada, Australia</title>
     <meta name="title" content="Contact HealthCalc — Questions, Suggestions, Feedback">
-    <meta name="description" content="Contact the HealthCalc team. Questions about our 32+ free health calculators? Tool suggestions? Technical support? Trusted in USA, UK, Canada, Australia. We respond within 24-48 hours. 100% private.">
+    <meta name="description" content="Contact the HealthCalc team. Questions about our 37+ free health calculators + blog? Tool suggestions? Technical support? Trusted in USA, UK, Canada, Australia. We respond within 24-48 hours. 100% private.">
     <meta name="keywords" content="contact healthcalc, health calculator feedback, suggest health tool, health calculator support, contact form, USA, UK, Canada, Australia">
     <meta name="author" content="HealthCalc">
     <meta name="robots" content="index, follow">
@@ -32,21 +32,25 @@
     <meta property="og:url" content="https://healthcalc.in/contact.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="HealthCalc">
+    <meta property="og:image" content="https://healthcalc.in/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="en_GB">
     
     <!-- TWITTER -->
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Contact HealthCalc.in">
     <meta name="twitter:description" content="Get in touch with the HealthCalc team">
+    <meta name="twitter:image" content="https://healthcalc.in/og-image.png">
     
-    <!-- SCHEMA (updated for international audience) -->
+    <!-- SCHEMA -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "ContactPage",
         "name": "Contact HealthCalc.in",
-        "description": "Contact the HealthCalc team for questions, suggestions, or support regarding our 32+ free health calculators for US, UK, Canada, Australia.",
+        "description": "Contact the HealthCalc team for questions, suggestions, or support regarding our 37+ free health calculators and blog for US, UK, Canada, Australia.",
         "url": "https://healthcalc.in/contact.html",
         "author": {"@type": "Organization", "name": "HealthCalc", "email": "hello@healthcalc.in"},
         "audience": {"@type": "Audience", "geographicArea": {"@type": "Country", "name": ["US","UK","CA","AU"]}}
@@ -65,7 +69,7 @@
     }
     </script>
     
-    <!-- Global CSS + JS (International Features) -->
+    <!-- Global CSS + JS -->
     <link rel="stylesheet" href="global.css">
     <script src="global.js" defer></script>
     
@@ -74,6 +78,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Favicon & PWA -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0d6efd">
     
     <style>
         :root {
@@ -105,7 +117,7 @@
             transition: background 0.3s, color 0.3s;
         }
 
-        /* Dark mode overrides (global.js adds class 'dark') */
+        /* Dark mode */
         body.dark {
             --bg: #0f172a;
             --white: #1e293b;
@@ -118,15 +130,9 @@
             --shadow-md: 0 4px 12px rgba(0,0,0,0.3);
             --shadow-lg: 0 20px 40px rgba(0,0,0,0.4);
         }
-        body.dark nav {
-            background: #1e293b;
-            border-bottom-color: #334155;
-        }
+        body.dark nav { background: #1e293b; border-bottom-color: #334155; }
         body.dark .contact-card,
-        body.dark .form-card {
-            background: #1e293b;
-            border-color: #334155;
-        }
+        body.dark .form-card { background: #1e293b; border-color: #334155; }
         body.dark .form-group input,
         body.dark .form-group select,
         body.dark .form-group textarea {
@@ -140,20 +146,10 @@
             background: #1e293b;
             border-color: var(--primary);
         }
-        body.dark .response-box {
-            background: #1e293b;
-            border-color: #334155;
-        }
-        body.dark footer {
-            background: #0f172a;
-        }
-        body.dark .footer-bottom {
-            border-top-color: #334155;
-        }
-        body.dark .health-authority-note {
-            background: #1e293b;
-            color: #94a3b8;
-        }
+        body.dark .response-box { background: #1e293b; border-color: #334155; }
+        body.dark footer { background: #0f172a; }
+        body.dark .footer-bottom { border-top-color: #334155; }
+        body.dark .health-authority-note { background: #1e293b; color: #94a3b8; }
 
         /* International Bar */
         .international-bar {
@@ -168,9 +164,7 @@
             background: var(--white);
             border-bottom: 1px solid var(--border);
         }
-        body.dark .international-bar {
-            background: #1e293b;
-        }
+        body.dark .international-bar { background: #1e293b; }
         .health-authority-note {
             background: var(--primary-light);
             padding: 6px 16px;
@@ -423,30 +417,10 @@
         }
         .footer-bottom a { color: #34d399; text-decoration: none; }
     </style>
-
-<!-- Favicon & PWA -->
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HealthCalc">
-<meta property="og:image" content="https://healthcalc.in/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://healthcalc.in/og-image.png">
-
 </head>
 <body>
 
-    <!-- International Bar (Country, Theme, Language) -->
+    <!-- International Bar -->
     <div class="international-bar">
         <select id="countrySelect">
             <option value="us">🇺🇸 United States</option>
@@ -477,6 +451,7 @@
             <div class="nav-links">
                 <a href="index.html"><i class="fas fa-home"></i> Home</a>
                 <a href="index.html#tools"><i class="fas fa-tools"></i> Tools</a>
+                <a href="blog/index.html"><i class="fas fa-newspaper"></i> Blog</a>
                 <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
                 <a href="privacy-policy.html"><i class="fas fa-lock"></i> Privacy</a>
                 <a href="contact.html" class="active"><i class="fas fa-envelope"></i> Contact</a>
@@ -572,7 +547,7 @@
 
         <!-- Other Links -->
         <div class="back-link">
-            <p>Prefer self-help? Check our <a href="index.html#tools">Health Tools</a>, <a href="about.html">About Page</a>, or <a href="privacy-policy.html">Privacy Policy</a>.</p>
+            <p>Prefer self-help? Check our <a href="index.html#tools">Health Tools</a>, <a href="blog/index.html">Blog</a>, <a href="about.html">About Page</a>, or <a href="privacy-policy.html">Privacy Policy</a>.</p>
             <p style="margin-top:12px;"><a href="index.html">← Back to HealthCalc Home</a></p>
         </div>
     </section>
@@ -585,6 +560,7 @@
                 <ul>
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About Us</a></li>
+                    <li><a href="blog/index.html">Blog</a></li>
                     <li><a href="index.html#tools">All Tools</a></li>
                 </ul>
             </div>
@@ -605,7 +581,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>© 2024-2026 <a href="/">HealthCalc.in</a> — Free Health Calculators. All Rights Reserved.</p>
+            <p>© 2024-2026 <a href="/">HealthCalc.in</a> — Free Health Calculators & Blog. All Rights Reserved.</p>
             <p style="margin-top:4px;">100% Private Browser-Based Tools. No Signup Required.</p>
         </div>
     </footer>
