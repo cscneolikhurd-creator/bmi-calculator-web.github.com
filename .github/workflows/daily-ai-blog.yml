@@ -32,7 +32,7 @@ jobs:
             4. Add 4 clear FAQs and an educational medical disclaimer at the bottom.
             Output ONLY raw HTML starting with <!DOCTYPE html> and ending with </html> (no markdown backticks).`;
 
-            fetch(`https://googleapis.com{process.env.GEMINI_API_KEY}`, {
+             fetch(`https://googleapis.com{process.env.GEMINI_API_KEY}`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
