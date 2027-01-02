@@ -1,8 +1,8 @@
 name: Free Daily AI SEO Blog Agent
 on:
   schedule:
-    - cron: '30 2 * * *' # रोज़ सुबह 8:00 AM IST (2:30 UTC) अपने आप चलेगा
-  workflow_dispatch:      # जब चाहें 'Run workflow' बटन दबाकर तुरंत टेस्ट करें
+    - cron: '30 2 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -32,7 +32,11 @@ jobs:
             4. Add 4 clear FAQs and an educational medical disclaimer at the bottom.
             Output ONLY raw HTML starting with <!DOCTYPE html> and ending with </html> (no markdown backticks).`;
 
-             fetch(`https://googleapis.com{process.env.GEMINI_API_KEY}`, {
+            const host = "https://googleapis.com";
+            const path = "/v1beta/models/gemini-2.5-flash:generateContent?key=" + process.env.GEMINI_API_KEY;
+            const apiUrl = "https://" + host + path;
+
+            fetch(apiUrl, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
@@ -42,6 +46,7 @@ jobs:
             })
             .then(r => r.json())
             .then(data => {
+              if (data.error) throw new Error(JSON.stringify(data.error));
               let html = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
               html = html.replace(/^```html\s*/i, "").replace(/```\s*$/i, "").trim();
               if (!html.includes("<html")) throw new Error("Invalid HTML response");
