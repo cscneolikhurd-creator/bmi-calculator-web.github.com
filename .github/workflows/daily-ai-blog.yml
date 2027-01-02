@@ -1,0 +1,60 @@
+name: Free Daily AI SEO Blog Agent
+on:
+  schedule:
+    - cron: '30 2 * * *' # रोज़ सुबह 8:00 AM IST (2:30 UTC) अपने आप चलेगा
+  workflow_dispatch:      # जब चाहें 'Run workflow' बटन दबाकर तुरंत टेस्ट करें
+
+permissions:
+  contents: write
+
+jobs:
+  write-daily-blog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate SEO Blog via Gemini API
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const existing = fs.existsSync("./blog") ? fs.readdirSync("./blog").join(", ") : "";
+            const today = new Date().toISOString().slice(0, 10);
+
+            const prompt = `You are an expert medical & health SEO writer for HealthCalc.in (which has 37 calculators for India, US, UK, Canada, and Australia).
+            Write a complete, clean, SEO-optimized HTML blog article on a fresh, low-competition health topic related to Indian (ICMR) vs Global (WHO/CDC) BMI, visceral fat (TOFI), calorie deficit, macros, heart risk, sleep cycle, or pregnancy health.
+            Avoid duplicating these existing files: ${existing}.
+            Requirements:
+            1. Full valid HTML5 page with <title>, meta description, clean inline CSS matching a modern medical blog, and a Back to Blog (/blog/index.html) link.
+            2. Compare Indian (ICMR) and Global (WHO/CDC/NHS) guidelines where relevant.
+            3. Include clickable internal links to relevant calculators like /bmi-calculator.html, /whr-calculator.html, /calorie-deficit-calculator.html, or /ascvd-risk-calculator.html.
+            4. Add 4 clear FAQs and an educational medical disclaimer at the bottom.
+            Output ONLY raw HTML starting with <!DOCTYPE html> and ending with </html> (no markdown backticks).`;
+
+            fetch(`https://googleapis.com{process.env.GEMINI_API_KEY}`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ role: "user", parts: [{ text: prompt }] }],
+                generationConfig: { temperature: 0.7 }
+              })
+            })
+            .then(r => r.json())
+            .then(data => {
+              let html = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+              html = html.replace(/^```html\s*/i, "").replace(/```\s*$/i, "").trim();
+              if (!html.includes("<html")) throw new Error("Invalid HTML response");
+              if (!fs.existsSync("./blog")) fs.mkdirSync("./blog");
+              fs.writeFileSync(`./blog/health-guide-${today}.html`, html);
+              console.log("Saved blog/health-guide-" + today + ".html");
+            });
+          '
+
+      - name: Commit and Push New Blog
+        run: |
+          git config user.name "HealthCalc AI Bot"
+          git config user.email "bot@healthcalc.in"
+          git add blog/
+          git diff --staged --quiet || git commit -m "Auto-publish daily AI health blog"
+          git push
