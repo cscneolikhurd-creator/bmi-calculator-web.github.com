@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOFI Syndrome & Visceral Fat: Why Normal BMI Hides Heart Risk in South Asians (ICMR vs WHO Standards) | HealthCalc</title>
+    <meta name="description" content="Discover why normal BMI can hide dangerous visceral fat (TOFI syndrome). Compare ICMR vs WHO BMI cutoffs, calculate your true cardiometabolic risk, and learn dietary strategies for South Asian phenotypes.">
+    <link rel="canonical" href="https://healthcalc.in/blog/tofi-visceral-fat-south-asian-guide.html">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "TOFI Syndrome & Visceral Fat: Why Normal BMI Hides Heart Risk in South Asians (ICMR vs WHO Standards)",
+      "description": "An in-depth medical guide explaining Thin-Outside-Fat-Inside (TOFI), visceral fat accumulation, and the difference between ICMR Indian guidelines and global WHO BMI categories.",
+      "author": {
+        "@type": "Organization",
+        "name": "HealthCalc Medical Review Board"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "HealthCalc",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://healthcalc.in/images/logo.png"
+        }
+      },
+      "datePublished": "2025-02-15",
+      "dateModified": "2025-02-15"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I have a normal BMI according to WHO standards and still be at high risk for type 2 diabetes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. South Asian individuals often present with high visceral fat and lower muscle mass even at a 'normal' WHO BMI of 22–24 kg/m². This phenotype significantly increases metabolic syndrome and diabetes risk, which is why the Indian Council of Medical Research (ICMR) lowers the overweight threshold to 23 kg/m²."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I tell if I am 'TOFI' (Thin Outside, Fat Inside) without an expensive DEXA scan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can measure your Waist-to-Height Ratio (WtHR) and Waist-to-Hip Ratio (WHR). A WtHR over 0.5 or a waist circumference exceeding 90 cm in Asian men and 80 cm in Asian women strongly correlates with elevated visceral fat tissue, regardless of total body weight."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do Asian populations accumulate more visceral fat compared to Western populations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Genetic predispositions, historical dietary adaptation, and reduced subcutaneous adipose storage capacity mean South Asians store excess calories in ectopic fat deposits—such as deep visceral fat around the liver and pancreas—at lower total calorie thresholds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What macro split helps burn visceral fat while preventing muscle loss?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A moderate calorie deficit paired with high protein intake (1.2 to 1.6 grams per kilogram of body weight) and lower refined carbohydrates helps reduce hepatic and visceral adiposity while retaining lean muscle tissue, especially when paired with resistance training."
+          }
+        }
+      ]
+    }
+    </script>
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --primary-light: #e0f2fe;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-main: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --accent-red: #ef4444;
+            --accent-green: #10b981;
+            --accent-yellow: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text-main);
+            background-color: var(--bg-main);
+            padding: 0;
+            margin: 0;
+        }
+
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-link {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+
+        .back-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 860px;
+            margin: 2rem auto;
+            padding: 0 1.25rem;
+        }
+
+        .article-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            line-height: 1.3;
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+
+        .meta-info {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .toc-box {
+            background: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            padding: 1.25rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+
+        .toc-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+
+        .toc-box ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .toc-box li {
+            margin-bottom: 0.4rem;
+        }
+
+        .toc-box a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .toc-box a:hover {
+            text-decoration: underline;
+        }
+
+        h2 {
+            font-size: 1.55rem;
+            color: #0f172a;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 0.4rem;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            color: #1e293b;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.05rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 0.85rem 1rem;
+            text-align: left;
+            border: 1px solid var(--border-color);
+        }
+
+        .comparison-table th {
+            background-color: #f8fafc;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        .callout-box {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .callout-box.warning {
+            background-color: #fffbebf5;
+            border-color: #fde68a;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 0.5rem;
+        }
+
+        .callout-box.warning .callout-title {
+            color: #92400e;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #0284c7 0%, #0f766e 100%);
+            color: #ffffff;
+            border-radius: 10px;
+            padding: 1.75rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .cta-box h3 {
+            color: #ffffff;
+            margin-top: 0;
+        }
+
+        .cta-box p {
+            margin-bottom: 1.25rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #0369a1;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #f1f5f9;
+        }
+
+        .internal-link {
+            color: var(--primary-dark);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .internal-link:hover {
+            color: var(--primary);
+        }
+
+        .faq-section {
+            margin-top: 3rem;
+            border-top: 2px solid var(--border-color);
+            padding-top: 2rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .faq-question {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .disclaimer-box {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 3rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 3rem;
+            background: #ffffff;
+        }
+
+        @media (max-width: 640px) {
+            .article-card {
+                padding: 1.5rem 1rem;
+            }
+
+            h1 {
+                font-size: 1.65rem;
+            }
+
+            .meta-info {
+                flex-direction: column;
+                gap: 0.4rem;
+            }
+
+            .comparison-table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="https://healthcalc.in" class="brand-link">HealthCalc.in</a>
+            <a href="/blog/index.html" class="back-link">← Back to Blog</a>
+        </div>
+    </header>
+
+    <main>
+        <article class="article-card">
+            <span class="category-badge">Metabolic Health & Epidemiology</span>
+            <h1>TOFI Syndrome & Visceral Fat: Why Normal BMI Hides Heart Risk in South Asians (ICMR vs WHO Guidelines)</h1>
+            
+            <div class="meta-info">
+                <span>Published by HealthCalc Medical Team</span>
+                <span>Updated: February 15, 2025</span>
+                <span>8 Min Read</span>
+            </div>
+
+            <div class="toc-box">
+                <div class="toc-title">Table of Contents</div>
+                <ul>
+                    <li><a href="#what-is-tofi">1. What is TOFI (Thin Outside, Fat Inside)?</a></li>
+                    <li><a href="#who-vs-icmr">2. ICMR (India) vs. Global WHO BMI Standards</a></li>
+                    <li><a href="#pathophysiology">3. The Physiology of South Asian Ectopic Fat Accumulation</a></li>
+                    <li><a href="#assessment-tools">4. Beyond BMI: Measuring True Visceral Risk (WHR & WtHR)</a></li>
+                    <li><a href="#diet-macro-strategy">5. Dietary Deficit & Macro Strategy for TOFI Phenotypes</a></li>
+                    <li><a href="#faq">6. Frequently Asked Questions</a></li>
+                </ul>
+            </div>
+
+            <section id="what-is-tofi">
+                <h2>1. What is TOFI (Thin Outside, Fat Inside)?</h2>
+                <p>When you stand on a standard weight scale or check a baseline screening tool, your body mass index (BMI) might indicate that you are in the "healthy green zone." However, millions of adults worldwide—especially those of South Asian ethnicity (Indian, Pakistani, Bangladeshi, Sri Lankan)—suffer from a hidden cardiometabolic risk known medically as <strong>TOFI (Thin Outside, Fat Inside)</strong> or normal-weight obesity.</p>
+                <p>Individuals with the TOFI phenotype carry low amounts of subcutaneous fat (the visible soft fat directly under the skin) and normal total body weight, but store dangerous levels of <strong>visceral adipose tissue (VAT)</strong> deep within the abdominal cavity around crucial internal organs, including the liver, pancreas, heart, and intestines.</p>
+                
+                <div class="callout-box warning">
+                    <div class="callout-title">Medical Insight</div>
+                    <p>Visceral fat is not merely an energy storage site; it acts as an active endocrine organ. It secretes inflammatory cytokines (such as TNF-alpha and IL-6) directly into the portal vein leading straight to the liver, causing metabolic dysfunction even in individuals with lean arms and legs.</p>
+                </div>
+            </section>
+
+            <section id="who-vs-icmr">
+                <h2>2. ICMR (India) vs. Global WHO BMI Standards</h2>
+                <p>Standard global body weight classifications derived by the World Health Organization (WHO) and used across Western nations (US, UK, Canada, Australia) rely heavily on Caucasian population demographics. Caucasian individuals generally accumulate proportional subcutaneous fat before depositing excessive visceral fat.</p>
+                
+                <p>Recognizing that South Asians develop type 2 diabetes, fatty liver disease (MASLD), and coronary artery disease at significantly lower BMI levels, the <strong>Indian Council of Medical Research (ICMR)</strong> along with the WHO Asia-Pacific regional committee established lower BMI thresholds.</p>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Weight Category</th>
+                            <th>Global WHO / CDC Standard</th>
+                            <th>ICMR / WHO Asia-Pacific Standard</th>
+                            <th>Associated Cardiometabolic Risk</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Underweight</strong></td>
+                            <td>&lt; 18.5 kg/m²</td>
+                            <td>&lt; 18.5 kg/m²</td>
+                            <td>Nutritional Deficiencies, Lean Mass Loss</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Normal / Optimal</strong></td>
+                            <td>18.5 – 24.9 kg/m²</td>
+                            <td><strong>18.5 – 22.9 kg/m²</strong></td>
+                            <td>Low (If waist circumference is within limits)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Overweight / Pre-Obese</strong></td>
+                            <td>25.0 – 29.9 kg/m²</td>
+                            <td><strong>23.0 – 24.9 kg/m²</strong></td>
+                            <td>Elevated Insulin Resistance &amp; Liver Fat</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Obese</strong></td>
+                            <td>&ge; 30.0 kg/m²</td>
+                            <td><strong>&ge; 25.0 kg/m²</strong></td>
+                            <td>High Risk of Atherosclerosis &amp; Type 2 Diabetes</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>Under global WHO rules, an Indian male with a BMI of 24.2 kg/m² is told his weight is completely normal. However, according to ICMR medical guidelines, he is already classified as <strong>Overweight</strong> and exhibits a heightened risk profile for microvascular and cardiovascular damage.</p>
+
+                <p>To evaluate your personal classification under both frameworks, utilize our interactive <a href="/bmi-calculator.html" class="internal-link">BMI Calculator Tool</a>.</p>
+            </section>
+
+            <section id="pathophysiology">
+                <h2>3. The Physiology of South Asian Ectopic Fat Accumulation</h2>
+                <p>Why do South Asians accumulate visceral fat even at low total body mass? Medical research points to a combination of genetic markers, cellular traits, and historic evolutionary adaptations commonly referred to as the <em>"Thin-Fat Phenotype"</em>:</p>
+                <ul>
+                    <li><strong>Limited Subcutaneous Expandability:</strong> South Asians often have smaller subcutaneous fat cell capacity. Once subcutaneous stores reach low capacity, additional ingested calories overflow into ectopic sites (visceral spaces, liver, skeletal muscle).</li>
+                    <li><strong>Reduced Sarcopenia Cutoffs:</strong> Lower baseline skeletal muscle mass reduces the body's primary glucose sink, leading to higher postprandial circulating glucose and compensatory hyperinsulinemia.</li>
+                    <li><strong>High-Glycemic High-Carb Diets:</strong> Polished rice, refined wheat flour (maida), fried snacks, and added sugars accelerate hepatic lipogenesis (fat creation inside the liver).</li>
+                </ul>
+
+                <div class="cta-box">
+                    <h3>Curious About Your Cardiometabolic Risk?</h3>
+                    <p>Calculate your 10-year risk of cardiovascular disease using real clinical biomarkers combined with body adiposity metrics.</p>
+                    <a href="/ascvd-risk-calculator.html" class="cta-button">Check Your ASCVD Risk Score</a>
+                </div>
+            </section>
+
+            <section id="assessment-tools">
+                <h2>4. Beyond BMI: Measuring True Visceral Risk (WHR & WtHR)</h2>
+                <p>Because standing weight alone cannot differentiate between muscle, subcutaneous fat, and intra-abdominal visceral fat, clinical endocrinologists recommend secondary anthropometric metrics to screen for TOFI syndrome.</p>
+
+                <h3>A. Waist-to-Height Ratio (WtHR)</h3>
+                <p>The universal clinical rule of thumb is: <em>"Keep your waist circumference to less than half your height."</em></p>
+                <ul>
+                    <li><strong>Healthy Target:</strong> WtHR &lt; 0.50</li>
+                    <li><strong>Increased Risk:</strong> WtHR 0.50 – 0.57</li>
+                    <li><strong>High Risk:</strong> WtHR &gt; 0.57</li>
+                </ul>
+
+                <h3>B. Waist-to-Hip Ratio (WHR) & Cutoffs</h3>
+                <p>Waist measurement isolates abdominal adiposity, while hip measurement accounts for pelvic bone structure and lower-body muscle distribution. ICMR cutoffs are noticeably stricter than international Western cutoffs:</p>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Global WHO Cutoff</th>
+                            <th>ICMR (Indian) Cutoff</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Men: Waist Circumference</strong></td>
+                            <td>&gt; 102 cm (40 in)</td>
+                            <td><strong>&gt; 90 cm (35.4 in)</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Women: Waist Circumference</strong></td>
+                            <td>&gt; 88 cm (35 in)</td>
+                            <td><strong>&gt; 80 cm (31.5 in)</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Men: Waist-to-Hip Ratio</strong></td>
+                            <td>&gt; 0.90</td>
+                            <td><strong>&gt; 0.89</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Women: Waist-to-Hip Ratio</strong></td>
+                            <td>&gt; 0.85</td>
+                            <td><strong>&gt; 0.81</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>You can instantly check your current central fat distribution using our validated <a href="/whr-calculator.html" class="internal-link">Waist-to-Hip Ratio Calculator</a>.</p>
+            </section>
+
+            <section id="diet-macro-strategy">
+                <h2>5. Dietary Deficit & Macro Strategy for TOFI Phenotypes</h2>
+                <p>Reversing Thin-Outside-Fat-Inside (TOFI) requires a dual approach: mobilization of deep visceral fat stores paired with muscular hypertrophy to improve insulin sensitivity. A severe crash diet will cause muscle loss, exacerbating TOFI syndrome. Instead, follow a structured metabolic protocol:</p>
+
+                <h3>1. Moderate Calorie Deficit (15-20%)</h3>
+                <p>Do not drastically starve your body. Calculate your Total Daily Energy Expenditure (TDEE) and implement a mild, sustainable caloric reduction. Calculate your exact targeted targets with our <a href="/calorie-deficit-calculator.html" class="internal-link">Calorie Deficit Calculator</a>.</p>
+
+                <h3>2. Optimize Macronutrient Ratios</h3>
+                <ul>
+                    <li><strong>Protein Target (1.2 - 1.6g / kg):</strong> Essential to prevent muscle wasting during fat loss. Prioritize lean sources such as paneer/tofu, lentils (dal) paired with complex grains, eggs, chicken breast, or whey protein.</li>
+                    <li><strong>Carbohydrate Quality (35 - 45% of total energy):</strong> Replace refined carbohydrates (white rice, maida, white bread) with low-glycemic, fiber-rich alternatives (millet, oats, brown rice, whole legumes). High fiber directly inhibits visceral fat accumulation by producing short-chain fatty acids (SCFAs) in the gut.</li>
+                    <li><strong>Healthy Dietary Fats (25 - 30%):</strong> Prioritize monounsaturated fats (MUFA) such as mustard oil, olive oil, nuts, and seeds while controlling saturated fat intake.</li>
+                </ul>
+
+                <h3>3. Resistance Training Over Excessive Steady Cardio</h3>
+                <p>While steady-state jogging burns total calories, heavy compound resistance exercises (squats, deadlifts, push-ups, rows) stimulate muscle protein synthesis and glucose uptake independent of insulin. Muscle mass acts as a metabolic reservoir that burns circulating triglycerides and clears liver fat.</p>
+            </section>
+
+            <section id="faq" class="faq-section">
+                <h2>6. Frequently Asked Questions</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">1. Can I have a normal BMI according to WHO standards and still be at high risk for type 2 diabetes?</div>
+                    <div class="faq-answer">
+                        <p>Yes. South Asian individuals frequently exhibit high visceral fat and lower muscle mass at a 'normal' global WHO BMI of 22–24 kg/m². This phenotype significantly increases metabolic syndrome and diabetes risk, which is why the Indian Council of Medical Research (ICMR) sets the overweight threshold at 23 kg/m².</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">2. How can I tell if I am 'TOFI' (Thin Outside, Fat Inside) without an expensive DEXA scan?</div>
+                    <div class="faq-answer">
+                        <p>You can measure your Waist-to-Height Ratio (WtHR) and Waist-to-Hip Ratio (WHR). A WtHR over 0.5 or a waist measurement exceeding 90 cm in Asian men and 80 cm in Asian women strongly correlates with elevated visceral fat tissue, regardless of total body weight on the scale.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">3. Why do Asian populations accumulate more visceral fat compared to Western populations?</div>
+                    <div class="faq-answer">
+                        <p>Genetic predispositions, historical dietary adaptations, and reduced subcutaneous adipose storage capacity mean South Asians store excess calories in ectopic fat deposits—such as visceral fat around the liver and pancreas—at lower total calorie thresholds.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">4. What macro split helps burn visceral fat while preventing muscle loss?</div>
+                    <div class="faq-answer">
+                        <p>A moderate calorie deficit paired with high protein intake (1.2 to 1.6 grams per kilogram of body weight) and fiber-rich, low-glycemic carbohydrates helps mobilize visceral fat while retaining lean muscle tissue, especially when combined with resistance training 3–4 times per week.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="disclaimer-box">
+                <strong>Medical Disclaimer:</strong> The information provided in this article is for educational and informational purposes only and should not be used as a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified physician or endocrinologist regarding any medical condition or metabolic health goal.
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 HealthCalc.in. All rights reserved. Precise Health &amp; Medical Calculators.</p>
+    </footer>
+
+</body>
+</html>
