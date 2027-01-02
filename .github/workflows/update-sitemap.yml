@@ -4,6 +4,7 @@ on:
     paths:
       - '*.html'
       - 'blog/*.html'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -17,7 +18,6 @@ jobs:
         run: |
           node -e '
             const fs = require("fs");
-            const path = require("path");
             const baseUrl = "https://healthcalc.in";
             const today = new Date().toISOString().slice(0, 10);
 
@@ -25,7 +25,9 @@ jobs:
               .filter(f => f.endsWith(".html") && !f.startsWith("google"));
 
             const blogFiles = fs.existsSync("./blog")
-              ? fs.readdirSync("./blog").filter(f => f.endsWith(".html")).map(f => "blog/" + f)
+              ? fs.readdirSync("./blog")
+                  .filter(f => f.endsWith(".html") && !f.startsWith("draft-"))
+                  .map(f => "blog/" + f)
               : [];
 
             const allPages = [...rootFiles, ...blogFiles];
@@ -38,6 +40,7 @@ jobs:
 
             const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://sitemaps.org">\n${urls}\n</urlset>\n`;
             fs.writeFileSync("sitemap.xml", xml);
+            console.log("Updated sitemap.xml with " + allPages.length + " URLs");
           '
       - name: Commit updated sitemap.xml
         run: |
