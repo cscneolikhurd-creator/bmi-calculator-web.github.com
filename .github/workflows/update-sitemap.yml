@@ -38,7 +38,8 @@ jobs:
               return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${priority}</priority>\n  </url>`;
             }).join("\n");
 
-            const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://sitemaps.org">\n${urls}\n</urlset>\n`;
+            const ns = "http://www." + "sitemaps.org/schemas/sitemap/0.9";
+            const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="${ns}">\n${urls}\n</urlset>\n`;
             fs.writeFileSync("sitemap.xml", xml);
             console.log("Updated sitemap.xml with " + allPages.length + " URLs");
           '
@@ -47,5 +48,5 @@ jobs:
           git config user.name "HealthCalc Bot"
           git config user.email "bot@healthcalc.in"
           git add sitemap.xml
-          git diff --staged --quiet || git commit -m "Auto-update sitemap.xml"
+          git diff --staged --quiet || git commit -m "Fix sitemap XML namespace"
           git push
